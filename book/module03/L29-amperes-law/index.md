@@ -281,6 +281,51 @@ is zero on the axis. Outside, the field is that of a line current. The two
 expressions agree at $\rho = a$, where the field is largest, $I/(2\pi a)$.
 ::::
 
+::::{frame} Board Problem: A Hollow Conductor
+:::{present}
+A long copper tube with inner radius $a = 2$ mm and outer radius $b = 4$ mm carries $I = 6$ A, uniform over its wall. Find $H_\phi(\rho)$ in all three regions, and evaluate it at $\rho = 3$ mm and at $\rho = b$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The tube has the symmetry of the round wire, so
+$\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$, the path is a circle of
+radius $\rho$ centered on the axis, and the left side of Ampere's law is
+$2\pi\rho\ H_\phi$ in every region. The current fills the wall,
+$a < \rho < b$, whose area is $\pi\left(b^2 - a^2\right)$, so
+
+$$J = \frac{I}{\pi\left(b^2 - a^2\right)} = \frac{6}{\pi\left(16 - 4\right) \times 10^{-6}} = 1.59 \times 10^5\ \text{A/m}^2$$
+
+**In the bore**, $\rho < a$: the circle encloses no current, so
+$2\pi\rho\ H_\phi = 0$ and $H_\phi = 0$.
+
+**In the wall**, $a < \rho < b$: the enclosed current is the flux of
+$\mathbf{J}$ through the part of the disk that lies in the copper,
+
+$$I_\text{encl} = \int_0^{2\pi}\!\!\int_a^{\rho} J\ \rho'\ d\rho'\ d\phi = J\pi\left(\rho^2 - a^2\right) = I\ \frac{\rho^2 - a^2}{b^2 - a^2}$$
+
+$$2\pi\rho\ H_\phi = I\ \frac{\rho^2 - a^2}{b^2 - a^2} \quad\Rightarrow\quad H_\phi = \frac{I}{2\pi\rho}\ \frac{\rho^2 - a^2}{b^2 - a^2}$$
+
+**Outside**, $\rho > b$: the circle encloses all of $I$, and
+$H_\phi = I/(2\pi\rho)$, the field of a line current.
+
+At $\rho = 3$ mm, the circle encloses
+$6 \times (9 - 4)/(16 - 4) = 2.5$ A, and
+
+$$H_\phi = \frac{2.5}{2\pi \times 3 \times 10^{-3}} = 133\ \text{A/m}$$
+
+At the outer surface, $\rho = b$, both the wall and the outside expressions
+give
+
+$$H_\phi = \frac{6}{2\pi \times 4 \times 10^{-3}} = 239\ \text{A/m}$$
+
+which is the largest field anywhere. The field in the wall is zero at
+$\rho = a$, where it meets the field in the bore, so $H_\phi$ is continuous
+across both surfaces. From outside, the tube cannot be told from a solid wire
+or a line current carrying the same $6$ A.
+:::
+::::
+
 ::::{frame} The Point Form of Ampere's Law
 :::{present}
 $$\begin{aligned} \oint_C \mathbf{H}\cdot d\mathbf{l} &= \int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s} \qquad \text{(Stokes, Lesson 17)} \\ \int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s} &= \int_S \mathbf{J}\cdot d\mathbf{s} \quad \text{for every } S \\ \nabla\times\mathbf{H} &= \mathbf{J} \end{aligned}$$

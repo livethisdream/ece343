@@ -373,6 +373,44 @@ the far face reflects the whole beam.
 :::
 ::::
 
+::::{frame} Board Problem: Identify the Material
+:::{present}
+A TM beam in air stops reflecting from a flat, nonmagnetic slab at $\theta_i = 60^\circ$.
+
+Find $n_2$, $\epsilon_{r2}$, and $\theta_t$. Find $\Gamma_\text{TE}$ at the same angle, and the critical angle for a beam inside the slab.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The TM reflection vanishes at the Brewster angle, so $\theta_B = 60^\circ$ and
+
+$$n_2 = n_1\tan\theta_B = \tan 60^\circ = 1.732, \qquad \epsilon_{r2} = n_2^2 = 3.00$$
+
+At the Brewster angle $\theta_B + \theta_t = 90^\circ$, so
+$\theta_t = 30^\circ$. Snell's law agrees:
+$\sin\theta_t = \sin 60^\circ/1.732 = 0.500$.
+
+A TE wave at the same angle still reflects. With $\eta_1 = 376.7\ \Omega$ and
+$\eta_2 = 376.7/1.732 = 217.5\ \Omega$,
+
+$$\begin{aligned} \Gamma_\text{TE} &= \frac{217.5\cos 60^\circ - 376.7\cos 30^\circ}{217.5\cos 60^\circ + 376.7\cos 30^\circ} \\ &= \frac{108.7 - 326.2}{108.7 + 326.2} = -0.500 \end{aligned}$$
+
+so $25.0\%$ of the TE power reflects while none of the TM power does. A beam
+with both polarizations reflects from this slab at $60^\circ$ as a purely TE
+beam.
+
+Inside the slab, a beam headed for the air meets the critical angle
+
+$$\theta_c = \sin^{-1}\frac{n_2}{n_1} = \sin^{-1}\frac{1}{1.732} = 35.3^\circ$$
+
+with $n_1 = 1.732$ for the slab and $n_2 = 1$ for the air. A beam that strikes
+the inside of the face at more than $35.3^\circ$ from the normal reflects
+completely. The beam that entered at the Brewster angle travels at
+$30^\circ$ in the slab, below the critical angle, so it leaves through a
+parallel far face.
+:::
+::::
+
 ::::{frame} Why Polarized Sunglasses Work
 :::{present}
 <img src="../../viz/img/L40-water.svg"

@@ -230,6 +230,57 @@ every susceptance. Then set $33.9 + j17.9\ \Omega$ and $d = 0.0189\lambda$ to
 see the point the stub cancels.
 ::::
 
+::::{frame} Board Problem: The Shortest Open Stub
+:::{present}
+A load $Z_L = 25 - j50\ \Omega$ terminates a $50\ \Omega$ microstrip line. Design a single-stub tuner with an **open** shunt stub, as short as possible.
+
+- Find $d$ and $\ell$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+**Normalize and plot.** $z_L = (25 - j50)/50 = 0.5 - j1.0$, in the lower half
+of the chart.
+
+**Reflect to the admittance.** The point opposite through the center reads
+$y_L = 0.4 + j0.8$, and from here on every reading is an admittance. As a
+check, $1/(0.5 - j1.0) = (0.5 + j1.0)/1.25 = 0.4 + j0.8$. The ray through
+$y_L$ reads about $0.115\lambda$ on the WTG scale, and the VSWR circle has
+$\vert\Gamma\vert \approx 0.62$.
+
+**Mark both crossings of the $g = 1$ circle.** The grid reads
+$y = 1 \pm j1.58$:
+
+$$b = \frac{2\left(0.620\right)}{\sqrt{1 - 0.620^2}} = 1.581$$
+
+The upper crossing, $1 + j1.58$, reads $0.178\lambda$, and the lower crossing,
+$1 - j1.58$, reads $0.322\lambda$.
+
+**Find the open stub for each crossing.** An open stub starts at the left end
+of the admittance chart, where the WTG scale reads $0$, so its length is the
+WTG reading of the susceptance it must add.
+
+| Crossing | $d$ | Stub adds | Rim reading | Open stub $\ell$ |
+| :-- | :-- | :-- | :-- | :-- |
+| $1 + j1.58$ | $0.178\lambda - 0.115\lambda = 0.063\lambda$ | $-j1.58$ | $0.340\lambda$ | $0.340\lambda$ |
+| $1 - j1.58$ | $0.322\lambda - 0.115\lambda = 0.207\lambda$ | $+j1.58$ | $0.160\lambda$ | $0.160\lambda$ |
+
+**Choose by the constraint.** The constraint is the shortest stub, so the
+design is the second row: $d = 0.207\lambda$ and an open stub
+$\ell = 0.160\lambda$. The first crossing has the shorter line, but its open
+stub is more than twice as long.
+
+**Check with the algebra.** An open stub has $y = j\tan\beta\ell$:
+
+$$\tan\beta\ell = 1.581, \qquad \beta\ell = 57.7^\circ, \qquad \ell = \frac{57.7^\circ}{360^\circ}\lambda = 0.160\lambda$$
+
+and for the first crossing $\tan\beta\ell = -1.581$ gives
+$\beta\ell = 180^\circ - 57.7^\circ = 122.3^\circ$, $\ell = 0.340\lambda$.
+A shorted stub would reverse the choice: it starts at $0.25\lambda$, so the
+first crossing needs only $0.340\lambda - 0.25\lambda = 0.090\lambda$.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

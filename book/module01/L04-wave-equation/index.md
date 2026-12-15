@@ -279,6 +279,48 @@ $2\pi/3.15 = 2.0$ m. That is the 2 m wavelength Lesson 3 found for this cable
 at 100 MHz, now derived from $L'$ and $C'$.
 ::::
 
+::::{frame} Board Problem: An Incident Wave on a Lossy Line
+:::{present}
+At $100$ MHz a line has $\gamma = 0.04 + j\pi$ per meter and carries only an incident wave, $V_0^+ = 8\angle 30^\circ$ V.
+
+- Find $\widetilde{V}$ and $v(t)$ at $z = -2.5$ m.
+- Find the loss in dB from there to $z = 0$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+With no reflected wave, $V_0^- = 0$ and the general solution is one term. We
+split $\gamma$ into $\alpha = 0.04$ Np/m and $\beta = \pi$ rad/m:
+
+$$\widetilde{V}(z) = V_0^+ e^{-\gamma z} = 8 e^{j30^\circ} e^{-0.04z} e^{-j\pi z}\ \text{V}$$
+
+At $z = -2.5$ m the real exponential is $e^{-0.04 \times (-2.5)} = e^{0.1} = 1.105$,
+so the amplitude is $8 \times 1.105 = 8.84$ V. The phase term is
+$-\beta z = -\pi \times (-2.5) = 2.5\pi$ rad, which is $450^\circ$. The total
+phase is $30^\circ + 450^\circ = 480^\circ$, and subtracting $360^\circ$ leaves
+$120^\circ$:
+
+$$\widetilde{V}(-2.5) = 8.84\angle 120^\circ\ \text{V}$$
+
+To return to the time domain we multiply by $e^{j\omega t}$ and take the real
+part, with $\omega = 2\pi \times 10^8$ rad/s:
+
+$$v(-2.5, t) = 8.84\cos\left(2\pi \times 10^8\ t + 120^\circ\right)\ \text{V}$$
+
+The wave is larger at $z = -2.5$ m than at $z = 0$ because that point is closer
+to the source, and the incident wave has not yet decayed over the last $2.5$ m.
+Over that distance $\alpha z$ changes by $0.04 \times 2.5 = 0.1$ Np, so the
+loss is
+
+$$8.686 \times 0.1 = 0.87\ \text{dB}$$
+
+which we can check from the two amplitudes: $20\log_{10}(8.84/8) = 0.87$ dB. The
+wavelength is $2\pi/\beta = 2$ m, so $2.5$ m is one and a quarter wavelengths,
+and the phase at $z = 0$ lags the phase at $z = -2.5$ m by $450^\circ$, one full
+cycle plus $90^\circ$.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

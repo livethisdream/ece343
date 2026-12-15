@@ -351,6 +351,41 @@ would give $0.80$ cm there, wrong by a factor of $1.6$. Before using either
 limit, compute $\sigma/(\omega\epsilon)$.
 ::::
 
+::::{frame} Board Problem: A Material Between the Limits
+:::{present}
+A 2.45 GHz wave enters a moist material modeled with $\epsilon_r = 52$, $\mu = \mu_0$, and $\sigma = 2$ S/m.
+
+Find $\alpha$, $\beta$, the skin depth, and the fraction of the field amplitude left 2 cm in.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+First we find which limit applies. With
+$\omega = 2\pi \times 2.45\times10^9 = 1.539\times10^{10}$ rad/s,
+
+$$\begin{aligned} \omega\epsilon &= 1.539\times10^{10} \times 52 \times 8.854\times10^{-12} = 7.09\ \text{S/m} \\ p = \frac{\sigma}{\omega\epsilon} &= \frac{2}{7.09} = 0.282 \end{aligned}$$
+
+That is neither much less than one nor much greater, so neither limit applies
+and we use the exact formulas. The factor outside the brackets is
+
+$$\omega\sqrt{\frac{\mu\epsilon}{2}} = \frac{\omega}{c}\sqrt{\frac{\epsilon_r}{2}} = \frac{1.539\times10^{10}}{2.998\times10^8}\sqrt{26} = 261.8\ \text{m}^{-1}$$
+
+and $\sqrt{1 + p^2} = \sqrt{1.0796} = 1.0391$. Then
+
+$$\begin{aligned} \alpha &= 261.8\left[1.0391 - 1\right]^{1/2} = 261.8 \times 0.1976 = 51.7\ \text{Np/m} \\ \beta &= 261.8\left[1.0391 + 1\right]^{1/2} = 261.8 \times 1.428 = 373.9\ \text{rad/m} \end{aligned}$$
+
+The skin depth is $\delta = 1/\alpha = 1/51.7 = 0.0193$ m, or 1.93 cm. The
+wavelength in the material is $2\pi/\beta = 1.68$ cm, against 12.2 cm in air.
+After 2 cm the amplitude has fallen by
+
+$$e^{-\alpha z} = e^{-51.7 \times 0.02} = e^{-1.03} = 0.355$$
+
+so 35.5% of the field amplitude remains. As a check, the lossless phase
+constant would be $\omega\sqrt{\mu\epsilon} = 261.8\sqrt{2} = 370.3$ rad/m:
+the conductivity raises $\beta$ by only 1%, while it sets all of $\alpha$.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

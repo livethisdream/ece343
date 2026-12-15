@@ -265,6 +265,51 @@ toward the open, and confirm that $R_L = 50\ \Omega$ lands on the center. Lesson
 11 uses the $d$ slider, the $y_{in}$ readout, and the Admittance switch.
 ::::
 
+::::{frame} Board Problem: A Load on a 75 Ω Line
+:::{present}
+A load $Z_L = 45 - j90\ \Omega$ terminates a $75\ \Omega$ line. On the paper chart:
+
+- Plot the load.
+- Read $\vert\Gamma\vert$ and $\theta_\Gamma$.
+- Read the VSWR.
+- Read the resistance at the left real-axis crossing.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+**Normalize.** The line is $75\ \Omega$, so we divide by 75, not 50:
+
+$$z_L = \frac{45 - j90}{75} = 0.6 - j1.2$$
+
+**Plot.** We find the $r = 0.6$ circle where it crosses the real axis and
+follow it down, because the reactance is negative, to the $x = -1.2$ arc. The
+load is in the lower half of the chart, as a capacitive load must be.
+
+**Angle.** A ray from the center through the point reaches the innermost rim
+scale, the angle of the reflection coefficient, at about $-72^\circ$.
+
+**Magnitude and VSWR.** We set a compass from the center to the point and move
+it to the ruler under the chart. The reflection coefficient scale reads about
+0.63 and the standing wave ratio scale reads about 4.4. Drawing the circle
+through the point, centered on the chart, gives the same VSWR where it crosses
+the right half of the real axis, at $r \approx 4.4$.
+
+**Left crossing.** The same circle crosses the left half of the real axis at
+$r \approx 0.23$, which is $1/\text{VSWR}$.
+
+**Check with the mapping.**
+
+$$\Gamma = \frac{z_L - 1}{z_L + 1} = \frac{\left(-0.4 - j1.2\right)\left(1.6 + j1.2\right)}{1.6^2 + 1.2^2} = \frac{0.80 - j2.40}{4.00} = 0.200 - j0.600$$
+
+$$\vert\Gamma\vert = \sqrt{0.200^2 + 0.600^2} = 0.632, \qquad \theta_\Gamma = \tan^{-1}\frac{-0.600}{0.200} = -71.6^\circ$$
+
+$$\text{VSWR} = \frac{1 + 0.632}{1 - 0.632} = 4.44, \qquad \frac{1}{\text{VSWR}} = 0.225$$
+
+The chart readings agree with the computed values to two figures, which is what
+a paper chart gives.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

@@ -253,6 +253,49 @@ graphically on the Smith chart, where steps 2 through 4 become a rotation on a
 circle.
 ::::
 
+::::{frame} Board Problem: A Series Match
+:::{present}
+$Z_L = 25 + j25\ \Omega$ terminates a $50\ \Omega$ line at $500$ MHz, where $\lambda = 40$ cm.
+
+- Find both series matching designs: $d$ and the component.
+- Which one uses the shortest line?
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+We follow the procedure. Normalizing, $z_L = 0.5 + j0.5$, and the reflection
+coefficient is
+
+$$\Gamma = \frac{z_L - 1}{z_L + 1} = \frac{-0.5 + j0.5}{1.5 + j0.5} = \frac{(-0.5 + j0.5)(1.5 - j0.5)}{1.5^2 + 0.5^2} = \frac{-0.5 + j1.0}{2.5} = -0.2 + j0.4$$
+
+In polar form, $\vert\Gamma\vert = \sqrt{0.2^2 + 0.4^2} = 0.447$. The real part
+is negative and the imaginary part positive, so the angle is in the second
+quadrant: $\theta_\Gamma = 180^\circ - \tan^{-1}(0.4/0.2) = 116.6^\circ$. The
+reactance and the phase at the matching points are
+
+$$\begin{aligned} x &= \pm\frac{2 \times 0.447}{\sqrt{1 - 0.447^2}} = \pm\frac{0.894}{0.894} = \pm 1.0 \\ \theta_d &= \pm\left(90^\circ - \tan^{-1}\frac{1.0}{2}\right) = \pm\left(90^\circ - 26.6^\circ\right) = \pm 63.4^\circ \end{aligned}$$
+
+The two distances are
+
+$$\begin{aligned} d_1 &= \frac{116.6^\circ - 63.4^\circ}{720^\circ}\ \lambda = \frac{53.1^\circ}{720^\circ}\ \lambda = 0.074\lambda = 2.95\ \text{cm} \\ d_2 &= \frac{116.6^\circ + 63.4^\circ}{720^\circ}\ \lambda = \frac{180^\circ}{720^\circ}\ \lambda = 0.250\lambda = 10.0\ \text{cm} \end{aligned}$$
+
+At $d_1$ the impedance is $z = 1 + j1.0$, which is $50 + j50\ \Omega$, so we
+cancel $+j50\ \Omega$ with a series capacitor:
+
+$$\frac{1}{\omega C} = 50\ \Omega \quad\Longrightarrow\quad C = \frac{1}{2\pi \times 500 \times 10^6 \times 50} = 6.37\ \text{pF}$$
+
+At $d_2$ the impedance is $z = 1 - j1.0$, so we cancel $-j50\ \Omega$ with a
+series inductor:
+
+$$\omega L = 50\ \Omega \quad\Longrightarrow\quad L = \frac{50}{2\pi \times 500 \times 10^6} = 15.9\ \text{nH}$$
+
+The first design uses the shortest line, $2.95$ cm with the $6.37$ pF
+capacitor. The second distance is exactly a quarter wavelength, which gives a
+check from Lesson 7: a quarter-wave line inverts the normalized load, and
+$1/(0.5 + j0.5) = 1 - j1.0$.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

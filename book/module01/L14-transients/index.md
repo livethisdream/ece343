@@ -295,6 +295,47 @@ driver. An **open** end doubles the arriving step, and a **short** cancels it.
 In every case the final value is the DC divider.
 ::::
 
+::::{frame} Board Problem: Reading a Reflection
+:::{present}
+A $2\ \text{V}$ step source with $Z_s = 50\ \Omega$ drives a $50\ \Omega$ line with $v_p = 2\times10^{8}\ \text{m/s}$. The voltage at the source end is $1.00\ \text{V}$, then steps to $1.25\ \text{V}$ at $t = 15\ \text{ns}$ and stays.
+
+- Find $\ell$ and $Z_L$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+**The first wave.** At turn-on the source sees only $Z_0$:
+
+$$V_1^+ = 2 \times \frac{50}{50 + 50} = 1.00\ \text{V}$$
+
+which is the voltage the source end shows first.
+
+**The length.** The source end cannot change until the step has gone to the
+load and its reflection has come back, a round trip of $2T$:
+
+$$2T = 15\ \text{ns}, \qquad T = 7.5\ \text{ns}, \qquad \ell = v_p T = \left(2\times10^{8}\right)\left(7.5\times10^{-9}\right) = 1.5\ \text{m}$$
+
+**The reflection.** The source resistance equals $Z_0$, so
+$\Gamma_s = (50 - 50)/(50 + 50) = 0$ and the returning wave launches nothing
+new. The step at $2T$ is the reflected wave alone:
+
+$$V_1^- = 1.25 - 1.00 = 0.25\ \text{V}, \qquad \Gamma_L = \frac{V_1^-}{V_1^+} = \frac{0.25}{1.00} = 0.25$$
+
+**The load.** We solve $\Gamma_L = (Z_L - Z_0)/(Z_L + Z_0)$ for $Z_L$:
+
+$$Z_L = Z_0\frac{1 + \Gamma_L}{1 - \Gamma_L} = 50 \times \frac{1.25}{0.75} = 83.3\ \Omega$$
+
+**Check with the DC divider.** With a matched source the line settles at $2T$,
+so $1.25\ \text{V}$ must be the steady state:
+
+$$V_L(\infty) = 2 \times \frac{83.3}{83.3 + 50} = 1.25\ \text{V}$$
+
+The load itself reached $1.25\ \text{V}$ at $T = 7.5\ \text{ns}$ and never
+moved again. This is how a time-domain reflectometer finds the length of a
+cable and what is at its far end from one end only.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

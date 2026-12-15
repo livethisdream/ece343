@@ -343,6 +343,44 @@ $\tau = 1.172$, but the transmitted wave travels in the higher-impedance medium
 and carries 97.1% of the power, the same split as before.
 ::::
 
+::::{frame} Board Problem: Identify the Dielectric
+:::{present}
+A wave in air with $E_0 = 100$ V/m strikes a lossless, nonmagnetic dielectric head-on. The field in the air has SWR $= 2$, with a minimum at the boundary.
+
+Find $\Gamma$, $\epsilon_{r2}$, and the transmitted field amplitude and power density.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The SWR gives the magnitude of the reflection coefficient. Solving
+$\text{SWR} = (1 + \vert\Gamma\vert)/(1 - \vert\Gamma\vert)$ for $\vert\Gamma\vert$,
+
+$$\vert\Gamma\vert = \frac{\text{SWR} - 1}{\text{SWR} + 1} = \frac{2 - 1}{2 + 1} = \frac{1}{3}$$
+
+Both media are lossless, so $\Gamma$ is real, and a minimum at the boundary
+means the reflected field subtracts from the incident one there:
+$\Gamma = -1/3$. Solving $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$ for
+$\eta_2$,
+
+$$\begin{aligned} \eta_2 &= \eta_1\ \frac{1 + \Gamma}{1 - \Gamma} = 376.7 \times \frac{2/3}{4/3} = 188.4\ \Omega \\ \sqrt{\epsilon_{r2}} &= \frac{\eta_0}{\eta_2} = 2, \qquad \epsilon_{r2} = 4 \end{aligned}$$
+
+The transmission coefficient is $\tau = 1 + \Gamma = 2/3$, so the transmitted
+field amplitude is $\tau E_0 = 66.7$ V/m. The incident power density is
+
+$$S_i = \frac{\vert E_0\vert^2}{2\eta_1} = \frac{100^2}{2 \times 376.7} = 13.3\ \text{W/m}^2$$
+
+The reflected fraction is $\vert\Gamma\vert^2 = 1/9$, so $11.1\%$ reflects and
+$88.9\%$ enters the dielectric:
+
+$$S_t = \left(1 - \vert\Gamma\vert^2\right)S_i = 0.889 \times 13.3 = 11.8\ \text{W/m}^2$$
+
+As a check, the transmitted wave alone gives
+$\vert\tau E_0\vert^2/(2\eta_2) = 66.7^2/(2 \times 188.4) = 11.8\ \text{W/m}^2$.
+The transmitted field is two-thirds of the incident field, but it carries
+eight-ninths of the power, because medium 2 has half the impedance.
+:::
+::::
+
 ::::{frame} A Perfect Conductor
 :::{present}
 Inside a perfect conductor $\mathbf{E} = 0$, so $1 + \Gamma = 0$ and $\Gamma = -1$:

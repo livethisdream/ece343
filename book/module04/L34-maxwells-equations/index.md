@@ -282,6 +282,47 @@ pair is a uniform plane wave, which Lessons 35 through 37 derive directly from
 Maxwell's equations.
 ::::
 
+::::{frame} Board Problem: The Magnetic Field Inside a Capacitor
+:::{present}
+Circular plates of radius 5 cm hold a uniform field $\mathbf{E} = \hat{\mathbf{z}}\ 10^4\sin(2\pi\times10^6\ t)$ V/m in the air between them.
+
+Find $\mathbf{H}$ between the plates, 2 cm from the axis.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+No conduction current flows in the air, so the Ampere–Maxwell law in integral
+form keeps only the displacement term:
+
+$$\oint_C \mathbf{H}\cdot d\mathbf{l} = \frac{d}{dt}\int_S \mathbf{D}\cdot d\mathbf{s}$$
+
+We take $C$ as a circle of radius $r$ about the axis, between the plates,
+traversed counterclockwise as seen from $+z$, so the normal of the flat disc
+$S$ inside it is $\hat{\mathbf{z}}$. The field is the same all the way around the axis,
+so $\mathbf{H}$ has the same magnitude everywhere on $C$ and points along
+$\hat{\boldsymbol{\phi}}$, as it did around a wire in Lesson 29. The left side
+is $H_\phi\ 2\pi r$. On the right, $\mathbf{D} = \epsilon_0\mathbf{E}$ is
+uniform over the disc, so the flux is $\epsilon_0 E\ \pi r^2$:
+
+$$\begin{aligned} H_\phi\ 2\pi r &= \epsilon_0\ \pi r^2\ \frac{\partial E}{\partial t} \\ &= \epsilon_0\ \pi r^2\ \omega E_0\cos\omega t \\ H_\phi &= \frac{\epsilon_0\ \omega E_0\ r}{2}\cos\omega t \end{aligned}$$
+
+The displacement current density has the amplitude
+
+$$\epsilon_0\omega E_0 = 8.854\times10^{-12} \times 2\pi\times10^6 \times 10^4 = 0.556\ \text{A/m}^2$$
+
+the value Lesson 33 found for the same field. At $r = 2$ cm,
+
+$$\begin{aligned} H_\phi &= \frac{0.556 \times 0.02}{2}\cos\omega t \\ &= 5.56\cos\left(2\pi\times10^6\ t\right)\ \ \text{mA/m} \end{aligned}$$
+
+so $\mathbf{H} = \hat{\boldsymbol{\phi}}\ 5.56\cos(2\pi\times10^6\ t)$ mA/m. The
+disc of radius 2 cm carries a displacement current of
+$0.556 \times \pi \times 0.02^2 = 0.699$ mA in amplitude, and a wire carrying
+that current would make the same field at 2 cm. The field grows in proportion
+to $r$ out to the edge of the plates, because a larger circle encloses more
+of the displacement current.
+:::
+::::
+
 ::::{frame} The Ideal Transformer: Voltage
 :::{present}
 $$\begin{aligned} v_1 &= N_1\frac{d\Phi}{dt} \\ v_2 &= N_2\frac{d\Phi}{dt} \\ \frac{v_2}{v_1} &= \frac{N_2}{N_1} \end{aligned}$$

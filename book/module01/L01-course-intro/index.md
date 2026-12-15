@@ -168,17 +168,16 @@ carries a radar pulse or a GPS signal through the air. Each module has a lab.
 :::{present}
 | Component | Weight |
 | :-- | :-- |
-| LO assessments, scored 1 or 0, revisions allowed | 40% |
-| Graded reviews (GR 1 and GR 2) | 20% |
+| Four graded reviews, each objective scored 1 or 0, revisions allowed | 60% |
 | Final exam | 25% |
 | Engagement: practice, EI, optional research paper | 15% |
 :::
 
-Every learning objective has an assessment, scored on a binary scale: a 1 means
-you have mastered the objective, and a 0 comes with feedback. If you made a real
-attempt on time, you may revise your work until you earn the 1. The two graded
-reviews and the final exam are individual and graded on a specification scale of
-0, 0.5, or 1 per problem. Engagement rewards the practice problem sets, extra
+Four graded reviews, one per module, assess every learning objective. Each
+objective is scored on a binary scale: a 1 means you have mastered the
+objective, and a 0 comes with feedback. If you made a real attempt on time, you
+may revise your work until you earn the 1. The final exam is graded on a
+specification scale of 0, 0.5, or 1 per problem. Both are individual work. Engagement rewards the practice problem sets, extra
 instruction, and an optional research paper. The [syllabus](../../syllabus.md)
 has the details, the policies, and the full schedule.
 ::::
@@ -211,7 +210,7 @@ Smith charts, and every handout in one place.
 | Maxwell's equations | Gauss, Gauss for magnetism, Faraday, Ampere | four equations, all of electromagnetics |
 | KVL | Faraday's law with negligible changing flux | $\sum v_k = 0$ |
 | KCL | Charge conservation with no charge buildup | $\sum i_k = 0$ |
-| Grading | LO assessments, GRs, final, engagement | 40%, 20%, 25%, 15% |
+| Grading | GRs, final, engagement | 60%, 25%, 15% |
 ::::
 
 ::::{frame} Practice

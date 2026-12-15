@@ -381,6 +381,47 @@ $91.0\%$ enters the acrylic, and $R + T = 1$.
 :::
 ::::
 
+::::{frame} Board Problem: A TE Wave Through a Window
+:::{present}
+A TE wave in air strikes a glass pane, $n = 1.50$, at $\theta_i = 50^\circ$, and leaves through the far face into air.
+
+Find $\theta_t$ and $\Gamma_\text{TE}$ at each face, and the fraction of the power that gets through. Ignore multiple reflections.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+At the first face, Snell's law gives the angle in the glass:
+
+$$\sin\theta_t = \frac{\sin 50^\circ}{1.50} = 0.5107, \qquad \theta_t = 30.71^\circ$$
+
+The impedances are $\eta_1 = 376.7\ \Omega$ and
+$\eta_2 = 376.7/1.50 = 251.1\ \Omega$. With $\cos 50^\circ = 0.6428$ and
+$\cos 30.71^\circ = 0.8598$,
+
+$$\begin{aligned} \Gamma_\text{TE} &= \frac{251.1 \times 0.6428 - 376.7 \times 0.8598}{251.1 \times 0.6428 + 376.7 \times 0.8598} \\ &= \frac{161.4 - 323.9}{161.4 + 323.9} = -0.335 \end{aligned}$$
+
+The reflected fraction of the power is $R = 0.335^2 = 0.112$, so
+$T = 1 - R = 0.888$ enters the glass.
+
+The two faces are parallel, so the wave reaches the far face at
+$30.71^\circ$ from its normal. Now medium 1 is the glass and medium 2 is the
+air, and Snell's law gives $\sin\theta_t = 1.50\sin 30.71^\circ = 0.766$, so
+the wave leaves at $50^\circ$, parallel to the way it came in. The two
+impedances and the two cosines trade places:
+
+$$\Gamma_\text{TE} = \frac{376.7 \times 0.8598 - 251.1 \times 0.6428}{376.7 \times 0.8598 + 251.1 \times 0.6428} = +0.335$$
+
+The coefficient changes sign and keeps its magnitude, so the far face also
+reflects $11.2\%$ of what reaches it. The fraction of the incident power that
+gets through both faces is
+
+$$0.888 \times 0.888 = 0.788$$
+
+or $78.8\%$. The power reflected at the far face returns to the first face
+and reflects again; those later reflections are what we ignored.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

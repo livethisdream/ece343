@@ -75,25 +75,18 @@ Four modules, 41 lessons, from the transmission line to the plane wave.
 
 <div class="deliverable-cards">
   <div class="deliverable-card">
-    <p class="d-eyebrow">Per objective</p>
-    <h3>LO Assessments</h3>
-    <p class="d-weight"><span class="d-w-num">40%</span> of course grade</p>
-    <p class="d-due">Each learning objective scored Mastered or Not Yet Mastered</p>
-    <a class="d-link" href="syllabus.html#lo-assessments">How mastery grading works →</a>
-  </div>
-  <div class="deliverable-card">
-    <p class="d-eyebrow">Individual</p>
+    <p class="d-eyebrow">Per objective · Individual</p>
     <h3>Graded Reviews</h3>
-    <p class="d-weight"><span class="d-w-num">20%</span> of course grade</p>
-    <p class="d-due">GR 1 due <strong>Lesson 17</strong> · GR 2 at <strong>Lesson 28</strong></p>
-    <a class="d-link" href="syllabus.html#graded-reviews-and-the-final-exam">How they are graded →</a>
+    <p class="d-weight"><span class="d-w-num">60%</span> of course grade</p>
+    <p class="d-due">Four GRs, one per module · each learning objective scored Mastered or Not Yet Mastered</p>
+    <a class="d-link" href="syllabus.html#graded-reviews">How mastery grading works →</a>
   </div>
   <div class="deliverable-card">
     <p class="d-eyebrow">Individual</p>
     <h3>Final Exam</h3>
     <p class="d-weight"><span class="d-w-num">25%</span> of course grade</p>
     <p class="d-due">During the assigned period in finals week</p>
-    <a class="d-link" href="syllabus.html#graded-reviews-and-the-final-exam">How it is graded →</a>
+    <a class="d-link" href="syllabus.html#the-final-exam">How it is graded →</a>
   </div>
   <div class="deliverable-card">
     <p class="d-eyebrow">Ongoing</p>

@@ -427,6 +427,45 @@ of the copper around it, which is why the dielectric term in Lesson 5's
 attenuation was so small.
 ::::
 
+::::{frame} Board Problem: A Ground Electrode
+:::{present}
+A hemispherical metal electrode of radius $a = 0.5$ m sits flush with the surface of dry soil, $\sigma = 10^{-4}$ S/m. A current $I$ flows from it into the soil. Find the resistance between the electrode and distant ground.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+We follow the steps of the coaxial leakage: find $\mathbf{J}$, then
+$\mathbf{E}$, integrate for the voltage, and divide. The metal conducts more than
+$10^{11}$ times better than the soil, so we treat the electrode as one
+potential and put the origin at its center, on the surface of the ground. No
+current crosses into the air, and by symmetry the current spreads radially
+through the soil, $\mathbf{J} = \hat{\mathbf{r}}\ J_r(r)$ in spherical
+coordinates. With a steady current, the same $I$ crosses every hemisphere of
+radius $r > a$ in the soil, whose area is $2\pi r^2$, half of a sphere's:
+
+$$I = \int_S \mathbf{J}\cdot d\mathbf{s} = J_r\ 2\pi r^2 \quad\Rightarrow\quad \mathbf{J} = \hat{\mathbf{r}}\ \frac{I}{2\pi r^2}$$
+
+Ohm's law in point form gives the field in the soil:
+
+$$\mathbf{E} = \frac{\mathbf{J}}{\sigma} = \hat{\mathbf{r}}\ \frac{I}{2\pi\sigma r^2}$$
+
+The voltage of the electrode relative to distant ground is the line integral
+of Lesson 22, taken from far away in to $r = a$ with
+$d\mathbf{l} = \hat{\mathbf{r}}\ dr$:
+
+$$V = -\int_{\infty}^{a} \frac{I}{2\pi\sigma r^2}\ dr = \frac{I}{2\pi\sigma}\left[\frac{1}{r}\right]_{\infty}^{a} = \frac{I}{2\pi\sigma a}$$
+
+The current cancels in the ratio, as it did for the wire:
+
+$$R = \frac{V}{I} = \frac{1}{2\pi\sigma a} = \frac{1}{2\pi \times 10^{-4} \times 0.5} = 3183\ \Omega = 3.18\ \text{k}\Omega$$
+
+The resistance falls as $1/a$, not as $1/a^2$: doubling the radius of the
+electrode only halves it. Stopping the integral at $r = 2a$ gives
+$I/(4\pi\sigma a)$, half of $V$, so half of the voltage drops across the
+first $0.5$ m of soil around the electrode.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

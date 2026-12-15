@@ -330,6 +330,47 @@ the center at a smaller $\sin\theta$.
 :::
 ::::
 
+::::{frame} Board Problem: A Half-Circle Detour
+:::{present}
+A long wire on the $x$ axis carries $I = 3$ A toward $+x$. Between $x = -a$ and $x = a$ it follows a half circle of radius $a = 4$ cm through $y > 0$. Find $\mathbf{H}$ and $B$ at the origin.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The path has three pieces, and the field at the origin is the sum of their
+Biot-Savart integrals.
+
+**The two straight pieces.** On the $x$ axis the element is
+$d\mathbf{l} = \hat{\mathbf{x}}\ dx'$, and the vector from it to the origin is
+$\mathbf{R} = -x'\ \hat{\mathbf{x}}$. The two are parallel, so
+$d\mathbf{l}\times\mathbf{R} = 0$: an element produces no field along its own
+line, and the straight pieces contribute nothing at the origin.
+
+**The half circle.** The current enters at $(-a, 0)$, where $\phi' = \pi$,
+passes through $(0, a)$, and leaves at $(a, 0)$, where $\phi' = 0$, so
+$\phi'$ runs from $\pi$ down to $0$. The element is
+$d\mathbf{l} = \hat{\boldsymbol{\phi}}'\ a\ d\phi'$, and the limits carry the
+direction of travel. The element sits at $a\ \hat{\boldsymbol{\rho}}'$ and the
+field point is the origin, so $\mathbf{R} = -a\ \hat{\boldsymbol{\rho}}'$ and
+$R = a$. With
+$\hat{\boldsymbol{\phi}}\times\hat{\boldsymbol{\rho}} = -\hat{\mathbf{z}}$,
+
+$$d\mathbf{l}\times\mathbf{R} = a\ d\phi'\ \hat{\boldsymbol{\phi}}'\times\left(-a\ \hat{\boldsymbol{\rho}}'\right) = \hat{\mathbf{z}}\ a^2\ d\phi'$$
+
+This is the loop's cross product at $z = 0$. The integral covers half of the
+circle:
+
+$$\mathbf{H} = \int_{\pi}^{0}\frac{I\ \hat{\mathbf{z}}\ a^2\ d\phi'}{4\pi a^3} = \hat{\mathbf{z}}\ \frac{I}{4\pi a}\left(0 - \pi\right) = -\hat{\mathbf{z}}\ \frac{I}{4a}$$
+
+The magnitude is half of the full loop's $I/2a$, because half of the loop is
+present. The current runs clockwise seen from $+z$, and the right-hand rule
+agrees with the sign: the field points along $-\hat{\mathbf{z}}$. With the
+numbers,
+
+$$\mathbf{H} = -\hat{\mathbf{z}}\ \frac{3}{4 \times 0.04} = -\hat{\mathbf{z}}\ 18.75\ \text{A/m}, \qquad B = \mu_0 H = 4\pi \times 10^{-7} \times 18.75 = 23.6\ \mu\text{T}$$
+:::
+::::
+
 ::::{frame} Closed Magnetic Field Lines
 :::{present}
 <img src="../../viz/img/L28-field-lines.svg"

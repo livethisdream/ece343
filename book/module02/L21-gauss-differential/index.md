@@ -298,6 +298,62 @@ sheet gives $D = \rho_s/2 = \rho_v d$ on each side, pointing away from it. The
 two forms agree. Divide by $\epsilon$ for $\mathbf{E}$.
 ::::
 
+::::{frame} Board Problem: A Cylinder With More Charge at Its Edge
+:::{present}
+A long cylinder of radius $a = 2\ \text{cm}$ in free space carries $\rho_v = \rho_0\ \rho/a$, with $\rho_0 = 6\ \mu\text{C/m}^3$.
+
+Integrate the point form to find $\mathbf{E}$ at $\rho = 1\ \text{cm}$ and at $\rho = 4\ \text{cm}$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The cylinder is long and its charge depends only on $\rho$, so
+$\mathbf{D} = \hat{\boldsymbol{\rho}}\ D_\rho(\rho)$, and only the first term
+of the cylindrical divergence survives.
+
+**Inside, $\rho < a$.** The point form is
+
+$$\frac{1}{\rho}\frac{d}{d\rho}\left(\rho D_\rho\right) = \frac{\rho_0\ \rho}{a}$$
+
+Multiply both sides by $\rho$ and integrate once:
+
+$$\frac{d}{d\rho}\left(\rho D_\rho\right) = \frac{\rho_0\ \rho^2}{a} \quad\Rightarrow\quad \rho D_\rho = \frac{\rho_0\ \rho^3}{3a} + C$$
+
+On the axis, $\rho = 0$, the left side is zero as long as $D_\rho$ is finite
+there, and it is, because there is no line charge on the axis. So $C = 0$, and
+
+$$D_\rho = \frac{\rho_0\ \rho^2}{3a}, \quad \rho < a$$
+
+**Outside, $\rho > a$.** There is no charge, so
+
+$$\frac{1}{\rho}\frac{d}{d\rho}\left(\rho D_\rho\right) = 0 \quad\Rightarrow\quad \rho D_\rho = C_2$$
+
+The charge density is finite everywhere, so $D_\rho$ cannot jump at the
+surface, the same argument the slab used. Matching at $\rho = a$ gives
+$C_2 = a \cdot \rho_0 a^2/3a = \rho_0 a^2/3$, and
+
+$$D_\rho = \frac{\rho_0\ a^2}{3\rho}, \quad \rho > a$$
+
+**The numbers.** At $\rho = 1\ \text{cm}$, inside:
+
+$$D_\rho = \frac{(6 \times 10^{-6})(0.01)^2}{3(0.02)} = 10\ \text{nC/m}^2, \qquad \mathbf{E} = \hat{\boldsymbol{\rho}}\ \frac{10 \times 10^{-9}}{8.854 \times 10^{-12}} = 1.13\ \hat{\boldsymbol{\rho}}\ \text{kV/m}$$
+
+At $\rho = 4\ \text{cm}$, outside:
+
+$$D_\rho = \frac{(6 \times 10^{-6})(0.02)^2}{3(0.04)} = 20\ \text{nC/m}^2, \qquad \mathbf{E} = \hat{\boldsymbol{\rho}}\ \frac{20 \times 10^{-9}}{8.854 \times 10^{-12}} = 2.26\ \hat{\boldsymbol{\rho}}\ \text{kV/m}$$
+
+Check the outside field against the integral form. The charge on one meter of
+the cylinder is
+
+$$\frac{Q}{L} = \int_0^{2\pi}\!\!\int_0^a \frac{\rho_0\ \rho}{a}\ \rho\ d\rho\ d\phi = \frac{2\pi\rho_0 a^2}{3} = 5.03\ \text{nC/m}$$
+
+and Lesson 20's line-charge result, $D_\rho = \rho_\ell/2\pi\rho$ with
+$\rho_\ell = Q/L$, gives $\rho_0 a^2/3\rho$ again. Inside, the field grows as
+$\rho^2$, faster than the uniform cylinder's $\rho$, because the charge is
+concentrated toward the edge.
+:::
+::::
+
 ::::{frame} Maxwell's First Equation
 :::{present}
 $$\nabla \cdot \mathbf{D} = \rho_v$$

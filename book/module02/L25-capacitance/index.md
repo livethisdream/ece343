@@ -351,6 +351,61 @@ a good insulator carries the highest field in the part.
 :::
 ::::
 
+::::{frame} Board Problem: A Spherical Capacitor
+:::{present}
+A metal sphere of radius $a = 2\ \text{cm}$ sits at the center of a metal shell of inner radius $b = 5\ \text{cm}$. A dielectric with $\epsilon_r = 3$ fills the gap.
+
+Derive $C$, and find its value. At $100\ \text{V}$, find $\rho_s$ on the inner sphere.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+Follow the four steps of the method.
+
+**1. Place the charge.** Put $+Q$ on the inner sphere and $-Q$ on the shell.
+
+**2. Find the field.** The charge spreads evenly over each sphere, so
+$\mathbf{D} = \hat{\mathbf{r}}\ D_r(r)$, and a Gaussian sphere of radius $r$
+with $a < r < b$ encloses $+Q$:
+
+$$4\pi r^2 D_r = Q \quad\Rightarrow\quad \mathbf{E} = \hat{\mathbf{r}}\ \frac{Q}{4\pi\epsilon r^2}$$
+
+**3. Integrate for the voltage,** from the negative conductor at $r = b$ to
+the positive one at $r = a$, along a radius, where
+$d\mathbf{l} = \hat{\mathbf{r}}\ dr$:
+
+$$V = -\int_b^a \frac{Q}{4\pi\epsilon r^2}\ dr = \frac{Q}{4\pi\epsilon}\left[\frac{1}{r}\right]_b^a = \frac{Q}{4\pi\epsilon}\left(\frac{1}{a} - \frac{1}{b}\right)$$
+
+**4. Divide.**
+
+$$C = \frac{Q}{V} = \frac{4\pi\epsilon}{\dfrac{1}{a} - \dfrac{1}{b}}$$
+
+The charge cancels, and only the geometry and $\epsilon$ remain. The numbers:
+
+$$\frac{1}{a} - \frac{1}{b} = 50 - 20 = 30\ \text{m}^{-1}$$
+
+$$C = \frac{4\pi \times 3 \times 8.854 \times 10^{-12}}{30} = \frac{3.338 \times 10^{-10}}{30} = 11.1\ \text{pF}$$
+
+**The surface charge.** At $100\ \text{V}$ the inner sphere holds
+
+$$Q = CV = 11.13 \times 10^{-12} \times 100 = 1.113\ \text{nC}$$
+
+spread over its area $4\pi a^2$:
+
+$$\rho_s = \frac{Q}{4\pi a^2} = \frac{1.113 \times 10^{-9}}{4\pi(0.02)^2} = 221\ \text{nC/m}^2$$
+
+Check it against Lesson 24's conductor condition. The field at the inner
+sphere's surface is
+
+$$E(a) = \frac{Q}{4\pi\epsilon a^2} = \frac{1.113 \times 10^{-9}}{(3.338 \times 10^{-10})(0.02)^2} = 8.33\ \text{kV/m}$$
+
+and $\rho_s/\epsilon = 221 \times 10^{-9}/(3 \times 8.854 \times 10^{-12}) = 8.33$
+kV/m, the same. The shell's inner surface carries the same total charge with
+the opposite sign, spread over the larger area $4\pi b^2$, so its density and
+the field next to it are smaller by $(a/b)^2 = 0.16$.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

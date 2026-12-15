@@ -225,6 +225,48 @@ $0.5\lambda$ and the input returns to the load. Change the load and confirm
 that a matched load, $R_L = 50\ \Omega$ and $X_L = 0$, never moves.
 ::::
 
+::::{frame} Board Problem: Finding an Unknown Load
+:::{present}
+A measurement on a $50\ \Omega$ line finds $\text{VSWR} = 3$. The first voltage minimum is $0.1\lambda$ from the load.
+
+- Find $Z_L$ on the paper chart.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+**Draw the VSWR circle.** The circle crosses the right half of the real axis at
+$r = \text{VSWR}$, so we set the compass from the center to $r = 3$ and draw
+the circle. Its radius is $\vert\Gamma\vert = (3 - 1)/(3 + 1) = 0.5$.
+
+**Mark the minimum.** A voltage minimum is the left crossing of the circle
+with the real axis, where $z = 1/\text{VSWR} = 0.333$. On the wavelengths
+toward generator scale that point reads $0$, which is also $0.5\lambda$.
+
+**Move to the load.** The load is $0.1\lambda$ from the minimum, in the
+direction of the load, so we turn counterclockwise. On the WTG scale the load
+reads $0.5\lambda - 0.1\lambda = 0.4\lambda$; the wavelengths toward load scale
+reads $0.1\lambda$ at the same ray. The turn is
+$2\beta d = 2\left(360^\circ\right)\left(0.1\right) = 72^\circ$, from
+$180^\circ$ to $-108^\circ$, so $\Gamma_L = 0.5\angle -108^\circ$.
+
+**Read the load.** Where the ray at $0.4\lambda$ crosses the VSWR circle, the
+grid reads $z_L \approx 0.48 - j0.61$. The point is in the lower half of the
+chart, which agrees with Lesson 11's rule: a load that reaches a minimum
+before a maximum is capacitive.
+
+**Undo the normalization.**
+
+$$Z_L = 50\left(0.48 - j0.61\right) = 24 - j30.5\ \Omega$$
+
+**Check with the mapping.**
+
+$$z_L = \frac{1 + \Gamma_L}{1 - \Gamma_L} = \frac{1 + \left(-0.155 - j0.476\right)}{1 - \left(-0.155 - j0.476\right)} = \frac{0.845 - j0.476}{1.155 + j0.476} = 0.481 - j0.610$$
+
+so $Z_L = 24.1 - j30.5\ \Omega$. A VSWR and the position of one minimum are
+enough to find a load we cannot reach with a meter.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

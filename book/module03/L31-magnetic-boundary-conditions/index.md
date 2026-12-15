@@ -356,6 +356,44 @@ $\hat{\mathbf{x}} + \hat{\mathbf{y}}2$ to $\hat{\mathbf{x}}6 -
 :::
 ::::
 
+::::{frame} Board Problem: Choosing a Surface Current
+:::{present}
+The plane $z = 0$ separates air, region 1 at $z > 0$, from a material with $\mu_r = 4$, region 2. Just above it, $\mathbf{H}_1 = \hat{\mathbf{x}}30 + \hat{\mathbf{z}}40$ A/m. What $\mathbf{J}_s$ makes $\mathbf{H}_2$ purely normal? Find $\mathbf{H}_2$ and $\mathbf{B}_2$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The normal points from region 2 into region 1, so
+$\hat{\mathbf{n}} = \hat{\mathbf{z}}$. The $z$ components are the normal
+components, and the $x$ and $y$ components are the tangential ones.
+
+**The normal condition** does not involve the surface current, so we apply it
+first. The normal components of $\mathbf{B}$ match:
+
+$$\mu_0 \times 40 = 4\mu_0 H_{2z} \quad\Rightarrow\quad H_{2z} = 10\ \text{A/m}$$
+
+**The tangential condition.** We want $\mathbf{H}_2$ to have no tangential
+part, so $\mathbf{H}_2 = \hat{\mathbf{z}}10$ A/m and
+$\mathbf{H}_1 - \mathbf{H}_2 = \hat{\mathbf{x}}30 + \hat{\mathbf{z}}30$ A/m.
+The surface current the boundary must carry is
+
+$$\mathbf{J}_s = \hat{\mathbf{n}}\times\left(\mathbf{H}_1 - \mathbf{H}_2\right) = \hat{\mathbf{z}}\times\left(\hat{\mathbf{x}}30 + \hat{\mathbf{z}}30\right) = \hat{\mathbf{y}}30\ \text{A/m}$$
+
+since $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$ and
+$\hat{\mathbf{z}}\times\hat{\mathbf{z}} = 0$. The current flows at right
+angles to the tangential field it removes, and its size equals the jump in
+that field, $30$ A/m. Then
+
+$$\mathbf{H}_2 = \hat{\mathbf{z}}10\ \text{A/m}, \qquad \mathbf{B}_2 = 4\mu_0\mathbf{H}_2 = \hat{\mathbf{z}}\ 4 \times 4\pi\times10^{-7} \times 10 = \hat{\mathbf{z}}50.3\ \mu\text{T}$$
+
+As a check, the normal flux density in the air is
+$\mu_0 \times 40 = 50.3\ \mu$T, the same on both sides. Without the surface
+current, the tangential field would pass through unchanged,
+$\mathbf{H}_2 = \hat{\mathbf{x}}30 + \hat{\mathbf{z}}10$ A/m, and the field in
+the material would lean $71.6^\circ$ from the normal.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

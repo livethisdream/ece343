@@ -289,6 +289,51 @@ phase constant is the phase constant of the dielectric that fills it.
 :::
 ::::
 
+::::{frame} Board Problem: The Electric Field from H
+:::{present}
+In polystyrene, $\epsilon_r = 2.56$ and $\mu = \mu_0$, a 500 MHz field is
+
+$$\widetilde{\mathbf{H}} = \hat{\mathbf{y}}\ 0.2\ e^{-j\beta z}\ \ \text{A/m}$$
+
+Find $\beta$ and $\lambda$. Then use the Ampere–Maxwell law in phasor form to find $\widetilde{\mathbf{E}}$ and $\mathbf{E}(z,t)$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+Polystyrene is lossless here, so $\beta = \omega\sqrt{\mu_0\epsilon_r\epsilon_0} = \omega\sqrt{\epsilon_r}/c$.
+With $\omega = 2\pi \times 5\times10^8 = 3.142\times10^9$ rad/s and
+$\sqrt{2.56} = 1.6$,
+
+$$\begin{aligned} \beta &= \frac{3.142\times10^9 \times 1.6}{2.998\times10^8} = 16.77\ \text{rad/m} \\ \lambda &= \frac{2\pi}{\beta} = 0.375\ \text{m} \end{aligned}$$
+
+In a lossless, source-free region, the Ampere–Maxwell law in phasor form is
+$\nabla\times\widetilde{\mathbf{H}} = j\omega\epsilon\widetilde{\mathbf{E}}$.
+The field has only a $y$ component, and it varies only with $z$, so the one
+term of the curl that survives is
+
+$$\begin{aligned} \nabla\times\widetilde{\mathbf{H}} &= -\hat{\mathbf{x}}\ \frac{\partial\widetilde{H}_y}{\partial z} \\ &= -\hat{\mathbf{x}}\left(-j\beta\right)0.2\ e^{-j\beta z} \\ &= \hat{\mathbf{x}}\ j\beta\ 0.2\ e^{-j\beta z} \end{aligned}$$
+
+Setting this equal to $j\omega\epsilon\widetilde{\mathbf{E}}$ and dividing by
+$j\omega\epsilon$ gives
+
+$$\widetilde{\mathbf{E}} = \hat{\mathbf{x}}\ \frac{\beta}{\omega\epsilon}\ 0.2\ e^{-j\beta z}$$
+
+The permittivity gives
+$\omega\epsilon = 3.142\times10^9 \times 2.56 \times 8.854\times10^{-12} = 0.0712$ S/m,
+so $\beta/(\omega\epsilon) = 16.77/0.0712 = 235.5\ \Omega$, and
+
+$$\widetilde{\mathbf{E}} = \hat{\mathbf{x}}\ 47.1\ e^{-j16.77z}\ \ \text{V/m}$$
+
+The $j$ cancels, so $\widetilde{\mathbf{E}}$ and $\widetilde{\mathbf{H}}$ are
+in phase. Multiplying by $e^{j\omega t}$ and taking the real part,
+
+$$\mathbf{E}(z,t) = \hat{\mathbf{x}}\ 47.1\cos\left(\pi\times10^9\ t - 16.77z\right)\ \ \text{V/m}$$
+
+The electric field is perpendicular to the magnetic field, and both are
+perpendicular to $z$, the direction in which the phase advances.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

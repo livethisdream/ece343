@@ -463,6 +463,47 @@ be read first.
 :::
 ::::
 
+::::{frame} Board Problem: From H to E and Its Polarization
+:::{present}
+A 1.5 GHz wave in a dielectric with $\epsilon_r = 4$ and $\mu = \mu_0$ has
+
+$$\widetilde{\mathbf{H}} = 20\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{-j\beta z}\ \ \text{mA/m}$$
+
+Find $\beta$, $\eta$, $\widetilde{\mathbf{E}}$, and the polarization.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The phase factor $e^{-j\beta z}$ says the wave travels along $+z$, so
+$\hat{\mathbf{k}} = \hat{\mathbf{z}}$. The phase constant and the intrinsic
+impedance are
+
+$$\begin{aligned} \beta &= \frac{\omega\sqrt{\epsilon_r}}{c} = \frac{2\pi \times 1.5\times10^9 \times 2}{3.00\times10^8} = 62.8\ \text{rad/m} \\ \eta &= \frac{\eta_0}{\sqrt{\epsilon_r}} = \frac{376.7}{2} = 188.4\ \Omega \end{aligned}$$
+
+so the wavelength is $2\pi/\beta = 0.100$ m. The electric field comes from
+$\widetilde{\mathbf{E}} = -\eta\ \hat{\mathbf{k}}\times\widetilde{\mathbf{H}}$.
+With $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$ and
+$\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$,
+
+$$\begin{aligned} \hat{\mathbf{z}}\times\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right) &= \hat{\mathbf{y}} + j\hat{\mathbf{x}} \\ \widetilde{\mathbf{E}} &= -188.4 \times 0.020\left(j\hat{\mathbf{x}} + \hat{\mathbf{y}}\right)e^{-j\beta z} \\ &= 3.77\left(-j\hat{\mathbf{x}} - \hat{\mathbf{y}}\right)e^{-j62.8z}\ \ \text{V/m} \end{aligned}$$
+
+For the polarization, we read the two components of $\widetilde{\mathbf{E}}$.
+Both have the amplitude 3.77 V/m. The $x$ component has the factor
+$-j = e^{-j90^\circ}$, so $\phi_x = -90^\circ$, and the $y$ component has the
+factor $-1 = e^{j180^\circ}$, so $\phi_y = 180^\circ$. Then
+
+$$\Delta\phi = \phi_y - \phi_x = 180^\circ - (-90^\circ) = 270^\circ$$
+
+which is the same angle as $-90^\circ$. Equal amplitudes and
+$\Delta\phi = -90^\circ$, for a wave along $+z$, make the wave **right-hand
+circularly polarized**. Factoring out $-j$ shows the same result:
+$\widetilde{\mathbf{E}} = -j\ 3.77\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{-j\beta z}$,
+the right-hand form with a constant phase in front. The magnetic field has
+the same factor $\hat{\mathbf{x}} - j\hat{\mathbf{y}}$: $\mathbf{H}$ turns the
+same way as $\mathbf{E}$ and stays a quarter turn ahead of it.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

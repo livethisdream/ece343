@@ -368,6 +368,52 @@ $251 \times 1.293/(2\pi) = 51.7\ \Omega$ again. A cable's impedance is set by
 the ratio of its radii and its dielectric.
 ::::
 
+::::{frame} Board Problem: A Parallel-Plate Line
+:::{present}
+Two plates of width $w = 20$ mm, $d = 1$ mm apart in air, carry $I = 1$ A in opposite directions, uniform across the width. Treat each as an infinite sheet. Find $\mathbf{H}$ between and outside the plates, and $L'$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+We use the coordinates of the current sheet. The top plate lies in the plane
+$z = d$ and carries its current along $+\hat{\mathbf{x}}$; the bottom plate
+lies in $z = 0$ and carries the same current along $-\hat{\mathbf{x}}$. Spread
+uniformly over the width, each current is a surface current density
+
+$$J_s = \frac{I}{w} = \frac{1}{0.020} = 50\ \text{A/m}$$
+
+Because $w$ is 20 times $d$, each plate looks like an infinite sheet from
+points between the plates and close to them, and the field is the sum of two
+sheet fields. A sheet carrying $+\hat{\mathbf{x}}\ J_s$ gives
+$-\hat{\mathbf{y}}\ J_s/2$ above itself and $+\hat{\mathbf{y}}\ J_s/2$ below.
+The bottom plate carries the opposite current, so its two fields have the
+opposite signs.
+
+| Region | Top plate | Bottom plate | Sum |
+| :-- | :-- | :-- | :-- |
+| Above both, $z > d$ | $-\hat{\mathbf{y}}\ J_s/2$ | $+\hat{\mathbf{y}}\ J_s/2$ | $0$ |
+| Between, $0 < z < d$ | $+\hat{\mathbf{y}}\ J_s/2$ | $+\hat{\mathbf{y}}\ J_s/2$ | $+\hat{\mathbf{y}}\ J_s$ |
+| Below both, $z < 0$ | $+\hat{\mathbf{y}}\ J_s/2$ | $-\hat{\mathbf{y}}\ J_s/2$ | $0$ |
+
+Between the plates the two fields add, and outside they cancel:
+
+$$\mathbf{H} = \hat{\mathbf{y}}\ J_s = \hat{\mathbf{y}}\ 50\ \text{A/m}, \qquad B = \mu_0 H = 4\pi\times10^{-7} \times 50 = 62.8\ \mu\text{T}$$
+
+For the inductance, the circuit is the current path out along one plate and
+back along the other, and the flux that links it crosses the strip between
+the plates: length $\ell$ along $x$ and height $d$ along $z$, with normal
+$\hat{\mathbf{y}}$, along $\mathbf{B}$. The field is uniform over the strip:
+
+$$\Phi = \int_0^{\ell}\!\!\int_0^{d} \mu_0 J_s\ dz\ dx = \mu_0\ \frac{I}{w}\ d\ \ell$$
+
+$$L' = \frac{\Phi}{I\ell} = \frac{\mu_0 d}{w} = 4\pi\times10^{-7} \times \frac{1}{20} = 62.8\ \text{nH/m}$$
+
+As for the coax, the field stays between the conductors, and $L'$ depends
+only on the geometry and $\mu$. The result neglects the field that bulges out
+at the edges of the plates, so it holds for $w$ much larger than $d$.
+:::
+::::
+
 ::::{frame} The Laws of Static Fields
 :::{present}
 | Law | Integral form | Point form | Lesson |

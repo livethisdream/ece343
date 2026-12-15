@@ -147,15 +147,14 @@ each assessment is scored **Mastered** or **Not Yet Mastered**.
 ## Grading
 
 Grades in this course are based on your **mastery** of the learning
-objectives, your **engagement** with the course material, and traditional
-**exams** (the graded reviews and the final exam).
+objectives, shown on four **graded reviews**, your **engagement** with the
+course material, and the **final exam**.
 
 ### Final grade
 
 | Component | Weight | Evaluation method |
 | :- | :-: | :- |
-| LO assessments | 40% | Percent of course LOs mastered |
-| Graded reviews (GR 1 and GR 2) | 20% | Specification scale of 0, 0.5, or 1 per problem |
+| Graded reviews (GR 1 to GR 4) | 60% | Percent of course LOs mastered |
 | Final exam | 25% | Specification scale of 0, 0.5, or 1 per problem |
 | Engagement | 15% | Practice problems, EI, and an optional research paper |
 
@@ -166,27 +165,36 @@ done by then. The final exam has not happened yet, so it carries no weight:
 
 | Component | Weight in the progress grade |
 | :- | :-: |
-| LO assessments | 50% |
-| Graded review | 25% |
+| Graded reviews | 75% |
 | Engagement | 25% |
 
 The progress grade is a report, not a component of the final grade.
 
-### LO assessments
+### Graded reviews
 
-An assessment is given for each learning objective and graded on a binary
-scale. A **1** means you have mastered the objective; a **0** means you have
-not mastered it yet. A 0 comes with detailed feedback, and you may **revise
-your work** based on that feedback, unless no effort is evident (the
-assessment is blank, incomplete, or significantly late), in which case no
-retake is allowed. A retake may also be earned by giving a five-minute
-technical presentation in class on a relevant topic.
+The graded reviews are the learning-objective assessments. There are four, one
+for each module, and each GR assesses that module's learning objectives:
 
-### Graded reviews and the final exam
+| GR | Module | Objectives | Due |
+| :-: | :- | :- | :- |
+| GR 1 | 1: Foundations | 1.1 to 3.8 | L17 |
+| GR 2 | 2: Electrostatics | 4.1 to 5.4 | L28 |
+| GR 3 | 3: Magnetostatics | 6.1 to 7.4 | L33 |
+| GR 4 | 4: Dynamic Fields | 8.1 to 9.5 | Before the final exam; the date will be announced |
 
-The GRs and the final exam are **individual efforts**. Each GR is taken out of
-class. The final exam is taken during the assigned period in finals week. Both
-are graded on a specification scale of 0, 0.5, or 1 for each problem.
+Each GR is an **individual effort**, taken out of class. Each learning
+objective on it is graded on a binary scale. A **1** means you have mastered
+the objective; a **0** means you have not mastered it yet. A 0 comes with
+detailed feedback, and you may **revise your work** based on that feedback,
+unless no effort is evident (the work is blank, incomplete, or significantly
+late), in which case no retake is allowed. A retake may also be earned by
+giving a five-minute technical presentation in class on a relevant topic.
+
+### The final exam
+
+The final exam is an **individual effort**, taken during the assigned period in
+finals week. It is graded on a specification scale of 0, 0.5, or 1 for each
+problem.
 
 ### Engagement credits (EC)
 
@@ -258,7 +266,7 @@ extenuating circumstances.
 
 ### 4. Authorized resources
 
-Each GR, the final exam, and each LO assessment states its own authorized
+Each GR and the final exam states its own authorized
 resources. When electronic devices are authorized for viewing reference
 materials during a graded event, use of **internet, Teams, and generative AI
 tools is not allowed** unless explicitly permitted.
@@ -271,7 +279,7 @@ submitted work. If you can't, it's copying, not collaboration. All help
 received on graded work must be documented per the documentation policy
 below.
 
-**GRs, the final exam, and LO assessments are individual work.** Do not work
+**GRs and the final exam are individual work.** Do not work
 with or get help from anyone else, and use only the authorized resources.
 
 ### 6. Documentation
@@ -346,7 +354,7 @@ marked Vol. 2. Dates will follow the Spring 2027 academic calendar.
 | Lesson | Topic | Reading | Objectives |
 | :-: | :- | :- | :- |
 | L27 | [Current Density, Conductivity, and Resistance](module03/L27-current-density/index.md) | Ch. 6 | 6.1–6.3 |
-| L28 | [Magnetic Fields and Gauss's Law for Magnetism](module03/L28-magnetic-fields/index.md) · **GR 2** | 7.1–7.3 | 7.1, 7.2 |
+| L28 | [Magnetic Fields and Gauss's Law for Magnetism](module03/L28-magnetic-fields/index.md) · **GR 2 due** | 7.1–7.3 | 7.1, 7.2 |
 | L29 | [Ampere's Law](module03/L29-amperes-law/index.md) | 7.4–7.5, 7.9 | 7.3 |
 | L30 | [Ampere's Law Applied](module03/L30-amperes-law-applied/index.md) | 7.6–7.8 | 7.3 |
 | L31 | [Magnetic Boundary Conditions](module03/L31-magnetic-boundary-conditions/index.md) | 7.10–7.14 | 7.4 |
@@ -356,7 +364,7 @@ marked Vol. 2. Dates will follow the Spring 2027 academic calendar.
 
 | Lesson | Topic | Reading | Objectives |
 | :-: | :- | :- | :- |
-| L33 | [Faraday's Law and Displacement Current](module04/L33-displacement-current/index.md) | 8.3, 8.8, 8.9 | 8.1, 8.2 |
+| L33 | [Faraday's Law and Displacement Current](module04/L33-displacement-current/index.md) · **GR 3 due** | 8.3, 8.8, 8.9 | 8.1, 8.2 |
 | L34 | [Maxwell's Equations](module04/L34-maxwells-equations/index.md) | 8.3, 8.8, 8.9 | 8.3 |
 | L35 | [Maxwell's Equations in a Lossless, Source-Free Region I](module04/L35-source-free-maxwell-1/index.md) | 9.1–9.2 | 9.1 |
 | L36 | [Plane-Wave Solutions and Lossy Media](module04/L36-source-free-maxwell-2/index.md) | 9.1–9.2 | 9.1 |
@@ -366,7 +374,8 @@ marked Vol. 2. Dates will follow the Spring 2027 academic calendar.
 | L40 | [Oblique Incidence II](module04/L40-oblique-incidence-2/index.md) | Vol. 2, 5.6–5.7 | 9.5 |
 | L41 | [Incidence Lab](module04/L41-lab-incidence/index.md) | Lab packet | 9.5 |
 
-The **final exam** is given during the assigned period in finals week.
+**GR 4** is due before the final exam. The **final exam** is given during the
+assigned period in finals week.
 
 ## Textbooks & materials
 

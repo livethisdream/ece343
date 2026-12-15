@@ -276,6 +276,61 @@ dielectric, the region with the larger permittivity.
 :::
 ::::
 
+::::{frame} Board Problem: A Boundary That Is Not Along an Axis
+:::{present}
+The plane $y = x$ separates air, region 1 at $y > x$, from a dielectric with $\epsilon_r = 3$, region 2. The boundary carries no free charge. Next to it in region 1, $\mathbf{E}_1 = \hat{\mathbf{x}}2 + \hat{\mathbf{y}}8$ V/m.
+
+Find $\mathbf{E}_2$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The boundary runs at an angle to the axes, so no single Cartesian component is the normal one. We
+build the normal and tangential parts of $\mathbf{E}_1$ with the unit normal.
+
+**The normal.** The plane $y = x$ is the surface $y - x = 0$, and the vector
+$-\hat{\mathbf{x}} + \hat{\mathbf{y}}$ is perpendicular to it and points
+toward larger $y - x$, into region 1. Its length is $\sqrt{2}$, so
+
+$$\hat{\mathbf{n}} = \frac{-\hat{\mathbf{x}} + \hat{\mathbf{y}}}{\sqrt{2}}$$
+
+**Split $\mathbf{E}_1$.** The normal component is the dot product with
+$\hat{\mathbf{n}}$:
+
+$$E_{n1} = \mathbf{E}_1\cdot\hat{\mathbf{n}} = \frac{(2)(-1) + (8)(1)}{\sqrt{2}} = \frac{6}{\sqrt{2}} = 4.24\ \text{V/m}$$
+
+As a vector, the normal part is $E_{n1}\hat{\mathbf{n}}$, and the tangential
+part is what remains:
+
+$$\mathbf{E}_{n1} = \frac{6}{\sqrt{2}}\cdot\frac{-\hat{\mathbf{x}} + \hat{\mathbf{y}}}{\sqrt{2}} = -\hat{\mathbf{x}}3 + \hat{\mathbf{y}}3\ \text{V/m}$$
+
+$$\mathbf{E}_{t1} = \mathbf{E}_1 - \mathbf{E}_{n1} = \hat{\mathbf{x}}5 + \hat{\mathbf{y}}5\ \text{V/m}$$
+
+The tangential part points along $\hat{\mathbf{x}} + \hat{\mathbf{y}}$, which
+lies in the plane $y = x$, as it must.
+
+**Apply the conditions.** Tangential $\mathbf{E}$ is continuous, so
+$\mathbf{E}_{t2} = \hat{\mathbf{x}}5 + \hat{\mathbf{y}}5$ V/m. With
+$\rho_s = 0$, normal $\mathbf{D}$ is continuous:
+
+$$\epsilon_0 E_{n1} = 3\epsilon_0 E_{n2} \quad\Rightarrow\quad E_{n2} = \frac{E_{n1}}{3}, \qquad \mathbf{E}_{n2} = \frac{-\hat{\mathbf{x}}3 + \hat{\mathbf{y}}3}{3} = -\hat{\mathbf{x}}1 + \hat{\mathbf{y}}1\ \text{V/m}$$
+
+**Add the parts.**
+
+$$\mathbf{E}_2 = \mathbf{E}_{t2} + \mathbf{E}_{n2} = \hat{\mathbf{x}}4 + \hat{\mathbf{y}}6\ \text{V/m}$$
+
+Check with the angles from the normal. The tangential magnitude is
+$\sqrt{5^2 + 5^2} = 7.07$ V/m on both sides, and the normal magnitudes are
+$4.24$ and $1.41$ V/m:
+
+$$\theta_1 = \tan^{-1}\frac{7.07}{4.24} = 59.0^\circ, \qquad \theta_2 = \tan^{-1}\frac{7.07}{1.41} = 78.7^\circ, \qquad \frac{\tan\theta_1}{\tan\theta_2} = \frac{1.667}{5.00} = \frac{1}{3} = \frac{\epsilon_1}{\epsilon_2}$$
+
+The field leans further from the normal in the dielectric, and it is weaker
+there: $\vert\mathbf{E}_2\vert = \sqrt{52} = 7.21$ V/m against
+$\vert\mathbf{E}_1\vert = \sqrt{68} = 8.25$ V/m.
+:::
+::::
+
 ::::{frame} Conductors
 :::{present}
 <img src="../../viz/img/L24-conductor.svg"

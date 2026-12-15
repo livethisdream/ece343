@@ -232,6 +232,61 @@ $0.314\lambda$ to find the two shunt solutions, where the amber point lands on
 the same circle.
 ::::
 
+::::{frame} Board Problem: The Element Must Be an Inductor
+:::{present}
+A load $Z_L = 20 - j30\ \Omega$ terminates a $50\ \Omega$ line at $2\ \text{GHz}$. Match it with a length of line and a series **inductor**.
+
+- Find $d$ and $L$.
+- Would the shortest line use the same element?
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+**Normalize and plot.** $z_L = (20 - j30)/50 = 0.4 - j0.6$, where the
+$r = 0.4$ circle meets the $x = -0.6$ arc, in the lower half of the chart.
+
+**Draw the VSWR circle and read the load's ray.** The compass on the ruler
+under the chart reads $\vert\Gamma\vert \approx 0.56$. The ray through the load
+reads about $0.405\lambda$ on the WTG scale. The mapping gives the exact
+values:
+
+$$\Gamma_L = \frac{-0.6 - j0.6}{1.4 - j0.6} = -0.207 - j0.517 = 0.557\angle -111.8^\circ, \qquad \frac{180^\circ + 111.8^\circ}{720^\circ}\lambda = 0.4053\lambda$$
+
+**Mark both crossings of the $r = 1$ circle.** The VSWR circle crosses it at
+$z = 1 \pm jx$, and the grid reads $x \approx 1.34$:
+
+$$x = \frac{2\left(0.557\right)}{\sqrt{1 - 0.557^2}} = 1.342, \qquad \phi = \cos^{-1}0.557 = 56.1^\circ$$
+
+The upper crossing, $1 + j1.342$, reads
+$(180^\circ - 56.1^\circ)/720^\circ = 0.1720\lambda$, and the lower crossing,
+$1 - j1.342$, reads $(180^\circ + 56.1^\circ)/720^\circ = 0.3280\lambda$.
+
+**Choose by the constraint.** A series inductor adds positive reactance, so it
+can only cancel a negative one. The design must end the rotation at the lower
+crossing, $1 - j1.342$.
+
+**Line length.** The crossing reads less than the load, so the turn passes the
+left edge and we add $0.5\lambda$:
+
+$$d = 0.3280\lambda - 0.4053\lambda + 0.5\lambda = 0.423\lambda$$
+
+**Element.** The inductor adds $+j1.342$, which is
+$1.342 \times 50 = 67.1\ \Omega$:
+
+$$L = \frac{67.1}{2\pi\left(2\times10^{9}\right)} = 5.34\ \text{nH}$$
+
+**The shortest line.** Turning clockwise from $0.4053\lambda$, we reach the
+upper crossing first:
+
+$$d = 0.1720\lambda - 0.4053\lambda + 0.5\lambda = 0.267\lambda$$
+
+There $z = 1 + j1.342$, and the element that cancels it is a series capacitor,
+$C = 1/\left(2\pi\left(2\times10^{9}\right)\left(67.1\right)\right) = 1.19\ \text{pF}$.
+So the shortest line does not use an inductor. The constraint on the element
+adds $0.423\lambda - 0.267\lambda = 0.156\lambda$ of line.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

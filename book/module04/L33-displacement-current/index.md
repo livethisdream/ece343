@@ -430,6 +430,49 @@ in place for about 26 days, which is why a charged insulator holds its
 charge.
 ::::
 
+::::{frame} Board Problem: Two Currents in a Lossy Dielectric
+:::{present}
+A material with $\epsilon_r = 6$ and $\sigma = 5\times10^{-3}$ S/m carries $E = 20\cos(2\pi\times10^7\ t)$ V/m.
+
+Find the conduction and displacement current densities, the amplitude of their sum, and the relaxation time.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The frequency is 10 MHz, so $\omega = 2\pi\times10^7 = 6.283\times10^7$ rad/s,
+and $\epsilon = 6 \times 8.854\times10^{-12} = 5.312\times10^{-11}$ F/m. The
+conduction current density follows the field:
+
+$$J_c = \sigma E = 5\times10^{-3} \times 20\cos\omega t = 0.100\cos\omega t\ \ \text{A/m}^2$$
+
+The displacement current density is the time derivative of $D = \epsilon E$:
+
+$$\begin{aligned} J_d &= \epsilon\frac{\partial E}{\partial t} = -\omega\epsilon E_0\sin\omega t \\ \omega\epsilon E_0 &= 6.283\times10^7 \times 5.312\times10^{-11} \times 20 \\ &= 0.0668\ \text{A/m}^2 \end{aligned}$$
+
+so $J_d = -0.0668\sin\omega t$ A/m². The ratio of the amplitudes is
+$\sigma/(\omega\epsilon) = 0.100/0.0668 = 1.50$: at 10 MHz this material is
+neither a good conductor nor a good insulator.
+
+The two currents are a quarter period apart, so their amplitudes do not add
+directly. A cosine and a sine of the same frequency combine as
+
+$$A\cos\omega t - B\sin\omega t = \sqrt{A^2 + B^2}\ \cos\left(\omega t + \tan^{-1}\frac{B}{A}\right)$$
+
+which gives
+
+$$\begin{aligned} \sqrt{0.100^2 + 0.0668^2} &= 0.120\ \text{A/m}^2 \\ \tan^{-1}\frac{0.0668}{0.100} &= 33.7^\circ \end{aligned}$$
+
+The total current density is $0.120\cos(\omega t + 33.7^\circ)$ A/m², and
+this total is the right side of the Ampere–Maxwell law. The relaxation time
+is
+
+$$\tau_r = \frac{\epsilon}{\sigma} = \frac{5.312\times10^{-11}}{5\times10^{-3}} = 1.06\times10^{-8}\ \text{s}$$
+
+or 10.6 ns. As a check, $1/(\omega\tau_r) = 1/(6.283\times10^7 \times 1.06\times10^{-8}) = 1.50$,
+the ratio of the two currents.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

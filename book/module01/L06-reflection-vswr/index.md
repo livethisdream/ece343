@@ -362,6 +362,54 @@ which may not tolerate it. The **rule of thumb** is that VSWR below 2 is a good
 match for most purposes.
 ::::
 
+::::{frame} Board Problem: The Load From the Standing Wave
+:::{present}
+A probe on a $50\ \Omega$ line measures a VSWR of $2$. The first voltage minimum is $0.125\lambda$ from the load.
+
+- Find $\Gamma$.
+- Find $Z_L$.
+- Find the fraction of the incident power the load absorbs.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The VSWR gives the magnitude of the reflection coefficient:
+
+$$\vert\Gamma\vert = \frac{\text{VSWR} - 1}{\text{VSWR} + 1} = \frac{2 - 1}{2 + 1} = 0.333$$
+
+The position of the pattern gives its phase. Each minimum is $\lambda/4$ from a
+maximum. A maximum $\lambda/4$ closer to the load than this minimum would sit
+at $0.125\lambda - 0.25\lambda$, which is behind the load, so the first maximum
+is $\lambda/4$ farther out:
+
+$$d_\text{max} = 0.125\lambda + 0.25\lambda = 0.375\lambda$$
+
+Solving $d_\text{max} = \frac{\theta_\Gamma}{4\pi}\lambda$ for the phase, with
+$4\pi$ rad equal to $720^\circ$,
+
+$$\theta_\Gamma = 720^\circ \times 0.375 = 270^\circ$$
+
+which is the same angle as $-90^\circ$. So
+
+$$\Gamma = 0.333\angle{-90^\circ} = -j0.333$$
+
+To find the load, we divide the boundary condition
+$Z_L = Z_0 \frac{V_0^+ + V_0^-}{V_0^+ - V_0^-}$ through by $V_0^+$, which gives
+$Z_L = Z_0 \frac{1 + \Gamma}{1 - \Gamma}$. Multiplying the numerator and
+denominator by the conjugate of the denominator,
+
+$$\begin{aligned} Z_L &= 50\ \frac{1 - j0.333}{1 + j0.333} = 50\ \frac{\left(1 - j0.333\right)^2}{1^2 + 0.333^2} \\ &= 50\ \frac{0.889 - j0.667}{1.111} = 50\left(0.8 - j0.6\right) = 40 - j30\ \Omega \end{aligned}$$
+
+As a check, $\frac{(40 - j30) - 50}{(40 - j30) + 50} = \frac{-10 - j30}{90 - j30} = -j0.333$.
+The load absorbs
+
+$$1 - \vert\Gamma\vert^2 = 1 - 0.333^2 = 0.889$$
+
+of the incident power, or 88.9%. The negative phase of $\Gamma$ goes with a
+capacitive load, and the VSWR alone could not have told us that.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

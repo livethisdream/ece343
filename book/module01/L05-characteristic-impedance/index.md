@@ -158,6 +158,41 @@ These are the velocity Lesson 3 quoted and the impedance Lesson 6 derives from
 the cable's dimensions.
 ::::
 
+::::{frame} Board Problem: Designing a Line
+:::{present}
+A lossless line must have $Z_0 = 75\ \Omega$ and $v_p = 2.4 \times 10^8$ m/s.
+
+- Find $L'$ and $C'$.
+- At $300$ MHz, find $\lambda$ and $\beta$.
+- An incident wave has $V_0^+ = 6$ V. Find $I_0^+$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+On a lossless line $Z_0 = \sqrt{L'/C'}$ and $v_p = 1/\sqrt{L'C'}$. These are two
+equations in the two unknowns. Dividing the first by the second cancels $C'$,
+and multiplying them cancels $L'$:
+
+$$\begin{aligned} \frac{Z_0}{v_p} &= \sqrt{\frac{L'}{C'}} \sqrt{L'C'} = L' \\ Z_0 v_p &= \sqrt{\frac{L'}{C'}} \frac{1}{\sqrt{L'C'}} = \frac{1}{C'} \end{aligned}$$
+
+so
+
+$$\begin{aligned} L' &= \frac{75}{2.4 \times 10^8} = 313\ \text{nH/m} \\ C' &= \frac{1}{75 \times 2.4 \times 10^8} = 55.6\ \text{pF/m} \end{aligned}$$
+
+As a check, $\sqrt{313 \times 10^{-9} / 55.6 \times 10^{-12}} = 75\ \Omega$. At
+$300$ MHz the wavelength and the phase constant are
+
+$$\begin{aligned} \lambda &= \frac{v_p}{f} = \frac{2.4 \times 10^8}{300 \times 10^6} = 0.80\ \text{m} \\ \beta &= \frac{2\pi}{\lambda} = \frac{2\pi}{0.80} = 7.85\ \text{rad/m} \end{aligned}$$
+
+The current in the incident wave is its voltage divided by $Z_0$:
+
+$$I_0^+ = \frac{V_0^+}{Z_0} = \frac{6}{75} = 0.080\ \text{A} = 80\ \text{mA}$$
+
+Compared with RG-58, this line has more inductance and less capacitance per
+meter. Both changes raise $Z_0$, and the smaller product $L'C'$ raises $v_p$.
+:::
+::::
+
 ::::{frame} The Low-Loss Line
 :::{present}
 For $R' \ll \omega L'$ and $G' \ll \omega C'$:

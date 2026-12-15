@@ -292,6 +292,51 @@ which is $96.8$ pF/m times $10$ V: the RG-58 $C'$ from Lesson 6.
 :::
 ::::
 
+::::{frame} Board Problem: Two Plates That Meet at an Angle
+:::{present}
+Two large flat plates in air lie in the half planes $\phi = 0$ and $\phi = 30^\circ$, insulated along the $z$ axis. The first is at $0\ \text{V}$; the second is at $60\ \text{V}$.
+
+Find $V$ between the plates, and $\mathbf{E}$ at $\rho = 5\ \text{cm}$.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The plates are surfaces of constant $\phi$, so cylindrical coordinates fit.
+They are large, so nothing changes along $z$. And the boundary values are the
+same at every distance $\rho$ along each plate, so we try a potential that
+depends on $\phi$ alone. If one satisfies Laplace's equation and both
+boundary values, uniqueness says it is the answer.
+
+With $V = V(\phi)$, only the middle term of the cylindrical Laplacian remains:
+
+$$\frac{1}{\rho^2}\frac{d^2 V}{d\phi^2} = 0 \quad\Longrightarrow\quad \frac{d^2 V}{d\phi^2} = 0 \quad\Longrightarrow\quad V = A\phi + B$$
+
+Apply the boundary values, with the angle in radians,
+$\phi_0 = 30^\circ = \pi/6 = 0.5236\ \text{rad}$:
+
+$$V(0) = 0:\ B = 0, \qquad V(\phi_0) = V_0:\ A = \frac{V_0}{\phi_0} = \frac{60}{0.5236} = 114.6\ \text{V/rad}$$
+
+$$V(\phi) = V_0\ \frac{\phi}{\phi_0} = 114.6\ \phi\ \ \text{V}, \quad 0 \le \phi \le \phi_0$$
+
+The potential rises evenly with angle: at $\phi = 10^\circ$, a third of the way
+across, it is $20\ \text{V}$. The field is the negative gradient, and Lesson
+17's cylindrical gradient puts a factor $1/\rho$ on the $\phi$ derivative:
+
+$$\mathbf{E} = -\hat{\boldsymbol{\phi}}\ \frac{1}{\rho}\frac{dV}{d\phi} = -\hat{\boldsymbol{\phi}}\ \frac{V_0}{\phi_0\ \rho}$$
+
+At $\rho = 5\ \text{cm}$:
+
+$$\mathbf{E} = -\hat{\boldsymbol{\phi}}\ \frac{114.6}{0.05} = -2.29\ \hat{\boldsymbol{\phi}}\ \text{kV/m}$$
+
+The field points along $-\hat{\boldsymbol{\phi}}$, from the plate at 60 V
+toward the grounded one, and it has the same strength at every angle between
+them. It does depend on $\rho$. The 60 V drops across an arc of length
+$\rho\phi_0$, which is $2.62\ \text{cm}$ here, and $60/0.0262 = 2.29$ kV/m:
+the parallel-plate result $V_0/d$, with the arc length as the gap. Closer to
+the $z$ axis the arc is shorter and the field is stronger.
+:::
+::::
+
 ::::{frame} Laplace's Equation as an Average
 :::{present}
 From the difference quotient, on a grid of spacing $h$:

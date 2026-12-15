@@ -247,6 +247,61 @@ chart, where finding $d$ becomes a rotation on a circle and finding the stub
 length becomes reading a second point off the chart's edge.
 ::::
 
+::::{frame} Board Problem: A Shorted-Stub Match
+:::{present}
+$Z_L = 100 + j50\ \Omega$ terminates a $50\ \Omega$ line at $1$ GHz, where $\lambda = 20$ cm.
+
+- Match it with a shorted stub, using the shortest stub.
+- Find $d$ and $\ell_s$ in centimeters.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+We follow the procedure. The normalized load is $z_L = 2 + j1$, so
+
+$$y_L = \frac{1}{2 + j1} = \frac{2 - j1}{2^2 + 1^2} = 0.4 - j0.2$$
+
+and the reflection coefficient is
+
+$$\Gamma = \frac{1 - y_L}{1 + y_L} = \frac{0.6 + j0.2}{1.4 - j0.2} = \frac{(0.6 + j0.2)(1.4 + j0.2)}{1.4^2 + 0.2^2} = \frac{0.8 + j0.4}{2.0} = 0.4 + j0.2$$
+
+In polar form, $\vert\Gamma\vert = \sqrt{0.4^2 + 0.2^2} = 0.447$ and
+$\theta_\Gamma = \tan^{-1}(0.2/0.4) = 26.6^\circ$. The susceptance at the
+matching points is
+
+$$b = \pm\frac{2 \times 0.447}{\sqrt{1 - 0.447^2}} = \pm 1.0$$
+
+and $\tan^{-1}(1.0/2) = 26.6^\circ$, so
+$\theta_d = \mp\left(90^\circ + 26.6^\circ\right) = \mp 116.6^\circ$. For
+$b = +1.0$ the matching phase is $-116.6^\circ$:
+
+$$d_1 = \frac{26.6^\circ + 116.6^\circ}{720^\circ}\ \lambda = \frac{143.1^\circ}{720^\circ}\ \lambda = 0.199\lambda$$
+
+For $b = -1.0$ the matching phase is $+116.6^\circ$, and
+$26.6^\circ - 116.6^\circ = -90^\circ$ is negative, so we add $360^\circ$:
+
+$$d_2 = \frac{270^\circ}{720^\circ}\ \lambda = 0.375\lambda$$
+
+Now the stubs. At $d_1$ the admittance is $y = 1 + j1.0$, so the stub must
+give $b_s = -1.0$. A shorted stub has $y = -j\cot\beta\ell_s$, so we need
+$\cot\beta\ell_s = 1.0$, which is $\beta\ell_s = 45^\circ$:
+
+$$\ell_s = \frac{45^\circ}{360^\circ}\ \lambda = 0.125\lambda$$
+
+At $d_2$ the admittance is $y = 1 - j1.0$, so the stub must give
+$b_s = +1.0$. A shorted stub needs $\cot\beta\ell_s = -1.0$, which first happens
+at $\beta\ell_s = 135^\circ$, so $\ell_s = 0.375\lambda$. The shortest shorted
+stub goes with the first solution. With $\lambda = 20$ cm,
+
+$$d = 0.199 \times 20 = 3.98\ \text{cm}, \qquad \ell_s = 0.125 \times 20 = 2.50\ \text{cm}$$
+
+This design also has the shorter line. Had the constraint been an open stub,
+the answer would change: an open stub gives $b_s = +1.0$ at
+$\tan\beta\ell_s = 1.0$, the same $0.125\lambda$, but that stub belongs at
+$d_2 = 0.375\lambda$.
+:::
+::::
+
 ::::{frame} Summary
 :class: read-only
 

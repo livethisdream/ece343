@@ -385,43 +385,38 @@ Derive $V(z)$ on the axis for $z > 0$. Then find $V$ and $\mathbf{E}$ at $z = 10
 
 :::{admonition} Board problem — solution
 :class: tip
-Cut the disk into elements of area $ds = \rho'\ d\rho'\ d\phi'$, each with
-charge $dQ = \rho_s\ \rho'\ d\rho'\ d\phi'$. The element at radius $\rho'$ is a
-distance $R = \sqrt{\rho'^2 + z^2}$ from the point $(0, 0, z)$, whatever its
-angle $\phi'$. The potential is one scalar integral:
+We divide the disk into elements of area $ds = \rho'\ d\rho'\ d\phi'$, each
+with charge $dQ = \rho_s\ \rho'\ d\rho'\ d\phi'$. The element at radius $\rho'$
+is a distance $R = \sqrt{\rho'^2 + z^2}$ from the point $(0, 0, z)$, whatever
+its angle $\phi'$. The potential is one scalar integral. The $\phi'$ integral
+gives $2\pi$, and for the $\rho'$ integral we substitute $u = \rho'^2 + z^2$,
+so that $\rho'\ d\rho' = du/2$:
 
-$$V(z) = \int \frac{dQ}{4\pi\epsilon_0 R} = \frac{\rho_s}{4\pi\epsilon_0}\int_0^{2\pi}\!d\phi'\int_0^a \frac{\rho'\ d\rho'}{\sqrt{\rho'^2 + z^2}}$$
+$$\begin{aligned} V(z) &= \int \frac{dQ}{4\pi\epsilon_0 R} \\ &= \frac{\rho_s}{4\pi\epsilon_0}\int_0^{2\pi}\!d\phi'\int_0^a \frac{\rho'\ d\rho'}{\sqrt{\rho'^2 + z^2}} \\ &= \frac{\rho_s}{2\epsilon_0}\int_{z^2}^{a^2 + z^2} \frac{du}{2\sqrt{u}} \\ &= \frac{\rho_s}{2\epsilon_0}\left[\sqrt{u}\right]_{z^2}^{a^2 + z^2} \\ &= \frac{\rho_s}{2\epsilon_0}\left(\sqrt{a^2 + z^2} - z\right), \quad z > 0 \end{aligned}$$
 
-The $\phi'$ integral gives $2\pi$. For the $\rho'$ integral, substitute
-$u = \rho'^2 + z^2$, so $\rho'\ d\rho' = du/2$ and
-$\int u^{-1/2}\ du/2 = u^{1/2}$:
+The lower limit gives $\sqrt{z^2} = z$ because $z$ is positive. Next we find
+the field. This $V$ holds only on the axis, so it gives
+$\partial V/\partial z$ but not the derivatives in the other directions.
+Symmetry supplies those: the disk looks the same from every side of the axis,
+so on the axis the field has only a $z$ component.
 
-$$V(z) = \frac{\rho_s}{2\epsilon_0}\left[\sqrt{\rho'^2 + z^2}\right]_0^a = \frac{\rho_s}{2\epsilon_0}\left(\sqrt{a^2 + z^2} - z\right), \quad z > 0$$
+$$\begin{aligned} E_z &= -\frac{\partial V}{\partial z} \\ &= -\frac{\rho_s}{2\epsilon_0}\left(\frac{z}{\sqrt{a^2 + z^2}} - 1\right) \\ &= \frac{\rho_s}{2\epsilon_0}\left(1 - \frac{z}{\sqrt{a^2 + z^2}}\right) \end{aligned}$$
 
-The lower limit gives $\sqrt{z^2} = z$ because $z$ is positive. Now the field.
-This $V$ holds only on the axis, so it gives $\partial V/\partial z$ and
-nothing else. Symmetry supplies the rest: the disk looks the same from every
-side of the axis, so on the axis the field has only a $z$ component.
+This is the disk field that Lesson 19 found by integrating vectors. Here we
+integrated a scalar and took one derivative.
 
-$$E_z = -\frac{\partial V}{\partial z} = -\frac{\rho_s}{2\epsilon_0}\left(\frac{z}{\sqrt{a^2 + z^2}} - 1\right) = \frac{\rho_s}{2\epsilon_0}\left(1 - \frac{z}{\sqrt{a^2 + z^2}}\right)$$
+With $a = z = 0.10\ \text{m}$, $\sqrt{a^2 + z^2} = 0.1414\ \text{m}$, and
 
-This is the disk field Lesson 19 found by integrating vectors. Here the
-integral was a scalar one, and a derivative did the rest.
+$$\begin{aligned} \frac{\rho_s}{2\epsilon_0} &= \frac{20 \times 10^{-9}}{2(8.854 \times 10^{-12})} = 1129\ \text{V/m} \\ V &= 1129\ (0.1414 - 0.10) = 46.8\ \text{V} \\ \mathbf{E} &= \hat{\mathbf{z}}\ 1129\left(1 - \frac{0.10}{0.1414}\right) = 331\ \hat{\mathbf{z}}\ \text{V/m} \end{aligned}$$
 
-The numbers, with $a = z = 0.10\ \text{m}$, so
-$\sqrt{a^2 + z^2} = 0.1414\ \text{m}$:
-
-$$\frac{\rho_s}{2\epsilon_0} = \frac{20 \times 10^{-9}}{2(8.854 \times 10^{-12})} = 1129\ \text{V/m}$$
-
-$$V = 1129\ (0.1414 - 0.10) = 46.8\ \text{V}$$
-
-$$\mathbf{E} = \hat{\mathbf{z}}\ 1129\left(1 - \frac{0.10}{0.1414}\right) = 331\ \hat{\mathbf{z}}\ \text{V/m}$$
-
-Check the potential against a point charge. The disk holds
+We can check the potential against a point charge. The disk holds
 $Q = \rho_s \pi a^2 = 0.628\ \text{nC}$, and that charge at the origin would
-give $Q/4\pi\epsilon_0 z = 56.5\ \text{V}$ at $z = 10\ \text{cm}$. The disk's
-46.8 V is lower because most of its charge is farther from the point than the
-center is.
+give, at $z = 10\ \text{cm}$,
+
+$$V = \frac{Q}{4\pi\epsilon_0 z} = 56.5\ \text{V}$$
+
+The disk's 46.8 V is lower because most of its charge is farther from the
+point than the center is.
 :::
 ::::
 

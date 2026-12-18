@@ -407,7 +407,7 @@ result. The coaxial cable of Module 1 is the practical case, and Lesson 20
 finds this same field in one line, with Gauss's law.
 ::::
 
-::::{frame} Board Problem: On the Axis of a Line Charge
+::::{frame} Board Problem: The Field on the Axis of a Line Charge
 :::{present}
 A uniform line charge $\rho_\ell = 5\ \text{nC/m}$ lies on the $z$ axis from $z = 0$ to $z = 2\ \text{m}$ in free space.
 
@@ -416,37 +416,34 @@ Find $\mathbf{E}$ at the point $(0, 0, 3)\ \text{m}$, on the axis beyond the lin
 
 :::{admonition} Board problem — solution
 :class: tip
-Follow the three steps. The line and the field point both sit on the $z$
-axis, so the picture is one dimensional. The element at height $z'$ has
-charge $dQ = \rho_\ell\ dz'$. The field point is
+We follow the lesson's three steps. The line and the field point both lie on
+the $z$ axis, so the geometry is one dimensional. The element at height $z'$
+has charge $dQ = \rho_\ell\ dz'$. The field point is
 $\mathbf{r} = z\ \hat{\mathbf{z}}$ with $z = 3\ \text{m}$, and the element is
 at $\mathbf{r}' = z'\ \hat{\mathbf{z}}$, so
 
 $$\mathbf{R} = \mathbf{r} - \mathbf{r}' = (z - z')\ \hat{\mathbf{z}}, \qquad R = z - z'$$
 
 $R$ is positive for every element, because the field point is above the whole
-line. $\mathbf{R}$ has only a $z$ component, so the field does too, and there
-is one integral to do:
+line. $\mathbf{R}$ has only a $z$ component, so the field does too, and we
+have one integral to evaluate. We substitute $u = z - z'$, $du = -dz'$. The
+antiderivative of $du/u^2$ is $-1/u$, and the two minus signs cancel:
 
-$$E_z = \int_0^L \frac{\rho_\ell\ (z - z')\ dz'}{4\pi\epsilon_0\ (z - z')^3} = \frac{\rho_\ell}{4\pi\epsilon_0}\int_0^L \frac{dz'}{(z - z')^2}$$
+$$\begin{aligned} E_z &= \int_0^L \frac{\rho_\ell\ (z - z')\ dz'}{4\pi\epsilon_0\ (z - z')^3} \\ &= \frac{\rho_\ell}{4\pi\epsilon_0}\int_0^L \frac{dz'}{(z - z')^2} \\ &= \frac{\rho_\ell}{4\pi\epsilon_0}\left[\frac{1}{z - z'}\right]_0^L \\ &= \frac{\rho_\ell}{4\pi\epsilon_0}\left(\frac{1}{z - L} - \frac{1}{z}\right) \end{aligned}$$
 
-Substitute $u = z - z'$, $du = -dz'$. The antiderivative of $du/u^2$ is
-$-1/u$, and the two minus signs cancel:
+With $L = 2\ \text{m}$ and $z = 3\ \text{m}$, the constant and the field are
 
-$$E_z = \frac{\rho_\ell}{4\pi\epsilon_0}\left[\frac{1}{z - z'}\right]_0^L = \frac{\rho_\ell}{4\pi\epsilon_0}\left(\frac{1}{z - L} - \frac{1}{z}\right)$$
+$$\begin{aligned} \frac{\rho_\ell}{4\pi\epsilon_0} &= \frac{5 \times 10^{-9}}{4\pi(8.854 \times 10^{-12})} = 44.94\ \text{V} \\ \mathbf{E} &= \hat{\mathbf{z}}\ (44.94\ \text{V})\left(\frac{1}{1\ \text{m}} - \frac{1}{3\ \text{m}}\right) = 29.96\ \hat{\mathbf{z}}\ \text{V/m} \end{aligned}$$
 
-Now the numbers, with $L = 2\ \text{m}$ and $z = 3\ \text{m}$:
+The field points away from the positive line charge. We can check the size
+against a point charge. The line holds $Q = \rho_\ell L = 10\ \text{nC}$, and
+all of that charge at the line's center, 2 m from the field point, would give
 
-$$\frac{\rho_\ell}{4\pi\epsilon_0} = \frac{5 \times 10^{-9}}{4\pi(8.854 \times 10^{-12})} = 44.94\ \text{V}$$
+$$E = \frac{Q}{4\pi\epsilon_0 (2\ \text{m})^2} = 22.47\ \text{V/m}$$
 
-$$\mathbf{E} = \hat{\mathbf{z}}\ (44.94\ \text{V})\left(\frac{1}{1\ \text{m}} - \frac{1}{3\ \text{m}}\right) = 29.96\ \hat{\mathbf{z}}\ \text{V/m}$$
-
-The field points away from the positive line, as it should. Check it against
-a point charge: the line holds $Q = \rho_\ell L = 10\ \text{nC}$, and placing
-all of it at the line's center, 2 m from the field point, would give
-$Q/4\pi\epsilon_0(2)^2 = 22.47\ \text{V/m}$. The line's field is larger
-because the field falls as $1/R^2$, so the charge near the upper end, only
-1 m away, counts for more than the charge near the lower end loses.
+The line's field is larger because the field of each element falls as
+$1/R^2$, so the half of the line nearer the field point raises the field by
+more than the farther half lowers it.
 :::
 ::::
 

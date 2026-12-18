@@ -79,6 +79,8 @@ def charge_tube():
         inside = poly.contains_point((x, y))
         if not inside and (abs(x - x1) < 0.25 or (2.6 < x < 4.6 and 0.5 < y < 1.25)):
             continue
+        if not inside and x1 < x < x1 + 1.6 and abs(y) < 0.4:   # clear of the n̂ arrow
+            continue
         ax.text(x, y, "+", color=RED if inside else GRAY, fontsize=12,
                 ha="center", va="center", alpha=1.0 if inside else 0.5)
     ux, uy = 5.9, 1.05                           # velocity arrow, clear of the tube
@@ -124,7 +126,7 @@ def drift():
     for hpt in hits[:-1]:
         ax.plot(*hpt, "o", ms=3.5, color=RED)
     ax.plot(*pts[0], "o", ms=7, color=RED)
-    lab(ax, pts[0, 0] + 0.1, pts[0, 1] + 0.32, "e⁻", size=13, color=RED, italic=False)
+    lab(ax, pts[0, 0] + 0.5, pts[0, 1] - 0.03, "e⁻", size=13, color=RED, italic=False)   # between ion rows
     arrow(ax, 0.6, 1.5, 2.4, 1.5, color=NAVY, lw=2.0, head=12)
     lab(ax, 2.7, 1.5, "E", size=15, color=NAVY, bold=True, italic=False)
     arrow(ax, 7.4, -1.45, 1.2, -1.45, color=AMBER, lw=2.0, head=12)

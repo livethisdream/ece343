@@ -44,14 +44,15 @@ dielectric with $\epsilon_r = 4$ at $\theta_i = 60^\circ$, so $\theta_t = 25.7^\
 
 	\begin{minipage}[t]{0.58\linewidth}
 		\part Evaluate $\Gamma_\text{TM}$ and $\tau_\text{TM}$, and check that
-		$\tau_\text{TM} = \lp 1 + \Gamma_\text{TM}\rp\cos\theta_i/\cos\theta_t$.
+		\[ \tau_\text{TM} = \lp 1 + \Gamma_\text{TM}\rp\dfrac{\cos\theta_i}{\cos\theta_t} \]
 		\begin{solution}[1.7in]
 		\eq{
 			\Gamma_\text{TM} &= \dfrac{188.4\times0.901 - 376.7\times0.500}{188.4\times0.901 + 376.7\times0.500} \\
 			&= \dfrac{169.8 - 188.4}{169.8 + 188.4} = -0.052 \\
-			\tau_\text{TM} &= \dfrac{2\times188.4\times0.500}{358.2} = 0.526 \\
-			\dfrac{0.948\times0.500}{0.901} &= 0.526
+			\tau_\text{TM} &= \dfrac{2\times188.4\times0.500}{358.2} = 0.526
 		}
+		The check gives the same value:
+		\eq{ \lp 1 + \Gamma_\text{TM}\rp\dfrac{\cos\theta_i}{\cos\theta_t} = \dfrac{0.948\times0.500}{0.901} = 0.526 }
 		\end{solution}
 	\end{minipage}\hfill%
 	\begin{minipage}[t]{0.37\linewidth}
@@ -103,7 +104,7 @@ glass with $n = 1.50$.
 		\begin{solution}[1.5in]
 		\eq{
 			\theta_B &= \tan^{-1}1.50 = 56.3^\circ, \qquad \theta_t = 33.7^\circ \\
-			\Gamma_\text{TE} &= \dfrac{251.2\times0.555 - 376.7\times0.832}{251.2\times0.555 + 376.7\times0.832} = -0.385 \\
+			\Gamma_\text{TE} &= \dfrac{251.1\times0.555 - 376.7\times0.832}{251.1\times0.555 + 376.7\times0.832} = -0.385 \\
 			\vert\Gamma_\text{TE}\vert^2 &= 14.8\%
 		}
 		\end{solution}
@@ -113,10 +114,10 @@ glass with $n = 1.50$.
 		$\theta_B$ = \ansbox[1.3in]{$56.3^\circ$}
 
 		\vspace{4pt}
-		TE reflected = \ansbox[1.3in]{$14.8\%$}
+		TE reflected = \ansbox[1.1in]{$14.8\%$}
 	\end{minipage}
 
-	\part Describe the polarization of the light reflected at $56.3^\circ$, and explain
+	\part Describe the polarization of the light reflected at the Brewster angle, and explain
 	why a polarizing filter can block it.
 	\begin{solution}[1.1in]
 	Only the TE part reflects, so the reflected light is linearly polarized with its
@@ -149,12 +150,12 @@ $n_1 = 1.50$, toward a flat glass-air boundary.
 	\begin{solution}[1.9in]
 	\eq{
 		\sin\theta_t &= 1.50\sin 60^\circ = 1.299, \qquad \cos\theta_t = -j\sqrt{1.299^2 - 1} = -j0.829 \\
-		\Gamma_\text{TE} &= \dfrac{\eta_2\cos\theta_i + j\eta_1 0.829}{\eta_2\cos\theta_i - j\eta_1 0.829}
-		= \dfrac{188.4 + j208.3}{188.4 - j208.3}
+		\Gamma_\text{TE} &= \dfrac{\eta_2\cos\theta_i + j0.829\ \eta_1}{\eta_2\cos\theta_i - j0.829\ \eta_1}
+		= \dfrac{188.4 + j208.2}{188.4 - j208.2}
 	}
 	The numerator and denominator are complex conjugates, so
 	$\vert\Gamma_\text{TE}\vert = 1$. The phase is twice the numerator's angle:
-	\eq{ \angle\Gamma_\text{TE} = 2\tan^{-1}\dfrac{208.3}{188.4} = 95.7^\circ }
+	\eq{ \angle\Gamma_\text{TE} = 2\tan^{-1}\dfrac{208.2}{188.4} = 95.7^\circ }
 	\end{solution}
 
 	\begin{minipage}[t]{0.58\linewidth}

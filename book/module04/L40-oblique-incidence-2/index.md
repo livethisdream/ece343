@@ -226,7 +226,7 @@ carries. The default
 is air over acrylic, $\epsilon_{r2} = 2.22$, at $45^\circ$, where the readouts
 match the example: $\Gamma_\text{TE} = 0.299\angle 180^\circ$ and
 $\Gamma_\text{TM} = 0.090\angle 180^\circ$. Drag $\theta_i$ through
-$56.1^\circ$ and watch the TM ray vanish and the phase of $\Gamma_\text{TM}$ jump
+$56.1^\circ$ and watch the TM ray thin to a hairline and the phase of $\Gamma_\text{TM}$ jump
 from $180^\circ$ to $0^\circ$ as the coefficient passes through zero. Then turn
 on **Swap media**, so the wave starts in the acrylic. Past $42.2^\circ$ the
 transmitted ray disappears and both magnitudes reach one.
@@ -266,15 +266,16 @@ no critical angle.
 
 ::::{frame} Total Internal Reflection
 :::{present}
-$$\begin{aligned} \cos\theta_t &= \sqrt{1 - \sin^2\theta_t} = -jq \\ q &= \sqrt{\left(\frac{n_1}{n_2}\right)^2\sin^2\theta_i - 1} \end{aligned}$$
+$$\begin{aligned} \cos^2\theta_t &= 1 - \sin^2\theta_t = -q^2 \\ q &= \sqrt{\left(\frac{n_1}{n_2}\right)^2\sin^2\theta_i - 1} \\ \cos\theta_t &= -jq \quad \text{(the root whose field decays)} \end{aligned}$$
 
 $$\begin{aligned} \Gamma_\text{TE} &= \frac{\eta_2\cos\theta_i + j\eta_1 q}{\eta_2\cos\theta_i - j\eta_1 q} \\ \vert\Gamma_\text{TE}\vert &= \vert\Gamma_\text{TM}\vert = 1 \end{aligned}$$
 :::
 
 Beyond the critical angle, $\sin^2\theta_t > 1$, so $1 - \sin^2\theta_t$ is
-negative and $\cos\theta_t$ is imaginary. Of its two square roots we keep
-$-jq$, with $q > 0$, for the reason on the next frame: it is the root that makes
-the transmitted field decay away from the boundary instead of growing. The
+negative and $\cos\theta_t$ is imaginary. We write $\cos^2\theta_t = -q^2$
+with $q > 0$, which has the two square roots $+jq$ and $-jq$. We keep $-jq$
+for the reason on the next frame: it is the root that makes the transmitted
+field decay away from the boundary, where $+jq$ would make it grow. The
 coefficients still follow from the same boundary conditions, so we substitute
 $\cos\theta_t = -jq$. The numerator and denominator of $\Gamma_\text{TE}$ are
 complex conjugates, so they have the same magnitude, and
@@ -351,8 +352,8 @@ strikes a flat face of an acrylic block.
 
 At $45^\circ$, Lesson 39 found $\theta_t = 28.33^\circ$ and
 $\Gamma_\text{TE} = -0.299$. For the TM wave, the numerator of $\Gamma_\text{TM}$
-is $252.8\times0.8802 - 376.7\times0.7071 = 222.6 - 266.4 = -43.8$ and the
-denominator is $222.6 + 266.4 = 489.0$, so $\Gamma_\text{TM} = -0.090$.
+is $252.8\times0.8802 - 376.7\times0.7071 = 222.5 - 266.4 = -43.9$ and the
+denominator is $222.5 + 266.4 = 488.9$, so $\Gamma_\text{TM} = -0.090$.
 
 The Brewster angle from air is $\tan^{-1}1.49 = 56.1^\circ$. At that angle the
 TM beam passes into the block without reflection, and the transmitted beam
@@ -361,15 +362,19 @@ travels at $33.9^\circ$ from the normal.
 Inside the block, the beam reaches the far face. Going from acrylic into air,
 the Brewster angle is $\tan^{-1}(1/1.49) = 33.9^\circ$, and the critical angle
 is $\sin^{-1}(1/1.49) = 42.2^\circ$. At $30^\circ$, below both, Snell's law gives
-$\sin\theta_t = 1.49\sin 30^\circ = 0.745$, so $\theta_t = 48.2^\circ$. With
+$\sin\theta_t = 1.49\sin 30^\circ = 0.745$, so $\theta_t = 48.16^\circ$. With
 $\eta_1 = 252.8\ \Omega$ and $\eta_2 = 376.7\ \Omega$,
 
-$$\begin{aligned} \Gamma_\text{TE} &= \frac{376.7\cos30^\circ - 252.8\cos48.2^\circ}{376.7\cos30^\circ + 252.8\cos48.2^\circ} \\ &= \frac{326.3 - 168.7}{326.3 + 168.7} = 0.318 \end{aligned}$$
+$$\begin{aligned} \Gamma_\text{TE} &= \frac{376.7\cos30^\circ - 252.8\cos48.16^\circ}{376.7\cos30^\circ + 252.8\cos48.16^\circ} \\ &= \frac{326.2 - 168.6}{326.2 + 168.6} = 0.318 \end{aligned}$$
 
-and the same steps give $\Gamma_\text{TM} = 0.069$. Both are positive: going
-into a material with a smaller index, the reflected tangential field adds to
-the incident one, as for a load larger than $Z_0$ in Lesson 6. Past $42.2^\circ$
-the far face reflects the whole beam.
+and the same steps give $\Gamma_\text{TM} = 0.069$. Both are positive at
+$30^\circ$. $\Gamma_\text{TE}$ is positive at every angle below the critical
+angle, because medium 2 has the larger intrinsic impedance and the reflected
+electric field adds to the incident one, as for a load larger than $Z_0$ in
+Lesson 6. $\Gamma_\text{TM}$ is positive only below the Brewster angle,
+$33.9^\circ$: it passes through zero there and is negative from $33.9^\circ$
+to the critical angle, with $\Gamma_\text{TM} = -0.283$ at $40^\circ$. Past
+$42.2^\circ$ the far face reflects the whole beam.
 :::
 ::::
 
@@ -382,32 +387,36 @@ Find $n_2$, $\epsilon_{r2}$, and $\theta_t$. Find $\Gamma_\text{TE}$ at the same
 
 :::{admonition} Board problem — solution
 :class: tip
-The TM reflection vanishes at the Brewster angle, so $\theta_B = 60^\circ$ and
+The TM reflection vanishes at the Brewster angle, so $\theta_B = 60^\circ$.
+The Brewster condition gives the index of the slab, and the index gives the
+permittivity of a nonmagnetic material:
 
-$$n_2 = n_1\tan\theta_B = \tan 60^\circ = 1.732, \qquad \epsilon_{r2} = n_2^2 = 3.00$$
+$$\begin{aligned} n_2 &= n_1\tan\theta_B = \tan 60^\circ = 1.732 \\ \epsilon_{r2} &= n_2^2 = 3.00 \end{aligned}$$
 
 At the Brewster angle $\theta_B + \theta_t = 90^\circ$, so
-$\theta_t = 30^\circ$. Snell's law agrees:
-$\sin\theta_t = \sin 60^\circ/1.732 = 0.500$.
+$\theta_t = 30^\circ$. Snell's law gives the same angle:
+
+$$\sin\theta_t = \frac{\sin 60^\circ}{1.732} = 0.500$$
 
 A TE wave at the same angle still reflects. With $\eta_1 = 376.7\ \Omega$ and
-$\eta_2 = 376.7/1.732 = 217.5\ \Omega$,
+$\eta_2 = 376.7/1.732 = 217.5\ \Omega$, Lesson 39's TE reflection coefficient
+is
 
-$$\begin{aligned} \Gamma_\text{TE} &= \frac{217.5\cos 60^\circ - 376.7\cos 30^\circ}{217.5\cos 60^\circ + 376.7\cos 30^\circ} \\ &= \frac{108.7 - 326.2}{108.7 + 326.2} = -0.500 \end{aligned}$$
+$$\begin{aligned} \Gamma_\text{TE} &= \frac{\eta_2\cos\theta_i - \eta_1\cos\theta_t}{\eta_2\cos\theta_i + \eta_1\cos\theta_t} \\ &= \frac{217.5\cos 60^\circ - 376.7\cos 30^\circ}{217.5\cos 60^\circ + 376.7\cos 30^\circ} \\ &= \frac{108.8 - 326.2}{108.8 + 326.2} = -0.500 \end{aligned}$$
 
-so $25.0\%$ of the TE power reflects while none of the TM power does. A beam
-with both polarizations reflects from this slab at $60^\circ$ as a purely TE
-beam.
+so $25.0\%$ of the TE power reflects and none of the TM power does. A beam
+that contains both polarizations reflects from this slab at $60^\circ$ as a
+TE beam.
 
-Inside the slab, a beam headed for the air meets the critical angle
+A beam inside the slab that travels toward the air has $n_1 = 1.732$ for the
+slab and $n_2 = 1$ for the air, so its critical angle is
 
 $$\theta_c = \sin^{-1}\frac{n_2}{n_1} = \sin^{-1}\frac{1}{1.732} = 35.3^\circ$$
 
-with $n_1 = 1.732$ for the slab and $n_2 = 1$ for the air. A beam that strikes
-the inside of the face at more than $35.3^\circ$ from the normal reflects
-completely. The beam that entered at the Brewster angle travels at
-$30^\circ$ in the slab, below the critical angle, so it leaves through a
-parallel far face.
+A beam that strikes the inside of the face at more than $35.3^\circ$ from the
+normal reflects completely. The beam that entered at the Brewster angle
+travels at $30^\circ$ in the slab, which is below the critical angle, so it
+leaves through a parallel far face.
 :::
 ::::
 

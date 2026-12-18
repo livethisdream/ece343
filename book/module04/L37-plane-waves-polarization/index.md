@@ -292,13 +292,17 @@ $\cos\omega t = E_x/E_{x0}$. Expanding the $y$ component,
 $$\begin{aligned} \frac{E_y}{E_{y0}} &= \cos\omega t\cos\Delta\phi \\ &\quad - \sin\omega t\sin\Delta\phi \\ \frac{E_y}{E_{y0}} - \frac{E_x}{E_{x0}}\cos\Delta\phi &= -\sin\omega t\sin\Delta\phi \end{aligned}$$
 
 Squaring, and replacing $\sin^2\omega t$ by $1 - (E_x/E_{x0})^2$, gives the
-equation in the frame, which is an **ellipse**. Two special cases follow from
+equation in the frame. It is a quadratic curve that stays inside
+$\vert E_x\vert \le E_{x0}$ and $\vert E_y\vert \le E_{y0}$, which makes it an
+**ellipse**. Two special cases follow from
 it directly:
 
 - **Linear** polarization, when $\sin\Delta\phi = 0$ ($\Delta\phi = 0$ or $180°$):
-  the right side is zero, the equation factors into
-  $\left(E_x/E_{x0} \mp E_y/E_{y0}\right)^2 = 0$, and the tip moves back and
-  forth along a line tilted at $\pm\arctan(E_{y0}/E_{x0})$ from the $x$ axis.
+  the right side is zero, and the equation factors into
+  $\left(E_x/E_{x0} - E_y/E_{y0}\right)^2 = 0$ for $\Delta\phi = 0$, with a
+  plus sign for $180°$. The tip moves back and forth along a line tilted at
+  $+\arctan(E_{y0}/E_{x0})$ from the $x$ axis for $\Delta\phi = 0$ and at
+  $-\arctan(E_{y0}/E_{x0})$ for $180°$.
   The wave $\mathbf{E} = \hat{\mathbf{x}}\ E_{x0}\cos(\omega t - \beta z)$
   (along $x$) and a wave with equal components and $\Delta\phi = 0$ (at $45°$)
   are both linear. A wave with only one component is always linear.
@@ -432,8 +436,10 @@ the path traced in the last quarter period; the right panel shows $E_x$ and
 $E_y$ against time over one period. The readouts give the polarization, the
 handedness by the IEEE convention, the axial ratio, and the tilt of the major
 axis from the $x$ axis. It opens on right-hand circular polarization. Set
-$\Delta\phi = 135°$ to see the elliptical example, and then slide $\Delta\phi$ through
-zero: the ellipse collapses to a line and reopens with the opposite
+$\Delta\phi = 135°$ to see the elliptical example. The widget sets
+$\phi_x = 0$, where the example has $\phi_x = -90°$, so the widget's clock
+starts a quarter period after the table's: its $t = 0$ point, $(1, -0.71)$, is
+the table's $T/4$ point. Then slide $\Delta\phi$ through zero: the ellipse collapses to a line and reopens with the opposite
 handedness. The **Wave along −z** switch reverses the direction of travel and
 the handedness, with the same path.
 ::::
@@ -474,33 +480,42 @@ Find $\beta$, $\eta$, $\widetilde{\mathbf{E}}$, and the polarization.
 
 :::{admonition} Board problem — solution
 :class: tip
-The phase factor $e^{-j\beta z}$ says the wave travels along $+z$, so
-$\hat{\mathbf{k}} = \hat{\mathbf{z}}$. The phase constant and the intrinsic
-impedance are
+The phase factor $e^{-j\beta z}$ shows that the wave travels along $+z$, so
+$\hat{\mathbf{k}} = \hat{\mathbf{z}}$. The phase constant, the intrinsic
+impedance, and the wavelength are
 
-$$\begin{aligned} \beta &= \frac{\omega\sqrt{\epsilon_r}}{c} = \frac{2\pi \times 1.5\times10^9 \times 2}{3.00\times10^8} = 62.8\ \text{rad/m} \\ \eta &= \frac{\eta_0}{\sqrt{\epsilon_r}} = \frac{376.7}{2} = 188.4\ \Omega \end{aligned}$$
+$$\begin{aligned} \beta &= \frac{\omega\sqrt{\epsilon_r}}{c} = \frac{2\pi \times 1.5\times10^9 \times 2}{3.00\times10^8} = 62.8\ \text{rad/m} \\ \eta &= \frac{\eta_0}{\sqrt{\epsilon_r}} = \frac{376.7}{2} = 188.4\ \Omega \\ \lambda &= \frac{2\pi}{\beta} = 0.100\ \text{m} \end{aligned}$$
 
-so the wavelength is $2\pi/\beta = 0.100$ m. The electric field comes from
-$\widetilde{\mathbf{E}} = -\eta\ \hat{\mathbf{k}}\times\widetilde{\mathbf{H}}$.
-With $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$ and
-$\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$,
+We find the electric field from the second form of this lesson's direction
+rule, with $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$ and
+$\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$:
 
-$$\begin{aligned} \hat{\mathbf{z}}\times\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right) &= \hat{\mathbf{y}} + j\hat{\mathbf{x}} \\ \widetilde{\mathbf{E}} &= -188.4 \times 0.020\left(j\hat{\mathbf{x}} + \hat{\mathbf{y}}\right)e^{-j\beta z} \\ &= 3.77\left(-j\hat{\mathbf{x}} - \hat{\mathbf{y}}\right)e^{-j62.8z}\ \ \text{V/m} \end{aligned}$$
+$$\begin{aligned} \widetilde{\mathbf{E}} &= -\eta\ \hat{\mathbf{k}}\times\widetilde{\mathbf{H}} \\ &= -188.4 \times 0.020\ \hat{\mathbf{z}}\times\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{-j\beta z} \\ &= -3.77\left(\hat{\mathbf{y}} + j\hat{\mathbf{x}}\right)e^{-j\beta z} \\ &= 3.77\left(-j\hat{\mathbf{x}} - \hat{\mathbf{y}}\right)e^{-j62.8z}\ \ \text{V/m} \end{aligned}$$
 
-For the polarization, we read the two components of $\widetilde{\mathbf{E}}$.
-Both have the amplitude 3.77 V/m. The $x$ component has the factor
-$-j = e^{-j90^\circ}$, so $\phi_x = -90^\circ$, and the $y$ component has the
-factor $-1 = e^{j180^\circ}$, so $\phi_y = 180^\circ$. Then
+The two components of $\widetilde{\mathbf{E}}$ have the same amplitude,
+3.77 V/m. The $x$ component carries the factor $-j = e^{-j90^\circ}$, so
+$\phi_x = -90^\circ$, and the $y$ component carries the factor
+$-1 = e^{j180^\circ}$, so $\phi_y = 180^\circ$. The phase difference is
 
 $$\Delta\phi = \phi_y - \phi_x = 180^\circ - (-90^\circ) = 270^\circ$$
 
 which is the same angle as $-90^\circ$. Equal amplitudes and
 $\Delta\phi = -90^\circ$, for a wave along $+z$, make the wave **right-hand
-circularly polarized**. Factoring out $-j$ shows the same result:
-$\widetilde{\mathbf{E}} = -j\ 3.77\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{-j\beta z}$,
-the right-hand form with a constant phase in front. The magnetic field has
-the same factor $\hat{\mathbf{x}} - j\hat{\mathbf{y}}$: $\mathbf{H}$ turns the
-same way as $\mathbf{E}$ and stays a quarter turn ahead of it.
+circularly polarized**. Factoring $-j$ out of both components gives the same
+result,
+
+$$\widetilde{\mathbf{E}} = -j\ 3.77\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{-j\beta z}\ \ \text{V/m}$$
+
+which is the right-hand form multiplied by a constant phase.
+
+The magnetic field has the same factor $\hat{\mathbf{x}} - j\hat{\mathbf{y}}$,
+so $\mathbf{H}$ turns the same way as $\mathbf{E}$. The two fields are still in
+phase, as this lesson found for a lossless medium. The direction rule links $E_x$ to
+$H_y$ and $E_y$ to $-H_x$, and each linked pair has the same phase: $E_x$ and
+$H_y$ both carry the factor $-j$, and $E_y$ and $-H_x$ both carry the factor
+$-1$. At every instant $\mathbf{H} = (1/\eta)\ \hat{\mathbf{k}}\times\mathbf{E}$,
+so $\mathbf{H}$ points $90^\circ$ around from $\mathbf{E}$, from $x$ toward
+$y$, and the two vectors rotate together.
 :::
 ::::
 

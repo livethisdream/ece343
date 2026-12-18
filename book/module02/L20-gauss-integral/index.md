@@ -363,40 +363,35 @@ Find $\mathbf{E}$ at $r = 5\ \text{cm}$ and at $r = 20\ \text{cm}$.
 
 :::{admonition} Board problem — solution
 :class: tip
-Follow the four steps. The point charge and the uniform shell both look the
+We follow the four steps. The point charge and the uniform shell both look the
 same from every direction, so $\mathbf{D} = \hat{\mathbf{r}}\ D_r(r)$. The
 Gaussian surface is a sphere of radius $r$ centered on the origin, and on it
 the flux is
 
 $$\oint_S \mathbf{D} \cdot d\mathbf{s} = 4\pi r^2 D_r$$
 
-exactly as for the point charge alone. Only the enclosed charge changes from
+as it was for the point charge alone. Only the enclosed charge changes from
 one region to the next.
 
-**Inside the shell, $r = 5\ \text{cm}$.** The sphere encloses the point charge
+Inside the shell, at $r = 5\ \text{cm}$, the sphere encloses the point charge
 and none of the shell, so $Q_\text{encl} = Q$:
 
-$$4\pi r^2 D_r = Q \quad\Rightarrow\quad D_r = \frac{4 \times 10^{-9}}{4\pi(0.05)^2} = 127\ \text{nC/m}^2$$
+$$\begin{aligned} 4\pi r^2 D_r &= Q \\ D_r &= \frac{4 \times 10^{-9}}{4\pi(0.05)^2} = 127\ \text{nC/m}^2 \\ \mathbf{E} = \frac{\mathbf{D}}{\epsilon_0} &= \hat{\mathbf{r}}\ \frac{127 \times 10^{-9}}{8.854 \times 10^{-12}} = 14.4\ \hat{\mathbf{r}}\ \text{kV/m} \end{aligned}$$
 
-$$\mathbf{E} = \frac{\mathbf{D}}{\epsilon_0} = \hat{\mathbf{r}}\ \frac{127 \times 10^{-9}}{8.854 \times 10^{-12}} = 14.4\ \hat{\mathbf{r}}\ \text{kV/m}$$
+The shell contributes nothing to the field here. Lesson 19 found by
+integration that a uniform shell produces no field inside itself, and Gauss's
+law gives the same result from the enclosed charge alone.
 
-The shell adds nothing here. That is Lesson 19's result, that a uniform shell
-makes no field inside itself, found without an integral.
+Outside the shell, at $r = 20\ \text{cm}$, the sphere encloses the shell as
+well. The shell's total charge is its density times its area:
 
-**Outside the shell, $r = 20\ \text{cm}$.** The sphere now encloses the shell
-too. The shell's total charge is its density times its area:
-
-$$Q_\text{shell} = \rho_s\ 4\pi a^2 = (-50 \times 10^{-9})\ 4\pi(0.10)^2 = -6.28\ \text{nC}$$
-
-$$Q_\text{encl} = Q + Q_\text{shell} = 4 - 6.28 = -2.28\ \text{nC}$$
-
-$$D_r = \frac{-2.28 \times 10^{-9}}{4\pi(0.20)^2} = -4.54\ \text{nC/m}^2, \qquad \mathbf{E} = \hat{\mathbf{r}}\ \frac{-4.54 \times 10^{-9}}{8.854 \times 10^{-12}} = -513\ \hat{\mathbf{r}}\ \text{V/m}$$
+$$\begin{aligned} Q_\text{shell} &= \rho_s\ 4\pi a^2 = (-50 \times 10^{-9})\ 4\pi(0.10)^2 = -6.28\ \text{nC} \\ Q_\text{encl} &= Q + Q_\text{shell} = 4 - 6.28 = -2.28\ \text{nC} \\ D_r &= \frac{-2.28 \times 10^{-9}}{4\pi(0.20)^2} = -4.54\ \text{nC/m}^2 \\ \mathbf{E} &= \hat{\mathbf{r}}\ \frac{-4.54 \times 10^{-9}}{8.854 \times 10^{-12}} = -513\ \hat{\mathbf{r}}\ \text{V/m} \end{aligned}$$
 
 The field points outward inside the shell and inward outside it. The shell
 holds more negative charge than the point charge holds positive, so from
 outside the pair looks like a negative point charge of $-2.28\ \text{nC}$. At
-$r = a$ the field jumps, because the Gaussian sphere takes in the whole shell
-charge at once as it crosses the shell.
+$r = a$ the field jumps, because the Gaussian sphere encloses the whole shell
+charge as soon as $r$ exceeds $a$.
 :::
 ::::
 

@@ -200,7 +200,8 @@ def iron():
                   arrowsize=1.1, density=4, broken_streamlines=False, zorder=2)
     ax.text(0, -0.55, "iron", fontsize=13, color=INK, ha="center", va="center", zorder=3,
             bbox=dict(boxstyle="round,pad=0.2", fc=IRON, ec="none"))
-    ax.text(2.9, 1.65, "air", fontsize=13, color=GRAY, ha="right", va="center", zorder=3)
+    ax.text(3.05, 1.37, "air", fontsize=13, color=GRAY, ha="right", va="center", zorder=5,
+            bbox=dict(boxstyle="round,pad=0.12", fc=FILL1, ec="none"))
     lab(ax, -2.95, 1.62, "B", "", color=NAVY, italic=False, bold=True, ha="left")
     # direction arrows on the far-left lines, where the applied field is uniform
     for yy in (-1.5, -0.75, 0.75, 1.5):

@@ -140,15 +140,15 @@ def circulation():
                 color=GRAY, lw=1.1, ls="--")
     ax.add_patch(Wedge((qx, qy), 4.9, np.degrees(0.08), np.degrees(0.37),
                        fc=AMBER, ec="none", alpha=0.18))
-    ax.text(qx + 0.55, qy - 0.5, "dφ", fontsize=16, color=AMBER, ha="left")
     ang = 0.225
     s = np.linspace(0, 5, 4000)
     xs, ys = qx + s * np.cos(ang), qy + s * np.sin(ang)
     inside = np.hypot(xs, ys) < blob(np.arctan2(ys, xs))
     idx = np.nonzero(np.diff(inside.astype(int)))[0]
-    for k, sign, dy in zip(idx[:2], ("−dφ", "+dφ"), (0.42, 0.42)):
+    # the far label sits below the wedge and inside C, clear of the rays
+    for k, sign, dx, dy in zip(idx[:2], ("−dφ", "+dφ"), (0.0, -0.55), (0.42, -1.2)):
         ax.plot(xs[k], ys[k], "s", color=AMBER, ms=8, zorder=5)
-        ax.text(xs[k], ys[k] + dy, sign, ha="center", fontsize=15, color=AMBER)
+        ax.text(xs[k] + dx, ys[k] + dy, sign, ha="center", fontsize=15, color=AMBER)
     ax.text(-0.35, -2.2, "current outside C", ha="center", fontsize=15, color=GRAY)
     save(fig, "L29-circulation.svg")
 

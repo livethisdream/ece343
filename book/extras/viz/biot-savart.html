@@ -253,7 +253,7 @@ function draw(){
   htext(ctx, 'x (cm)', W-8, sy(0)-10, 11, ink3, 'right', false);
   htext(ctx, 'z (cm)', sx(0)+6, 11, 11, ink3, 'left', false);
   for (let g = Math.ceil(wx(30)/10)*10; g <= wx(W-24); g += 10) if (g) htext(ctx, String(g), sx(g), sy(0)+11, 10.5, ink3, 'center', false);
-  for (const g of [-10, 10]) htext(ctx, String(g), sx(0)-5, sy(g), 10.5, ink3, 'right', false);
+  for (const g of [-10, 10]) htext(ctx, String(g), sx(0)-14, sy(g), 10.5, ink3, 'right', false);   // clear of the wire's arrowhead
 
   // the probe
   const [px, pz] = state.probe;
@@ -267,7 +267,7 @@ function draw(){
       arrowHead(x1, y1, Math.atan2(y1 - y0, x1 - x0), 8, amber);
     }
   }
-  stext(ctx, 'probe', sx(px) + 9, sy(pz) + 14, 11, amber, 'left', true);
+  stext(ctx, 'probe', sx(px) + 9, sy(pz) - 14, 11, amber, 'left', true);   // above the axis, clear of the x tick labels
 }
 
 // ---- dragging the probe, snapped to a 0.5 cm grid ----

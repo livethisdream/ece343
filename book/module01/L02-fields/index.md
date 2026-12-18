@@ -234,12 +234,13 @@ A $150$ MHz wave of amplitude $2$ V travels in $+x$ at $2 \times 10^8$ m/s. Its 
 
 :::{admonition} Board problem — solution
 :class: tip
-A wave moving in $+x$ has the form $A\cos(\omega t - \beta x + \phi)$, so we
-need $\omega$ and $\beta$. The angular frequency is
+A wave that travels in $+x$ has the form $A\cos(\omega t - \beta x + \phi)$, so
+we need $\omega$ and $\beta$. The angular frequency is
 
 $$\omega = 2\pi f = 2\pi \times 150 \times 10^6 = 9.42 \times 10^8\ \text{rad/s}$$
 
-The wavelength and the phase constant follow from $v_p = f\lambda$:
+We find the wavelength from $v_p = f\lambda$, and the phase constant from the
+wavelength:
 
 $$\begin{aligned} \lambda &= \frac{v_p}{f} = \frac{2 \times 10^8}{150 \times 10^6} = 1.33\ \text{m} \\ \beta &= \frac{2\pi}{\lambda} = \frac{2\pi}{1.33} = 4.71\ \text{rad/m} \end{aligned}$$
 
@@ -247,20 +248,25 @@ With $A = 2$ V and $\phi = 60^\circ$, the wave is
 
 $$v(x,t) = 2\cos\left(9.42 \times 10^8\ t - 4.71\ x + 60^\circ\right)\ \text{V}$$
 
-At a fixed position the wave is a sinusoid in time, $A\cos(\omega t + \phi_x)$,
-whose phase is everything in the argument that does not depend on $t$:
-$\phi_x = 60^\circ - \beta x$. At $x = 0$ that is $60^\circ$, so
+At a fixed position the wave is a sinusoid in time. Its phase is every term in
+the argument that does not depend on $t$:
+
+$$\phi_x = 60^\circ - \beta x$$
+
+At $x = 0$ the phase is $60^\circ$, so the phasor is
 
 $$\widetilde{V} = 2\angle 60^\circ = 2\cos 60^\circ + j2\sin 60^\circ = 1.00 + j1.73\ \text{V}$$
 
-At $x = 0.5$ m, $\beta x = 4.71 \times 0.5 = 2.36$ rad, which is $135^\circ$, so
-the phase is $60^\circ - 135^\circ = -75^\circ$:
+At $x = 0.5$ m, $\beta x = 4.71 \times 0.5 = 2.36$ rad, which is $135^\circ$.
+The phase is $60^\circ - 135^\circ = -75^\circ$, so the phasor is
 
 $$\widetilde{V} = 2\angle{-75^\circ} = 2\cos 75^\circ - j2\sin 75^\circ = 0.52 - j1.93\ \text{V}$$
 
-The amplitude is the same at both points, and the phase lags by $135^\circ$ at
-$x = 0.5$ m, because that point is $0.5/1.33 = 3/8$ of a wavelength farther
-along and $\frac{3}{8} \times 360^\circ = 135^\circ$.
+The amplitude is the same at both points. The phase lags by $135^\circ$ at
+$x = 0.5$ m because that point is $3/8$ of a wavelength farther along the
+cable:
+
+$$\frac{0.5}{1.33} \times 360^\circ = 135^\circ$$
 :::
 ::::
 

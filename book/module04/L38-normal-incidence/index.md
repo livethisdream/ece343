@@ -35,8 +35,10 @@ Lesson 6's coefficients for a terminated transmission line, with the intrinsic
 impedances of the two media in place of $Z_0$ and $Z_L$. The reflected wave
 adds to the incident wave to form a standing wave. Poynting's theorem, derived
 today from Maxwell's equations, gives the power a wave carries, and the power
-splits between the two media with none lost at the boundary. Lessons 39 and 40 tilt the wave,
-which is where the TE and TM cases of the objective separate.
+splits between the two media with none lost at the boundary. At normal
+incidence the TE and TM cases of the objective are the same case, because
+every field is tangential to the boundary. Lesson 39 tilts the wave and treats
+the TE case, and Lesson 40 treats the TM case.
 :::
 ::::
 
@@ -115,7 +117,7 @@ incident and reflected waves; in medium 2 it is the transmitted wave alone.
 :::{present}
 Faraday and Ampere–Maxwell around the loop:
 
-$$\begin{aligned} \left(E_{t1} - E_{t2}\right) W &= -\frac{d}{dt}\left(B_n W h\right) \\ &\to 0 \\ \left(H_{t1} - H_{t2}\right) W &= J_s W \\ &\quad + \frac{d}{dt}\left(D_n W h\right) \\ &\to J_s W \end{aligned}$$
+$$\begin{aligned} \left(E_{t1} - E_{t2}\right) W &= -\frac{d}{dt}\left(B_\perp W h\right) \\ &\to 0 \\ \left(H_{t1} - H_{t2}\right) W &= J_s W \\ &\quad + \frac{d}{dt}\left(D_\perp W h\right) \\ &\to J_s W \end{aligned}$$
 :::
 
 Lessons 24 and 31 derived the tangential conditions for static fields from a
@@ -123,7 +125,11 @@ thin rectangular loop of width $W$ and height $h$ that straddles the boundary,
 the loop of Lesson 31's figure. With time-varying fields the
 two laws gain a term each. Faraday's law, from Lesson 33, adds the rate of
 change of the magnetic flux through the loop; the Ampere–Maxwell law, from
-Lessons 33 and 34, adds the displacement current through it. Both new terms
+Lessons 33 and 34, adds the displacement current through it. The loop stands
+on edge across the boundary, so the flux through it comes from $B_\perp$ and
+$D_\perp$, the components perpendicular to the plane of the loop. These are
+tangential to the boundary, not the normal components $B_n$ and $D_n$ of
+Lessons 24 and 31. Both new terms
 are proportional to the loop's area $Wh$, and the fields in them stay finite,
 so both vanish as $h \to 0$, just as the two short sides of the loop did.
 The static conditions therefore hold unchanged at every instant: tangential
@@ -174,7 +180,8 @@ impedance $\eta_2$, because the transmitted wave
 travels away and never returns, just as an infinitely long line looks like its
 characteristic impedance, as Lesson 5 showed. Everything Lesson 6 derived from
 $\Gamma$ carries over: the standing wave, its ratio, and the split of power.
-The relation $\tau = 1 + \Gamma$ is the $T = 1 + \Gamma$ of Lesson 6, whose
+The relation $\tau = 1 + \Gamma$ is the same relation Lesson 6 found for the
+voltage transmission coefficient of a line, whose
 two-port counterpart, $S_{21}$, the teams measured on the bench in Lesson 16. For two nonmagnetic media, $\mu_1 = \mu_2 = \mu_0$, the
 impedances go as $1/\sqrt{\epsilon_r}$, and
 
@@ -260,7 +267,12 @@ the minima, the amber dots, at the boundary and every half wavelength to the
 left. Raise $\epsilon_{r2}$ and watch the wavelength in medium 2 shrink and
 the reflection grow. Then swap the media, $\epsilon_{r1} = 2$ and
 $\epsilon_{r2} = 1$: $\Gamma$ becomes $+0.172$, the maximum moves to the
-boundary, and $\tau = 1.172$ exceeds one.
+boundary, and $\tau = 1.172$ exceeds one. The vertical axis reads in V/m,
+so you can read the envelope's extremes, $1 + \vert\Gamma\vert$ and
+$1 - \vert\Gamma\vert$, off the plot. Turn on **Perfect conductor** to replace
+medium 2 with a metal wall: $\Gamma$ becomes $-1$, the field is zero at the
+wall, and the envelope becomes the pure standing wave that this lesson derives
+below for a perfect conductor.
 ::::
 
 ::::{frame} Poynting's Theorem
@@ -352,32 +364,38 @@ Find $\Gamma$, $\epsilon_{r2}$, and the transmitted field amplitude and power de
 
 :::{admonition} Board problem — solution
 :class: tip
-The SWR gives the magnitude of the reflection coefficient. Solving
-$\text{SWR} = (1 + \vert\Gamma\vert)/(1 - \vert\Gamma\vert)$ for $\vert\Gamma\vert$,
+The SWR gives the magnitude of the reflection coefficient, as it did on a
+line in Lesson 6:
 
-$$\vert\Gamma\vert = \frac{\text{SWR} - 1}{\text{SWR} + 1} = \frac{2 - 1}{2 + 1} = \frac{1}{3}$$
+$$\begin{aligned} \text{SWR} &= \frac{1 + \vert\Gamma\vert}{1 - \vert\Gamma\vert} \\ \vert\Gamma\vert &= \frac{\text{SWR} - 1}{\text{SWR} + 1} = \frac{2 - 1}{2 + 1} = \frac{1}{3} \end{aligned}$$
 
-Both media are lossless, so $\Gamma$ is real, and a minimum at the boundary
-means the reflected field subtracts from the incident one there:
-$\Gamma = -1/3$. Solving $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$ for
-$\eta_2$,
+Both media are lossless, so $\Gamma$ is real. A minimum at the boundary means
+the reflected field subtracts from the incident field there, so
+$\Gamma = -1/3$. We solve this lesson's reflection coefficient for $\eta_2$,
+and $\eta_2$ gives the permittivity:
 
-$$\begin{aligned} \eta_2 &= \eta_1\ \frac{1 + \Gamma}{1 - \Gamma} = 376.7 \times \frac{2/3}{4/3} = 188.4\ \Omega \\ \sqrt{\epsilon_{r2}} &= \frac{\eta_0}{\eta_2} = 2, \qquad \epsilon_{r2} = 4 \end{aligned}$$
+$$\begin{aligned} \Gamma &= \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1} \\ \eta_2 &= \eta_1\ \frac{1 + \Gamma}{1 - \Gamma} = 376.7 \times \frac{2/3}{4/3} = 188.4\ \Omega \\ \sqrt{\epsilon_{r2}} &= \frac{\eta_0}{\eta_2} = 2.00 \\ \epsilon_{r2} &= 4.00 \end{aligned}$$
 
-The transmission coefficient is $\tau = 1 + \Gamma = 2/3$, so the transmitted
-field amplitude is $\tau E_0 = 66.7$ V/m. The incident power density is
+The transmission coefficient and the transmitted field amplitude are
+
+$$\begin{aligned} \tau &= 1 + \Gamma = \frac{2}{3} \\ \tau E_0 &= 66.7\ \text{V/m} \end{aligned}$$
+
+The incident power density is
 
 $$S_i = \frac{\vert E_0\vert^2}{2\eta_1} = \frac{100^2}{2 \times 376.7} = 13.3\ \text{W/m}^2$$
 
-The reflected fraction is $\vert\Gamma\vert^2 = 1/9$, so $11.1\%$ reflects and
-$88.9\%$ enters the dielectric:
+The boundary reflects $\vert\Gamma\vert^2 = 1/9$ of it, which is $11.1\%$, and
+the other $88.9\%$ enters the dielectric:
 
 $$S_t = \left(1 - \vert\Gamma\vert^2\right)S_i = 0.889 \times 13.3 = 11.8\ \text{W/m}^2$$
 
-As a check, the transmitted wave alone gives
-$\vert\tau E_0\vert^2/(2\eta_2) = 66.7^2/(2 \times 188.4) = 11.8\ \text{W/m}^2$.
+We check this value with the transmitted wave alone:
+
+$$\frac{\vert\tau E_0\vert^2}{2\eta_2} = \frac{66.7^2}{2 \times 188.4} = 11.8\ \text{W/m}^2$$
+
 The transmitted field is two-thirds of the incident field, but it carries
-eight-ninths of the power, because medium 2 has half the impedance.
+eight-ninths of the power, because medium 2 has half the intrinsic impedance
+of air.
 :::
 ::::
 

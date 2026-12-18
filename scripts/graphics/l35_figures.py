@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """L35 figures: decoupling Maxwell's equations.
 
-    L35-coupling.svg    the two curl equations as a loop, E feeding H and H
-                        feeding E, beside the telegrapher's equations of
-                        Lesson 4 as the same loop, V feeding I and I feeding V
+    L35-coupling.svg    the two curl equations as a loop beside the
+                        telegrapher's equations of Lesson 4 as the same loop.
+                        An arrow runs from the quantity that sets a derivative
+                        to the quantity whose derivative it sets: E to H
+                        through jωε and H to E through jωμ; V to I through
+                        G′ + jωC′ and I to V through R′ + jωL′
 
 Labels are minimal and plain Unicode (see CLAUDE.md); the lesson text does the
 explaining.
@@ -68,12 +71,12 @@ def coupling():
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(-0.9, 8.1); ax.set_ylim(-1.45, 1.75)
     # transmission line, Lesson 4
-    node(ax, 0.3, 0.0, "V", AMBER); node(ax, 2.9, 0.0, "I", AMBER)
-    loop(ax, 1.6, "R′ + jωL′", "G′ + jωC′", AMBER)
+    node(ax, 0.3, 0.0, "Ṽ", AMBER); node(ax, 2.9, 0.0, "Ĩ", AMBER)
+    loop(ax, 1.6, "G′ + jωC′", "R′ + jωL′", AMBER)
     ax.text(1.6, 1.55, "line (Lesson 4)", ha="center", fontsize=13, color=AMBER)
     # source-free region, today
-    node(ax, 4.9, 0.0, "E", NAVY); node(ax, 7.5, 0.0, "H", NAVY)
-    loop(ax, 6.2, "jωμ", "jωε", NAVY)
+    node(ax, 4.9, 0.0, "Ẽ", NAVY); node(ax, 7.5, 0.0, "H̃", NAVY)
+    loop(ax, 6.2, "jωε", "jωμ", NAVY)
     ax.text(6.2, 1.55, "fields (today)", ha="center", fontsize=13, color=NAVY)
     save(fig, "L35-coupling.svg")
 

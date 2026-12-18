@@ -88,30 +88,34 @@ def regimes():
     """α/ω√(με) and β/ω√(με) against p = σ/(ωε), exactly. The two limits are
     dashed, drawn on top, and run past the region where they hold, so the eye
     can see where each one departs from the exact curve. Three materials are
-    marked on the α curve; copper (p = 10¹⁰) is off the right edge."""
+    marked on the α curve; copper (p = 10¹⁰) is off the plot, up and to the
+    right along the merged curves."""
     p = np.logspace(-4, 5, 500)
     g = 1j * np.sqrt(1 - 1j * p)
     a, b = g.real, g.imag
     fig, ax = plt.subplots(figsize=(6.4, 4.0))
-    ax.loglog(p, b, color=NAVY, lw=2.6, zorder=2)
-    ax.loglog(p, a, color=AMBER, lw=2.6, zorder=2)
+    # β is drawn wide and α narrow on top of it, so β stays visible on both
+    # sides of α where the two merge in the good-conductor regime.
+    ax.loglog(p, b, color=NAVY, lw=5.0, zorder=2, solid_capstyle="butt")
+    ax.loglog(p, a, color=AMBER, lw=2.2, zorder=3)
     lo = p < 10
-    ax.loglog(p[lo], p[lo] / 2, color=GREEN, lw=1.8, ls=(0, (5, 3)), zorder=3)
+    ax.loglog(p[lo], p[lo] / 2, color=GREEN, lw=1.4, ls=(0, (2, 5)), zorder=4)
     hi = p > 0.05
-    ax.loglog(p[hi], np.sqrt(p[hi] / 2), color=GREEN, lw=1.8, ls=(0, (5, 3)), zorder=3)
+    ax.loglog(p[hi], np.sqrt(p[hi] / 2), color=GREEN, lw=1.4, ls=(0, (2, 5)), zorder=4)
     ax.axvline(1, color="#c7d2e0", lw=1.0)
     ax.text(2e-4, 1.7, "β", fontsize=17, color=NAVY)
     ax.text(0.12, 0.011, "α", fontsize=17, color=AMBER)
     ax.text(2e-4, 60, "low loss", fontsize=14, color=GRAY)
     ax.text(15, 3e-3, "good conductor", fontsize=14, color=GRAY)
     ax.text(1.2e-3, 1.3e-4, "low-loss limit", fontsize=13, color=GREEN, rotation=37)
-    ax.text(150, 0.8, "good-conductor limit", fontsize=13, color=GREEN, rotation=21)
+    ax.text(3.0, 3.6, "good-conductor limit", fontsize=13, color=GREEN, rotation=21)
     for name, pm, off in MATERIALS:
         am = (1j * np.sqrt(1 - 1j * pm)).real
         ax.plot(pm, am, "o", color=INK, ms=7, zorder=4)
         ax.annotate(name, (pm, am), xytext=off, textcoords="offset points",
                     fontsize=13, color=INK)
-    ax.annotate("copper, 100 MHz →", (1e5, 1.5e-4), xytext=(-138, 0),
+    # copper (p = 10¹⁰, α/ω√(με) = 7×10⁴) lies up the same line, off the plot
+    ax.annotate("copper, 100 MHz ↗", (1e5, 2.2), xytext=(-4, 0), ha="right",
                 textcoords="offset points", fontsize=13, color=INK, va="center")
     ax.set_xlim(1e-4, 1e5); ax.set_ylim(2e-5, 600)
     ax.set_xticks([1e-4, 1e-2, 1, 1e2, 1e4])

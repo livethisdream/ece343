@@ -191,8 +191,8 @@ def brewster():
               p[0] + 0.22 * perp[0], p[1] + 0.22 * perp[1], color=RED, lw=1.8, head=10, z=8)
     # the marks sit on the rays
     di = np.array([np.sin(np.radians(thB)), -np.cos(np.radians(thB))])
-    dot(ax, *(-di * 1.95), r=0.11, color=RED)
-    tm_tick(-di * 1.45, di)
+    dot(ax, *(-di * 2.05), r=0.11, color=RED)
+    tm_tick(-di * 1.72, di)
     dot(ax, *(dr * 1.55), r=0.11, color=RED)
     dot(ax, *(dt * 1.85), r=0.11, color=RED)
     tm_tick(dt * 1.3, dt)
@@ -339,13 +339,15 @@ def critical():
     for th, col in cases:
         a = np.radians(th)
         p = np.array([-np.sin(a), np.cos(a)]) * (L + 0.05)
-        txt = f"θc = {thc:.1f}°" if col == AMBER else f"{th:.0f}°"
+        txt = f"{th:.0f}°"
         if col == NAVY:     # right of its ray, clear of the other two labels
             ax.text(p[0] + 0.12, p[1], txt, fontsize=14, color=col, ha="left", va="center",
                     fontweight="bold")
-        elif col == AMBER:
-            ax.text(p[0] - 0.08, p[1] + 0.05, txt, fontsize=14, color=col, ha="right",
-                    va="center", fontweight="bold")
+        elif col == AMBER:   # θ with a subscript c, then the value
+            ax.text(p[0] - 0.08, p[1] + 0.05, f"= {thc:.1f}°", fontsize=14, color=col,
+                    ha="right", va="center", fontweight="bold")
+            lab(ax, p[0] - 1.2, p[1] + 0.05, "θ", "c", size=14, color=col, ha="right",
+                italic=False, bold=True)
         else:
             ax.text(p[0] - 0.08, p[1] - 0.12, txt, fontsize=14, color=col, ha="right",
                     va="top", fontweight="bold")

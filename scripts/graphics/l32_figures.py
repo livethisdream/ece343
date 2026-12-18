@@ -65,8 +65,11 @@ def setup():
         ax.text(k, -3.75, str(k), ha="center", va="top", fontsize=10, color=GRAY)
     ax.text(8.85, -3.35, "cm", ha="left", va="center", fontsize=10, color=GRAY)
     # dimensions: radius a and distance z
-    arrow(ax, -2.6, 0.0, -2.6, 2.0, color=NAVY, lw=1.6, head=10)
-    lab(ax, -2.85, 1.0, "a", size=14, color=NAVY, ha="right")
+    # a is the coil's mean radius: the middle of the winding's depth
+    a_mean = 2.0 + 0.35 / 2
+    ax.plot([-1.25, -0.5], [a_mean, a_mean], color=NAVY, lw=1.0, ls=":")
+    arrow(ax, -0.95, 0.0, -0.95, a_mean, color=NAVY, lw=1.6, head=10)
+    lab(ax, -1.2, 1.0, "a", size=14, color=NAVY, ha="right")
     arrow(ax, 0.0, -1.2, zs, -1.2, color=NAVY, lw=1.6, head=10)
     lab(ax, zs / 2, -1.55, "z", size=14, color=NAVY, va="top")
     # the field on the axis

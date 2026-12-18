@@ -348,13 +348,12 @@ A source with $V_g = 20$ V and $Z_g = 50\ \Omega$ drives a $200\ \Omega$ load th
 
 :::{admonition} Board problem — solution
 :class: tip
-We follow the four steps. The line here has $Z_0 = 100\ \Omega$, so the
-reflection coefficient of the load is
+We follow the four steps of the procedure. The line has $Z_0 = 100\ \Omega$, so
+the reflection coefficient of the load is
 
-$$\Gamma = \frac{200 - 100}{200 + 100} = 0.333$$
+$$\Gamma = \frac{Z_L - Z_0}{Z_L + Z_0} = \frac{200 - 100}{200 + 100} = 0.333$$
 
-The line is a quarter wavelength long, so it inverts the load about its own
-characteristic impedance:
+The line is a quarter wavelength long, so it inverts the load about $Z_0$:
 
 $$Z_\text{in} = \frac{Z_0^2}{Z_L} = \frac{100^2}{200} = 50\ \Omega$$
 
@@ -362,26 +361,35 @@ The voltage divider gives the voltage at the input of the line:
 
 $$\widetilde{V}(-\ell) = V_g\ \frac{Z_\text{in}}{Z_g + Z_\text{in}} = 20\ \frac{50}{50 + 50} = 10\ \text{V}$$
 
-With $\beta\ell = 90^\circ$, $e^{+j90^\circ} = j$ and $e^{-j90^\circ} = -j$, so
+With $\beta\ell = 90^\circ$, the two exponentials are $e^{+j90^\circ} = j$ and
+$e^{-j90^\circ} = -j$, so
 
-$$V_0^+ = \frac{10}{j + 0.333(-j)} = \frac{10}{j0.667} = -j15 = 15\angle{-90^\circ}\ \text{V}$$
+$$V_0^+ = \frac{\widetilde{V}(-\ell)}{e^{+j\beta\ell} + \Gamma e^{-j\beta\ell}} = \frac{10}{j + 0.333(-j)} = \frac{10}{j0.667} = -j15 = 15\angle{-90^\circ}\ \text{V}$$
 
-At the load, $z = 0$:
+At the load, $z = 0$ and both exponentials equal one:
 
 $$\begin{aligned} \widetilde{V}(0) &= V_0^+ (1 + \Gamma) = 15\angle{-90^\circ} \times 1.333 = 20\angle{-90^\circ}\ \text{V} \\ \widetilde{I}(0) &= \frac{V_0^+}{Z_0} (1 - \Gamma) = \frac{15\angle{-90^\circ}}{100} \times 0.667 = 0.1\angle{-90^\circ}\ \text{A} \end{aligned}$$
 
-Their ratio is $20/0.1 = 200\ \Omega$, the load. The load absorbs
+Their ratio is $20/0.1 = 200\ \Omega$, which is the load impedance. The load
+absorbs
 
 $$P = \frac{1}{2}\text{Re}\left[\widetilde{V}\ \widetilde{I}^*\right] = \frac{1}{2}(20)(0.1) = 1.0\ \text{W}$$
 
-and the power result gives the same number:
-$\frac{15^2}{2 \times 100}\left(1 - 0.333^2\right) = 1.125 \times 0.889 = 1.0\ \text{W}$.
-Because $Z_\text{in} = Z_g$, this is all the power the source can deliver,
-$\frac{V_g^2}{8 Z_g} = \frac{400}{400} = 1.0\ \text{W}$. The load voltage,
-$20$ V, is twice the $10$ V at the input of the line. The section works like a
-transformer: it raises the voltage by the same factor that it lowers the
-current, from $10/50 = 0.2$ A at the input to $0.1$ A at the load. The
-$-90^\circ$ is the phase delay of $\lambda/4$ of line.
+The power result gives the same value from the incident wave:
+
+$$P = \frac{\left\vert V_0^+\right\vert^2}{2Z_0}\left(1 - \vert\Gamma\vert^2\right) = \frac{15^2}{2 \times 100}\left(1 - 0.333^2\right) = 1.125 \times 0.889 = 1.0\ \text{W}$$
+
+The line is lossless, so the same power enters it at the source end, where the
+voltage is $10$ V across $Z_\text{in} = 50\ \Omega$ and the current is
+$10/50 = 0.2$ A:
+
+$$P = \frac{1}{2}(10)(0.2) = 1.0\ \text{W}$$
+
+The load voltage, $20$ V, is twice the voltage at the input of the line, and
+the load current, $0.1$ A, is half the input current. The quarter-wave section
+acts as a transformer: it raises the voltage by the same factor by which it
+lowers the current. The $-90^\circ$ phase at the load comes from the delay of
+$\lambda/4$ of line.
 :::
 ::::
 

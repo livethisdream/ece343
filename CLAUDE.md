@@ -42,12 +42,17 @@ maintained, so change them together with the manifest.
 ## Converting a lesson
 
 **Write it with the `write-lesson` skill** (Neil, 2026-11-04, from ECE 444:
-"why not just build those rules into the creation of lessons?"). A new or
-rewritten lesson or lab page applies the voice, why, and illustration rules
-while it is written, then runs one review with the three lenses in parallel
-and stops once for Neil's pick; the three sweep skills are for pages written
-before it. `scripts/verify/check_voice.py` holds the mechanical rules and
-runs in CI on every page, so a FAIL blocks the PR.
+"why not just build those rules into the creation of lessons?"). Anything a
+cadet reads on a lesson or lab page, from a whole lesson down to one added
+frame, applies the voice, why, and illustration rules while it is written.
+**There is no review pass afterwards** (Neil, 2026-12-18: "running 3 reviews
+is really inefficient. We should just write like that from the beginning"):
+read `VOICE.md` before writing, read your own draft against it once before the
+PR, and do not run the three-lens review or stop for a pick. The three sweep
+skills are for pages written before the skill existed.
+`scripts/verify/check_voice.py` holds the mechanical rules and runs in CI on
+every page, so a FAIL blocks the PR; a new WARN on a sentence you wrote is
+yours to rewrite.
 
 Lessons move to the 444 format one at a time. **L3 and L6 are the worked
 examples** (pilot, 2026-10-18): L3 for a lesson built on figures and a

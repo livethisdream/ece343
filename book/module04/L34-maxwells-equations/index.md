@@ -102,9 +102,9 @@ normal of $S$.
 :::
 
 The point forms state each law at a single point. Lessons 21 and 28 derived
-the two divergence equations, Lesson 33 derived the point form of Faraday's
-law with Stokes' theorem, and Lesson 33 derived the Ampere–Maxwell point form
-from the continuity equation and Gauss's law. Each equation names a source,
+the two divergence equations, and Lesson 33 derived both curl equations:
+the point form of Faraday's law with Stokes' theorem, and the Ampere–Maxwell
+point form from the continuity equation and Gauss's law. Each equation names a source,
 and the figure draws one panel per law. Gauss's law says that electric flux
 begins and ends on charge. Gauss's law for magnetism says that there is no
 magnetic charge, so magnetic flux has nowhere to begin or end. The two curl
@@ -114,10 +114,17 @@ and an electric field that changes with time produces a magnetic field that
 circulates around it, just as a conduction current does. The minus sign in
 Faraday's law is Lenz's law from Lesson 33: in the third panel the growing
 flux points out of the page, and the clockwise $\mathbf{E}$ drives a current
-whose own flux points into the page. Taking the divergence of the
-Ampere–Maxwell law gives back Lesson 33's continuity equation,
-$\nabla\cdot\mathbf{J} = -\partial\rho_v/\partial t$, so the set conserves
-charge. Because each field's change drives the other, the pair can sustain
+whose own flux points into the page.
+
+The set conserves charge. We take the divergence of the Ampere–Maxwell law.
+The divergence of a curl is zero (Lesson 29), we can take the divergence and
+the time derivative in either order, and Gauss's law replaces
+$\nabla\cdot\mathbf{D}$ with $\rho_v$:
+
+$$\begin{aligned} \nabla\cdot\left(\nabla\times\mathbf{H}\right) &= \nabla\cdot\mathbf{J} + \nabla\cdot\frac{\partial\mathbf{D}}{\partial t} \\ 0 &= \nabla\cdot\mathbf{J} + \frac{\partial}{\partial t}\left(\nabla\cdot\mathbf{D}\right) \\ \nabla\cdot\mathbf{J} &= -\frac{\partial\rho_v}{\partial t} \end{aligned}$$
+
+This is Lesson 33's continuity equation, which Lesson 33 used in the other
+direction, to find the displacement current. Because each field's change drives the other, the pair can sustain
 itself in a region with no charge and no current at all, which is the
 electromagnetic wave of Lessons 35 through 37.
 ::::
@@ -213,6 +220,18 @@ $2.09$ mV, so Ohm's law gives a current of
 $2.09\ \text{mV}/1\ \text{k}\Omega = 2.09\ \mu$A for the 3 s of the ramp. The
 voltage depends on how fast the flux changes, not on how large it is: at
 $t = 5$ s the field is at its largest and the voltage is zero.
+
+Faraday's law also gives the induced electric field itself. We remove the
+wire and let the field fill a circular region centered on the $z$ axis. A
+circle of radius $r$ about the axis then sees the same field at every point,
+so $\mathbf{E}$ has one magnitude all the way around it and points along
+$\hat{\boldsymbol{\phi}}$, and during the ramp
+
+$$\begin{aligned} E_\phi\ 2\pi r &= -\pi r^2\ \frac{B_0}{t_0} \\ E_\phi &= -\frac{r}{2}\frac{B_0}{t_0} \\ &= -\frac{0.1}{2}\times\frac{0.2}{3} = -3.33\ \text{mV/m} \quad \text{at } r = a \end{aligned}$$
+
+The field grows in proportion to $r$, and around the circle of radius $a$ it
+adds up to $2\pi(0.1)(3.33\ \text{mV/m}) = 2.09$ mV, the voltage the wire
+loop delivers to its gap.
 ::::
 
 ::::{frame} Example 2: A Sinusoidal Field
@@ -314,10 +333,17 @@ the value Lesson 33 found for the same field. At $r = 2$ cm,
 
 $$\begin{aligned} H_\phi &= \frac{0.556 \times 0.02}{2}\cos\omega t \\ &= 5.56\cos\left(2\pi\times10^6\ t\right)\ \ \text{mA/m} \end{aligned}$$
 
-so $\mathbf{H} = \hat{\boldsymbol{\phi}}\ 5.56\cos(2\pi\times10^6\ t)$ mA/m. The
-disc of radius 2 cm carries a displacement current of
-$0.556 \times \pi \times 0.02^2 = 0.699$ mA in amplitude, and a wire carrying
-that current would make the same field at 2 cm. The field grows in proportion
+so $\mathbf{H} = \hat{\boldsymbol{\phi}}\ 5.56\cos(2\pi\times10^6\ t)$ mA/m. We
+check the amplitude against Lesson 29's field of a wire. The disc of radius
+2 cm carries a displacement current with the amplitude
+
+$$i_d = 0.556 \times \pi \times 0.02^2 = 0.699\ \text{mA}$$
+
+and a wire carrying that current makes the same field at 2 cm:
+
+$$\frac{i_d}{2\pi r} = \frac{0.699\times10^{-3}}{2\pi \times 0.02} = 5.56\ \text{mA/m}$$
+
+The field grows in proportion
 to $r$ out to the edge of the plates, because a larger circle encloses more
 of the displacement current.
 :::
@@ -339,10 +365,14 @@ nearly all of the flux $\Phi$ stays in the core and passes through every turn
 of both windings. We model the ideal case, in which all of the flux stays in
 the core and the windings have no resistance. Each turn of winding 1 is a
 closed path around the core, and Faraday's law gives a circulation of
-$d\Phi/dt$ in magnitude around it. The $N_1$ turns are in series, so their
-voltages add to $v_1 = N_1\ d\Phi/dt$, with the sign set by drawing the
-windings so that $v_1$ and $v_2$ are positive together. Winding 2 links the
-same flux, so $v_2 = N_2\ d\Phi/dt$. Dividing eliminates the flux. The voltage
+$d\Phi/dt$ in magnitude around it. The wire has no resistance, so it carries
+no electric field, and as in Example 1 the whole circulation appears between
+the ends of the winding. The $N_1$ turns are in series, so their
+voltages add to $v_1 = N_1\ d\Phi/dt$ at the terminals. Winding 2 links the
+same flux, so $v_2 = N_2\ d\Phi/dt$. For the signs, we wind both windings
+the same way around the core's flux and mark as positive the terminal of each
+that a growing $\Phi$ makes positive, so $v_1$ and $v_2$ are positive
+together; the figure marks those terminals. Dividing eliminates the flux. The voltage
 ratio is the turns ratio, and it holds at every instant, whatever the shape of
 the waveform, as long as the flux changes.
 ::::
@@ -356,8 +386,9 @@ The currents come from Ampere's law around the dashed path of length
 $\ell_c$ through the core. At 60 Hz the wavelength is about 5000 km, so the
 displacement current in the core is negligible, and the quasi-static Ampere's
 law of Lesson 29 applies. Winding 1 carries $i_1$ through the surface bounded
-by the path $N_1$ times, and winding 2 carries $i_2$, drawn leaving its
-positive terminal, $N_2$ times in the opposite sense. If $H$ is uniform along
+by the path $N_1$ times. Winding 2 turns the same way, but the figure draws
+$i_2$ leaving its positive terminal while $i_1$ enters its own, so $i_2$
+crosses the surface $N_2$ times in the opposite sense. If $H$ is uniform along
 the path, the circulation is $H\ell_c$. With $B = \mu H$ and $\Phi = BA$ for
 a core of cross-sectional area $A$, the circulation is
 $\Phi\ell_c/(\mu A)$. A finite flux needs almost no net current when $\mu$ is

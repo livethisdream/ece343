@@ -112,8 +112,8 @@ $\widetilde{\mathbf{E}}_i = \hat{\mathbf{y}}\ E_0\ e^{-j\beta_1\lp x\sin\theta_i
 	\begin{minipage}[t]{0.58\linewidth}
 		\part Find the fraction of the incident power that reflects. Use Lesson 39's
 		transmitted fraction,
-		$T = \vert\tau_\text{TE}\vert^2(\eta_1\cos\theta_t)/(\eta_2\cos\theta_i)$,
-		to check that the reflected and transmitted fractions add to one.
+		\[ T = \vert\tau_\text{TE}\vert^2\ \dfrac{\eta_1\cos\theta_t}{\eta_2\cos\theta_i} \]
+		to check that the two fractions add to one.
 		\begin{solution}[1.2in]
 		\eq{
 			\vert\Gamma_\text{TE}\vert^2 &= 0.320 \\
@@ -134,11 +134,13 @@ $\widetilde{\mathbf{E}}_i = \hat{\mathbf{y}}\ E_0\ e^{-j\beta_1\lp x\sin\theta_i
 \begin{parts}
 
 	\part Show that $\Gamma_\text{TE}$ reduces to Lesson 38's normal-incidence
-	$\Gamma$ when $\theta_i = 0$, and find its limit as $\theta_i \to 90^\circ$.
+	$\Gamma$ when $\theta_i = 0$, and find its limit as $\theta_i \to 90^\circ$
+	when $n_2 > n_1$.
 	\begin{solution}[1.2in]
 	At $\theta_i = 0$, Snell's law gives $\theta_t = 0$, both cosines are one, and
-	$\Gamma_\text{TE} = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$. As $\theta_i \to 90^\circ$,
-	$\cos\theta_i \to 0$ while $\cos\theta_t$ stays positive, so
+	$\Gamma_\text{TE} = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$. With $n_2 > n_1$,
+	Snell's law keeps $\theta_t$ below $90^\circ$, so as $\theta_i \to 90^\circ$,
+	$\cos\theta_i \to 0$ while $\cos\theta_t$ stays positive, and
 	$\Gamma_\text{TE} \to -\eta_1\cos\theta_t/(\eta_1\cos\theta_t) = -1$.
 	\end{solution}
 
@@ -148,8 +150,8 @@ $\widetilde{\mathbf{E}}_i = \hat{\mathbf{y}}\ E_0\ e^{-j\beta_1\lp x\sin\theta_i
 		\begin{solution}[1.6in]
 		\eq{
 			\sin\theta_t &= \dfrac{1.50}{1.33}\sin 20^\circ = 0.386 \implies \theta_t = 22.7^\circ \\
-			\eta_1 &= 251.2\ \ohms, \qquad \eta_2 = 283.3\ \ohms \\
-			\Gamma_\text{TE} &= \dfrac{283.3\times0.940 - 251.2\times0.923}{283.3\times0.940 + 251.2\times0.923} = 0.069 \\
+			\eta_1 &= 251.1\ \ohms, \qquad \eta_2 = 283.2\ \ohms \\
+			\Gamma_\text{TE} &= \dfrac{283.2\times0.940 - 251.1\times0.923}{283.2\times0.940 + 251.1\times0.923} = 0.069 \\
 			\tau_\text{TE} &= 1.069
 		}
 		\end{solution}
@@ -160,6 +162,9 @@ $\widetilde{\mathbf{E}}_i = \hat{\mathbf{y}}\ E_0\ e^{-j\beta_1\lp x\sin\theta_i
 
 		\vspace{4pt}
 		$\Gamma_\text{TE}$ = \ansbox[1.3in]{$0.069$}
+
+		\vspace{4pt}
+		$\tau_\text{TE}$ = \ansbox[1.3in]{$1.069$}
 	\end{minipage}
 
 	\part Explain how $\tau_\text{TE}$ can be greater than one without the
@@ -169,7 +174,7 @@ $\widetilde{\mathbf{E}}_i = \hat{\mathbf{y}}\ E_0\ e^{-j\beta_1\lp x\sin\theta_i
 	impedance, and a field of a given amplitude carries less power in a material with
 	a larger $\eta$: the transmitted fraction is
 	$T = \vert\tau_\text{TE}\vert^2(\eta_1\cos\theta_t)/(\eta_2\cos\theta_i)
-	= 1.069^2\times(251.2/283.3)\times(0.923/0.940) = 0.995$. The reflected power is
+	= 1.069^2\times(251.1/283.2)\times(0.923/0.940) = 0.995$. The reflected power is
 	$0.069^2 = 0.5\%$, and the transmitted wave carries the other $99.5\%$.
 	\end{solution}
 

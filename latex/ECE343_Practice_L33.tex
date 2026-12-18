@@ -33,10 +33,10 @@ traverse the coil counterclockwise as seen from $+z$.
 	\end{minipage}\hfill%
 	\begin{minipage}[t]{0.37\linewidth}
 		\raggedleft \vspace{12pt}
-		$\Phi$ amplitude = \ansbox[1.2in]{$0.5$ mWb}
+		$\Phi$ amplitude = \ansbox[1.0in]{$0.5$ mWb}
 
 		\vspace{4pt}
-		EMF amplitude = \ansbox[1.2in]{$9.42$ V}
+		EMF amplitude = \ansbox[1.0in]{$9.42$ V}
 	\end{minipage}
 
 	\part At an instant when $\mathbf{B}$ points along $+\hat{\mathbf{z}}$ and is
@@ -88,9 +88,12 @@ $2\ \ohms$ resistor closes the rails, and the bar and rails have no resistance.
 	\end{minipage}
 
 	\begin{minipage}[t]{0.58\linewidth}
-		\part The magnetic force $I\boldsymbol{\ell}\times\mathbf{B}$ of Lesson 28 acts on the
-		current in the bar. Find its magnitude and say which way it points.
-		\begin{solution}[1in]
+		\part Lesson 28's force $q\mathbf{v}\times\mathbf{B}$ acts on every moving charge
+		in the bar. The charge in a wire of length $\ell$ times its drift velocity is
+		$I\boldsymbol{\ell}$, so the force on the wire is
+		$I\boldsymbol{\ell}\times\mathbf{B}$. Find its magnitude for the current in
+		the bar, and say which way it points.
+		\begin{solution}[0.8in]
 		\eq{ F = I\ell B = 0.3 \times 0.3 \times 0.5 = 0.045\ \text{N} }
 		The force points against the motion, as Lenz's law requires: the induced current
 		resists the change that produces it.
@@ -197,11 +200,14 @@ and $\epsilon_r = 10$.
 		equal at \ansbox[1.1in]{$18.0$ MHz}
 	\end{minipage}
 
-	\part Is the soil a good conductor or a good insulator at each frequency?
-	\begin{solution}[0.8in]
-	At $1\ \mhz$ conduction current dominates by a factor of 18, so the soil behaves as
-	a conductor. At $1$ GHz displacement current dominates by a factor of 56, so the
-	soil behaves as a lossy dielectric.
+	\part Which current dominates at each frequency, and is the soil nearer a good
+	conductor or a good insulator there?
+	\begin{solution}[0.9in]
+	At $1\ \mhz$ the ratio is much greater than one: conduction current dominates
+	by a factor of 18, and the soil is nearer a good conductor. At $1$ GHz the ratio
+	is much less than one: displacement current dominates by a factor of
+	$1/0.0180 = 56$, and the soil is nearer a good insulator, a dielectric with a
+	small loss.
 	\end{solution}
 
 \end{parts}

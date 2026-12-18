@@ -79,13 +79,13 @@ seen from above.
 	\part Starting from the Biot-Savart law, derive the field at height $z$ on the
 	axis. Explain why the radial part of the integral is zero.
 	\begin{solution}[2.6in]
-	With $d\mathbf{l} = \hat{\boldsymbol{\phi}}^{\prime}\ a\ d\phi^{\prime}$ and
-	$\mathbf{R} = z\hat{\mathbf{z}} - a\hat{\boldsymbol{\rho}}^{\prime}$,
-	$R = \sqrt{a^2 + z^2}$ for every element and
-	$d\mathbf{l}\times\mathbf{R} = a\ d\phi^{\prime}\lp z\hat{\boldsymbol{\rho}}^{\prime} + a\hat{\mathbf{z}}\rp$:
+	The element is $d\mathbf{l} = \hat{\boldsymbol{\phi}}^{\prime}\ a\ d\phi^{\prime}$,
+	and $R = \sqrt{a^2 + z^2}$ for every element:
 	\eq{
-		\mathbf{H} &= \dfrac{I a}{4\pi\lp a^2 + z^2\rp^{3/2}}\int_0^{2\pi}\lp z\hat{\boldsymbol{\rho}}^{\prime} + a\hat{\mathbf{z}}\rp d\phi^{\prime}
-		= \hat{\mathbf{z}}\dfrac{I a^2}{2\lp a^2 + z^2\rp^{3/2}}
+		\mathbf{R} &= z\ \hat{\mathbf{z}} - a\ \hat{\boldsymbol{\rho}}^{\prime} \\
+		d\mathbf{l}\times\mathbf{R} &= a\ d\phi^{\prime}\lp z\ \hat{\boldsymbol{\rho}}^{\prime} + a\ \hat{\mathbf{z}}\rp \\
+		\mathbf{H} &= \dfrac{I a}{4\pi\lp a^2 + z^2\rp^{3/2}}\int_0^{2\pi}\lp z\ \hat{\boldsymbol{\rho}}^{\prime} + a\ \hat{\mathbf{z}}\rp d\phi^{\prime}
+		= \hat{\mathbf{z}}\ \dfrac{I a^2}{2\lp a^2 + z^2\rp^{3/2}}
 	}
 	The unit vector $\hat{\boldsymbol{\rho}}^{\prime}$ turns with $\phi^{\prime}$, and its
 	integral around a full circle is zero: the elements on opposite sides of the
@@ -146,16 +146,22 @@ seen from above.
 		$H$ = \ansbox[1.3in]{$22.5$ A/m}
 	\end{minipage}
 
-	\part A circular loop of radius $a = s/2$ fits inside the square and carries the
-	same current. Find its field at the center, and explain why it is larger than
-	the square's even though the square has more wire.
-	\begin{solution}[1.3in]
-	\eq{ H = \dfrac{I}{2a} = \dfrac{2}{2(0.04)} = 25.0\ \text{A/m} }
-	Every element of the circle is $4$ cm from the center and broadside to it. The
-	wire near the corners of the square is farther away, up to
-	$s/\sqrt{2} = 5.66$ cm, and sees the center at a smaller $\sin\theta$, so it
-	contributes less.
-	\end{solution}
+	\begin{minipage}[t]{0.58\linewidth}
+		\part A circular loop of radius $a = s/2$ fits inside the square and
+		carries the same current. Find its field at the center, and explain why
+		it is larger than the square's even though the square has more wire.
+		\begin{solution}[1.6in]
+		\eq{ H = \dfrac{I}{2a} = \dfrac{2}{2(0.04)} = 25.0\ \text{A/m} }
+		Every element of the circle is $4$ cm from the center and broadside to
+		it. The wire near the corners of the square is farther away, up to
+		$s/\sqrt{2} = 5.66$ cm, and sees the center at a smaller $\sin\theta$,
+		so it contributes less.
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$H$ = \ansbox[1.3in]{$25.0$ A/m}
+	\end{minipage}
 
 \end{parts}
 
@@ -177,16 +183,23 @@ seen from above.
 	\begin{minipage}[t]{0.58\linewidth}
 		\part The Earth's field at a site is $50\ \mu$T, pointing straight down. Find the
 		magnetic flux through a hemispherical dome of radius $1$ m sitting on flat
-		ground. Use Gauss's law to avoid integrating over the dome.
-		\begin{solution}[1.6in]
-		The dome and the flat disk under it form a closed surface, so the flux
-		through the dome equals the flux through the disk:
-		\eq{ \Phi = B\pi R^2 = \lp 50\ee{-6}\rp\pi\lp 1\rp^2 = 157\ \mu\text{Wb} }
+		ground, with the dome's normal pointing outward, away from the ground.
+		Use Gauss's law to avoid integrating over the dome.
+		\begin{solution}[2in]
+		The dome and the flat disk under it form a closed surface, so the net
+		outward flux through the two is zero. The outward normal of the disk
+		points down, along the field, so the flux out through the disk is
+		positive, and the flux out through the dome is its negative:
+		\eq{
+			\Phi_\text{disk} &= B\pi R^2 = \lp 50\ee{-6}\rp\pi\lp 1\rp^2 = 157\ \mu\text{Wb} \\
+			\Phi_\text{dome} &= -\Phi_\text{disk} = -157\ \mu\text{Wb}
+		}
+		The sign is negative because the field enters through the dome.
 		\end{solution}
 	\end{minipage}\hfill%
 	\begin{minipage}[t]{0.37\linewidth}
 		\raggedleft \vspace{12pt}
-		$\Phi$ = \ansbox[1.3in]{$157\ \mu$Wb}
+		$\Phi_\text{dome}$ = \ansbox[1.3in]{$-157\ \mu$Wb}
 	\end{minipage}
 
 \end{parts}
@@ -194,7 +207,8 @@ seen from above.
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question \textbf{The force on a moving charge.} A long straight wire on the $z$ axis
-carries $10$ A in the $+z$ direction. An electron passes the point $(1, 0, 0)$ cm
+carries $10$ A in the $+z$ direction. An electron, of charge
+$-1.602\ee{-19}$ C, passes the point $(1, 0, 0)$ cm
 moving at $10^6$ m/s in the $+z$ direction.
 \begin{parts}
 

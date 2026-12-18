@@ -145,7 +145,7 @@ $\mathbf{B} = \hat{\mathbf{z}}\ B_0\cos\omega t$ through a loop of area $A$ in t
 
 $$\begin{aligned} \Phi &= B_0 A\cos\omega t \\ \oint_C \mathbf{E}\cdot d\mathbf{l} &= -\frac{d\Phi}{dt} = \omega B_0 A\sin\omega t \end{aligned}$$
 
-A 5 cm loop in 1 mT at 60 Hz gives $2.96$ mV per turn, and 100 turns give $0.296$ V.
+A loop of radius 5 cm in 1 mT at 60 Hz gives $2.96$ mV per turn, and 100 turns give $0.296$ V.
 :::
 
 The simplest case holds the loop still and lets the field change. A uniform
@@ -170,7 +170,7 @@ secondary winding produces its voltage, which Lesson 34 takes up.
      style="max-width: 380px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{present}
-$$\begin{aligned} \mathbf{F} &= q\mathbf{v}\times\mathbf{B} \\ &= q\ vB\ \hat{\mathbf{y}} \\ \oint_C \frac{\mathbf{F}}{q}\cdot d\mathbf{l} &= vB\ell \\ &= \frac{d}{dt}\left(B\ell x\right) \end{aligned}$$
+$$\begin{aligned} \mathbf{F} &= q\mathbf{v}\times\mathbf{B} \\ &= q\ vB\ \hat{\mathbf{y}} \\ \oint_C \frac{\mathbf{F}}{q}\cdot d\mathbf{l} &= vB\ell \\ \Phi &= -B\ell x \\ -\frac{d\Phi}{dt} &= vB\ell \end{aligned}$$
 :::
 
 The flux can also change because the loop moves. A conducting bar slides at
@@ -238,7 +238,11 @@ direction of $\mathbf{B}$, so the flux is $L'\Delta z\ i$. The two sides along
 perfect conductors contribute nothing, because the tangential electric field
 at a conductor is zero (Lesson 24). The side from the inner conductor to the
 shield at $z+\Delta z$ contributes the voltage $v(z+\Delta z)$ between them,
-and the return side at $z$ contributes $-v(z)$. Dividing by $\Delta z$ and
+and the return side at $z$ contributes $-v(z)$. Each of these is still a
+voltage, although the fields change with time: $\mathbf{B}$ points along
+$\hat{\boldsymbol{\phi}}$, so no flux passes through a surface that lies in one
+transverse plane, and the integral of $\mathbf{E}$ from the inner conductor to
+the shield is the same along every path in that plane. Dividing by $\Delta z$ and
 taking the limit gives the first telegrapher's equation of Lesson 3, without
 its $R'$ term. Conductors with resistance add an electric field along the two
 long sides, and their contribution is the $R'\Delta z\ i$ that Lesson 3 put in
@@ -365,7 +369,10 @@ currents. The conduction current density is $\sigma E_0\cos\omega t$, from
 Lesson 27, and the displacement current density is
 $\epsilon\ \partial E/\partial t = -\omega\epsilon E_0\sin\omega t$. Their
 amplitudes compare as $\sigma/(\omega\epsilon)$, the ratio Lesson 27 used to
-give its conductor and insulator thresholds a meaning. In copper at 100 MHz,
+give its conductor and insulator thresholds a meaning. Where the ratio is much
+greater than one, the material behaves as a good conductor at that frequency;
+where it is much less than one, it behaves as a good insulator; near one it is
+neither. In copper at 100 MHz,
 conduction exceeds displacement by ten orders of magnitude, so copper is a
 good conductor at every frequency this course uses. Seawater, with
 $\sigma = 4$ S/m and $\epsilon_r = 81$, is a good conductor at 1 MHz and
@@ -439,19 +446,25 @@ Find the conduction and displacement current densities, the amplitude of their s
 
 :::{admonition} Board problem — solution
 :class: tip
-The frequency is 10 MHz, so $\omega = 2\pi\times10^7 = 6.283\times10^7$ rad/s,
-and $\epsilon = 6 \times 8.854\times10^{-12} = 5.312\times10^{-11}$ F/m. The
-conduction current density follows the field:
+The field oscillates at 10 MHz, so the angular frequency and the permittivity
+are
 
-$$J_c = \sigma E = 5\times10^{-3} \times 20\cos\omega t = 0.100\cos\omega t\ \ \text{A/m}^2$$
+$$\begin{aligned} \omega &= 2\pi\times10^7 = 6.283\times10^7\ \text{rad/s} \\ \epsilon &= 6 \times 8.854\times10^{-12} = 5.312\times10^{-11}\ \text{F/m} \end{aligned}$$
+
+Ohm's law from Lesson 27 gives the conduction current density, which follows
+the field:
+
+$$\begin{aligned} J_c &= \sigma E \\ &= 5\times10^{-3} \times 20\cos\omega t \\ &= 0.100\cos\omega t\ \ \text{A/m}^2 \end{aligned}$$
 
 The displacement current density is the time derivative of $D = \epsilon E$:
 
-$$\begin{aligned} J_d &= \epsilon\frac{\partial E}{\partial t} = -\omega\epsilon E_0\sin\omega t \\ \omega\epsilon E_0 &= 6.283\times10^7 \times 5.312\times10^{-11} \times 20 \\ &= 0.0668\ \text{A/m}^2 \end{aligned}$$
+$$\begin{aligned} J_d &= \epsilon\frac{\partial E}{\partial t} \\ &= -\omega\epsilon E_0\sin\omega t \\ &= -\left(6.283\times10^7 \times 5.312\times10^{-11} \times 20\right)\sin\omega t \\ &= -0.0668\sin\omega t\ \ \text{A/m}^2 \end{aligned}$$
 
-so $J_d = -0.0668\sin\omega t$ A/m². The ratio of the amplitudes is
-$\sigma/(\omega\epsilon) = 0.100/0.0668 = 1.50$: at 10 MHz this material is
-neither a good conductor nor a good insulator.
+The ratio of the two amplitudes is
+
+$$\frac{\sigma}{\omega\epsilon} = \frac{0.100}{0.0668} = 1.50$$
+
+so at 10 MHz this material is neither a good conductor nor a good insulator.
 
 The two currents are a quarter period apart, so their amplitudes do not add
 directly. A cosine and a sine of the same frequency combine as
@@ -468,8 +481,11 @@ is
 
 $$\tau_r = \frac{\epsilon}{\sigma} = \frac{5.312\times10^{-11}}{5\times10^{-3}} = 1.06\times10^{-8}\ \text{s}$$
 
-or 10.6 ns. As a check, $1/(\omega\tau_r) = 1/(6.283\times10^7 \times 1.06\times10^{-8}) = 1.50$,
-the ratio of the two currents.
+or 10.6 ns. The Relaxation Time frame showed that the ratio of the two
+currents is $1/(\omega\tau_r)$, and we check the two results against each
+other:
+
+$$\frac{1}{\omega\tau_r} = \frac{1}{6.283\times10^7 \times 1.06\times10^{-8}} = 1.50$$
 :::
 ::::
 

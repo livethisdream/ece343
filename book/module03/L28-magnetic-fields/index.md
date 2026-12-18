@@ -62,7 +62,7 @@ points up. Because the force is always perpendicular to the velocity, it does
 no work on the charge: it turns the charge's path without changing its speed,
 and in a uniform field the path is the dashed circle. The **permeability** $\mu$ of the
 material relates the **magnetic field intensity** $\mathbf{H}$, in A/m, to
-$\mathbf{B}$, in teslas (T = Wb/m²),
+$\mathbf{B}$, in teslas (T),
 just as $\mathbf{D} = \epsilon\mathbf{E}$ related the two electric
 fields. In free space, and in nearly every material in this module except
 iron and its relatives, $\mu = \mu_0$. Lesson 31 treats magnetic materials. For
@@ -199,8 +199,8 @@ Close to a long wire, $\rho^2$ is negligible beside $L^2/4$, the square root
 becomes $L/2$, and the length cancels. The field of an **infinite wire**
 circles it, with field lines that are circles centered on the wire, and it
 falls off as $1/\rho$. The function of $L/\rho$ is the same one as for the
-line charge, so the same rule applies: a centered wire 14 times longer than
-$\rho$ gives a field within 1% of this result. A $1$ A current makes $20.0\ \mu$T at $1$ cm, comparable to the Earth's
+line charge, so Lesson 18's rule applies: a centered wire 20 times longer than
+$\rho$ gives a field 0.5% below this result. A $1$ A current makes $20.0\ \mu$T at $1$ cm, comparable to the Earth's
 field, so a compass held a centimeter from the wire turns noticeably. Lesson 29
 finds this same field without an integral, with Ampere's law.
 ::::
@@ -337,37 +337,31 @@ A long wire on the $x$ axis carries $I = 3$ A toward $+x$. Between $x = -a$ and 
 
 :::{admonition} Board problem — solution
 :class: tip
-The path has three pieces, and the field at the origin is the sum of their
-Biot-Savart integrals.
+The path has three pieces, two straight and one curved, and the field at the
+origin is the sum of their Biot-Savart integrals. On the two straight pieces
+the element is $d\mathbf{l} = \hat{\mathbf{x}}\ dx'$, and the vector from it to
+the origin is $\mathbf{R} = -x'\ \hat{\mathbf{x}}$. The two are parallel, so
+$d\mathbf{l}\times\mathbf{R} = 0$, and the straight pieces contribute nothing
+at the origin.
 
-**The two straight pieces.** On the $x$ axis the element is
-$d\mathbf{l} = \hat{\mathbf{x}}\ dx'$, and the vector from it to the origin is
-$\mathbf{R} = -x'\ \hat{\mathbf{x}}$. The two are parallel, so
-$d\mathbf{l}\times\mathbf{R} = 0$: an element produces no field along its own
-line, and the straight pieces contribute nothing at the origin.
-
-**The half circle.** The current enters at $(-a, 0)$, where $\phi' = \pi$,
+On the half circle, the current enters at $(-a, 0)$, where $\phi' = \pi$,
 passes through $(0, a)$, and leaves at $(a, 0)$, where $\phi' = 0$, so
 $\phi'$ runs from $\pi$ down to $0$. The element is
 $d\mathbf{l} = \hat{\boldsymbol{\phi}}'\ a\ d\phi'$, and the limits carry the
 direction of travel. The element sits at $a\ \hat{\boldsymbol{\rho}}'$ and the
 field point is the origin, so $\mathbf{R} = -a\ \hat{\boldsymbol{\rho}}'$ and
-$R = a$. With
+$R = a$. We use
 $\hat{\boldsymbol{\phi}}\times\hat{\boldsymbol{\rho}} = -\hat{\mathbf{z}}$,
+which gives the cross product of this lesson's loop at $z = 0$, and integrate
+over half of the circle:
 
-$$d\mathbf{l}\times\mathbf{R} = a\ d\phi'\ \hat{\boldsymbol{\phi}}'\times\left(-a\ \hat{\boldsymbol{\rho}}'\right) = \hat{\mathbf{z}}\ a^2\ d\phi'$$
-
-This is the loop's cross product at $z = 0$. The integral covers half of the
-circle:
-
-$$\mathbf{H} = \int_{\pi}^{0}\frac{I\ \hat{\mathbf{z}}\ a^2\ d\phi'}{4\pi a^3} = \hat{\mathbf{z}}\ \frac{I}{4\pi a}\left(0 - \pi\right) = -\hat{\mathbf{z}}\ \frac{I}{4a}$$
+$$\begin{aligned} d\mathbf{l}\times\mathbf{R} &= a\ d\phi'\ \hat{\boldsymbol{\phi}}'\times\left(-a\ \hat{\boldsymbol{\rho}}'\right) = \hat{\mathbf{z}}\ a^2\ d\phi' \\ \mathbf{H} &= \int_{\pi}^{0}\frac{I\ \hat{\mathbf{z}}\ a^2\ d\phi'}{4\pi a^3} = \hat{\mathbf{z}}\ \frac{I}{4\pi a}\left(0 - \pi\right) = -\hat{\mathbf{z}}\ \frac{I}{4a} \\ &= -\hat{\mathbf{z}}\ \frac{3}{4 \times 0.04} = -\hat{\mathbf{z}}\ 18.75\ \text{A/m} \end{aligned}$$
 
 The magnitude is half of the full loop's $I/2a$, because half of the loop is
-present. The current runs clockwise seen from $+z$, and the right-hand rule
-agrees with the sign: the field points along $-\hat{\mathbf{z}}$. With the
-numbers,
+present. The current runs clockwise seen from $+z$, so the right-hand rule
+also gives a field along $-\hat{\mathbf{z}}$. The flux density is
 
-$$\mathbf{H} = -\hat{\mathbf{z}}\ \frac{3}{4 \times 0.04} = -\hat{\mathbf{z}}\ 18.75\ \text{A/m}, \qquad B = \mu_0 H = 4\pi \times 10^{-7} \times 18.75 = 23.6\ \mu\text{T}$$
+$$B = \mu_0 H = 4\pi \times 10^{-7} \times 18.75 = 23.6\ \mu\text{T}$$
 :::
 ::::
 
@@ -419,7 +413,8 @@ $$\oint_S \mathbf{B}\cdot d\mathbf{s} = 0$$
 :::
 
 The **magnetic flux** through a surface is $\int \mathbf{B}\cdot d\mathbf{s}$,
-in webers, and it counts the field lines that cross the surface. Because
+in webers (Wb), so that $1\ \text{T} = 1\ \text{Wb/m}^2$, and it counts the
+field lines that cross the surface. Because
 magnetic field lines close on themselves, a line that enters a closed surface
 has to leave it somewhere, and the net flux out of the surface is zero. That is
 **Gauss's law for magnetism**. Lesson 20's Gauss's law for $\mathbf{D}$ has the

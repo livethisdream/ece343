@@ -33,7 +33,9 @@ transmission line. We write the equations with phasors, which turns every time
 derivative into a factor of $j\omega$, and then we **decouple** them into one
 equation for $\widetilde{\mathbf{E}}$ alone and one for
 $\widetilde{\mathbf{H}}$ alone. The result is the **Helmholtz equation**, the
-wave equation for fields. Lesson 36 solves it and adds loss.
+wave equation for fields. The objective has two halves, and today covers the
+first, the decoupling. Lesson 36 covers the second: it solves the Helmholtz
+equation and then adds loss.
 :::
 ::::
 
@@ -135,20 +137,25 @@ Lesson 36 puts $\sigma$ back.
 ::::{frame} Two Coupled Equations
 :::{present}
 <img src="../../viz/img/L35-coupling.svg"
-     alt="Two loops side by side. On the left, boxes V and I joined by two curved arrows labeled R prime plus j omega L prime and G prime plus j omega C prime, for the transmission line of Lesson 4. On the right, boxes E and H joined by two curved arrows labeled j omega mu and j omega epsilon, for the fields in a source-free region"
+     alt="Two loops side by side. On the left, for the transmission line of Lesson 4, an arrow from the phasor V to the phasor I labeled G prime plus j omega C prime, and an arrow from I back to V labeled R prime plus j omega L prime. On the right, for the fields in a source-free region, an arrow from the phasor E to the phasor H labeled j omega epsilon, and an arrow from H back to E labeled j omega mu"
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
 
-The two curl equations are **coupled**: the curl of $\widetilde{\mathbf{E}}$
-is set by $\widetilde{\mathbf{H}}$, and the curl of $\widetilde{\mathbf{H}}$
-is set by $\widetilde{\mathbf{E}}$. Neither field can be found from its own
-equation alone. Lesson 4 met the same situation on a transmission line, where
-the derivative of $\widetilde{V}$ was set by $\widetilde{I}$ and the
-derivative of $\widetilde{I}$ by $\widetilde{V}$. The figure draws both as a
-loop. On the line, the series impedance $R' + j\omega L'$ and the shunt
-admittance $G' + j\omega C'$ link $\widetilde{V}$ and $\widetilde{I}$; in the
-region, $j\omega\mu$ and $j\omega\epsilon$ link $\widetilde{\mathbf{E}}$ and
-$\widetilde{\mathbf{H}}$. Lesson 4 broke the loop by differentiating one
+The two curl equations are **coupled**: $\widetilde{\mathbf{H}}$ sets the
+curl of $\widetilde{\mathbf{E}}$, and $\widetilde{\mathbf{E}}$ sets the curl
+of $\widetilde{\mathbf{H}}$. Neither equation gives its field alone.
+Lesson 4 met the same situation on a transmission line, where
+$\widetilde{I}$ set the derivative of $\widetilde{V}$ and $\widetilde{V}$ set
+the derivative of $\widetilde{I}$. The figure draws both as a
+loop. Each arrow runs from the quantity that sets a derivative to the
+quantity whose derivative it sets, and its label is the factor between them.
+On the line, $\widetilde{I}$ sets the derivative of $\widetilde{V}$ through
+the series impedance $R' + j\omega L'$, and $\widetilde{V}$ sets the
+derivative of $\widetilde{I}$ through the shunt admittance $G' + j\omega C'$.
+In the region, $\widetilde{\mathbf{H}}$ sets the curl of
+$\widetilde{\mathbf{E}}$ through $j\omega\mu$, and
+$\widetilde{\mathbf{E}}$ sets the curl of $\widetilde{\mathbf{H}}$ through
+$j\omega\epsilon$. Lesson 4 broke the loop by differentiating one
 equation and substituting the other, and we do the same with the curl.
 ::::
 
@@ -236,10 +243,15 @@ $$\begin{aligned} \nabla^2\mathbf{E} - \mu\epsilon\ \frac{\partial^2\mathbf{E}}{
 The Helmholtz equation has a time-domain form. A factor of $j\omega$ in phasor
 form is a time derivative, so $-\omega^2 = (j\omega)^2$ is a second time
 derivative, and $\nabla^2\widetilde{\mathbf{E}} + \omega^2\mu\epsilon\widetilde{\mathbf{E}} = 0$
-is the phasor form of the **vector wave equation** above. An equation of this
-form describes a disturbance that travels at the speed $1/\sqrt{\mu\epsilon}$,
-the phase velocity $\omega/\beta$ that Lesson 5 found for the line. In free
-space that speed is $2.998\times10^8$ m/s, the measured speed of light. Two
+is the phasor form of the **vector wave equation** above. Lesson 5 showed
+that a wave with phase constant $\beta$ travels at the phase velocity
+$\omega/\beta$, and with $\beta = \omega\sqrt{\mu\epsilon}$ that speed is
+
+$$v_p = \frac{\omega}{\beta} = \frac{\omega}{\omega\sqrt{\mu\epsilon}} = \frac{1}{\sqrt{\mu\epsilon}}$$
+
+Lesson 36 solves the Helmholtz equation and confirms that its solutions are
+waves with this phase constant. In free
+space the speed is $2.998\times10^8$ m/s, the measured speed of light. Two
 constants measured with charges, currents, and magnets at rest predict how fast
 light travels, which is how Maxwell identified light as an electromagnetic wave.
 ::::
@@ -300,14 +312,15 @@ Find $\beta$ and $\lambda$. Then use the Ampere–Maxwell law in phasor form to 
 
 :::{admonition} Board problem — solution
 :class: tip
-Polystyrene is lossless here, so $\beta = \omega\sqrt{\mu_0\epsilon_r\epsilon_0} = \omega\sqrt{\epsilon_r}/c$.
-With $\omega = 2\pi \times 5\times10^8 = 3.142\times10^9$ rad/s and
-$\sqrt{2.56} = 1.6$,
+We treat polystyrene as lossless, so the phase constant is the one from the
+Helmholtz Equation frame, with $\sqrt{\mu_0\epsilon_0} = 1/c$:
 
-$$\begin{aligned} \beta &= \frac{3.142\times10^9 \times 1.6}{2.998\times10^8} = 16.77\ \text{rad/m} \\ \lambda &= \frac{2\pi}{\beta} = 0.375\ \text{m} \end{aligned}$$
+$$\begin{aligned} \omega &= 2\pi \times 5\times10^8 = 3.142\times10^9\ \text{rad/s} \\ \beta &= \omega\sqrt{\mu_0\epsilon_r\epsilon_0} = \frac{\omega\sqrt{\epsilon_r}}{c} \\ &= \frac{3.142\times10^9 \times 1.6}{2.998\times10^8} = 16.77\ \text{rad/m} \\ \lambda &= \frac{2\pi}{\beta} = 0.375\ \text{m} \end{aligned}$$
 
 In a lossless, source-free region, the Ampere–Maxwell law in phasor form is
-$\nabla\times\widetilde{\mathbf{H}} = j\omega\epsilon\widetilde{\mathbf{E}}$.
+
+$$\nabla\times\widetilde{\mathbf{H}} = j\omega\epsilon\widetilde{\mathbf{E}}$$
+
 The field has only a $y$ component, and it varies only with $z$, so the one
 term of the curl that survives is
 
@@ -318,14 +331,12 @@ $j\omega\epsilon$ gives
 
 $$\widetilde{\mathbf{E}} = \hat{\mathbf{x}}\ \frac{\beta}{\omega\epsilon}\ 0.2\ e^{-j\beta z}$$
 
-The permittivity gives
-$\omega\epsilon = 3.142\times10^9 \times 2.56 \times 8.854\times10^{-12} = 0.0712$ S/m,
-so $\beta/(\omega\epsilon) = 16.77/0.0712 = 235.5\ \Omega$, and
+We compute the factor $\beta/(\omega\epsilon)$ and then the amplitude:
 
-$$\widetilde{\mathbf{E}} = \hat{\mathbf{x}}\ 47.1\ e^{-j16.77z}\ \ \text{V/m}$$
+$$\begin{aligned} \omega\epsilon &= 3.142\times10^9 \times 2.56 \times 8.854\times10^{-12} = 0.0712\ \text{S/m} \\ \frac{\beta}{\omega\epsilon} &= \frac{16.77}{0.0712} = 235.5\ \Omega \\ \widetilde{\mathbf{E}} &= \hat{\mathbf{x}}\ 47.1\ e^{-j16.77z}\ \ \text{V/m} \end{aligned}$$
 
 The $j$ cancels, so $\widetilde{\mathbf{E}}$ and $\widetilde{\mathbf{H}}$ are
-in phase. Multiplying by $e^{j\omega t}$ and taking the real part,
+in phase. Multiplying by $e^{j\omega t}$ and taking the real part gives
 
 $$\mathbf{E}(z,t) = \hat{\mathbf{x}}\ 47.1\cos\left(\pi\times10^9\ t - 16.77z\right)\ \ \text{V/m}$$
 

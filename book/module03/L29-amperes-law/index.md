@@ -289,40 +289,40 @@ A long copper tube with inner radius $a = 2$ mm and outer radius $b = 4$ mm carr
 :::{admonition} Board problem — solution
 :class: tip
 The tube has the symmetry of the round wire, so
-$\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$, the path is a circle of
-radius $\rho$ centered on the axis, and the left side of Ampere's law is
-$2\pi\rho\ H_\phi$ in every region. The current fills the wall,
-$a < \rho < b$, whose area is $\pi\left(b^2 - a^2\right)$, so
+$\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$. We take the path to be a
+circle of radius $\rho$ centered on the axis, and the left side of Ampere's
+law is $2\pi\rho\ H_\phi$ in every region. The current fills the wall,
+$a < \rho < b$, whose area is $\pi\left(b^2 - a^2\right)$, so the current
+density is
 
 $$J = \frac{I}{\pi\left(b^2 - a^2\right)} = \frac{6}{\pi\left(16 - 4\right) \times 10^{-6}} = 1.59 \times 10^5\ \text{A/m}^2$$
 
-**In the bore**, $\rho < a$: the circle encloses no current, so
-$2\pi\rho\ H_\phi = 0$ and $H_\phi = 0$.
+In the bore, $\rho < a$, the circle encloses no current, so
+$2\pi\rho\ H_\phi = 0$ and $H_\phi = 0$. In the wall, $a < \rho < b$, the
+enclosed current is the flux of $\mathbf{J}$ through the part of the disk that
+lies in the copper, and Ampere's law gives the field:
 
-**In the wall**, $a < \rho < b$: the enclosed current is the flux of
-$\mathbf{J}$ through the part of the disk that lies in the copper,
+$$\begin{aligned} I_\text{encl} &= \int_0^{2\pi}\!\!\int_a^{\rho} J\ \rho'\ d\rho'\ d\phi = J\pi\left(\rho^2 - a^2\right) = I\ \frac{\rho^2 - a^2}{b^2 - a^2} \\ 2\pi\rho\ H_\phi &= I\ \frac{\rho^2 - a^2}{b^2 - a^2} \\ H_\phi &= \frac{I}{2\pi\rho}\ \frac{\rho^2 - a^2}{b^2 - a^2} \end{aligned}$$
 
-$$I_\text{encl} = \int_0^{2\pi}\!\!\int_a^{\rho} J\ \rho'\ d\rho'\ d\phi = J\pi\left(\rho^2 - a^2\right) = I\ \frac{\rho^2 - a^2}{b^2 - a^2}$$
+Outside, $\rho > b$, the circle encloses all of $I$, and the field is that of
+a line current:
 
-$$2\pi\rho\ H_\phi = I\ \frac{\rho^2 - a^2}{b^2 - a^2} \quad\Rightarrow\quad H_\phi = \frac{I}{2\pi\rho}\ \frac{\rho^2 - a^2}{b^2 - a^2}$$
+$$H_\phi = \frac{I}{2\pi\rho}$$
 
-**Outside**, $\rho > b$: the circle encloses all of $I$, and
-$H_\phi = I/(2\pi\rho)$, the field of a line current.
+At $\rho = 3$ mm, the circle encloses part of the current:
 
-At $\rho = 3$ mm, the circle encloses
-$6 \times (9 - 4)/(16 - 4) = 2.5$ A, and
+$$\begin{aligned} I_\text{encl} &= 6 \times \frac{9 - 4}{16 - 4} = 2.5\ \text{A} \\ H_\phi &= \frac{2.5}{2\pi \times 3 \times 10^{-3}} = 133\ \text{A/m} \end{aligned}$$
 
-$$H_\phi = \frac{2.5}{2\pi \times 3 \times 10^{-3}} = 133\ \text{A/m}$$
-
-At the outer surface, $\rho = b$, both the wall and the outside expressions
-give
+At the outer surface, $\rho = b$, the wall and the outside expressions give
+the same value:
 
 $$H_\phi = \frac{6}{2\pi \times 4 \times 10^{-3}} = 239\ \text{A/m}$$
 
-which is the largest field anywhere. The field in the wall is zero at
-$\rho = a$, where it meets the field in the bore, so $H_\phi$ is continuous
-across both surfaces. From outside, the tube cannot be told from a solid wire
-or a line current carrying the same $6$ A.
+This is the largest field anywhere, because the field rises through the wall
+and falls as $1/\rho$ outside. The field in the wall is zero at $\rho = a$,
+where it meets the field in the bore, so $H_\phi$ is continuous across both
+surfaces. Outside the tube, the field is the same as that of a solid wire or
+a line current that carries the same $6$ A.
 :::
 ::::
 
@@ -383,9 +383,14 @@ Now we prove Ampere's law for any steady current, starting from the
 Biot-Savart law of Lesson 28 for a volume element, $\mathbf{J}\ dv'$ in place
 of $I\ d\mathbf{l}$. The vector $\mathbf{R} = \mathbf{r} - \mathbf{r}'$ runs
 from the source point $\mathbf{r}'$ to the field point $\mathbf{r}$, and
-$\nabla$ acts on the field point only. Lesson 22 used the identity on the second
-line: the gradient of $1/R$ is $-\mathbf{R}/R^3$, which is how the field of a
-point charge came from its potential. Swapping the order of a cross product
+$\nabla$ acts on the field point only. The second line comes from
+differentiating $1/R$ with respect to the field point. With
+$R = \sqrt{(x - x')^2 + (y - y')^2 + (z - z')^2}$,
+
+$$\frac{\partial}{\partial x}\frac{1}{R} = -\frac{1}{R^2}\frac{\partial R}{\partial x} = -\frac{x - x'}{R^3}$$
+
+and the $y$ and $z$ derivatives have the same form, so the gradient of $1/R$
+is $-\mathbf{R}/R^3$. Swapping the order of a cross product
 changes its sign, which gives the first step of the third line. For the
 second step, $\mathbf{J}(\mathbf{r}')$ does not depend on $\mathbf{r}$, so it
 acts as a constant vector, and the curl of a scalar $f$ times a constant
@@ -395,7 +400,10 @@ which is $\left(\nabla f\times\mathbf{c}\right)_x$. The curl acts on
 $\mathbf{r}$ and the integral runs over $\mathbf{r}'$, so the curl comes
 outside the integral. The field is the curl of the **vector potential**
 $\mathbf{A}$. We use $\mathbf{A}$ only as a step in this proof; each of its
-components has the same form as the potential $V$ of Lesson 22.
+components has the same form as the potential $V$ of Lesson 22. Most
+textbooks define the vector potential with a factor of $\mu$, so that
+$\mathbf{B} = \nabla\times\mathbf{A}$; the $\mathbf{A}$ on this page is that
+one divided by $\mu$.
 ::::
 
 ::::{frame} Ampere's Law for Any Steady Current
@@ -409,24 +417,35 @@ of a curl. Writing out the $x$ component,
 $$\left(\nabla\times\nabla\times\mathbf{A}\right)_x = \frac{\partial}{\partial y}\left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right) - \frac{\partial}{\partial z}\left(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}\right) = \frac{\partial}{\partial x}\left(\nabla\cdot\mathbf{A}\right) - \nabla^2 A_x$$
 
 after adding and subtracting $\partial^2 A_x/\partial x^2$; the $y$ and $z$
-components follow the same pattern. Two facts finish the proof.
+components follow the same pattern. Two facts finish the proof, one for each
+term.
 
-**The Laplacian term.** The component
-$A_x = \int J_x\ dv'/(4\pi R)$ has exactly the form of Lesson 22's potential
-$V = \int \rho_v\ dv'/(4\pi\epsilon R)$, with $J_x$ in place of
-$\rho_v/\epsilon$. That $V$ produces the electric field of the charges, which
+For the Laplacian term, we compare the component of $\mathbf{A}$ with Lesson
+22's potential:
+
+$$A_x = \int \frac{J_x}{4\pi R}\ dv', \qquad V = \int \frac{\rho_v}{4\pi\epsilon R}\ dv'$$
+
+The two have the same form, with $J_x$ in place of $\rho_v/\epsilon$. That $V$ produces the electric field of the charges, which
 obeys Gauss's law, so it satisfies Lesson 23's Poisson equation,
 $\nabla^2 V = -\rho_v/\epsilon$. The mathematics is the same whatever the
 integrand stands for, so $\nabla^2 A_x = -J_x$, and likewise for $y$ and $z$:
 $-\nabla^2\mathbf{A} = \mathbf{J}$.
 
-**The divergence term.** Because $\mathbf{R} = \mathbf{r} - \mathbf{r}'$, the
+For the divergence term, the divergence acts on the field point and moves
+inside the integral. The product rule for the divergence of a scalar times a
+vector is
+$\nabla\cdot(f\mathbf{c}) = \mathbf{c}\cdot\nabla f + f\ \nabla\cdot\mathbf{c}$.
+For the field point, $\mathbf{J}(\mathbf{r}')$ is a constant vector with zero
+divergence, so $\nabla\cdot(\mathbf{J}/R) = \mathbf{J}\cdot\nabla(1/R)$, which
+is the first line below. Because $\mathbf{R} = \mathbf{r} - \mathbf{r}'$, the
 gradient of $1/R$ with respect to the field point is minus its gradient with
-respect to the source point, $\nabla(1/R) = -\nabla'(1/R)$. Then
+respect to the source point, $\nabla(1/R) = -\nabla'(1/R)$, which gives the
+second line. The third line applies the same product rule to the source
+point, where $\mathbf{J}$ does vary:
 
-$$\nabla\cdot\mathbf{A} = \int \frac{\mathbf{J}\cdot\nabla(1/R)}{4\pi}\ dv' = -\int \frac{\mathbf{J}\cdot\nabla'(1/R)}{4\pi}\ dv' = -\int \frac{1}{4\pi}\left[\nabla'\cdot\frac{\mathbf{J}}{R} - \frac{\nabla'\cdot\mathbf{J}}{R}\right]dv'$$
+$$\begin{aligned} \nabla\cdot\mathbf{A} &= \int \frac{\mathbf{J}\cdot\nabla(1/R)}{4\pi}\ dv' \\ &= -\int \frac{\mathbf{J}\cdot\nabla'(1/R)}{4\pi}\ dv' \\ &= -\int \frac{1}{4\pi}\left[\nabla'\cdot\frac{\mathbf{J}}{R} - \frac{\nabla'\cdot\mathbf{J}}{R}\right]dv' \end{aligned}$$
 
-using the product rule for the divergence of a scalar times a vector. A steady
+A steady
 current has $\nabla'\cdot\mathbf{J} = 0$, the result of Lesson 27, so the
 second term vanishes. The divergence theorem of Lesson 17 turns the first
 term into the flux of $\mathbf{J}/R$ through a surface that encloses all of
@@ -485,8 +504,7 @@ around a point, so current appears in the curl of $\mathbf{H}$.
 
 ::::{frame} Where This Is Going
 :::{present}
-- **Lesson 30**: Ampere's law for the coax, the current sheet, the solenoid, and the toroid.
-- **Lesson 30**: the coax field gives the inductance per meter, $L'$, and completes $Z_0$.
+- **Lesson 30**: Ampere's law for the coax, the current sheet, the solenoid, and the toroid. The coax field gives the inductance per meter, $L'$, and completes $Z_0$.
 :::
 
 Today Ampere's law came out of the field of a line current and the geometry of

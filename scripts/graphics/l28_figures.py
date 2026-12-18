@@ -78,7 +78,8 @@ def biot_savart():
     vec(ax, -0.2, 0.2, "I dl", color=AMBER, ha="right")
     # R to the field point
     src, obs = np.array([0, 0.2]), np.array([3.6, 1.7])
-    arrow(ax, src, obs, color=AMBER, lw=2.0)
+    unit = (obs - src) / np.linalg.norm(obs - src)
+    arrow(ax, src, obs - 0.22 * unit, color=AMBER, lw=2.0, ms=16)   # head stops at the ⊗ marker
     vec(ax, 1.75, 1.25, "R", color=AMBER, ha="left")
     # angle between dl and R
     ang = np.linspace(np.pi / 2, np.arctan2(obs[1] - src[1], obs[0] - src[0]), 40)

@@ -471,7 +471,7 @@ propagate together as an electromagnetic wave.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L30_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 31**: magnetic materials, and the field on both sides of a boundary.
 - **Lesson 32**: the Magnetostatics Lab.

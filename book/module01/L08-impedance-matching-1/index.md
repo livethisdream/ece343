@@ -319,7 +319,7 @@ $$\frac{1}{0.5 + j0.5} = 1 - j1.0$$
 - <a class="doc-link doc-key" href="../../practice/ECE343_L08_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 9**: the same design in admittance, with a parallel component, then a stub in its place.
 - **Lessons 10–13**: the same design on the Smith chart.

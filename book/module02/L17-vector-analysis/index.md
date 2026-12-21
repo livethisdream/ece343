@@ -605,7 +605,7 @@ $\nabla^2 V = 0$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L17_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 18**: Coulomb's law gives the field of point charges.
 - **Lesson 19**: line, surface, and volume charge, integrated with today's elements.

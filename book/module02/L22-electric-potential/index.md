@@ -442,7 +442,7 @@ point than the center is.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L22_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 23**: combine $\mathbf{E} = -\nabla V$ with Gauss's law to get one equation for $V$, and solve it between conductors.
 - **Lesson 25**: the potential between conductors gives capacitance.

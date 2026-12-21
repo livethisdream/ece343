@@ -385,7 +385,7 @@ inside a capacitor.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L24_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 25**: capacitance. The conductor condition gives the field from the charge, and the field gives the voltage.
 - We derive the coaxial $C'$ that Lesson 6 quoted.

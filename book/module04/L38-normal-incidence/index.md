@@ -499,7 +499,7 @@ power enters the water, and what enters decays quickly.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L38_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 39**: the wave arrives at an angle; phase matching gives Snell's law, and the TE case.
 - **Lesson 40**: the TM case, the Brewster angle, and total internal reflection.

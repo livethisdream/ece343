@@ -306,7 +306,7 @@ $$0.340\lambda - 0.25\lambda = 0.090\lambda$$
 - <a class="doc-link doc-key" href="../../practice/ECE343_L13_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 14**: transients. A pulse on the line, before any steady state exists.
 :::

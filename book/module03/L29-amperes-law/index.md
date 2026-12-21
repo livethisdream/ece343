@@ -502,7 +502,7 @@ around a point, so current appears in the curl of $\mathbf{H}$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L29_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 30**: Ampere's law for the coax, the current sheet, the solenoid, and the toroid. The coax field gives the inductance per meter, $L'$, and completes $Z_0$.
 :::

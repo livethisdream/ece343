@@ -474,7 +474,7 @@ each of the three terms of the cylindrical divergence is zero.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L28_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 29**: Ampere's law finds the infinite wire's field with no integral.
 - **Lesson 30**: Ampere's law for the coax, the solenoid, and the toroid, and the coax's $L'$.

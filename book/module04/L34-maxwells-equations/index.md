@@ -453,7 +453,7 @@ it.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L34_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 35**: Maxwell's equations in phasor form, decoupled into a wave equation for $\mathbf{E}$ alone.
 - **Lesson 36**: its solutions, including waves in lossy material.

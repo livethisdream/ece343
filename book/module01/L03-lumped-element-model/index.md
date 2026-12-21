@@ -449,7 +449,7 @@ lossless.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L03_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 4**: phasors uncouple the telegrapher's equations into a wave equation, and we solve it.
 - **Lesson 5**: the solution is a wave, with a characteristic impedance $Z_0$ set by $R'$, $L'$, $G'$, and $C'$.

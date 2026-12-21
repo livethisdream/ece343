@@ -334,7 +334,7 @@ precision we can expect from a paper chart.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L10_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 11**: moving along the line is a rotation, and a quarter wavelength turns an impedance into an admittance.
 - **Lessons 12 and 13**: matching networks drawn as paths to the center.

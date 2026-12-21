@@ -415,7 +415,7 @@ $\lambda/4$ of line.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L07_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 8**: choose a length of line that makes the input resistance $Z_0$, then cancel the reactance that is left.
 - **Lesson 9**: the same idea in admittance, with a stub.

@@ -384,7 +384,7 @@ dielectrics in common cables.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L02_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 3**: when the wavelength is short compared to a circuit, a pair of wires becomes a transmission line.
 - **Lesson 4**: phasors turn the transmission line equations into a wave equation.

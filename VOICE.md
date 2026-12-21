@@ -266,6 +266,28 @@ A title names the topic. It does not make the point; the frame does.
 Also "donut," not "doughnut"; "thick," not "fat"; "out of phase," not "out of
 step"; "narrower," not "slimmer."
 
+Headings use the phrase a person would say (Neil, 2026-12-21: "I really don't
+like the 'where this goes' language - I would prefer more normal language").
+
+> **Before:** Where This Is Going
+>
+> **After:** What's Next
+
+> **Before:** Where This Module Goes
+>
+> **After:** The Big Picture
+
+A module's Big Picture frame, and any overview, tells the story: where the
+cadet is coming from and what this part adds. It is not a list of topics.
+
+> **Before:** What electromagnetics is for, the language of fields and
+> phasors, and the transmission line: wave propagation, reflection, impedance
+> matching, the Smith chart, and transients.
+>
+> **After (his wording):** This module transitions from the circuit theory you
+> understand, which holds for electrically short wires, to wave theory, which
+> applies for electrically long lines.
+
 ### 16. A physical picture over a theorem
 
 > **Before:** It cannot exist. The argument is short. In the far field the

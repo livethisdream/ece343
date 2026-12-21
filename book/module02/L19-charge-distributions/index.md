@@ -418,7 +418,7 @@ explains that jump.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L19_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 20**: Gauss's law gives the line, the sheet, and the sphere in a line each.
 - **Lesson 21**: the same law, written at a point.

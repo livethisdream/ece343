@@ -400,7 +400,7 @@ solvers work on the same principle, with finer grids and smarter sweeps.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L23_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 24**: what the field does at the surface of a conductor and at a boundary between two dielectrics.
 - **Lesson 25**: charge per volt is capacitance.

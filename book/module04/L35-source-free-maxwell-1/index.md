@@ -367,7 +367,7 @@ perpendicular to $z$, the direction in which the phase advances.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L35_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 36**: solve the Helmholtz equation for a field that varies only along $z$.
 - **Lesson 36**: restore $\sigma$, and derive the attenuation constant and the skin depth.

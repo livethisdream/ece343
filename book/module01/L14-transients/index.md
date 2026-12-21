@@ -360,7 +360,7 @@ first wave arrived and reflected.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L14_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lessons 15 and 16**: the reflection coefficient, measured. You calibrate a network analyzer, measure known loads, and identify an unknown device.
 :::

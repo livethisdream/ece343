@@ -346,7 +346,7 @@ $450^\circ$, which is one full cycle plus $90^\circ$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L04_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 5**: relate the current to the voltage, which defines $Z_0$, and read the speed, wavelength, and loss out of $\gamma$.
 - **Lesson 6**: the load sets $V_0^-$.

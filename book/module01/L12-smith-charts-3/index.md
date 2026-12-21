@@ -317,7 +317,7 @@ $$0.423\lambda - 0.267\lambda = 0.156\lambda$$
 - <a class="doc-link doc-key" href="../../practice/ECE343_L12_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 13**: replace the lumped element with a shorted or open stub of line.
 :::

@@ -463,7 +463,7 @@ told us to ignore.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L39_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 40**: the TM coefficients, the Brewster angle, where TM reflection vanishes, and total internal reflection.
 - **Lesson 41**: the Incidence Lab.

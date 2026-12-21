@@ -543,7 +543,7 @@ $y$, and the two vectors rotate together.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L37_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 38**: a plane wave meets a boundary head-on, and $\eta_1$ and $\eta_2$ set the reflected and transmitted waves.
 - **Lessons 39–40**: the same boundary at an angle, where polarization decides the result.

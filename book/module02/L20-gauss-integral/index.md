@@ -417,7 +417,7 @@ charge as soon as $r$ exceeds $a$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L20_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 21**: shrink the Gaussian surface to a point, and Gauss's law becomes $\nabla \cdot \mathbf{D} = \rho_v$.
 - **Lesson 25**: the coax field gives the capacitance per meter, $C'$.

@@ -422,7 +422,7 @@ next to it are smaller by $(a/b)^2 = 0.16$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L25_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 26**: the electrostatics lab.
 - **Module 3**: magnetostatics. Ampere's law gives the coaxial $L'$, and with it $Z_0$.

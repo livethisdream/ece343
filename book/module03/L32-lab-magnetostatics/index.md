@@ -277,7 +277,7 @@ the period.
 :::
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 33**: a changing magnetic flux drives a voltage around a loop: Faraday's law.
 - **Module 4**: the static laws become Maxwell's equations.

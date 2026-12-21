@@ -295,7 +295,7 @@ so $Z_L = 24.1 - j30.5\ \Omega$, which agrees with the chart.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L11_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 12**: a length of line plus one series or shunt element moves any load to the center.
 - **Lesson 13**: the element becomes a shorted or open stub.

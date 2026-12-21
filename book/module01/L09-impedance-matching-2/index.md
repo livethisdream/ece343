@@ -326,7 +326,7 @@ susceptance matches the line at $d_2 = 0.375\lambda$, not at $d_1$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L09_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 10**: the Smith chart, a plot of $\Gamma$ with impedance drawn on it.
 - **Lessons 11–13**: these matching designs, worked on the chart.

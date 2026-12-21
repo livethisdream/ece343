@@ -512,7 +512,7 @@ $$\frac{1}{\omega\tau_r} = \frac{1}{6.283\times10^7 \times 1.06\times10^{-8}} = 
 - <a class="doc-link doc-key" href="../../practice/ECE343_L33_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 34**: the four laws with today's two changes are Maxwell's equations.
 - **Lesson 35**: in a region with no charge or current, they combine into a wave equation.

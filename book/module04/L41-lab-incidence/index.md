@@ -477,7 +477,7 @@ and Matplotlib. Work the pre-lab predictions before the period.
 :::
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 41**: this lab ends the course's lessons.
 - **Final exam**: all four modules, from transmission lines to plane waves.

@@ -502,7 +502,7 @@ the electrode.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L27_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 28**: a steady current produces a magnetic field, by the Biot-Savart law.
 - **Lesson 29**: Ampere's law, which needs $\nabla\cdot\mathbf{J} = 0$.

@@ -414,7 +414,7 @@ potential.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L21_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 22**: the work to move a charge through the field defines the electric potential $V$, and $\mathbf{E} = -\nabla V$.
 - **Lesson 23**: $\nabla \cdot \mathbf{D} = 0$ with $\mathbf{E} = -\nabla V$ gives Laplace's equation.

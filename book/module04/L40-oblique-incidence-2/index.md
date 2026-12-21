@@ -464,7 +464,7 @@ back, which is a quick way to check a pair of lenses.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L40_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 41**: the Incidence Lab, which measures reflection against angle for both polarizations.
 :::

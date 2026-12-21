@@ -471,7 +471,7 @@ more than the farther half lowers it.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L18_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 19**: the same three steps for a ring, a disk, an infinite sheet, and a sphere.
 - **Lesson 20**: Gauss's law finds the most symmetric of these fields without an integral.

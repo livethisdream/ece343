@@ -435,7 +435,7 @@ $\vert\Gamma\vert$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L06_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 7**: the impedance seen looking into a terminated line, at any distance from the load.
 - **Lessons 8 and 9**: choose the line length to transform a load into a match.

@@ -426,7 +426,7 @@ The conductivity raises $\beta$ by 1%, and it produces all of $\alpha$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L36_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 37**: the magnetic field of a uniform plane wave and the intrinsic impedance $\eta$.
 - **Lesson 37**: polarization, the direction the electric field traces in time.

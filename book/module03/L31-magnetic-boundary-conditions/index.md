@@ -424,7 +424,7 @@ $$\theta_2 = \tan^{-1}\frac{H_{t2}}{H_{n2}} = \tan^{-1}\frac{30}{10} = 71.6^\cir
 - <a class="doc-link doc-key" href="../../practice/ECE343_L31_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 32**: the Magnetostatics Lab.
 - **Module 4**: a wave at a boundary satisfies Lesson 24's and today's conditions at once, which sets the reflected and transmitted fields.

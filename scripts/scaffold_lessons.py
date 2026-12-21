@@ -97,32 +97,32 @@ MODULES = {
         name="Foundations",
         caption="Module 1 — Foundations",
         chapters=[1, 2, 3],
-        tagline="Fields, phasors, and the transmission line: the first place a circuit stops behaving like one.",
-        synopsis="What electromagnetics is for, the language of fields and phasors, and the transmission line: wave propagation, reflection, impedance matching, the Smith chart, and transients, measured on a network analyzer in the first lab.",
+        tagline="Electrically long transmission lines: the bridge between circuits and wave theory.",
+        synopsis="This module transitions from the circuit theory you understand, which holds for electrically short wires, to wave theory, which applies for electrically long lines. We describe the voltage and current on a line as waves, find how they reflect from a load, design a match so that they do not, and measure the result on a network analyzer.",
         generate_index=True,
     ),
     2: dict(
         name="Electrostatics",
         caption="Module 2 — Electrostatics",
         chapters=[4, 5],
-        tagline="Charges at rest, and the vector calculus that describes their fields.",
-        synopsis="The vector calculus the rest of the course runs on, then the electric field of charges at rest: Coulomb's law, Gauss's law, potential, boundary value problems, boundary conditions, and capacitance.",
+        tagline="Charges at rest: the source of a line's voltage and capacitance.",
+        synopsis="Module 1 took a line's capacitance per unit length as given. This module finds it from the electric field of charges at rest. We review the vector calculus that fields require, find the field of a charge distribution with Coulomb's law and Gauss's law, relate the field to voltage, and compute the capacitance of a structure from its geometry and materials.",
         generate_index=True,
     ),
     3: dict(
         name="Magnetostatics",
         caption="Module 3 — Magnetostatics",
         chapters=[6, 7],
-        tagline="Charges in steady motion, and the magnetic fields they make.",
-        synopsis="Steady current and conductivity, then the magnetic field of steady currents: Biot-Savart, Gauss's law for magnetism, Ampere's law, and magnetic boundary conditions.",
+        tagline="Steady currents: the source of a line's current and inductance.",
+        synopsis="Module 2 held the charges at rest. This module lets them move at a steady rate. We describe the current in a conductor and its resistance, find the magnetic field of a current with the Biot-Savart law and Ampere's law, and compute the inductance per unit length that Module 1 took as given.",
         generate_index=True,
     ),
     4: dict(
         name="Dynamic Fields",
         caption="Module 4 — Dynamic Fields",
         chapters=[8, 9],
-        tagline="Let the fields change in time, and they leave as a wave.",
-        synopsis="Faraday's law, displacement current, and the full set of Maxwell's equations, then the uniform plane wave they predict: its properties, its polarization, and what happens when it meets a boundary.",
+        tagline="Time-varying fields: the wave of Module 1, now in open space.",
+        synopsis="Modules 2 and 3 treated the electric and magnetic fields separately, because neither changed in time. This module lets them change, and each field becomes a source of the other. We complete Maxwell's equations, find the plane wave they predict, and show that it propagates and reflects as the voltage wave of Module 1 does.",
         generate_index=True,
     ),
 }
@@ -381,7 +381,7 @@ nav: {m['name']}
 Lessons {first}–{last} · {COURSE_TITLE} · {INSTRUCTORS}
 ::::
 
-::::{{frame}} Where This Module Goes
+::::{{frame}} The Big Picture
 {m['synopsis']}
 ::::
 

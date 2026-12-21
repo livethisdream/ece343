@@ -14,13 +14,13 @@ nav: Electrostatics
 
 <div class="title-rule"></div>
 
-Charges at rest, and the vector calculus that describes their fields.
+Charges at rest: the source of a line's voltage and capacitance.
 
 Lessons 17–26 · Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
 ::::
 
-::::{frame} Where This Module Goes
-The vector calculus the rest of the course runs on, then the electric field of charges at rest: Coulomb's law, Gauss's law, potential, boundary value problems, boundary conditions, and capacitance.
+::::{frame} The Big Picture
+Module 1 took a line's capacitance per unit length as given. This module finds it from the electric field of charges at rest. We review the vector calculus that fields require, find the field of a charge distribution with Coulomb's law and Gauss's law, relate the field to voltage, and compute the capacitance of a structure from its geometry and materials.
 ::::
 
 ::::{frame} Chapter 4: Vector Analysis

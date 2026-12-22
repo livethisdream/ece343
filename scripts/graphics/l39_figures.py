@@ -200,9 +200,9 @@ def phase_match():
     x0, x1 = xs[3], xs[4]
     ax.annotate("", (x0, 0.2), (x1, 0.2),
                 arrowprops=dict(arrowstyle="<->", color=RED, lw=1.3, shrinkA=0, shrinkB=0))
-    ax.text((x0 + x1) / 2, 0.45, "same spacing along the boundary", fontsize=14, color=RED,
+    ax.text((x0 + x1) / 2, 0.62, "same spacing along the boundary", fontsize=14, color=RED,
             ha="center", va="center", zorder=8,
-            bbox=dict(fc=FILL1, ec="none", pad=2.0))
+            bbox=dict(fc=FILL1, ec="none", pad=2.5))
     save(fig, "L39-phase-match.svg")
 
 
@@ -244,8 +244,12 @@ def te_tm(phone=False):
         arrow(ax, m[0], m[1], m[0] + 0.75 * d[0], m[1] + 0.75 * d[1],
               color=arr_col, lw=2.4, head=15, z=6)
         lab(ax, m[0] + (0.3 if mode == "TE" else -0.34), m[1] + (0.3 if mode == "TE" else -0.08), dot_name, size=17, color=dot_col, italic=False, bold=True)
-        lab(ax, m[0] + 0.95 * d[0], m[1] + 0.95 * d[1] + (0.12 if mode == "TE" else 0.05),
-            arr_name, size=17, color=arr_col, italic=False, bold=True)
+        if mode == "TE":      # beside the arrow, clear of the boundary line
+            lab(ax, m[0] + 0.45 * d[0] - 0.36, m[1] + 0.45 * d[1] + 0.02,
+                arr_name, size=17, color=arr_col, italic=False, bold=True)
+        else:
+            lab(ax, m[0] + 0.95 * d[0], m[1] + 0.95 * d[1] + 0.05,
+                arr_name, size=17, color=arr_col, italic=False, bold=True)
         ax.text(0, ylim[1] + 0.18, mode + (": E out of the page" if mode == "TE"
                                            else ": H out of the page"),
                 fontsize=15, ha="center", va="bottom", fontweight="bold", color=INK)
@@ -305,13 +309,16 @@ def te_fields():
     Hi = np.array([-np.cos(ti), -np.sin(ti)])      # -x cos + z sin
     Hr = np.array([np.cos(ti), -np.sin(ti)])       #  x cos + z sin
     Ht = np.array([-np.cos(tt), -np.sin(tt)])      # -x cos_t + z sin_t
-    pts = [(np.array([-1.45 * np.sin(ti), 1.45 * np.cos(ti)]), Hi, "i", (0.36, 0.34)),
-           (np.array([1.5 * np.sin(ti), 1.5 * np.cos(ti)]), Hr, "r", (0.36, 0.24)),
-           (np.array([1.35 * np.sin(tt), -1.35 * np.cos(tt)]), Ht, "t", (0.42, 0.05))]
-    for p, h, sub, eoff in pts:
+    # Each wave's marker sits far enough up its ray that the H label clears
+    # the boundary line; the transmitted H label sits beside its arrow, off
+    # the dashed normal. The last pair is the H label's offset from the arrow tip.
+    pts = [(np.array([-1.9 * np.sin(ti), 1.9 * np.cos(ti)]), Hi, "i", (0.36, 0.34), (-0.25, -0.08)),
+           (np.array([1.85 * np.sin(ti), 1.85 * np.cos(ti)]), Hr, "r", (-0.3, 0.3), (0.25, -0.08)),
+           (np.array([1.5 * np.sin(tt), -1.5 * np.cos(tt)]), Ht, "t", (0.42, 0.05), (0.3, -0.32))]
+    for p, h, sub, eoff, hoff in pts:
         mark_dot(ax, p[0], p[1])
         arrow(ax, p[0], p[1], p[0] + 0.72 * h[0], p[1] + 0.72 * h[1], color=BLUE, lw=2.4, head=15, z=8)
-        lab(ax, p[0] + 0.98 * h[0], p[1] + 0.98 * h[1] - 0.05, "H", sub, size=16, color=BLUE,
+        lab(ax, p[0] + 0.72 * h[0] + hoff[0], p[1] + 0.72 * h[1] + hoff[1], "H", sub, size=16, color=BLUE,
             italic=False, bold=True)
         lab(ax, p[0] + eoff[0], p[1] + eoff[1], "E", sub, size=16, color=RED,
             italic=False, bold=True)
@@ -325,7 +332,7 @@ def phase_drift():
     Top: the transmitted rate is 1.3 times the incident rate. Bottom: matched."""
     x = np.linspace(0, 3.0, 600)
     k1 = 2 * np.pi                      # one cycle per d
-    left = np.cos(k1 * x)               # incident + reflected, (1 + Gamma) normalized to 1
+    left = np.cos(k1 * x)               # the incident term, amplitude normalized to 1
     fig, axs = plt.subplots(2, 1, figsize=(5.8, 4.6), sharex=True, gridspec_kw=dict(height_ratios=[1.45, 1]))
     for ax, ratio, title in ((axs[0], 1.3, "rates differ"), (axs[1], 1.0, "rates match")):
         right = np.cos(ratio * k1 * x)
@@ -340,8 +347,10 @@ def phase_drift():
             ax.spines[sp].set_visible(False)
         ax.spines["bottom"].set_color("#c7d2e0")
         ax.tick_params(colors=GRAY, labelsize=16)
-    axs[0].text(2.98, 1.92, "medium 1: incident + reflected", fontsize=15, color=NAVY, ha="right", va="center")
-    axs[0].text(2.98, 1.42, "medium 2: transmitted", fontsize=15, color=GREEN, ha="right", va="center")
+    # One term from each side of the condition. The reflected term is left
+    # out so the figure does not assume the law of reflection it helps derive.
+    axs[0].text(2.98, 1.92, "medium 1: incident term", fontsize=15, color=NAVY, ha="right", va="center")
+    axs[0].text(2.98, 1.42, "medium 2: transmitted term", fontsize=15, color=GREEN, ha="right", va="center")
     axs[1].set_xticks([0, 1, 2, 3])
     axs[1].set_xlabel("distance along the boundary,  x / d", color=GRAY, fontsize=16)
     fig.tight_layout(h_pad=0.6)

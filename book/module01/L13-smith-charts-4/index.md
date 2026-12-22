@@ -239,45 +239,49 @@ A load $Z_L = 25 - j50\ \Omega$ terminates a $50\ \Omega$ microstrip line. Desig
 
 :::{admonition} Board problem — solution
 :class: tip
-**Normalize and plot.** $z_L = (25 - j50)/50 = 0.5 - j1.0$, in the lower half
-of the chart.
+We normalize the load and plot it in the lower half of the chart:
 
-**Reflect to the admittance.** The point opposite through the center reads
-$y_L = 0.4 + j0.8$, and from here on every reading is an admittance. As a
-check, $1/(0.5 - j1.0) = (0.5 + j1.0)/1.25 = 0.4 + j0.8$. The ray through
-$y_L$ reads about $0.115\lambda$ on the WTG scale, and the VSWR circle has
-$\vert\Gamma\vert \approx 0.62$.
+$$z_L = \frac{25 - j50}{50} = 0.5 - j1.0$$
 
-**Mark both crossings of the $g = 1$ circle.** The grid reads
-$y = 1 \pm j1.58$:
+The stub is in shunt, so we work in admittance. The point opposite the load
+through the center reads $y_L = 0.4 + j0.8$, and from here on every reading is
+an admittance. We check the reflection by computing the reciprocal:
 
-$$b = \frac{2\left(0.620\right)}{\sqrt{1 - 0.620^2}} = 1.581$$
+$$y_L = \frac{1}{0.5 - j1.0} = \frac{0.5 + j1.0}{1.25} = 0.4 + j0.8$$
 
-The upper crossing, $1 + j1.58$, reads $0.178\lambda$, and the lower crossing,
-$1 - j1.58$, reads $0.322\lambda$.
+The ray through $y_L$ reads about $0.115\lambda$ on the WTG scale, and the
+compass on the ruler reads $\vert\Gamma\vert \approx 0.62$.
 
-**Find the open stub for each crossing.** An open stub starts at the left end
-of the admittance chart, where the WTG scale reads $0$, so its length is the
-WTG reading of the susceptance it must add.
+The VSWR circle crosses the $g = 1$ circle at $y = 1 \pm jb$, and the grid
+reads $b \approx 1.58$. Lesson 12's formula gives the same value:
+
+$$b = \frac{2\vert\Gamma\vert}{\sqrt{1 - \vert\Gamma\vert^2}} = \frac{2\left(0.620\right)}{\sqrt{1 - 0.620^2}} = 1.581$$
+
+The upper crossing, $1 + j1.58$, reads $0.178\lambda$ on the WTG scale, and the
+lower crossing, $1 - j1.58$, reads $0.322\lambda$.
+
+An open stub starts at the left end of the admittance chart, where the WTG
+scale reads $0$, so its length is the WTG reading of the susceptance it must
+add. The table gives the line length and the open stub for each crossing.
 
 | Crossing | $d$ | Stub adds | Rim reading | Open stub $\ell$ |
 | :-- | :-- | :-- | :-- | :-- |
 | $1 + j1.58$ | $0.178\lambda - 0.115\lambda = 0.063\lambda$ | $-j1.58$ | $0.340\lambda$ | $0.340\lambda$ |
 | $1 - j1.58$ | $0.322\lambda - 0.115\lambda = 0.207\lambda$ | $+j1.58$ | $0.160\lambda$ | $0.160\lambda$ |
 
-**Choose by the constraint.** The constraint is the shortest stub, so the
-design is the second row: $d = 0.207\lambda$ and an open stub
-$\ell = 0.160\lambda$. The first crossing has the shorter line, but its open
-stub is more than twice as long.
+The design constraint is the shortest stub, so we choose the second row:
+$d = 0.207\lambda$ and an open stub of $\ell = 0.160\lambda$. The first
+crossing has the shorter line, but its open stub is more than twice as long.
 
-**Check with the algebra.** An open stub has $y = j\tan\beta\ell$:
+We check both stub lengths with the admittance of an open stub,
+$y = j\tan\beta\ell$:
 
-$$\tan\beta\ell = 1.581, \qquad \beta\ell = 57.7^\circ, \qquad \ell = \frac{57.7^\circ}{360^\circ}\lambda = 0.160\lambda$$
+$$\begin{aligned} \tan\beta\ell = 1.581: \quad \beta\ell &= 57.7^\circ, & \ell &= \frac{57.7^\circ}{360^\circ}\lambda = 0.160\lambda \\ \tan\beta\ell = -1.581: \quad \beta\ell &= 180^\circ - 57.7^\circ = 122.3^\circ, & \ell &= \frac{122.3^\circ}{360^\circ}\lambda = 0.340\lambda \end{aligned}$$
 
-and for the first crossing $\tan\beta\ell = -1.581$ gives
-$\beta\ell = 180^\circ - 57.7^\circ = 122.3^\circ$, $\ell = 0.340\lambda$.
-A shorted stub would reverse the choice: it starts at $0.25\lambda$, so the
-first crossing needs only $0.340\lambda - 0.25\lambda = 0.090\lambda$.
+A shorted stub would reverse the choice. It starts at $0.25\lambda$, so the
+first crossing needs a shorted stub of only
+
+$$0.340\lambda - 0.25\lambda = 0.090\lambda$$
 :::
 ::::
 
@@ -302,7 +306,7 @@ first crossing needs only $0.340\lambda - 0.25\lambda = 0.090\lambda$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L13_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 14**: transients. A pulse on the line, before any steady state exists.
 :::

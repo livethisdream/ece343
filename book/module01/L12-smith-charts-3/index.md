@@ -232,7 +232,7 @@ $0.314\lambda$ to find the two shunt solutions, where the amber point lands on
 the same circle.
 ::::
 
-::::{frame} Board Problem: The Element Must Be an Inductor
+::::{frame} Board Problem: A Series-Inductor Match
 :::{present}
 A load $Z_L = 20 - j30\ \Omega$ terminates a $50\ \Omega$ line at $2\ \text{GHz}$. Match it with a length of line and a series **inductor**.
 
@@ -242,48 +242,58 @@ A load $Z_L = 20 - j30\ \Omega$ terminates a $50\ \Omega$ line at $2\ \text{GHz}
 
 :::{admonition} Board problem — solution
 :class: tip
-**Normalize and plot.** $z_L = (20 - j30)/50 = 0.4 - j0.6$, where the
-$r = 0.4$ circle meets the $x = -0.6$ arc, in the lower half of the chart.
+We normalize the load and plot it where the $r = 0.4$ circle meets the
+$x = -0.6$ arc, in the lower half of the chart:
 
-**Draw the VSWR circle and read the load's ray.** The compass on the ruler
-under the chart reads $\vert\Gamma\vert \approx 0.56$. The ray through the load
-reads about $0.405\lambda$ on the WTG scale. The mapping gives the exact
-values:
+$$z_L = \frac{20 - j30}{50} = 0.4 - j0.6$$
 
-$$\Gamma_L = \frac{-0.6 - j0.6}{1.4 - j0.6} = -0.207 - j0.517 = 0.557\angle -111.8^\circ, \qquad \frac{180^\circ + 111.8^\circ}{720^\circ}\lambda = 0.4053\lambda$$
+We draw the VSWR circle through the load. The compass on the ruler under the
+chart reads $\vert\Gamma\vert \approx 0.56$, and the ray through the load reads
+about $0.405\lambda$ on the WTG scale. The mapping from Lesson 10 gives the
+reflection coefficient to three figures,
 
-**Mark both crossings of the $r = 1$ circle.** The VSWR circle crosses it at
-$z = 1 \pm jx$, and the grid reads $x \approx 1.34$:
+$$\Gamma_L = \frac{z_L - 1}{z_L + 1} = \frac{-0.6 - j0.6}{1.4 - j0.6} = -0.207 - j0.517 = 0.557\angle -111.8^\circ$$
 
-$$x = \frac{2\left(0.557\right)}{\sqrt{1 - 0.557^2}} = 1.342, \qquad \phi = \cos^{-1}0.557 = 56.1^\circ$$
+and Lesson 11's formula gives its WTG reading:
 
-The upper crossing, $1 + j1.342$, reads
-$(180^\circ - 56.1^\circ)/720^\circ = 0.1720\lambda$, and the lower crossing,
-$1 - j1.342$, reads $(180^\circ + 56.1^\circ)/720^\circ = 0.3280\lambda$.
+$$\frac{180^\circ - \theta_\Gamma}{720^\circ}\lambda = \frac{180^\circ + 111.8^\circ}{720^\circ}\lambda = 0.4053\lambda$$
 
-**Choose by the constraint.** A series inductor adds positive reactance, so it
-can only cancel a negative one. The design must end the rotation at the lower
-crossing, $1 - j1.342$.
+The VSWR circle crosses the $r = 1$ circle at $z = 1 \pm jx$, and the grid
+reads $x \approx 1.34$. This lesson's formulas give the reactance and the angle
+of the two crossings:
 
-**Line length.** The crossing reads less than the load, so the turn passes the
-left edge and we add $0.5\lambda$:
+$$\begin{aligned} x &= \frac{2\vert\Gamma\vert}{\sqrt{1 - \vert\Gamma\vert^2}} = \frac{2\left(0.557\right)}{\sqrt{1 - 0.557^2}} = 1.342 \\ \phi &= \cos^{-1}\vert\Gamma\vert = \cos^{-1}0.557 = 56.1^\circ \end{aligned}$$
+
+The two crossings read, on the WTG scale,
+
+$$\begin{aligned} 1 + j1.342: \quad \frac{180^\circ - 56.1^\circ}{720^\circ}\lambda &= 0.1720\lambda \\ 1 - j1.342: \quad \frac{180^\circ + 56.1^\circ}{720^\circ}\lambda &= 0.3280\lambda \end{aligned}$$
+
+The design constraint chooses between them. A series inductor adds positive
+reactance, so it can cancel only a negative reactance, and the rotation must
+end at the lower crossing, $1 - j1.342$. That crossing reads less than the
+load on the WTG scale, so the turn passes the left edge of the chart and we add
+$0.5\lambda$:
 
 $$d = 0.3280\lambda - 0.4053\lambda + 0.5\lambda = 0.423\lambda$$
 
-**Element.** The inductor adds $+j1.342$, which is
-$1.342 \times 50 = 67.1\ \Omega$:
+The inductor adds $+j1.342$, which is $1.342 \times 50 = 67.1\ \Omega$:
 
-$$L = \frac{67.1}{2\pi\left(2\times10^{9}\right)} = 5.34\ \text{nH}$$
+$$L = \frac{67.1}{\omega} = \frac{67.1}{2\pi\left(2\times10^{9}\right)} = 5.34\ \text{nH}$$
 
-**The shortest line.** Turning clockwise from $0.4053\lambda$, we reach the
+For the shortest line, we turn clockwise from $0.4053\lambda$ and reach the
 upper crossing first:
 
 $$d = 0.1720\lambda - 0.4053\lambda + 0.5\lambda = 0.267\lambda$$
 
-There $z = 1 + j1.342$, and the element that cancels it is a series capacitor,
-$C = 1/\left(2\pi\left(2\times10^{9}\right)\left(67.1\right)\right) = 1.19\ \text{pF}$.
-So the shortest line does not use an inductor. The constraint on the element
-adds $0.423\lambda - 0.267\lambda = 0.156\lambda$ of line.
+The input there is $z = 1 + j1.342$, and the element that cancels it is a
+series capacitor:
+
+$$C = \frac{1}{\omega\left(67.1\right)} = \frac{1}{2\pi\left(2\times10^{9}\right)\left(67.1\right)} = 1.19\ \text{pF}$$
+
+The shortest line therefore does not use an inductor. Requiring an inductor
+lengthens the line by
+
+$$0.423\lambda - 0.267\lambda = 0.156\lambda$$
 :::
 ::::
 
@@ -307,7 +317,7 @@ adds $0.423\lambda - 0.267\lambda = 0.156\lambda$ of line.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L12_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 13**: replace the lumped element with a shorted or open stub of line.
 :::

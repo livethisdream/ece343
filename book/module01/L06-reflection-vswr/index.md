@@ -362,7 +362,7 @@ which may not tolerate it. The **rule of thumb** is that VSWR below 2 is a good
 match for most purposes.
 ::::
 
-::::{frame} Board Problem: The Load From the Standing Wave
+::::{frame} Board Problem: The Load from the Standing Wave
 :::{present}
 A probe on a $50\ \Omega$ line measures a VSWR of $2$. The first voltage minimum is $0.125\lambda$ from the load.
 
@@ -377,36 +377,39 @@ The VSWR gives the magnitude of the reflection coefficient:
 
 $$\vert\Gamma\vert = \frac{\text{VSWR} - 1}{\text{VSWR} + 1} = \frac{2 - 1}{2 + 1} = 0.333$$
 
-The position of the pattern gives its phase. Each minimum is $\lambda/4$ from a
-maximum. A maximum $\lambda/4$ closer to the load than this minimum would sit
-at $0.125\lambda - 0.25\lambda$, which is behind the load, so the first maximum
-is $\lambda/4$ farther out:
+The position of the standing-wave pattern gives the phase. Each minimum is
+$\lambda/4$ from the nearest maximum. A maximum $\lambda/4$ closer to the load
+than this minimum would be at $0.125\lambda - 0.25\lambda$, which is behind the
+load, so the first maximum is $\lambda/4$ farther from the load:
 
 $$d_\text{max} = 0.125\lambda + 0.25\lambda = 0.375\lambda$$
 
-Solving $d_\text{max} = \frac{\theta_\Gamma}{4\pi}\lambda$ for the phase, with
-$4\pi$ rad equal to $720^\circ$,
+We solve the first-maximum relation for the phase, with $4\pi$ rad equal to
+$720^\circ$:
 
-$$\theta_\Gamma = 720^\circ \times 0.375 = 270^\circ$$
+$$\begin{aligned} d_\text{max} &= \frac{\theta_\Gamma}{4\pi}\lambda \\ \theta_\Gamma &= 720^\circ \times \frac{d_\text{max}}{\lambda} = 720^\circ \times 0.375 = 270^\circ \end{aligned}$$
 
-which is the same angle as $-90^\circ$. So
+The angle $270^\circ$ is the same as $-90^\circ$, so
 
 $$\Gamma = 0.333\angle{-90^\circ} = -j0.333$$
 
-To find the load, we divide the boundary condition
-$Z_L = Z_0 \frac{V_0^+ + V_0^-}{V_0^+ - V_0^-}$ through by $V_0^+$, which gives
-$Z_L = Z_0 \frac{1 + \Gamma}{1 - \Gamma}$. Multiplying the numerator and
-denominator by the conjugate of the denominator,
+To find the load, we divide the boundary condition at the load through by
+$V_0^+$, which puts it in terms of $\Gamma$. We then multiply the numerator and
+the denominator by the conjugate of the denominator:
 
-$$\begin{aligned} Z_L &= 50\ \frac{1 - j0.333}{1 + j0.333} = 50\ \frac{\left(1 - j0.333\right)^2}{1^2 + 0.333^2} \\ &= 50\ \frac{0.889 - j0.667}{1.111} = 50\left(0.8 - j0.6\right) = 40 - j30\ \Omega \end{aligned}$$
+$$\begin{aligned} Z_L &= Z_0 \frac{V_0^+ + V_0^-}{V_0^+ - V_0^-} = Z_0 \frac{1 + \Gamma}{1 - \Gamma} \\ &= 50\ \frac{1 - j0.333}{1 + j0.333} = 50\ \frac{\left(1 - j0.333\right)^2}{1^2 + 0.333^2} \\ &= 50\ \frac{0.889 - j0.667}{1.111} = 50\left(0.8 - j0.6\right) = 40 - j30\ \Omega \end{aligned}$$
 
-As a check, $\frac{(40 - j30) - 50}{(40 - j30) + 50} = \frac{-10 - j30}{90 - j30} = -j0.333$.
-The load absorbs
+We check the result in the definition of $\Gamma$:
+
+$$\frac{(40 - j30) - 50}{(40 - j30) + 50} = \frac{-10 - j30}{90 - j30} = -j0.333$$
+
+The fraction of the incident power that the load absorbs is
 
 $$1 - \vert\Gamma\vert^2 = 1 - 0.333^2 = 0.889$$
 
-of the incident power, or 88.9%. The negative phase of $\Gamma$ goes with a
-capacitive load, and the VSWR alone could not have told us that.
+or 88.9%. The reactance of the load is negative, so the load is capacitive.
+The VSWR alone does not show that, because it depends only on
+$\vert\Gamma\vert$.
 :::
 ::::
 
@@ -432,7 +435,7 @@ capacitive load, and the VSWR alone could not have told us that.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L06_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 7**: the impedance seen looking into a terminated line, at any distance from the load.
 - **Lessons 8 and 9**: choose the line length to transform a load into a match.

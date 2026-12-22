@@ -212,9 +212,13 @@ Dividing by $\Delta A$ gives the **normal boundary condition**: the normal
 component of $\mathbf{B}$ is the same on both sides of every boundary. Lesson
 24's normal condition had the surface charge on its right-hand side; this one
 has zero, because no magnetic charge exists to sit on a surface. Writing
-$\mathbf{B} = \mu\mathbf{H}$ on each side shows that the normal component of
-$\mathbf{H}$ is discontinuous: it is smaller in the material with the larger
-permeability, by the ratio $\mu_1/\mu_2$.
+$\mathbf{B} = \mu\mathbf{H}$ on each side gives $\mu_1 H_{n1} = \mu_2 H_{n2}$,
+so the normal component of $\mathbf{H}$ is discontinuous:
+
+$$\frac{H_{n2}}{H_{n1}} = \frac{\mu_1}{\mu_2}$$
+
+The normal component of $\mathbf{H}$ is smaller in the material with the
+larger permeability.
 ::::
 
 ::::{frame} Electric and Magnetic Conditions
@@ -299,8 +303,11 @@ unless it arrives exactly along the normal.
 :::
 
 The figure shows an iron cylinder with $\mu_r = 1000$ placed in a uniform
-field. Its field lines come from solving Laplace's equation around the cylinder,
-a calculation this course does not derive; we use only what it shows. Inside
+field. Its field lines are the solution of Laplace's equation around the
+cylinder, a boundary-value problem of the kind Lesson 23 solved for the
+electric potential. This course does not derive that solution. We quote it
+from the standard treatment of a cylinder in a uniform field and use two of
+its results. Inside
 the cylinder the field is uniform and runs straight across it, so at a point on
 the surface the angle from the normal inside is the angle around the cylinder.
 The bending relation turns any angle inside up to $85^\circ$ into an angle in
@@ -356,7 +363,7 @@ $\hat{\mathbf{x}} + \hat{\mathbf{y}}2$ to $\hat{\mathbf{x}}6 -
 :::
 ::::
 
-::::{frame} Board Problem: Choosing a Surface Current
+::::{frame} Board Problem: A Surface Current for a Normal Field
 :::{present}
 The plane $z = 0$ separates air, region 1 at $z > 0$, from a material with $\mu_r = 4$, region 2. Just above it, $\mathbf{H}_1 = \hat{\mathbf{x}}30 + \hat{\mathbf{z}}40$ A/m. What $\mathbf{J}_s$ makes $\mathbf{H}_2$ purely normal? Find $\mathbf{H}_2$ and $\mathbf{B}_2$.
 :::
@@ -367,30 +374,31 @@ The normal points from region 2 into region 1, so
 $\hat{\mathbf{n}} = \hat{\mathbf{z}}$. The $z$ components are the normal
 components, and the $x$ and $y$ components are the tangential ones.
 
-**The normal condition** does not involve the surface current, so we apply it
+The normal condition does not involve the surface current, so we apply it
 first. The normal components of $\mathbf{B}$ match:
 
 $$\mu_0 \times 40 = 4\mu_0 H_{2z} \quad\Rightarrow\quad H_{2z} = 10\ \text{A/m}$$
 
-**The tangential condition.** We want $\mathbf{H}_2$ to have no tangential
-part, so $\mathbf{H}_2 = \hat{\mathbf{z}}10$ A/m and
-$\mathbf{H}_1 - \mathbf{H}_2 = \hat{\mathbf{x}}30 + \hat{\mathbf{z}}30$ A/m.
-The surface current the boundary must carry is
+We want $\mathbf{H}_2$ to have no tangential part, so
+$\mathbf{H}_2 = \hat{\mathbf{z}}10$ A/m. The tangential condition then gives
+the surface current the boundary must carry:
 
-$$\mathbf{J}_s = \hat{\mathbf{n}}\times\left(\mathbf{H}_1 - \mathbf{H}_2\right) = \hat{\mathbf{z}}\times\left(\hat{\mathbf{x}}30 + \hat{\mathbf{z}}30\right) = \hat{\mathbf{y}}30\ \text{A/m}$$
+$$\begin{aligned} \mathbf{J}_s &= \hat{\mathbf{n}}\times\left(\mathbf{H}_1 - \mathbf{H}_2\right) \\ &= \hat{\mathbf{z}}\times\left(\hat{\mathbf{x}}30 + \hat{\mathbf{z}}30\right) \\ &= \hat{\mathbf{y}}30\ \text{A/m} \end{aligned}$$
 
 since $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$ and
 $\hat{\mathbf{z}}\times\hat{\mathbf{z}} = 0$. The current flows at right
-angles to the tangential field it removes, and its size equals the jump in
-that field, $30$ A/m. Then
+angles to the tangential field it removes, and its magnitude equals the jump
+in that field, $30$ A/m. The flux density in the material is
 
-$$\mathbf{H}_2 = \hat{\mathbf{z}}10\ \text{A/m}, \qquad \mathbf{B}_2 = 4\mu_0\mathbf{H}_2 = \hat{\mathbf{z}}\ 4 \times 4\pi\times10^{-7} \times 10 = \hat{\mathbf{z}}50.3\ \mu\text{T}$$
+$$\mathbf{B}_2 = 4\mu_0\mathbf{H}_2 = \hat{\mathbf{z}}\ 4 \times 4\pi\times10^{-7} \times 10 = \hat{\mathbf{z}}50.3\ \mu\text{T}$$
 
 As a check, the normal flux density in the air is
 $\mu_0 \times 40 = 50.3\ \mu$T, the same on both sides. Without the surface
 current, the tangential field would pass through unchanged,
 $\mathbf{H}_2 = \hat{\mathbf{x}}30 + \hat{\mathbf{z}}10$ A/m, and the field in
-the material would lean $71.6^\circ$ from the normal.
+the material would lean from the normal by
+
+$$\theta_2 = \tan^{-1}\frac{H_{t2}}{H_{n2}} = \tan^{-1}\frac{30}{10} = 71.6^\circ$$
 :::
 ::::
 
@@ -416,7 +424,7 @@ the material would lean $71.6^\circ$ from the normal.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L31_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 32**: the Magnetostatics Lab.
 - **Module 4**: a wave at a boundary satisfies Lesson 24's and today's conditions at once, which sets the reflected and transmitted fields.

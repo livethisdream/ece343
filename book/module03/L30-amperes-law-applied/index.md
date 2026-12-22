@@ -166,31 +166,35 @@ $+\hat{\mathbf{y}}$ below it.
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{present}
-$$\begin{aligned} \oint_C \mathbf{H}\cdot d\mathbf{l} &= H_z \ell' + 0 + 0 + 0 = n\ell' I \\ \mathbf{H} &= \hat{\mathbf{z}}\ nI = \hat{\mathbf{z}}\ \frac{NI}{\ell} \end{aligned}$$
+$$\begin{aligned} \oint_C \mathbf{H}\cdot d\mathbf{l} &= H_z w + 0 + 0 + 0 = nwI \\ \mathbf{H} &= \hat{\mathbf{z}}\ nI = \hat{\mathbf{z}}\ \frac{NI}{\ell} \end{aligned}$$
 :::
 
 A **solenoid** is a wire wound in a helix of radius $a$, with $N$ turns over a
 length $\ell$, or $n = N/\ell$ turns per meter, carrying a current $I$. For a
 coil much longer than its radius, the turns form a cylinder of current, and
-away from the ends $\mathbf{H}$ does not depend on $z$. It has no radial part:
-a closed cylinder on the axis has the same flux through its two end caps, so
-by Gauss's law for magnetism (Lesson 28) the flux through its side, and with
-it $H_\rho$, is zero. The helix also carries a net current $I$ along the axis,
+away from the ends $\mathbf{H}$ does not depend on $z$. It has no radial part.
+To see why, we place a closed cylinder on the axis. Because $\mathbf{H}$ does
+not depend on $z$, the flux that enters through one end cap equals the flux
+that leaves through the other, and the outward fluxes of the two caps cancel.
+Gauss's law for magnetism (Lesson 28) then requires zero flux through the
+side, and so $H_\rho = 0$. The helix also carries a net current $I$ along the axis,
 one wire's worth, which adds a small $\hat{\boldsymbol{\phi}}$ field that we
 neglect next to $nI$. So $\mathbf{H}$ points along the axis. Next we show that
 the field outside is zero. The lower faint rectangle in the figure has both
-long sides outside the coil and encloses no current, so the field along its
-two long sides must be equal, wherever they sit. The field far from the coil is
-zero, so the field everywhere outside is zero. The faint rectangle inside the
-coil encloses no current either, so the field inside is the same at every
-radius.
+long sides outside the coil and encloses no current. The field is axial, so
+its short sides are perpendicular to the field and contribute nothing. The
+contributions of the two long sides must then cancel, which requires the same
+field along both, wherever they sit. The field far from the coil is zero, so
+the field everywhere outside is zero. The faint rectangle inside the coil
+encloses no current either, and the same argument shows that the field inside
+is the same at every radius.
 
-Now we take a rectangle with one long side of length $\ell'$ inside the coil
-and one outside, as in the figure. The inside side contributes $H_z\ell'$, the
+Now we take a rectangle with one long side of length $w$ inside the coil
+and one outside, as in the figure. The inside side contributes $H_z w$, the
 outside side contributes nothing because the field there is zero, and the
 short sides are perpendicular to the field inside and lie in zero field
-outside. The rectangle encloses $n\ell'$ turns, each carrying $I$. The length
-$\ell'$ cancels, and the field inside is $nI$. The right-hand rule sets its
+outside. The rectangle encloses $nw$ turns, each carrying $I$. The length
+$w$ cancels, and the field inside is $nI$. The right-hand rule sets its
 direction: curl the fingers with the current in the turns, and the thumb
 points along $\mathbf{H}$.
 ::::
@@ -210,16 +214,21 @@ Lesson 28 found the field on the axis of a single loop of radius $a$ carrying
 $I$, at a distance $u$ from its plane: $H = Ia^2/[2(a^2 + u^2)^{3/2}]$. A slice
 of the solenoid of thickness $dz'$ at position $z'$ holds $n\ dz'$ turns, and
 its distance from the field point is $u = z - z'$, as in the figure. Summing
-the loop field over every slice gives the first line. Substituting $u$, so that
-$dz' = -du$, the integral is a standard form,
+the loop field over every slice gives the first line. We substitute
+$u = z - z'$, so that $dz' = -du$. The limits $z' = -\ell/2$ and
+$z' = \ell/2$ become $u = z + \ell/2$ and $u = z - \ell/2$, and the minus
+sign reverses their order, so the integral runs from $u = z - \ell/2$ up to
+$u = z + \ell/2$. It is a standard form,
 
 $$\int \frac{a^2\ du}{(a^2 + u^2)^{3/2}} = \frac{u}{\sqrt{a^2 + u^2}}$$
 
-which differentiating the right side confirms. Evaluating between the limits
-$u = z + \ell/2$ and $u = z - \ell/2$ gives the second line. At the center,
-$z = 0$, the result is $nI\ \ell/\sqrt{\ell^2 + 4a^2}$, which goes to $nI$ as
-$\ell/a$ grows. At either end, $z = \pm\ell/2$, it goes to $nI/2$: half the
-turns lie on one side of the end, and none on the other.
+which differentiating the right side confirms. Its value at the upper limit,
+$u = z + \ell/2$, minus its value at the lower limit, $u = z - \ell/2$, gives
+the second line. At the center, $z = 0$, the result is
+$nI\ \ell/\sqrt{\ell^2 + 4a^2}$, which goes to $nI$ as $\ell/a$ grows. At
+either end, $z = \pm\ell/2$, it goes to $nI/2$. Two long coils placed end to
+end form one long coil with the field $nI$ at the joint, and by symmetry each
+of the two supplies half of it.
 ::::
 
 ::::{frame} Explore: How Long Is Long?
@@ -327,9 +336,12 @@ and the $\rho$ integral gives $\ln(b/a)$. Dividing by $I$ and by $\ell$ gives
 the inductance per meter. This is the $L'$ that Lesson 6 quoted.
 
 We left out the flux inside the inner conductor, which adds an **internal
-inductance** at DC. There $H = I\rho/(2\pi a^2)$, from the coax frame, and the
-flux through a strip of width $d\rho$ circles only the fraction $\rho^2/a^2$
-of the current, so it counts with that weight:
+inductance** at DC. There $H = I\rho/(2\pi a^2)$, from the coax frame. The
+flux through a strip of width $d\rho$ at radius $\rho$ circles only the
+current inside that radius, which is the fraction $\rho^2/a^2$ of $I$. The
+rest of the current flows outside that ring of flux, and the flux does not
+link it. The inductance is the flux linked per unit of current, so we multiply
+each strip's flux by the fraction of the current it links:
 
 $$L'_\text{int} = \frac{1}{I}\int_0^a \frac{\mu I\rho}{2\pi a^2}\ \frac{\rho^2}{a^2}\ d\rho = \frac{\mu}{2\pi a^4}\ \frac{a^4}{4} = \frac{\mu}{8\pi} = 50\ \text{nH/m}$$
 
@@ -375,16 +387,17 @@ Two plates of width $w = 20$ mm, $d = 1$ mm apart in air, carry $I = 1$ A in opp
 
 :::{admonition} Board problem — solution
 :class: tip
-We use the coordinates of the current sheet. The top plate lies in the plane
-$z = d$ and carries its current along $+\hat{\mathbf{x}}$; the bottom plate
-lies in $z = 0$ and carries the same current along $-\hat{\mathbf{x}}$. Spread
-uniformly over the width, each current is a surface current density
+We use the coordinates of this lesson's current sheet. The top plate lies in
+the plane $z = d$ and carries its current along $+\hat{\mathbf{x}}$, and the
+bottom plate lies in $z = 0$ and carries the same current along
+$-\hat{\mathbf{x}}$. Spread uniformly over the width, each current is a surface
+current density
 
 $$J_s = \frac{I}{w} = \frac{1}{0.020} = 50\ \text{A/m}$$
 
-Because $w$ is 20 times $d$, each plate looks like an infinite sheet from
-points between the plates and close to them, and the field is the sum of two
-sheet fields. A sheet carrying $+\hat{\mathbf{x}}\ J_s$ gives
+The width $w$ is 20 times the spacing $d$, so at points between the plates and
+close to them we can treat each plate as an infinite sheet, and the field is
+the sum of two sheet fields. A sheet carrying $+\hat{\mathbf{x}}\ J_s$ gives
 $-\hat{\mathbf{y}}\ J_s/2$ above itself and $+\hat{\mathbf{y}}\ J_s/2$ below.
 The bottom plate carries the opposite current, so its two fields have the
 opposite signs.
@@ -397,20 +410,19 @@ opposite signs.
 
 Between the plates the two fields add, and outside they cancel:
 
-$$\mathbf{H} = \hat{\mathbf{y}}\ J_s = \hat{\mathbf{y}}\ 50\ \text{A/m}, \qquad B = \mu_0 H = 4\pi\times10^{-7} \times 50 = 62.8\ \mu\text{T}$$
+$$\begin{aligned} \mathbf{H} &= \hat{\mathbf{y}}\ J_s = \hat{\mathbf{y}}\ 50\ \text{A/m} \\ B &= \mu_0 H = 4\pi\times10^{-7} \times 50 = 62.8\ \mu\text{T} \end{aligned}$$
 
-For the inductance, the circuit is the current path out along one plate and
-back along the other, and the flux that links it crosses the strip between
-the plates: length $\ell$ along $x$ and height $d$ along $z$, with normal
-$\hat{\mathbf{y}}$, along $\mathbf{B}$. The field is uniform over the strip:
+For the inductance we follow the coax frame. The circuit is the current path
+out along one plate and back along the other, and the flux that links it
+crosses the strip between the plates. The strip has length $\ell$ along $x$
+and height $d$ along $z$, and its normal $\hat{\mathbf{y}}$ points along
+$\mathbf{B}$. The field is uniform over the strip, so
 
-$$\Phi = \int_0^{\ell}\!\!\int_0^{d} \mu_0 J_s\ dz\ dx = \mu_0\ \frac{I}{w}\ d\ \ell$$
-
-$$L' = \frac{\Phi}{I\ell} = \frac{\mu_0 d}{w} = 4\pi\times10^{-7} \times \frac{1}{20} = 62.8\ \text{nH/m}$$
+$$\begin{aligned} \Phi &= \int_0^{\ell}\!\!\int_0^{d} \mu_0 J_s\ dz\ dx = \mu_0\ \frac{I}{w}\ d\ \ell \\ L' &= \frac{\Phi}{I\ell} = \frac{\mu_0 d}{w} = 4\pi\times10^{-7} \times \frac{1}{20} = 62.8\ \text{nH/m} \end{aligned}$$
 
 As for the coax, the field stays between the conductors, and $L'$ depends
 only on the geometry and $\mu$. The result neglects the field that bulges out
-at the edges of the plates, so it holds for $w$ much larger than $d$.
+at the edges of the plates, so it holds only when $w$ is much larger than $d$.
 :::
 ::::
 
@@ -459,7 +471,7 @@ propagate together as an electromagnetic wave.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L30_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 31**: magnetic materials, and the field on both sides of a boundary.
 - **Lesson 32**: the Magnetostatics Lab.

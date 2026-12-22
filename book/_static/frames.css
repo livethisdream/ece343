@@ -393,6 +393,95 @@ iframe.viz {
 [data-mode="present"] .frame.cut .present table { font-size: var(--step-0); }
 [data-mode="present"] .frame.cut .present img { max-height: 58vh; width: auto; max-width: 100%; }
 
+/* ---- steps and the takeaway ------------------------------------------ */
+/* `:::{step} Label` is one step of a derivation or a method: a numbered card
+   with a short label that says what was done, then the equation it gives.
+   _ext/frames.py gathers consecutive steps into one `.present.steps` column,
+   which takes its place in the stage beside the frame's figure. In present
+   mode frames.js shows the cards one per advance (Neil, 2026-12-22: the
+   explanation of each step "builds with the slide"); the figure does not
+   move, because a hidden card keeps its room. Read mode and print show all. */
+.present.steps {
+  display: flex; flex-direction: column; gap: .55rem;
+  counter-reset: step; min-width: 0; max-width: 46rem;
+}
+.step {
+  counter-increment: step;
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .75em; row-gap: .1em; align-items: start;
+  background: var(--panel); border: 1px solid var(--rule);
+  border-left: 4px solid var(--blue); border-radius: 6px;
+  padding: .5em .85em .45em .7em; box-shadow: var(--shadow);
+  transition: opacity .18s ease;
+}
+.step::before {
+  content: counter(step);
+  grid-row: 1 / span 2;
+  width: 1.7em; height: 1.7em; border-radius: 50%;
+  display: grid; place-items: center; margin-top: .1em;
+  background: var(--blue); color: #fff;
+  font-size: .82em; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.step > .step-label {
+  grid-column: 2; margin: 0; max-width: none;
+  font-size: .95em; line-height: 1.3; font-weight: 600; color: var(--ink);
+}
+.step > .step-body { grid-column: 2; min-width: 0; }
+.step > .step-body > :first-child { margin-top: 0; }
+.step > .step-body > :last-child { margin-bottom: 0; }
+.step > .step-body p { margin: .15em 0; max-width: none; }
+.frame .step div.math { padding: .15em 0 0; font-size: .92em; }
+.frame .step mjx-container[display="true"] { margin: .3em 0 !important; }
+.step.bare { align-items: center; }
+.step.bare::before { grid-row: 1; margin-top: 0; }
+.step.bare > .step-label { font-size: 1em; font-weight: 500; color: var(--ink); }
+/* A step that states a result rather than a move: `:class: result`. */
+.step.result { border-left-color: var(--red); background: var(--soft-red); }
+.step.result::before { background: var(--red); }
+
+.takeaway {
+  background: #0b2f57; color: #fff; border-radius: 6px;
+  padding: .6em 1em; font-weight: 600; line-height: 1.35;
+  box-shadow: var(--shadow);
+}
+.takeaway p { margin: 0; max-width: none; color: inherit; }
+.takeaway a { color: inherit; }
+
+@media (min-width: 900px) {
+  [data-mode="present"] .frame.step-frame .wrap { max-width: 76rem; }
+  [data-mode="present"] .frame.cut .stage.with-steps {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+[data-mode="present"] .frame.cut .present.steps {
+  font-size: var(--step-0); line-height: 1.35; gap: clamp(.4rem, 1.2vh, .7rem);
+}
+[data-mode="present"] .frame.cut .takeaway { font-size: var(--step-0); }
+/* The build. Only under `html.builds`, which frames.js sets once it is
+   running: without the script nothing would ever un-hide a card. */
+html.builds[data-mode="present"] .frame .step:not(.shown),
+html.builds[data-mode="present"] .frame .takeaway.build:not(.shown) {
+  visibility: hidden; opacity: 0;
+}
+html.builds[data-mode="present"] .frame .step.shown:not(.current):not(.result) { opacity: .78; }
+html.builds[data-mode="present"] .frame .steps { cursor: pointer; }
+/* A phone stacks the figure over the steps, and four cards under a full-size
+   figure run past the screen. The figure gives up the room: it is the thing
+   the cards point at, so it stays, but short. */
+@media (max-width: 430px) {
+  [data-mode="present"] .frame.cut .stage.with-steps { gap: .5rem; }
+  [data-mode="present"] .frame.cut .stage.with-steps .present:not(.steps) img {
+    max-height: 19vh; width: auto !important; max-width: 100% !important;
+  }
+  [data-mode="present"] .frame.cut .present.steps { font-size: .8rem; line-height: 1.25; gap: .28rem; }
+  [data-mode="present"] .frame.cut .step { padding: .28em .5em .25em .45em; column-gap: .5em; box-shadow: none; }
+  [data-mode="present"] .frame.cut .step::before { width: 1.45em; height: 1.45em; }
+  [data-mode="present"] .frame.cut .step div.math { font-size: .82em; padding: .05em 0 0; }
+  [data-mode="present"] .frame.cut .step mjx-container[display="true"] { margin: .18em 0 !important; }
+  [data-mode="present"] .frame.cut .step table { font-size: .8rem; }
+  [data-mode="present"] .frame.cut .takeaway { font-size: .8rem; padding: .4em .65em; }
+}
+
 /* A read-only frame is a beat that exists on the page and not in class: a
    derivation, a link list, a preview of the practice set. Present mode skips
    it, and frames.js leaves it out of the counter and the contents overlay in
@@ -413,7 +502,7 @@ iframe.viz {
 /* The theme supplies this wrapper's scrolling; frame pages do not load the
    theme CSS, so it has to be restated here or wide tables push the frame out. */
 .frame .pst-scrollable-table-container { overflow-x: auto; max-width: 100%; }
-.frame > .wrap > .docutils.container:not(.depth):not(.callout):not(.stage):not(.present) { display: contents; }
+.frame > .wrap > .docutils.container:not(.depth):not(.callout):not(.stage):not(.present):not(.takeaway) { display: contents; }
 .frame img { max-width: 100%; height: auto; }
 /* the page H1 is Sphinx's section title; the title frame carries the real one */
 .deck > section > h1, .deck > section > h1 + p { display: none; }
@@ -485,6 +574,9 @@ iframe.viz {
      on paper the depth is already there, so the button would just be a
      button that does nothing. */
   .more { display: none !important; }
+
+  /* Paper has no clicker: every step of a build is on the sheet. */
+  .step, .takeaway { visibility: visible !important; opacity: 1 !important; }
 
   /* Screen-only chrome: the bottom bar and its panels, the progress rail,
      the jump overlay, and the presenter's laser and spotlight. None of it

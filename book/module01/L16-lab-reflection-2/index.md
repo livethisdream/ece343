@@ -239,7 +239,7 @@ both lab periods.
 :::
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 17**: Module 2 begins with vectors and coordinate systems, the language of fields.
 :::

@@ -41,13 +41,13 @@ Four modules, 41 lessons, from the transmission line to the plane wave.
   <a class="block-card" href="module01/index.html">
     <span class="num">01</span>
     <h3>Foundations</h3>
-    <p>Fields and phasors, then the transmission line: propagation, reflection, matching, the Smith chart, and transients, measured on a network analyzer.</p>
+    <p>We move from circuit theory, which holds for electrically short wires, to wave theory, which applies for electrically long lines.</p>
     <footer>Lessons 1–16</footer>
   </a>
   <a class="block-card" href="module02/index.html">
     <span class="num">02</span>
     <h3>Electrostatics</h3>
-    <p>The vector calculus the course runs on, then charges at rest: Coulomb, Gauss, potential, boundary conditions, and capacitance.</p>
+    <p>We find the source of a line's voltage and capacitance: the electric field of charges at rest.</p>
     <footer>Lessons 17–26</footer>
   </a>
 </div>
@@ -59,13 +59,13 @@ Four modules, 41 lessons, from the transmission line to the plane wave.
   <a class="block-card" href="module03/index.html">
     <span class="num">03</span>
     <h3>Magnetostatics</h3>
-    <p>Steady currents and the magnetic fields they make: Biot-Savart, Ampere's law, and magnetic boundary conditions.</p>
+    <p>We let the charges move at a steady rate and find the magnetic field and the inductance they produce.</p>
     <footer>Lessons 27–32</footer>
   </a>
   <a class="block-card" href="module04/index.html">
     <span class="num">04</span>
     <h3>Dynamic Fields</h3>
-    <p>Maxwell's equations for time-varying fields, and the uniform plane wave: its polarization and what happens at a boundary.</p>
+    <p>We let the fields change in time, complete Maxwell's equations, and find the wave of Module 1 in open space.</p>
     <footer>Lessons 33–41</footer>
   </a>
 </div>

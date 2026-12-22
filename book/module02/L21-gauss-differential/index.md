@@ -309,48 +309,48 @@ Integrate the point form to find $\mathbf{E}$ at $\rho = 1\ \text{cm}$ and at $\
 :class: tip
 The cylinder is long and its charge depends only on $\rho$, so
 $\mathbf{D} = \hat{\boldsymbol{\rho}}\ D_\rho(\rho)$, and only the first term
-of the cylindrical divergence survives.
+of Lesson 17's cylindrical divergence remains.
 
-**Inside, $\rho < a$.** The point form is
+Inside the cylinder, $\rho < a$, we multiply the point form by $\rho$ and
+integrate once:
 
-$$\frac{1}{\rho}\frac{d}{d\rho}\left(\rho D_\rho\right) = \frac{\rho_0\ \rho}{a}$$
+$$\begin{aligned} \frac{1}{\rho}\frac{d}{d\rho}\left(\rho D_\rho\right) &= \frac{\rho_0\ \rho}{a} \\ \frac{d}{d\rho}\left(\rho D_\rho\right) &= \frac{\rho_0\ \rho^2}{a} \\ \rho D_\rho &= \frac{\rho_0\ \rho^3}{3a} + C \end{aligned}$$
 
-Multiply both sides by $\rho$ and integrate once:
-
-$$\frac{d}{d\rho}\left(\rho D_\rho\right) = \frac{\rho_0\ \rho^2}{a} \quad\Rightarrow\quad \rho D_\rho = \frac{\rho_0\ \rho^3}{3a} + C$$
-
-On the axis, $\rho = 0$, the left side is zero as long as $D_\rho$ is finite
-there, and it is, because there is no line charge on the axis. So $C = 0$, and
+On the axis, $\rho = 0$, the left side is zero provided $D_\rho$ is finite
+there. It is finite because the axis carries no line charge, so $C = 0$ and
 
 $$D_\rho = \frac{\rho_0\ \rho^2}{3a}, \quad \rho < a$$
 
-**Outside, $\rho > a$.** There is no charge, so
+Outside the cylinder, $\rho > a$, the charge density is zero, so
 
-$$\frac{1}{\rho}\frac{d}{d\rho}\left(\rho D_\rho\right) = 0 \quad\Rightarrow\quad \rho D_\rho = C_2$$
+$$\begin{aligned} \frac{1}{\rho}\frac{d}{d\rho}\left(\rho D_\rho\right) &= 0 \\ \rho D_\rho &= C_2 \end{aligned}$$
 
 The charge density is finite everywhere, so $D_\rho$ cannot jump at the
-surface, the same argument the slab used. Matching at $\rho = a$ gives
-$C_2 = a \cdot \rho_0 a^2/3a = \rho_0 a^2/3$, and
+surface, which is the argument we used for the slab. We match the two
+solutions at $\rho = a$:
 
-$$D_\rho = \frac{\rho_0\ a^2}{3\rho}, \quad \rho > a$$
+$$\begin{aligned} C_2 &= a\ \frac{\rho_0\ a^2}{3a} = \frac{\rho_0\ a^2}{3} \\ D_\rho &= \frac{\rho_0\ a^2}{3\rho}, \quad \rho > a \end{aligned}$$
 
-**The numbers.** At $\rho = 1\ \text{cm}$, inside:
+At $\rho = 1\ \text{cm}$ we are inside the cylinder:
 
-$$D_\rho = \frac{(6 \times 10^{-6})(0.01)^2}{3(0.02)} = 10\ \text{nC/m}^2, \qquad \mathbf{E} = \hat{\boldsymbol{\rho}}\ \frac{10 \times 10^{-9}}{8.854 \times 10^{-12}} = 1.13\ \hat{\boldsymbol{\rho}}\ \text{kV/m}$$
+$$\begin{aligned} D_\rho &= \frac{(6 \times 10^{-6})(0.01)^2}{3(0.02)} = 10\ \text{nC/m}^2 \\ \mathbf{E} &= \hat{\boldsymbol{\rho}}\ \frac{10 \times 10^{-9}}{8.854 \times 10^{-12}} = 1.13\ \hat{\boldsymbol{\rho}}\ \text{kV/m} \end{aligned}$$
 
-At $\rho = 4\ \text{cm}$, outside:
+At $\rho = 4\ \text{cm}$ we are outside it:
 
-$$D_\rho = \frac{(6 \times 10^{-6})(0.02)^2}{3(0.04)} = 20\ \text{nC/m}^2, \qquad \mathbf{E} = \hat{\boldsymbol{\rho}}\ \frac{20 \times 10^{-9}}{8.854 \times 10^{-12}} = 2.26\ \hat{\boldsymbol{\rho}}\ \text{kV/m}$$
+$$\begin{aligned} D_\rho &= \frac{(6 \times 10^{-6})(0.02)^2}{3(0.04)} = 20\ \text{nC/m}^2 \\ \mathbf{E} &= \hat{\boldsymbol{\rho}}\ \frac{20 \times 10^{-9}}{8.854 \times 10^{-12}} = 2.26\ \hat{\boldsymbol{\rho}}\ \text{kV/m} \end{aligned}$$
 
-Check the outside field against the integral form. The charge on one meter of
-the cylinder is
+We can check the outside field against the integral form. The charge on one
+meter of the cylinder is
 
 $$\frac{Q}{L} = \int_0^{2\pi}\!\!\int_0^a \frac{\rho_0\ \rho}{a}\ \rho\ d\rho\ d\phi = \frac{2\pi\rho_0 a^2}{3} = 5.03\ \text{nC/m}$$
 
-and Lesson 20's line-charge result, $D_\rho = \rho_\ell/2\pi\rho$ with
-$\rho_\ell = Q/L$, gives $\rho_0 a^2/3\rho$ again. Inside, the field grows as
-$\rho^2$, faster than the uniform cylinder's $\rho$, because the charge is
-concentrated toward the edge.
+and Lesson 20's line-charge result, with $\rho_\ell = Q/L$, returns the same
+field:
+
+$$D_\rho = \frac{\rho_\ell}{2\pi\rho} = \frac{\rho_0\ a^2}{3\rho}$$
+
+Inside, the field grows as $\rho^2$, faster than the uniform cylinder's
+$\rho$, because more of the charge lies toward the edge.
 :::
 ::::
 
@@ -414,7 +414,7 @@ potential.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L21_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 22**: the work to move a charge through the field defines the electric potential $V$, and $\mathbf{E} = -\nabla V$.
 - **Lesson 23**: $\nabla \cdot \mathbf{D} = 0$ with $\mathbf{E} = -\nabla V$ gives Laplace's equation.

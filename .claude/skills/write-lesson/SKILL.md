@@ -1,18 +1,29 @@
 ---
 name: write-lesson
-description: Write a new ECE 343 lesson or lab page (or rewrite most of one) to the course's voice, "why", and illustration rules from the first draft, then run one parallel three-lens review and stop once for Neil's pick. Use it whenever a lesson thread creates or substantially rewrites a page under book/module*/; it replaces running the three sweeps afterwards.
+description: Write anything a cadet reads on an ECE 343 lesson or lab page to the course's voice, "why", and illustration rules from the first draft, with no review pass afterwards. Use it whenever a thread writes or rewrites a page under book/module*/, or adds so much as one frame, worked example, or paragraph to one.
 argument-hint: <lesson number, e.g. 25>
 ---
 
-# Write a lesson to the rules, then review it once
+# Write a lesson to the rules the first time
 
 Neil, 2026-11-04: "Why do I have to do 3 separate sweeps after a lesson is
-run? Why not just build those rules into the creation of lessons?" This skill
-is that answer. The rules the voice, why, and illustration sweeps enforce are
-applied while you write. One review pass at the end, three lenses in
-parallel, replaces the three sweeps in sequence, with one stop for Neil
-instead of three. The sweep skills stay for pages written before this one
-existed.
+run? Why not just build those rules into the creation of lessons?" And on
+2026-12-18, of the three-lens review that replaced the sweeps: "running 3
+reviews is really inefficient. We should just write like that from the
+beginning." So there is no review pass. The rules the voice, why, and
+illustration sweeps enforce are applied while you write, and you read your own
+draft against them once before the PR (section 4). No reviewer subagents, and
+no stop for Neil's pick.
+
+This covers every addition, not only whole lessons. One new frame, a worked
+example, a board problem, or a paragraph added to an old page is written the
+same way: read `VOICE.md` first, write to it, and run section 3 and 4 on what
+you wrote. On 2026-12-15, 32 board problems went in with only "match the
+page's voice" and `check_voice.py`; that is the mistake this paragraph is
+here to stop. If the work is handed to a subagent, the subagent reads
+`VOICE.md` and this skill before it writes.
+
+The sweep skills stay for pages written before this one existed.
 
 The lesson is `$ARGUMENTS`. Read `CLAUDE.md` and `project/ROADMAP.md` first,
 as for any work. This skill came from ECE 444, which this course follows
@@ -55,8 +66,9 @@ Every sentence, as you write it:
 - **Is in voice.** Complete sentences, active voice with the agent named,
   plain verbs, no kickers, no figurative or money framing, "we" for the
   lesson's own reasoning, first person for Neil and never "the instructor",
-  bold on terms not claims, Title Case noun-phrase frame titles, American
-  spelling (VOICE.md, all of it).
+  bold on terms not claims, Title Case frame titles that are plain and may
+  state the frame's point (VOICE 13), American spelling (VOICE.md, all of
+  it).
 - **Says where a result comes from.** Derived on the page, in full, or quoted
   with the lesson that derives it. Define every term the course has not; grep
   the earlier lessons before calling one undefined.
@@ -71,7 +83,26 @@ Every frame:
 - A present block is two to four short bullets, a figure, a table, an
   equation chain, or a callout: 40 words at most, and it states the point,
   never a teaser for it. The connective prose goes outside the present
-  blocks, where read mode shows it.
+  blocks, where read mode shows it. The one exception is a `Board Problem`
+  frame (Neil, 2026-12-15): its present block is the problem statement
+  alone, for working on the board, and the full solution is the reading
+  text below it.
+- **A derivation, a method, or a worked example is a step frame** (Neil,
+  2026-12-22; VOICE 27 and 28). Write it as `:::{step} <one sentence saying
+  what we did>` blocks, each holding the equation that step gives, with the
+  result in the last one (`:class: result`). The steps build one per advance
+  in present mode. Put the figure the steps point at in a `:::{present}`
+  block before them, so it sits beside the steps and stays put; draw one if
+  the lesson has none. End the frame with a `:::{takeaway}` where one
+  sentence carries the result. L2 and L3 are the worked examples.
+  `check_density.py` budgets a step frame per card (24 words a step, 5 steps
+  a frame, 30 words a takeaway), not against the 40-word limit.
+- No frame is a title, a sentence, and an equation alone. Pair the text with
+  a figure, a widget, or a table (VOICE 28).
+- A figure beside a step column gets the narrow track: draw it on a canvas
+  about 6 in wide with 13 to 17 pt type, so its labels read from the back of
+  the room. `l03_figures.py`'s `lumped_cell()` is the pattern, including one
+  variant per frame that marks what that frame is about.
 - A non-trivial equation gets its own display line, and a derivation runs
   general to specific as one chain aligned on the equals signs.
 - The frame title is a directive argument, fences nest (`::::` frame, `:::`
@@ -96,31 +127,36 @@ python3 scripts/verify/check_page.py moduleNN/L<NN>-<slug>/index.html
 ```
 
 `check_voice.py` runs in CI on every page, so a FAIL there blocks the PR
-anyway; a WARN (passive, money words) is a sentence to read and usually
-rewrite.
+anyway. A WARN (passive, money words, third person) on a sentence you wrote
+is yours to rewrite before the PR: no new WARN goes in. Compare the WARN
+count against `main` and say both numbers in the PR body.
 
-## 4. One review, three lenses, in parallel
+## 4. Read your own draft once against the rules
 
-Start three `reviewer` subagents in one message, so they run at once. Give
-each the page(s), the practice source if there is one, the earlier lessons the
-page links to, and exactly one lens:
+The script catches the mechanical rules. The rest are yours, and nobody
+reads the draft for them after you. Before the PR, read every sentence you
+wrote, once, with these open:
 
-| Prefix | Lens | Give it |
-| :-- | :-- | :-- |
-| `VOI` | voice | `VOICE.md`, and the reading list in `.claude/skills/voice-sweep/SKILL.md` phase 1 |
-| `WHY` | why | the "Look for" list in `.claude/skills/why-sweep/SKILL.md` phase 1, including recomputing every number |
-| `ILL` | illustration | the ranking list in `.claude/skills/illustration-sweep/SKILL.md` phase 1, and the beat budget |
+- `VOICE.md`, all 26 rules and its "Self-check before reporting" list. The
+  ones no script sees: a slide states the point (23), a quantity is not a
+  cause (24), first person (25), every sentence earns its place (26), no
+  kickers (11), no figurative framing (20), bold on terms not claims (14).
+- The "Look for" list in `.claude/skills/why-sweep/SKILL.md` phase 1: every
+  result derived on the page or credited to the lesson that derives it,
+  every term defined, every number recomputed.
+- The ranking list in `.claude/skills/illustration-sweep/SKILL.md` phase 1:
+  a mechanism, trade, or comparison the cadet has to imagine gets a figure,
+  inside the beat budget.
 
-Merge their findings into one table: rank by student impact, drop
-duplicates, and put each finding's proposed fix in one line. Then **stop
-and wait for Neil's pick**, once, for all three lenses. Fix what he picks,
-rerun section 3, and look at the present-mode screenshot of every frame you
-changed at 390 and 1280.
+Fix what you find, rerun section 3, and look at the present-mode screenshot
+of every frame you wrote or changed at 390 and 1280. Do not start reviewer
+subagents and do not stop for a pick; anything you could not settle
+yourself goes in the PR body as a question.
 
 ## 5. Finish
 
-The PR body lists the review findings fixed and the ones Neil left, every
-number corrected, and anything outside the lesson's files under "For the
+The PR body lists the open questions from section 4, the voice WARN count
+before and after, and anything outside the lesson's files under "For the
 Integrator". A lesson thread does not edit the course's ROADMAP; report status in the PR body.
 
 After the lesson is taught, what the cadets actually tripped over is the one

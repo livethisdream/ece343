@@ -134,7 +134,7 @@ At $z = 0$, for every $x$ (TE, tangential $\widetilde{E}_y$):
 $$\begin{aligned} &E_0\ e^{-j\beta_1 x\sin\theta_i} \\ &+ \Gamma_\text{TE}E_0\ e^{-j\beta_1 x\sin\theta_r} \\ &= \tau_\text{TE}E_0\ e^{-j\beta_2 x\sin\theta_t} \end{aligned}$$
 
 <img src="../../viz/img/L39-phase-drift.svg"
-     alt="Two plots against distance along the boundary. Top, rates differ: the medium 1 side of the equation and the medium 2 side agree at x equals zero, then drift apart, with the gap between them shaded. Bottom, rates match: the two curves lie on top of each other everywhere"
+     alt="Two plots against distance along the boundary. Top, rates differ: the incident term in medium 1 and the transmitted term in medium 2 agree at x equals zero, then drift apart, with the gap between them shaded. Bottom, rates match: the two curves lie on top of each other everywhere"
      style="max-width: 300px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -148,16 +148,20 @@ field must match at every point of the boundary, so the equation in the frame
 must hold for every value of $x$, not only at the origin. Each term is an
 exponential in $x$ with its own rate. A sum of exponentials with different
 rates cannot equal a third exponential at every $x$. The figure plots the real
-part of each side for a case where the transmitted rate is 1.3 times the
-incident rate: the two sides agree at $x = 0$, then move in and out of phase,
-and the shaded gap shows where the boundary condition fails. The incident term
-is not zero, so the equation can hold only if all three terms vary along the
-boundary at the same rate, as in the lower plot. That requirement is
+part of two of the terms, the incident term and the transmitted term, for a
+case where the transmitted rate is 1.3 times the incident rate: the two terms
+agree at $x = 0$, then move in and out of phase, and the shaded gap shows
+where they cannot balance. Any two terms with different rates drift apart in
+the same way, the reflected term included. The incident term is not zero, so
+the equation can hold only if all three terms vary along the boundary at the
+same rate, as in the lower plot. That requirement is
 **phase matching**: the three waves must have the same phase variation along
 the boundary, which gives
 
-$$\beta_1\sin\theta_i = \beta_1\sin\theta_r = \beta_2\sin\theta_t$$ The same argument applied to the TM wave, or to the magnetic
-field, gives the same result, because the exponents are the same.
+$$\beta_1\sin\theta_i = \beta_1\sin\theta_r = \beta_2\sin\theta_t$$
+
+The same argument applied to the TM wave, or to the magnetic field, gives the
+same result, because the exponents are the same.
 ::::
 
 ::::{frame} Reflection and Snell's Law
@@ -281,7 +285,7 @@ number.
 ::::{frame} Two Checks on the TE Result
 :::{present}
 - $\theta_i = 0$: $\theta_t = 0$, and $\Gamma_\text{TE}$ becomes Lesson 38's $\Gamma$.
-- $\theta_i \to 90^\circ$: $\cos\theta_i \to 0$, so $\Gamma_\text{TE} \to -1$.
+- $\theta_i \to 90^\circ$, $n_2 > n_1$: $\cos\theta_i \to 0$, so $\Gamma_\text{TE} \to -1$.
 :::
 
 At normal incidence, Snell's law gives $\theta_t = 0$, both cosines are one,
@@ -290,10 +294,14 @@ $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$. They must: at normal
 incidence the plane of incidence is not defined, so the TE and TM cases
 describe the same wave, and Lesson 40 shows that $\Gamma_\text{TM}$, with its
 sign convention, also reduces to Lesson 38's $\Gamma$. At the
-other extreme, a wave that arrives at grazing incidence, traveling almost
-along the boundary, reflects completely with its electric field reversed,
-for any pair of materials. This is why a smooth surface such as a road or a
-lake looks like a mirror when we view it at a low angle.
+other extreme, a wave arrives at grazing incidence, traveling almost along the
+boundary. When the second medium has the larger index, $n_2 > n_1$, Snell's
+law keeps $\theta_t$ below $90^\circ$, so $\cos\theta_t$ stays positive while
+$\cos\theta_i$ goes to zero, and the wave reflects completely with its
+electric field reversed. This is why a smooth surface such as a road or a
+lake looks like a mirror when we view it at a low angle. When the second
+medium has the smaller index, the wave reflects completely before it reaches
+grazing incidence, which is the total internal reflection of Lesson 40.
 ::::
 
 ::::{frame} Reflection Against Angle
@@ -392,33 +400,40 @@ Find $\theta_t$ and $\Gamma_\text{TE}$ at each face, and the fraction of the pow
 :class: tip
 At the first face, Snell's law gives the angle in the glass:
 
-$$\sin\theta_t = \frac{\sin 50^\circ}{1.50} = 0.5107, \qquad \theta_t = 30.71^\circ$$
+$$\begin{aligned} \sin\theta_t &= \frac{\sin 50^\circ}{1.50} = 0.5107 \\ \theta_t &= 30.71^\circ \end{aligned}$$
 
-The impedances are $\eta_1 = 376.7\ \Omega$ and
-$\eta_2 = 376.7/1.50 = 251.1\ \Omega$. With $\cos 50^\circ = 0.6428$ and
-$\cos 30.71^\circ = 0.8598$,
+The intrinsic impedances are $\eta_1 = 376.7\ \Omega$ for the air and
+$\eta_2 = 376.7/1.50 = 251.1\ \Omega$ for the glass. With
+$\cos 50^\circ = 0.6428$ and $\cos 30.71^\circ = 0.8598$, this lesson's TE
+reflection coefficient is
 
-$$\begin{aligned} \Gamma_\text{TE} &= \frac{251.1 \times 0.6428 - 376.7 \times 0.8598}{251.1 \times 0.6428 + 376.7 \times 0.8598} \\ &= \frac{161.4 - 323.9}{161.4 + 323.9} = -0.335 \end{aligned}$$
+$$\begin{aligned} \Gamma_\text{TE} &= \frac{\eta_2\cos\theta_i - \eta_1\cos\theta_t}{\eta_2\cos\theta_i + \eta_1\cos\theta_t} \\ &= \frac{251.1 \times 0.6428 - 376.7 \times 0.8598}{251.1 \times 0.6428 + 376.7 \times 0.8598} \\ &= \frac{161.4 - 323.9}{161.4 + 323.9} = -0.335 \end{aligned}$$
 
-The reflected fraction of the power is $R = 0.335^2 = 0.112$, so
-$T = 1 - R = 0.888$ enters the glass.
+The first face reflects the fraction $R$ of the power and transmits the
+fraction $T$:
+
+$$\begin{aligned} R &= \vert\Gamma_\text{TE}\vert^2 = 0.112 \\ T &= 1 - R = 0.888 \end{aligned}$$
 
 The two faces are parallel, so the wave reaches the far face at
-$30.71^\circ$ from its normal. Now medium 1 is the glass and medium 2 is the
-air, and Snell's law gives $\sin\theta_t = 1.50\sin 30.71^\circ = 0.766$, so
-the wave leaves at $50^\circ$, parallel to the way it came in. The two
-impedances and the two cosines trade places:
+$30.71^\circ$ from its normal. At this face medium 1 is the glass and medium 2
+is the air, and Snell's law gives
+
+$$\begin{aligned} \sin\theta_t &= 1.50\sin 30.71^\circ = 0.766 \\ \theta_t &= 50.0^\circ \end{aligned}$$
+
+so the wave leaves parallel to the direction in which it arrived. The two
+impedances and the two cosines exchange places in the coefficient:
 
 $$\Gamma_\text{TE} = \frac{376.7 \times 0.8598 - 251.1 \times 0.6428}{376.7 \times 0.8598 + 251.1 \times 0.6428} = +0.335$$
 
 The coefficient changes sign and keeps its magnitude, so the far face also
-reflects $11.2\%$ of what reaches it. The fraction of the incident power that
-gets through both faces is
+reflects $11.2\%$ of the power that reaches it. The fraction of the incident
+power that passes through both faces is
 
 $$0.888 \times 0.888 = 0.788$$
 
-or $78.8\%$. The power reflected at the far face returns to the first face
-and reflects again; those later reflections are what we ignored.
+which is $78.8\%$. The power that the far face reflects returns to the first
+face and reflects again, and those later reflections are the ones the problem
+told us to ignore.
 :::
 ::::
 
@@ -448,7 +463,7 @@ and reflects again; those later reflections are what we ignored.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L39_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 40**: the TM coefficients, the Brewster angle, where TM reflection vanishes, and total internal reflection.
 - **Lesson 41**: the Incidence Lab.

@@ -54,7 +54,23 @@ electromagnetic effects appear. Today we define each of those quantities
 carefully, starting with what it means for a quantity to be a field.
 ::::
 
-::::{frame} Scalar and Vector Fields
+::::{frame} Four Ideas Set Up the Course
+:::{step} A **field** gives the value of a quantity at every point in space.
+:::
+:::{step} A **wave** is a field that moves and carries energy.
+:::
+:::{step} A **phasor** represents a sinusoid with one complex number.
+:::
+:::{step} Three **material properties** connect the four field quantities in Maxwell's equations.
+:::
+
+The lesson develops these four ideas in order, and each one uses the one before
+it. A wave is a field that changes in time, the waves in this course are
+sinusoids, and a phasor is the compact way to write a sinusoid. The field
+quantities and material properties at the end are what the waves are made of.
+::::
+
+::::{frame} A Field Has a Value at Every Point
 :::{present}
 - A **field** is the value of a quantity at every point in space, and at every instant.
 - A **scalar field** has a magnitude: temperature, potential $V$.
@@ -64,6 +80,9 @@ carefully, starting with what it means for a quantity to be a field.
 <img src="../../viz/img/L02-fields.svg"
      alt="Two charges, positive at left and negative at right: at left the scalar potential as a colored map, red near the positive charge and blue near the negative; at right the electric field as arrows pointing from the positive charge to the negative"
      style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{takeaway}
+Both panels show the same two charges: the potential $V$ is a scalar field, and $\mathbf{E}$ is a vector field.
 :::
 
 A **field** is the continuum of values of a quantity as a function of position
@@ -78,15 +97,20 @@ which the potential decreases fastest, which you can see by comparing the two
 panels.
 ::::
 
-::::{frame} What a Wave Is
-:::{present}
-- A **wave** is a time-varying field that continues to exist after its source stops, and so can carry energy.
-- Any function of $x - vt$ keeps its shape and moves in $+x$ at speed $v$.
-:::
+::::{frame} A Wave Keeps Its Shape and Moves
 :::{present}
 <img src="../../viz/img/L02-traveling-pulse.svg"
      alt="A pulse f of x, and the same pulse a time delta t later, shifted to the right by v delta t"
      style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A **wave** is a time-varying field that exists after its source stops, so it can carry energy.
+:::
+:::{step} A shape $f(x)$ that moves at speed $v$ has shifted by $v\Delta t$ after a time $\Delta t$.
+$$f(x) \to f(x - v\Delta t)$$
+:::
+:::{step} Any function of $x - vt$ moves in $+x$ at speed $v$.
+:class: result
+$$f(x - vt)$$
 :::
 
 A **wave** is a time-varying field that continues to exist in the absence of the
@@ -99,14 +123,24 @@ $x = a + v\Delta t$. In general, any function of $x - vt$ is a wave moving in
 $+x$ at speed $v$, and any function of $x + vt$ moves in $-x$.
 ::::
 
-::::{frame} The Sinusoidal Wave
+::::{frame} A Sinusoidal Wave Repeats in Time and in Space
 :::{present}
-$$\begin{aligned} y(x,t) &= A\cos\left(\omega t - \beta x + \phi\right) = A\cos\left[\omega\left(t - \frac{x}{v_p}\right) + \phi\right] \\ v_p &= \frac{\omega}{\beta} = f\lambda \end{aligned}$$
-
-| Symbol | Name | Units |
-| :-- | :-- | :-- |
-| $\omega = 2\pi f$ | angular frequency | rad/s |
-| $\beta = 2\pi/\lambda$ | phase constant | rad/m |
+<img src="../../viz/img/L02-sinusoid.svg"
+     alt="A sinusoidal wave plotted against time at one position, with one period T marked between two crests, and against position at one instant, with one wavelength lambda marked between two crests"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The wave is a cosine in both time and position.
+$$y(x,t) = A\cos\left(\omega t - \beta x + \phi\right)$$
+:::
+:::{step} The argument changes by $2\pi$ in one period, which sets the **angular frequency**, in rad/s.
+$$\omega = \frac{2\pi}{T} = 2\pi f$$
+:::
+:::{step} It changes by $2\pi$ in one wavelength, which sets the **phase constant**, in rad/m.
+$$\beta = \frac{2\pi}{\lambda}$$
+:::
+:::{step} We factor out $\omega$, and the wave is a function of $t - x/v_p$.
+:class: result
+$$y(x,t) = A\cos\left[\omega\left(t - \frac{x}{v_p}\right) + \phi\right], \qquad v_p = \frac{\omega}{\beta} = f\lambda$$
 :::
 
 The waves in this course are sinusoids. The argument of the cosine changes by
@@ -120,9 +154,21 @@ relation $\lambda = v_p/f$. Lesson 5 derives the same result for a transmission
 line by following a crest.
 ::::
 
-::::{frame} Euler's Identity
+::::{frame} Euler's Identity Links Exponentials to Sinusoids
 :::{present}
-$$\begin{aligned} e^{j\theta} &= \sum_{n=0}^{\infty} \frac{(j\theta)^n}{n!} = 1 + j\theta - \frac{\theta^2}{2!} - j\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + \cdots \\ &= \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) + j\left(\theta - \frac{\theta^3}{3!} + \cdots\right) \\ &= \cos\theta + j\sin\theta \end{aligned}$$
+<img src="../../viz/img/L02-unit-circle.svg"
+     alt="The complex number e to the j theta as an arrow from the origin to the unit circle at angle theta, with its real part cosine theta along the real axis and its imaginary part sine theta along the imaginary axis"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We write the Taylor series of $e^{x}$ and substitute $x = j\theta$.
+$$e^{j\theta} = \sum_{n=0}^{\infty} \frac{(j\theta)^n}{n!} = 1 + j\theta - \frac{\theta^2}{2!} - j\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + \cdots$$
+:::
+:::{step} The powers of $j$ cycle through $1, j, -1, -j$, so we group the real terms and the imaginary terms.
+$$e^{j\theta} = \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) + j\left(\theta - \frac{\theta^3}{3!} + \cdots\right)$$
+:::
+:::{step} The two groups are the Taylor series of $\cos\theta$ and $\sin\theta$.
+:class: result
+$$e^{j\theta} = \cos\theta + j\sin\theta$$
 :::
 
 **Euler's identity** connects the complex exponential to the sinusoids. We write
@@ -136,9 +182,20 @@ $e^{j\theta}$ is a point on the unit circle in the complex plane at angle
 $\theta$ from the real axis.
 ::::
 
-::::{frame} Sinusoids From Exponentials
+::::{frame} Two Exponentials Make a Cosine or a Sine
 :::{present}
-$$\begin{aligned} e^{-j\theta} &= \cos\theta - j\sin\theta \\ \cos\theta &= \frac{e^{j\theta} + e^{-j\theta}}{2} \\ \sin\theta &= \frac{e^{j\theta} - e^{-j\theta}}{2j} \end{aligned}$$
+<img src="../../viz/img/L02-conjugates.svg"
+     alt="The complex numbers e to the j theta and e to the minus j theta as arrows to the unit circle, mirror images across the real axis, and their sum, a real number of length two cosine theta"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We replace $\theta$ with $-\theta$ in Euler's identity.
+$$e^{-j\theta} = \cos\theta - j\sin\theta$$
+:::
+:::{step} Adding the two exponentials cancels the sines.
+$$\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}$$
+:::
+:::{step} Subtracting them cancels the cosines.
+$$\sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$$
 :::
 
 Replacing $\theta$ with $-\theta$ in Euler's identity, and using
@@ -150,9 +207,24 @@ $\cos\theta = \text{Re}\left[e^{j\theta}\right]$, the real part of a point on
 the unit circle, which is the idea behind phasors.
 ::::
 
-::::{frame} Phasors
+::::{frame} A Phasor Is the Amplitude and Phase in One Number
 :::{present}
-$$\begin{aligned} v(t) &= A\cos\left(\omega t + \phi\right) \\ &= \text{Re}\left[A e^{j(\omega t + \phi)}\right] \\ &= \text{Re}\left[\left(A e^{j\phi}\right) e^{j\omega t}\right] \\ &= \text{Re}\left[\widetilde{V} e^{j\omega t}\right], \qquad \widetilde{V} = A e^{j\phi} = A\angle\phi \end{aligned}$$
+<img src="../../viz/img/L02-phasor.svg"
+     alt="A phasor drawn in the complex plane as an arrow of length A at angle phi from the real axis; its projection on the real axis is A cosine phi, the value of the sinusoid at time zero"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A sinusoid at a known frequency has an amplitude $A$ and a phase $\phi$.
+$$v(t) = A\cos\left(\omega t + \phi\right)$$
+:::
+:::{step} By Euler's identity, the cosine is the real part of an exponential.
+$$v(t) = \text{Re}\left[A e^{j(\omega t + \phi)}\right]$$
+:::
+:::{step} We separate the factor that does not depend on time.
+$$v(t) = \text{Re}\left[\left(A e^{j\phi}\right) e^{j\omega t}\right]$$
+:::
+:::{step} That factor is the **phasor** $\widetilde{V}$.
+:class: result
+$$\widetilde{V} = A e^{j\phi} = A\angle\phi, \qquad v(t) = \text{Re}\left[\widetilde{V} e^{j\omega t}\right]$$
 :::
 
 A sinusoid at a known frequency has only two things to specify: its amplitude
@@ -166,7 +238,7 @@ $e^{j\omega t}$, so we can work with the phasors alone and restore the time
 dependence at the end.
 ::::
 
-::::{frame} A Phasor and Its Sinusoid
+::::{frame} A Phasor Is the Rotating Arrow at t = 0
 :class: viz-frame
 
 :::{present}
@@ -189,12 +261,24 @@ change $A$ and it grows or shrinks. A phasor is a snapshot of the rotating arrow
 at $t = 0$, and that snapshot is enough to rebuild the whole signal.
 ::::
 
-::::{frame} Derivatives Become jω
+::::{frame} A Derivative in Time Becomes Multiplication by jω
 :::{present}
-$$\begin{aligned} \frac{dv}{dt} &= \frac{d}{dt}\text{Re}\left[\widetilde{V} e^{j\omega t}\right] = \text{Re}\left[j\omega\widetilde{V} e^{j\omega t}\right] \end{aligned}$$
-
-- The phasor of $dv/dt$ is $j\omega\widetilde{V}$.
-- A derivative in time becomes multiplication by $j\omega$.
+<img src="../../viz/img/L02-phasor-derivative.svg"
+     alt="A phasor V in the complex plane and the phasor j omega V, drawn 90 degrees counterclockwise from it"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The phasor does not depend on time, so the derivative acts only on $e^{j\omega t}$.
+$$\frac{dv}{dt} = \frac{d}{dt}\text{Re}\left[\widetilde{V} e^{j\omega t}\right] = \text{Re}\left[\widetilde{V} \frac{d}{dt} e^{j\omega t}\right]$$
+:::
+:::{step} Differentiating the exponential brings down a factor of $j\omega$.
+$$\frac{dv}{dt} = \text{Re}\left[j\omega\widetilde{V} e^{j\omega t}\right]$$
+:::
+:::{step} The phasor of $dv/dt$ is $j\omega$ times the phasor of $v$.
+:class: result
+$$\frac{dv}{dt} \ \longrightarrow\ j\omega\widetilde{V}$$
+:::
+:::{takeaway}
+The same rule gives an inductor the impedance $j\omega L$ and a capacitor the impedance $1/j\omega C$.
 :::
 
 Because $\widetilde{V}$ does not depend on time, differentiating the signal
@@ -208,7 +292,22 @@ differential equations to ordinary ones.
 
 ::::{frame} Worked Example: Adding Two Sinusoids
 :::{present}
-$$\begin{aligned} v(t) &= 3\cos\omega t + 4\sin\omega t = 3\cos\omega t + 4\cos\left(\omega t - 90^\circ\right) \\ \widetilde{V} &= 3 + 4\angle{-90^\circ} = 3 - j4 = 5\angle{-53.1^\circ} \\ v(t) &= 5\cos\left(\omega t - 53.1^\circ\right) \end{aligned}$$
+<img src="../../viz/img/L02-phasor-sum.svg"
+     alt="The phasors 3 and minus j 4 added head to tail in the complex plane; their sum has length 5 at an angle of minus 53.1 degrees"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We write the sine as a cosine, so both terms have the same form.
+$$v(t) = 3\cos\omega t + 4\sin\omega t = 3\cos\omega t + 4\cos\left(\omega t - 90^\circ\right)$$
+:::
+:::{step} We add the two phasors as complex numbers.
+$$\widetilde{V} = 3 + 4\angle{-90^\circ} = 3 - j4$$
+:::
+:::{step} We convert the sum to polar form.
+$$\widetilde{V} = \sqrt{3^2 + 4^2}\ \angle \tan^{-1}\left(\frac{-4}{3}\right) = 5\angle{-53.1^\circ}$$
+:::
+:::{step} The sum is one cosine at the same frequency.
+:class: result
+$$v(t) = 5\cos\left(\omega t - 53.1^\circ\right)$$
 :::
 
 :::{admonition} Worked example — the sum of a cosine and a sine
@@ -234,12 +333,13 @@ A $150$ MHz wave of amplitude $2$ V travels in $+x$ at $2 \times 10^8$ m/s. Its 
 
 :::{admonition} Board problem — solution
 :class: tip
-A wave moving in $+x$ has the form $A\cos(\omega t - \beta x + \phi)$, so we
-need $\omega$ and $\beta$. The angular frequency is
+A wave that travels in $+x$ has the form $A\cos(\omega t - \beta x + \phi)$, so
+we need $\omega$ and $\beta$. The angular frequency is
 
 $$\omega = 2\pi f = 2\pi \times 150 \times 10^6 = 9.42 \times 10^8\ \text{rad/s}$$
 
-The wavelength and the phase constant follow from $v_p = f\lambda$:
+We find the wavelength from $v_p = f\lambda$, and the phase constant from the
+wavelength:
 
 $$\begin{aligned} \lambda &= \frac{v_p}{f} = \frac{2 \times 10^8}{150 \times 10^6} = 1.33\ \text{m} \\ \beta &= \frac{2\pi}{\lambda} = \frac{2\pi}{1.33} = 4.71\ \text{rad/m} \end{aligned}$$
 
@@ -247,32 +347,42 @@ With $A = 2$ V and $\phi = 60^\circ$, the wave is
 
 $$v(x,t) = 2\cos\left(9.42 \times 10^8\ t - 4.71\ x + 60^\circ\right)\ \text{V}$$
 
-At a fixed position the wave is a sinusoid in time, $A\cos(\omega t + \phi_x)$,
-whose phase is everything in the argument that does not depend on $t$:
-$\phi_x = 60^\circ - \beta x$. At $x = 0$ that is $60^\circ$, so
+At a fixed position the wave is a sinusoid in time. Its phase is every term in
+the argument that does not depend on $t$:
+
+$$\phi_x = 60^\circ - \beta x$$
+
+At $x = 0$ the phase is $60^\circ$, so the phasor is
 
 $$\widetilde{V} = 2\angle 60^\circ = 2\cos 60^\circ + j2\sin 60^\circ = 1.00 + j1.73\ \text{V}$$
 
-At $x = 0.5$ m, $\beta x = 4.71 \times 0.5 = 2.36$ rad, which is $135^\circ$, so
-the phase is $60^\circ - 135^\circ = -75^\circ$:
+At $x = 0.5$ m, $\beta x = 4.71 \times 0.5 = 2.36$ rad, which is $135^\circ$.
+The phase is $60^\circ - 135^\circ = -75^\circ$, so the phasor is
 
 $$\widetilde{V} = 2\angle{-75^\circ} = 2\cos 75^\circ - j2\sin 75^\circ = 0.52 - j1.93\ \text{V}$$
 
-The amplitude is the same at both points, and the phase lags by $135^\circ$ at
-$x = 0.5$ m, because that point is $0.5/1.33 = 3/8$ of a wavelength farther
-along and $\frac{3}{8} \times 360^\circ = 135^\circ$.
+The amplitude is the same at both points. The phase lags by $135^\circ$ at
+$x = 0.5$ m because that point is $3/8$ of a wavelength farther along the
+cable:
+
+$$\frac{0.5}{1.33} \times 360^\circ = 135^\circ$$
 :::
 ::::
 
-::::{frame} Electric Field and Flux Density
+::::{frame} E Is the Force on a Unit Charge
 :::{present}
-$$\mathbf{F} = q\mathbf{E}, \qquad \mathbf{D} = \epsilon\mathbf{E}, \qquad \epsilon = \epsilon_r\epsilon_0$$
-
-| Quantity | Name | Units |
-| :-- | :-- | :-- |
-| $\mathbf{E}$ | electric field intensity | V/m |
-| $\mathbf{D}$ | electric flux density | C/m² |
-| $\epsilon_0$ | permittivity of free space | $8.854 \times 10^{-12}$ F/m |
+<img src="../../viz/img/L02-e-force.svg"
+     alt="Two charged plates, positive above and negative below, with the electric field E pointing down between them through a dielectric of permittivity epsilon; a positive test charge q between the plates feels a downward force F equal to q E"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The **electric field intensity** $\mathbf{E}$ is the force on a unit charge, in V/m.
+$$\mathbf{F} = q\mathbf{E}$$
+:::
+:::{step} The **electric flux density** $\mathbf{D}$ describes the same field by the charge that produces it, in C/m².
+$$\mathbf{D} = \epsilon\mathbf{E}$$
+:::
+:::{step} The **permittivity** $\epsilon$ is the response of the material to an electric field.
+$$\epsilon = \epsilon_r\epsilon_0, \qquad \epsilon_0 = 8.854 \times 10^{-12}\ \text{F/m}$$
 :::
 
 The **electric field intensity** $\mathbf{E}$ is the force per unit charge that
@@ -288,15 +398,20 @@ smaller $\mathbf{E}$, which is why a dielectric increases a capacitor's
 capacitance.
 ::::
 
-::::{frame} Magnetic Field and Flux Density
+::::{frame} B Sets the Force on a Moving Charge
 :::{present}
-$$\mathbf{F} = q\mathbf{v} \times \mathbf{B}, \qquad \mathbf{B} = \mu\mathbf{H}, \qquad \mu = \mu_r\mu_0$$
-
-| Quantity | Name | Units |
-| :-- | :-- | :-- |
-| $\mathbf{H}$ | magnetic field intensity | A/m |
-| $\mathbf{B}$ | magnetic flux density | T = Wb/m² |
-| $\mu_0$ | permeability of free space | $4\pi \times 10^{-7}$ H/m |
+<img src="../../viz/img/L02-b-force.svg"
+     alt="A positive charge q moving to the right with velocity v through a magnetic flux density B that points into the page; the force F equal to q v cross B points up, and the path of the charge curves upward"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The **magnetic flux density** $\mathbf{B}$ sets the force on a moving charge, in T.
+$$\mathbf{F} = q\mathbf{v} \times \mathbf{B}$$
+:::
+:::{step} The **magnetic field intensity** $\mathbf{H}$ describes the same field by the current that produces it, in A/m.
+$$\mathbf{B} = \mu\mathbf{H}$$
+:::
+:::{step} The **permeability** $\mu$ is the response of the material to a magnetic field.
+$$\mu = \mu_r\mu_0, \qquad \mu_0 = 4\pi \times 10^{-7}\ \text{H/m}$$
 :::
 
 A moving charge feels a magnetic force perpendicular to both its velocity and
@@ -312,10 +427,18 @@ $c = 1/\sqrt{\mu_0\epsilon_0} = 3.00 \times 10^8$ m/s. We quote this result
 here; Lesson 35 derives it from Maxwell's equations.
 ::::
 
-::::{frame} Current Density and Conductivity
+::::{frame} In a Conductor, the Field Drives a Current
 :::{present}
+<img src="../../viz/img/L02-conductor.svg"
+     alt="A cylindrical conductor of conductivity sigma and cross-section area A, with the electric field E along its length and the current density J equal to sigma E flowing in the same direction"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The **current density** $\mathbf{J}$ is the current through a unit area, in A/m².
+:::
+:::{step} In a conductor it is proportional to $\mathbf{E}$, and the **conductivity** $\sigma$, in S/m, is the constant.
 $$\mathbf{J} = \sigma\mathbf{E}$$
-
+:::
+:::{step} Conductivity spans more than twenty orders of magnitude.
 | Material | $\sigma$ (S/m) |
 | :-- | :-- |
 | copper | $5.8 \times 10^7$ |
@@ -334,7 +457,7 @@ $\mu$, and $\sigma$ describe everything a material does to an electromagnetic
 field in this course.
 ::::
 
-::::{frame} Simple Materials
+::::{frame} A Simple Material Has Constant ε, μ, and σ
 :::{present}
 | Property | $\epsilon$, $\mu$, $\sigma$ do not depend on |
 | :-- | :-- |
@@ -342,6 +465,9 @@ field in this course.
 | isotropic | the direction of the field |
 | linear | the strength of the field |
 | nondispersive | frequency |
+:::
+:::{takeaway}
+This course assumes all four, which is accurate for air, copper, and the dielectrics in common cables.
 :::
 
 The relations $\mathbf{D} = \epsilon\mathbf{E}$, $\mathbf{B} = \mu\mathbf{H}$,
@@ -378,7 +504,7 @@ dielectrics in common cables.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L02_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 3**: when the wavelength is short compared to a circuit, a pair of wires becomes a transmission line.
 - **Lesson 4**: phasors turn the transmission line equations into a wave equation.

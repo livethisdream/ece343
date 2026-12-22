@@ -14,13 +14,13 @@ nav: Magnetostatics
 
 <div class="title-rule"></div>
 
-Charges in steady motion, and the magnetic fields they make.
+Steady currents: the source of a line's current and inductance.
 
 Lessons 27–32 · Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
 ::::
 
-::::{frame} Where This Module Goes
-Steady current and conductivity, then the magnetic field of steady currents: Biot-Savart, Gauss's law for magnetism, Ampere's law, and magnetic boundary conditions.
+::::{frame} The Big Picture
+Module 2 held the charges at rest. This module lets them move at a steady rate. We describe the current in a conductor and its resistance, find the magnetic field of a current with the Biot-Savart law and Ampere's law, and compute the inductance per unit length that Module 1 took as given.
 ::::
 
 ::::{frame} Chapter 6: Steady Current and Conductivity

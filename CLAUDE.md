@@ -42,12 +42,31 @@ maintained, so change them together with the manifest.
 ## Converting a lesson
 
 **Write it with the `write-lesson` skill** (Neil, 2026-11-04, from ECE 444:
-"why not just build those rules into the creation of lessons?"). A new or
-rewritten lesson or lab page applies the voice, why, and illustration rules
-while it is written, then runs one review with the three lenses in parallel
-and stops once for Neil's pick; the three sweep skills are for pages written
-before it. `scripts/verify/check_voice.py` holds the mechanical rules and
-runs in CI on every page, so a FAIL blocks the PR.
+"why not just build those rules into the creation of lessons?"). Anything a
+cadet reads on a lesson or lab page, from a whole lesson down to one added
+frame, applies the voice, why, and illustration rules while it is written.
+**There is no review pass afterwards** (Neil, 2026-12-18: "running 3 reviews
+is really inefficient. We should just write like that from the beginning"):
+read `VOICE.md` before writing, read your own draft against it once before the
+PR, and do not run the three-lens review or stop for a pick. The three sweep
+skills are for pages written before the skill existed.
+`scripts/verify/check_voice.py` holds the mechanical rules and runs in CI on
+every page, so a FAIL blocks the PR; a new WARN on a sentence you wrote is
+yours to rewrite.
+
+**Step frames** (Neil, 2026-12-22, after a deck he admired: slides "need to
+have explanations or descriptions of each step that build with the slide",
+and "no slide should be a wall of text. Text and images/widgets working
+together to tell a story is the way"). A derivation, a method, or a worked
+example is written as `:::{step} <sentence>` blocks beside a figure, with a
+`:::{takeaway}` bar where one sentence carries the result; present mode shows
+one step per advance. Frame titles may state the point in plain English.
+**L2 and L3 are the pilot** for this format; the other lessons have not been
+moved to it. `VOICE.md` rules 13, 27, and 28 and the `write-lesson` skill hold
+the rules. The step and takeaway pieces of the shell (`book/_ext/frames.py`,
+`book/_static/frames.css`, `book/_static/frames.js`) were built here first, at
+Neil's direction ("343 first, as it's closest to the boat"), and still have
+to be copied to 444.
 
 Lessons move to the 444 format one at a time. **L3 and L6 are the worked
 examples** (pilot, 2026-10-18): L3 for a lesson built on figures and a
@@ -82,7 +101,7 @@ is the slide view. Read 444's `COURSE_SPEC.md` sections 2, 4, 5, and 8, and
 Before the PR, all of these pass for the lesson:
 
 ```sh
-scripts/verify/check_density.py LNN       # 20 beats, 40 words a present frame
+scripts/verify/check_density.py LNN       # 20 beats, 40 words a present frame, 24 a step
 jupyter-book build book/ --all            # 0 warnings
 scripts/verify/check_frames.py LNN        # every frame fits one screen
 scripts/verify/check_page.py moduleNN/LNN-<slug>/index.html

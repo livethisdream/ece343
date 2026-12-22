@@ -96,7 +96,7 @@ def loop():
     ax.text(0.0, -sq - 0.17, "R", fontsize=15, fontstyle="italic", ha="center", va="top")
     # radius
     ax.plot([0, np.cos(np.deg2rad(20))], [0, sq * np.sin(np.deg2rad(20))], color=GRAY, lw=1.2)
-    ax.text(0.5, 0.17, "a", fontsize=15, fontstyle="italic", color=GRAY, ha="center")
+    ax.text(0.76, 0.05, "a", fontsize=15, fontstyle="italic", color=GRAY, ha="center", va="top")
     ax.text(0.62, 1.12, "B(t)", fontsize=16, color=BLUE, ha="left", va="center")
     # positive direction of travel (counterclockwise seen from +z)
     ta = np.linspace(np.deg2rad(200), np.deg2rad(240), 30)

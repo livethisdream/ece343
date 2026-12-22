@@ -14,13 +14,13 @@ nav: Dynamic Fields
 
 <div class="title-rule"></div>
 
-Let the fields change in time, and they leave as a wave.
+Time-varying fields: the wave of Module 1, now in open space.
 
 Lessons 33–41 · Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
 ::::
 
-::::{frame} Where This Module Goes
-Faraday's law, displacement current, and the full set of Maxwell's equations, then the uniform plane wave they predict: its properties, its polarization, and what happens when it meets a boundary.
+::::{frame} The Big Picture
+Modules 2 and 3 treated the electric and magnetic fields separately, because neither changed in time. This module lets them change, and each field becomes a source of the other. We complete Maxwell's equations, find the plane wave they predict, and show that it propagates and reflects as the voltage wave of Module 1 does.
 ::::
 
 ::::{frame} Chapter 8: Dynamic Fields

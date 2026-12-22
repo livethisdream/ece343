@@ -14,13 +14,13 @@ nav: Foundations
 
 <div class="title-rule"></div>
 
-Fields, phasors, and the transmission line: the first place a circuit stops behaving like one.
+Electrically long transmission lines: the bridge between circuits and wave theory.
 
 Lessons 1–16 · Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
 ::::
 
-::::{frame} Where This Module Goes
-What electromagnetics is for, the language of fields and phasors, and the transmission line: wave propagation, reflection, impedance matching, the Smith chart, and transients, measured on a network analyzer in the first lab.
+::::{frame} The Big Picture
+This module transitions from the circuit theory you understand, which holds for electrically short wires, to wave theory, which applies for electrically long lines. We describe the voltage and current on a line as waves, find how they reflect from a load, design a match so that they do not, and measure the result on a network analyzer.
 ::::
 
 ::::{frame} Chapter 1: Introduction

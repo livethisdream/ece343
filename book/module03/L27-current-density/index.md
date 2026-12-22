@@ -259,7 +259,10 @@ the conduction current $\sigma E$ with the displacement current
 $\omega\epsilon E$, and the comparison gives the thresholds a meaning: for
 copper at 100 MHz, $\sigma/(\omega\epsilon_0) = 5.8 \times 10^7/(5.6 \times 10^{-3}) = 1.0 \times 10^{10}$,
 so the conduction current dominates completely. The red marker is the RG-58
-dielectric at 100 MHz, which the last frames of this lesson compute.
+dielectric at 100 MHz, which the last frames of this lesson compute. It sits
+far to the right of polyethylene's DC value because it is an effective
+conductivity that accounts for the dielectric's loss at 100 MHz, not a
+current of free charge.
 ::::
 
 ::::{frame} What Makes a Good Conductor
@@ -300,13 +303,25 @@ density is $\sigma\mathbf{E}$ and points along the wire. With a steady
 current, the same current crosses every cross section, because
 $\nabla\cdot\mathbf{J} = 0$ allows no charge to collect between them; every
 cross section has the same area, so $\mathbf{J}$, and with it $\mathbf{E}$,
-has the same magnitude all along the wire. At DC the current density is also
-uniform across each cross section. No current crosses the side surface of the
-wire, and a uniform axial field meets that condition and satisfies the
-Laplace equation of Lesson 23 inside the metal, so by the uniqueness result
-of Lesson 23 it is the field. The field is therefore a constant
-$\hat{\mathbf{z}}\ E$ throughout the metal, and we can find the voltage and the
-current from it.
+has the same magnitude all along the wire. To find how the field varies
+across a cross section, we use the potential. The conductivity is uniform, so
+$\nabla\cdot\mathbf{J} = 0$ gives $\nabla\cdot\mathbf{E} = 0$, and with
+$\mathbf{E} = -\nabla V$ the potential inside the metal satisfies the Laplace
+equation of Lesson 23. The potential is $V$ on one end and zero on the other,
+and no current crosses the side surface, so the field has no component normal
+to it. The potential that falls linearly along the wire,
+
+$$V(z) = V\left(1 - \frac{z}{\ell}\right)$$
+
+satisfies Laplace's equation and all three conditions, and its field is the
+uniform axial field $\hat{\mathbf{z}}\ V/\ell$. It is also the only
+solution. Lesson 23 proved uniqueness for a boundary held at given potentials
+by showing that the surface integral of $W\ \nabla W\cdot d\mathbf{s}$
+vanishes, where $W$ is the difference of two solutions. Here $W = 0$ on the
+two ends, and $\nabla W$ has no normal component on the side, so the same
+integral vanishes and the same proof applies. The field is therefore a
+constant $\hat{\mathbf{z}}\ E$ throughout the metal, uniform across each cross
+section at DC, and we can find the voltage and the current from it.
 ::::
 
 ::::{frame} Deriving the Resistance
@@ -315,9 +330,12 @@ $$\begin{aligned} V &= -\int_{\ell}^{0} E\ dz = E\ell \\ I &= \int_S \sigma E\ \
 :::
 
 The voltage of the $z = 0$ end relative to the $z = \ell$ end is the line
-integral from Lesson 22, $V_{21} = -\int_{P_1}^{P_2}\mathbf{E}\cdot d\mathbf{l}$,
-taken from the low end at $z = \ell$ to the high end at $z = 0$ with
-$d\mathbf{l} = \hat{\mathbf{z}}\ dz$. Reversing the limits cancels the minus
+integral from Lesson 22,
+
+$$V_B - V_A = -\int_A^B \mathbf{E}\cdot d\mathbf{l}$$
+
+taken from $A$, the low end at $z = \ell$, to $B$, the high end at $z = 0$,
+with $d\mathbf{l} = \hat{\mathbf{z}}\ dz$. Reversing the limits cancels the minus
 sign, and the voltage is the field times the length. The current is the flux
 of $\mathbf{J} = \sigma E\ \hat{\mathbf{z}}$ through the cross section of area
 $A = \pi a^2$, and since $\mathbf{J}$ is uniform, the integral is $\sigma E A$.
@@ -344,7 +362,9 @@ current flows within a **skin depth**
 
 $$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}} = \frac{1}{\sqrt{\pi \times 10^8 \times 4\pi \times 10^{-7} \times 5.8 \times 10^7}} = 6.6\ \mu\text{m}$$
 
-for copper at 100 MHz. This lesson quotes $\delta$: it comes from the wave
+for copper at 100 MHz. Here $\mu$ is the permeability of Lesson 2, which for
+copper is $\mu_0 = 4\pi \times 10^{-7}$ H/m, and not a mobility; the mobilities
+in this lesson always carry a subscript. This lesson quotes $\delta$: it comes from the wave
 inside a conductor, which Lesson 36 derives from the time-varying fields of
 Module 4. Treating the current as a layer of thickness $\delta$ around the
 circumference, the area is $2\pi a\delta$ in place of $\pi a^2$, and
@@ -434,35 +454,28 @@ A hemispherical metal electrode of radius $a = 0.5$ m sits flush with the surfac
 
 :::{admonition} Board problem — solution
 :class: tip
-We follow the steps of the coaxial leakage: find $\mathbf{J}$, then
-$\mathbf{E}$, integrate for the voltage, and divide. The metal conducts more than
-$10^{11}$ times better than the soil, so we treat the electrode as one
-potential and put the origin at its center, on the surface of the ground. No
+A metal conducts more than $10^{11}$ times better than this soil, so we treat
+the electrode as a single potential. We put the origin at the center of the
+electrode, on the surface of the ground, and use spherical coordinates. No
 current crosses into the air, and by symmetry the current spreads radially
-through the soil, $\mathbf{J} = \hat{\mathbf{r}}\ J_r(r)$ in spherical
-coordinates. With a steady current, the same $I$ crosses every hemisphere of
-radius $r > a$ in the soil, whose area is $2\pi r^2$, half of a sphere's:
+through the soil, so $\mathbf{J} = \hat{\mathbf{r}}\ J_r(r)$. With a steady
+current, the same $I$ crosses every hemisphere of radius $r > a$ in the soil,
+and the area of a hemisphere is $2\pi r^2$. The flux of $\mathbf{J}$ gives the
+current density, and Ohm's law in point form gives the field:
 
-$$I = \int_S \mathbf{J}\cdot d\mathbf{s} = J_r\ 2\pi r^2 \quad\Rightarrow\quad \mathbf{J} = \hat{\mathbf{r}}\ \frac{I}{2\pi r^2}$$
-
-Ohm's law in point form gives the field in the soil:
-
-$$\mathbf{E} = \frac{\mathbf{J}}{\sigma} = \hat{\mathbf{r}}\ \frac{I}{2\pi\sigma r^2}$$
+$$\begin{aligned} I &= \int_S \mathbf{J}\cdot d\mathbf{s} = J_r\ 2\pi r^2 \\ \mathbf{J} &= \hat{\mathbf{r}}\ \frac{I}{2\pi r^2} \\ \mathbf{E} &= \frac{\mathbf{J}}{\sigma} = \hat{\mathbf{r}}\ \frac{I}{2\pi\sigma r^2} \end{aligned}$$
 
 The voltage of the electrode relative to distant ground is the line integral
-of Lesson 22, taken from far away in to $r = a$ with
-$d\mathbf{l} = \hat{\mathbf{r}}\ dr$:
+from Lesson 22. We take it from far away in to $r = a$, with
+$d\mathbf{l} = \hat{\mathbf{r}}\ dr$, and divide by the current:
 
-$$V = -\int_{\infty}^{a} \frac{I}{2\pi\sigma r^2}\ dr = \frac{I}{2\pi\sigma}\left[\frac{1}{r}\right]_{\infty}^{a} = \frac{I}{2\pi\sigma a}$$
+$$\begin{aligned} V &= -\int_{\infty}^{a} \frac{I}{2\pi\sigma r^2}\ dr = \frac{I}{2\pi\sigma}\left[\frac{1}{r}\right]_{\infty}^{a} = \frac{I}{2\pi\sigma a} \\ R &= \frac{V}{I} = \frac{1}{2\pi\sigma a} = \frac{1}{2\pi \times 10^{-4} \times 0.5} = 3183\ \Omega = 3.18\ \text{k}\Omega \end{aligned}$$
 
-The current cancels in the ratio, as it did for the wire:
-
-$$R = \frac{V}{I} = \frac{1}{2\pi\sigma a} = \frac{1}{2\pi \times 10^{-4} \times 0.5} = 3183\ \Omega = 3.18\ \text{k}\Omega$$
-
-The resistance falls as $1/a$, not as $1/a^2$: doubling the radius of the
-electrode only halves it. Stopping the integral at $r = 2a$ gives
-$I/(4\pi\sigma a)$, half of $V$, so half of the voltage drops across the
-first $0.5$ m of soil around the electrode.
+The current cancels in the ratio, as it did for the wire. The resistance
+varies as $1/a$, so an electrode of twice the radius has half the resistance.
+If we stop the integral at $r = 2a$, it gives $I/(4\pi\sigma a)$, which is half
+of $V$, so half of the voltage appears across the first $0.5$ m of soil around
+the electrode.
 :::
 ::::
 
@@ -489,7 +502,7 @@ first $0.5$ m of soil around the electrode.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L27_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 28**: a steady current produces a magnetic field, by the Biot-Savart law.
 - **Lesson 29**: Ampere's law, which needs $\nabla\cdot\mathbf{J} = 0$.

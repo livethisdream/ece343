@@ -289,16 +289,17 @@ At $100$ MHz a line has $\gamma = 0.04 + j\pi$ per meter and carries only an inc
 
 :::{admonition} Board problem — solution
 :class: tip
-With no reflected wave, $V_0^- = 0$ and the general solution is one term. We
-split $\gamma$ into $\alpha = 0.04$ Np/m and $\beta = \pi$ rad/m:
+The line carries no reflected wave, so $V_0^- = 0$ and the general solution has
+one term. We split $\gamma$ into $\alpha = 0.04$ Np/m and $\beta = \pi$ rad/m:
 
 $$\widetilde{V}(z) = V_0^+ e^{-\gamma z} = 8 e^{j30^\circ} e^{-0.04z} e^{-j\pi z}\ \text{V}$$
 
-At $z = -2.5$ m the real exponential is $e^{-0.04 \times (-2.5)} = e^{0.1} = 1.105$,
-so the amplitude is $8 \times 1.105 = 8.84$ V. The phase term is
-$-\beta z = -\pi \times (-2.5) = 2.5\pi$ rad, which is $450^\circ$. The total
-phase is $30^\circ + 450^\circ = 480^\circ$, and subtracting $360^\circ$ leaves
-$120^\circ$:
+At $z = -2.5$ m the real exponential sets the amplitude and the imaginary
+exponential adds to the phase:
+
+$$\begin{aligned} \left\vert\widetilde{V}(-2.5)\right\vert &= 8 e^{-0.04 \times (-2.5)} = 8 e^{0.1} = 8 \times 1.105 = 8.84\ \text{V} \\ \angle\widetilde{V}(-2.5) &= 30^\circ - \pi \times (-2.5)\ \text{rad} = 30^\circ + 450^\circ = 480^\circ \end{aligned}$$
+
+We subtract $360^\circ$ from the phase, which leaves $120^\circ$:
 
 $$\widetilde{V}(-2.5) = 8.84\angle 120^\circ\ \text{V}$$
 
@@ -307,17 +308,20 @@ part, with $\omega = 2\pi \times 10^8$ rad/s:
 
 $$v(-2.5, t) = 8.84\cos\left(2\pi \times 10^8\ t + 120^\circ\right)\ \text{V}$$
 
-The wave is larger at $z = -2.5$ m than at $z = 0$ because that point is closer
-to the source, and the incident wave has not yet decayed over the last $2.5$ m.
-Over that distance $\alpha z$ changes by $0.04 \times 2.5 = 0.1$ Np, so the
-loss is
+The amplitude is larger at $z = -2.5$ m than at $z = 0$ because that point is
+closer to the source, and the incident wave decays as it travels the last
+$2.5$ m. Over that distance $\alpha z$ changes by $0.04 \times 2.5 = 0.1$ Np,
+and a loss of one neper is $8.686$ dB, so the loss is
 
 $$8.686 \times 0.1 = 0.87\ \text{dB}$$
 
-which we can check from the two amplitudes: $20\log_{10}(8.84/8) = 0.87$ dB. The
-wavelength is $2\pi/\beta = 2$ m, so $2.5$ m is one and a quarter wavelengths,
-and the phase at $z = 0$ lags the phase at $z = -2.5$ m by $450^\circ$, one full
-cycle plus $90^\circ$.
+The ratio of the two amplitudes gives the same loss:
+
+$$20\log_{10}\frac{8.84}{8} = 0.87\ \text{dB}$$
+
+The wavelength is $2\pi/\beta = 2$ m, so $2.5$ m is one and a quarter
+wavelengths. The phase at $z = 0$ therefore lags the phase at $z = -2.5$ m by
+$450^\circ$, which is one full cycle plus $90^\circ$.
 :::
 ::::
 
@@ -342,7 +346,7 @@ cycle plus $90^\circ$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L04_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 5**: relate the current to the voltage, which defines $Z_0$, and read the speed, wavelength, and loss out of $\gamma$.
 - **Lesson 6**: the load sets $V_0^-$.

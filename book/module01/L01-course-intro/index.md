@@ -220,7 +220,7 @@ Smith charts, and every handout in one place.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L01_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 2**: the language of the course, fields and phasors, and the four field quantities in Maxwell's equations.
 - **Lesson 3**: the first place circuit theory fails, the transmission line.

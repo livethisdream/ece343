@@ -243,7 +243,7 @@ and Matplotlib. Work the pre-lab predictions before the period.
 :::
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 27**: charges in motion: current density, conductivity, and resistance.
 - **Module 3**: magnetostatics, where Ampere's law gives the coax its $L'$.

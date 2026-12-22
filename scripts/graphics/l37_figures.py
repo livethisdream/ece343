@@ -123,7 +123,9 @@ def wavefronts():
 def fields():
     """A snapshot of E (along x) and H (along y) on a wave traveling along +z."""
     # Oblique projection: z to the right, x up, y toward the viewer (down-left).
-    ex, ey, ez = np.array([0, 1.0]), np.array([-0.3, -0.62]), np.array([1.0, 0])
+    # The y axis is drawn with only a slight lean, so a crest of H sits almost
+    # directly below the crest of E at the same z and the two read as in phase.
+    ex, ey, ez = np.array([0, 1.0]), np.array([-0.12, -0.66]), np.array([1.0, 0])
     P = lambda x, y, z: x * ex + y * ey + z * ez
     fig, ax = plt.subplots(figsize=(8.6, 3.9))
     ax.set_aspect("equal"); ax.axis("off")
@@ -148,6 +150,14 @@ def fields():
         ax.plot([b0[0], hb[0]], [b0[1], hb[1]], color=HCOL, lw=0.9, alpha=0.55)
     ax.plot(ph[:, 0], ph[:, 1], color=HCOL, lw=2.4)
     ax.plot(pe[:, 0], pe[:, 1], color=ECOL, lw=2.4)
+    # At every crest and trough, both fields as arrows from one point on the
+    # z axis: E and H peak at the same z.
+    for zi in np.arange(0, L + 1e-9, 2.0):
+        b0 = P(0, 0, zi); c = np.cos(k * zi)
+        a = P(A * c, 0, zi); hb = P(0, Ah * c, zi)
+        arrow(ax, b0[0], b0[1], a[0], a[1], color=ECOL, lw=2.0, ms=13, z=6)
+        arrow(ax, b0[0], b0[1], hb[0], hb[1], color=HCOL, lw=2.0, ms=13, z=6)
+        ax.plot([b0[0]], [b0[1]], "o", color=INK, ms=4, zorder=7)
     # labels on the first crest
     pE = P(A, 0, 0); lab(ax, pE[0] + 0.45, pE[1] + 0.2, "E", size=17, color=ECOL, bold=True,
                          italic=False)
@@ -203,7 +213,7 @@ def polarization_phone():
         arrow(ax, -r, 0, r, 0, color=GRAY, lw=1.2, ms=11, z=1)
         arrow(ax, 0, -r, 0, r, color=GRAY, lw=1.2, ms=11, z=1)
         lab(ax, r + 0.1, -0.25, "x", size=17, color=GRAY)
-        lab(ax, -0.28, r + 0.06, "y", size=17, color=GRAY)
+        lab(ax, 0.28, r + 0.1, "y", size=17, color=GRAY)
         out_of_page(ax, 0, 0, r=0.12, color=NAVY)
         x, y = a * np.cos(t), b * np.cos(t + d)
         ax.plot(x, y, color=ECOL, lw=3.0, zorder=4)
@@ -234,8 +244,8 @@ def ellipse():
     c = np.sqrt(0.5)
     ax.plot([0, -amaj * c], [0, amaj * c], color=AMBER, lw=1.8, ls="--", zorder=3)
     ax.plot([0, amin * c], [0, amin * c], color=GREEN, lw=1.8, ls="--", zorder=3)
-    ax.text(-amaj * c * 0.55 - 0.12, amaj * c * 0.55 - 0.05, "1.31", color=AMBER, fontsize=13,
-            ha="right", va="center")
+    ax.text(-amaj * c - 0.16, amaj * c + 0.24, "1.31", color=AMBER, fontsize=13,
+            ha="center", va="center")
     ax.text(amin * c + 0.14, amin * c + 0.0, "0.54", color=GREEN, fontsize=13,
             ha="left", va="bottom")
     # the four table points

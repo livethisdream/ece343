@@ -220,7 +220,7 @@ $\epsilon$, and the loss tangent $p$.
 ::::{frame} Two Limits
 :::{present}
 <img src="../../viz/img/L36-regimes.svg"
-     alt="Log-log plot of alpha and beta, each divided by omega root mu epsilon, against sigma over omega epsilon from 0.0001 to 100000. Beta is flat at one below a ratio of one and rises above it; alpha rises in proportion to the ratio below one, along the dashed low-loss limit, and far above one alpha and beta merge on the dashed good-conductor limit. Markers show polyethylene at 0.0002, seawater at 1 gigahertz at 0.89, and seawater at 10 kilohertz at 89,000; an arrow at the right edge points toward copper at 100 megahertz"
+     alt="Log-log plot of alpha and beta, each divided by omega root mu epsilon, against sigma over omega epsilon from 0.0001 to 100000. Beta is flat at one below a ratio of one and rises above it; alpha rises in proportion to the ratio below one, along the dashed low-loss limit, and far above one alpha and beta merge on the dashed good-conductor limit. Markers show polyethylene at 0.0002, seawater at 1 gigahertz at 0.89, and seawater at 10 kilohertz at 89,000; a label with an arrow pointing up and to the right says that copper at 100 megahertz lies off the plot"
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -235,7 +235,7 @@ formulas apply. The dashed lines are the two approximations the next frames
 derive. The markers place three materials on the same axis: polyethylene at
 any frequency, seawater at 1 GHz near a ratio of one, and seawater at 10 kHz
 far into the conductor regime. Copper at 100 MHz, with a ratio of
-$10^{10}$, lies far off the right edge.
+$10^{10}$, lies off the plot, up and to the right along the merged curves.
 ::::
 
 ::::{frame} The Low-Loss Limit
@@ -273,13 +273,20 @@ The polyethylene in RG-58 has $\sigma/(\omega\epsilon) = \tan\delta_c = 2\times1
 so the low-loss limit applies. Its equivalent conductivity at 100 MHz is
 $\sigma = 2\pi\times10^8\times2.25\times8.854\times10^{-12}\times2\times10^{-4} = 2.50\times10^{-6}$ S/m,
 and $\sqrt{\mu_0/2.25\epsilon_0} = 376.7/1.5 = 251\ \Omega$. The attenuation
-constant is $3.14\times10^{-4}$ Np/m, or
-$8.686\times3.14\times10^{-4}\times1000 = 2.73$ dB per kilometer. Lesson 5
-found the dielectric term of RG-58's attenuation from the line's own
-constants, with $G' = \omega C'\tan\delta_c = 1.217\times10^{-5}$ S/m (Lesson 5
-rounds it to $1.22\times10^{-5}$): $G'Z_0/2 = 1.217\times10^{-5}\times51.7/2 = 3.14\times10^{-4}$ Np/m,
-the same number, because the line's dielectric loss is the loss of the wave
-traveling through its polyethylene. The exact formula gives
+constant is $3.14\times10^{-4}$ Np/m. With Lesson 5's conversion of
+$8.686$ dB per neper, that is
+$8.686\times3.14\times10^{-4}\times1000 = 2.73$ dB per kilometer.
+
+Lesson 5 gave the dielectric term of a low-loss line's attenuation as
+$G'Z_0/2$, with $G' = \omega C'\tan\delta_c = 1.22\times10^{-5}$ S/m and
+$Z_0 = 51.7\ \Omega$ for RG-58. Carrying one more digit in each,
+$G' = 1.217\times10^{-5}$ S/m and $Z_0 = 51.67\ \Omega$, the line's own
+constants give
+
+$$\frac{G'Z_0}{2} = \frac{1.217\times10^{-5}\times51.67}{2} = 3.14\times10^{-4}\ \text{Np/m}$$
+
+The two results agree because the line's dielectric loss is the loss of the
+wave traveling through its polyethylene. The exact formula gives
 $3.14\times10^{-4}$ Np/m and $\beta = 3.144$ rad/m, the lossless value of
 Lesson 35, to four figures.
 :::
@@ -337,7 +344,7 @@ large power conductors gain little from copper deeper than about a centimeter.
 | Polyethylene | any | $2\times10^{-4}$ | low-loss |
 | Seawater | 10 kHz | $8.9\times10^{4}$ | conductor, $\delta = 2.52$ m |
 | Seawater | 1 GHz | $0.89$ | neither, $\delta = 1.29$ cm |
-| Copper | 100 MHz | $1.04\times10^{10}$ | conductor, $\delta = 6.61\ \mu$m |
+| Copper | 100 MHz | $1.0\times10^{10}$ | conductor, $\delta = 6.61\ \mu$m |
 :::
 
 The same material can fall in either limit, because the ratio depends on
@@ -360,29 +367,40 @@ Find $\alpha$, $\beta$, the skin depth, and the fraction of the field amplitude 
 
 :::{admonition} Board problem — solution
 :class: tip
-First we find which limit applies. With
-$\omega = 2\pi \times 2.45\times10^9 = 1.539\times10^{10}$ rad/s,
+First we find which limit applies. The angular frequency, the product
+$\omega\epsilon$, and the loss tangent are
 
-$$\begin{aligned} \omega\epsilon &= 1.539\times10^{10} \times 52 \times 8.854\times10^{-12} = 7.09\ \text{S/m} \\ p = \frac{\sigma}{\omega\epsilon} &= \frac{2}{7.09} = 0.282 \end{aligned}$$
+$$\begin{aligned} \omega &= 2\pi \times 2.45\times10^9 = 1.539\times10^{10}\ \text{rad/s} \\ \omega\epsilon &= 1.539\times10^{10} \times 52 \times 8.854\times10^{-12} = 7.09\ \text{S/m} \\ p = \frac{\sigma}{\omega\epsilon} &= \frac{2}{7.09} = 0.282 \end{aligned}$$
 
-That is neither much less than one nor much greater, so neither limit applies
-and we use the exact formulas. The factor outside the brackets is
+The Two Limits frame puts the low-loss limit below a ratio of about $0.1$ and
+the good-conductor limit far above one. A ratio of $0.282$ lies between them,
+so we use the exact formulas. The factor outside the brackets is
 
 $$\omega\sqrt{\frac{\mu\epsilon}{2}} = \frac{\omega}{c}\sqrt{\frac{\epsilon_r}{2}} = \frac{1.539\times10^{10}}{2.998\times10^8}\sqrt{26} = 261.8\ \text{m}^{-1}$$
 
-and $\sqrt{1 + p^2} = \sqrt{1.0796} = 1.0391$. Then
+and the square root inside them is
+
+$$\sqrt{1 + p^2} = \sqrt{1.0796} = 1.0391$$
+
+The attenuation and phase constants follow:
 
 $$\begin{aligned} \alpha &= 261.8\left[1.0391 - 1\right]^{1/2} = 261.8 \times 0.1976 = 51.7\ \text{Np/m} \\ \beta &= 261.8\left[1.0391 + 1\right]^{1/2} = 261.8 \times 1.428 = 373.9\ \text{rad/m} \end{aligned}$$
 
-The skin depth is $\delta = 1/\alpha = 1/51.7 = 0.0193$ m, or 1.93 cm. The
-wavelength in the material is $2\pi/\beta = 1.68$ cm, against 12.2 cm in air.
-After 2 cm the amplitude has fallen by
+The skin depth and the wavelength in the material are
+
+$$\begin{aligned} \delta &= \frac{1}{\alpha} = \frac{1}{51.7} = 1.93\ \text{cm} \\ \lambda &= \frac{2\pi}{\beta} = \frac{2\pi}{373.9} = 1.68\ \text{cm} \end{aligned}$$
+
+against a wavelength of 12.2 cm in air. After 2 cm the amplitude has fallen
+by the factor
 
 $$e^{-\alpha z} = e^{-51.7 \times 0.02} = e^{-1.03} = 0.355$$
 
-so 35.5% of the field amplitude remains. As a check, the lossless phase
-constant would be $\omega\sqrt{\mu\epsilon} = 261.8\sqrt{2} = 370.3$ rad/m:
-the conductivity raises $\beta$ by only 1%, while it sets all of $\alpha$.
+so 35.5% of the field amplitude remains. We compare $\beta$ with its lossless
+value:
+
+$$\omega\sqrt{\mu\epsilon} = 261.8\sqrt{2} = 370.3\ \text{rad/m}$$
+
+The conductivity raises $\beta$ by 1%, and it produces all of $\alpha$.
 :::
 ::::
 
@@ -408,7 +426,7 @@ the conductivity raises $\beta$ by only 1%, while it sets all of $\alpha$.
 - <a class="doc-link doc-key" href="../../practice/ECE343_L36_Practice_SOLUTIONS.pdf" target="_blank" rel="noopener">Solutions (PDF)</a>
 ::::
 
-::::{frame} Where This Is Going
+::::{frame} What's Next
 :::{present}
 - **Lesson 37**: the magnetic field of a uniform plane wave and the intrinsic impedance $\eta$.
 - **Lesson 37**: polarization, the direction the electric field traces in time.

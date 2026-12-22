@@ -131,10 +131,12 @@ def coax():
     t = np.linspace(0, 2 * np.pi, 300)
     for r in (0.32, 1.0, 1.85):
         ax.plot(r * np.cos(t), r * np.sin(t), color=NAVY, lw=1.5, ls="--")
-    ax.plot([0, -a * np.cos(np.radians(30))], [0, -a * np.sin(np.radians(30))], color=INK, lw=1.2)
-    lab(ax, -0.3, -0.42, "a", size=fs)
+    # the a radius runs up and to the left; its label sits just outside the
+    # inner conductor, clear of both radius lines and the dashed paths
+    ax.plot([0, -a * np.cos(np.radians(30))], [0, a * np.sin(np.radians(30))], color=INK, lw=1.2)
+    lab(ax, -0.42, 0.66, "a", size=fs)
     ax.plot([0, -b * np.cos(np.radians(-60))], [0, b * np.sin(np.radians(-60))], color=INK, lw=1.2)
-    lab(ax, -0.62, -1.02, "b", size=fs)
+    lab(ax, -0.36, -1.25, "b", size=fs)
 
     rho = np.linspace(0, 2.4, 700)
     H = np.where(rho < a, rho / a, np.where(rho < b, a / np.maximum(rho, 1e-9), 0.0))
@@ -215,15 +217,24 @@ def solenoid():
     arrow(ax, x0, 1.15, x0, 0.75, color=NAVY)
     ax.annotate("", xy=(x1, 1.7), xytext=(x0, 1.7),
                 arrowprops=dict(arrowstyle="<->", color=GRAY, lw=1.0, shrinkA=0, shrinkB=0))
-    lab(ax, 0.3, 1.85, "ℓ′", size=13, color=GRAY)
+    lab(ax, 0.3, 1.85, "w", size=13, color=GRAY)
     lab(ax, 1.55, 1.62, "C", size=13, color=NAVY)
     # two rectangles that enclose no current: both long sides outside, and
     # both long sides inside
     for (u0, u1, v0, v1, lx, ly) in ((-3.1, -1.6, -1.25, -1.7, -2.35, -1.9),
                                      (1.85, 3.25, -0.2, -0.6, 2.55, -0.4)):
         ax.plot([u0, u1, u1, u0, u0], [v0, v0, v1, v1, v0], color=NAVY, lw=1.1, alpha=0.55)
-    ienc0(ax, -2.35, -1.475)
-    ienc0(ax, 2.55, -0.4, size=10.5)
+        # a traversal arrow on each long side marks the rectangle as a path
+        um = (u0 + u1) / 2
+        ax.annotate("", xy=(um + 0.2, v1), xytext=(um - 0.2, v1),
+                    arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.1, alpha=0.55,
+                                    shrinkA=0, shrinkB=0, mutation_scale=10))
+        ax.annotate("", xy=(um - 0.2, v0), xytext=(um + 0.2, v0),
+                    arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.1, alpha=0.55,
+                                    shrinkA=0, shrinkB=0, mutation_scale=10))
+    # the labels sit beside the paths, not inside them
+    ienc0(ax, -0.75, -1.475)
+    ienc0(ax, 1.05, -0.42, size=10.5)
     ax.text(3.75, 0, "z", fontsize=13, fontstyle="italic", color=GRAY, va="center")
     ax.text(-3.75, 1.55, "n turns per meter, current I", fontsize=12, color=GRAY)
     save(fig, "L30-solenoid.svg")
@@ -283,9 +294,9 @@ def toroid():
         arrow(ax, x, y, x - 0.42 * np.sin(th), y + 0.42 * np.cos(th), color=BLUE, lw=2.0, ms=14)
     lab(ax, 0.12, -1.62, "H", color=BLUE, italic=False)
     # the two circles that enclose no net current: in the hole, and outside
-    for r in (0.5, 2.05):
+    for r in (0.62, 2.05):
         ax.plot(r * np.cos(t), r * np.sin(t), color=GRAY, lw=1.1, ls=":")
-    ienc0(ax, 0.0, 0.18, size=9.5)
+    ienc0(ax, -0.03, 0.3, size=9.5)
     ienc0(ax, 0.02, -2.28, size=11)
     # rho runs at -70 degrees, through a gap between the inner turns
     th = np.radians(-70)

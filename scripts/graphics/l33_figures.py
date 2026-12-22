@@ -239,6 +239,7 @@ def coax_strip():
         for yy in (0.72, 1.28):
             b_out(ax, xx, yy, r=0.12)
     lab(ax, z1 + 0.2, 1.42, "B", color=BLUE, size=19, bold=True, ha="left")
+    lab(ax, z1 + 0.62, 1.42, "in the φ direction", color=BLUE, size=15, ha="left", italic=False)
     # the path C, counterclockwise: along the inner conductor, up, back, down
     pc = dict(color=NAVY, lw=2.0)
     ax.plot([z0, z1, z1, z0, z0], [y0, y0, y1, y1, y0], **pc)

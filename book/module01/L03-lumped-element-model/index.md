@@ -59,15 +59,34 @@ conductors; in RG-58 coaxial cable it moves at about two-thirds of $c$, or
 $2 \times 10^8$ m/s. We use that number throughout this lesson.
 ::::
 
-::::{frame} What a Transmission Line Is
-:::{present}
-- A **transmission line** is a structure that guides an electromagnetic signal or power from one place to another.
-- Two conductors, separated by a dielectric, carry the signal and its return.
+::::{frame} From a Wire to the Telegrapher's Equations
+:::{step} **Electrical length** tells us when a connection stops behaving as an ideal wire.
 :::
+:::{step} The **lumped-element model** replaces the line with a chain of small circuits.
+:::
+:::{step} The **telegrapher's equations** give the voltage and current at every point on the line.
+:::
+
+The lesson has three parts, and each one answers a question that the part
+before it raises. We first find when a wire stops behaving as an ideal
+connection, which depends on its length in wavelengths. We then build the model
+that replaces the wire. Last, we write Kirchhoff's laws for that model and
+derive the two equations that the rest of Module 1 solves.
+::::
+
+::::{frame} A Transmission Line Is Two Conductors That Guide a Signal
 :::{present}
 <img src="../../viz/img/L03-line-types.svg"
      alt="Cross sections of a coaxial cable, a two-wire line, and a microstrip line"
      style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{present}
+- A **transmission line** guides an electromagnetic signal or power from one place to another.
+- One conductor carries the current out and the other returns it.
+- A dielectric separates the two.
+:::
+:::{takeaway}
+Coaxial cable, two-wire line, and microstrip differ in geometry, and one model describes all three.
 :::
 
 A **transmission line** is a structure intended to transport electromagnetic
@@ -87,17 +106,21 @@ but the same model describes all three, which is why we can develop it once and
 apply it everywhere.
 ::::
 
-::::{frame} Electrical Length
-:::{present}
-- Physical length $\ell$ matters only as a fraction of a wavelength, $\ell/\lambda$.
-- Phase delay from one end to the other:
-
-$$\Delta\phi = 2\pi \frac{\ell}{\lambda}$$
-:::
+::::{frame} Length Is Measured in Wavelengths, Not Meters
 :::{present}
 <img src="../../viz/img/L03-electrical-length.svg"
      alt="Voltage along a line at one instant: nearly constant on a line one-twentieth of a wavelength long, and a cosine with one and a half cycles on a line 1.5 wavelengths long"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The **electrical length** of a line is its length as a fraction of a wavelength.
+$$\frac{\ell}{\lambda}$$
+:::
+:::{step} The phase delay from one end to the other is $360^\circ$ for every wavelength.
+$$\Delta\phi = 2\pi \frac{\ell}{\lambda}$$
+:::
+:::{step} As a rule of thumb, a connection is an ideal wire only when the delay is under $36^\circ$.
+:class: result
+$$\ell < \frac{\lambda}{10}$$
 :::
 
 A signal launched at the source takes time to reach the load. In that time the
@@ -113,20 +136,10 @@ source at its peak, the voltage at the load is within 5% of the voltage at the
 source, because $\cos 18^\circ = 0.95$. On a line $1.5\lambda$ long, the
 voltage completes one and a half cycles between the two ends, and the source
 and load are $180^\circ$ out of phase.
-::::
-
-::::{frame} When Circuit Theory Holds
-:::{present}
-**Rule of thumb:** treat a connection as an ideal wire only when
-
-$$\ell < \frac{\lambda}{10}$$
-
-Longer than that, the phase delay exceeds $36^\circ$, and we need the transmission line model.
-:::
 
 Kirchhoff's voltage law assumes that a wire has the same voltage everywhere
-along it at a given instant. The electrical-length figure shows exactly when
-that assumption is safe. As a **rule of thumb**, a connection shorter than
+along it at a given instant. The figure shows when that assumption is
+safe. As a **rule of thumb**, a connection shorter than
 $\lambda/10$ behaves as an ideal wire, because the phase changes by less than
 $36^\circ$ from one end to the other. Some designers use the stricter
 $\lambda/20$; the cutoff is a judgment, not a law. Beyond it, the voltage
@@ -137,7 +150,7 @@ The same cable can be either. Whether a connection is "just a wire" depends on
 the frequency of the signal it carries, not on the connection itself.
 ::::
 
-::::{frame} A Power Line and a Cable
+::::{frame} A Power Line and a Cable Obey the Same Rule
 :class: viz-frame
 
 :::{present}
@@ -166,7 +179,7 @@ only the frequency, and so the wavelength, changed. Use the sliders to find the
 frequency at which a 1 m cable crosses $\lambda/10$.
 ::::
 
-::::{frame} Worked Example: 2 m of RG-58
+::::{frame} Worked Example: One Cable at Four Frequencies
 :::{present}
 | Frequency | $\lambda$ in the cable | $\ell/\lambda$ | Model |
 | :-- | :-- | :-- | :-- |
@@ -174,6 +187,9 @@ frequency at which a 1 m cable crosses $\lambda/10$.
 | 10 MHz | 20 m | 0.1 | borderline |
 | 100 MHz | 2 m | 1 | transmission line |
 | 2.4 GHz | 8.3 cm | 24 | transmission line |
+:::
+:::{takeaway}
+The cable delays every signal by 10 ns. At 100 MHz that delay is one full period.
 :::
 
 :::{admonition} Worked example — one cable, four frequencies
@@ -196,7 +212,42 @@ What changes is how many periods fit inside that 10 ns.
 :::
 ::::
 
-::::{frame} Source, Line, and Load
+::::{frame} Board Problem: A Trace on a Circuit Board
+:::{present}
+A microstrip trace $15$ cm long carries a signal at $v_p = 1.5 \times 10^8$ m/s.
+
+- At $1$ GHz, find $\lambda$, $\ell/\lambda$, and the phase delay.
+- Find the delay in time.
+- Find the highest frequency at which the trace is an ideal wire.
+:::
+
+:::{admonition} Board problem — solution
+:class: tip
+The wavelength on the trace at $1$ GHz is
+
+$$\lambda = \frac{v_p}{f} = \frac{1.5 \times 10^8}{1 \times 10^9} = 0.15\ \text{m}$$
+
+which is the length of the trace. The electrical length and the phase delay are
+
+$$\begin{aligned} \frac{\ell}{\lambda} &= \frac{0.15}{0.15} = 1 \\ \Delta\phi &= 2\pi \frac{\ell}{\lambda} = 2\pi\ \text{rad} = 360^\circ \end{aligned}$$
+
+so the trace is a transmission line at $1$ GHz. The delay in time does not
+depend on frequency:
+
+$$\tau = \frac{\ell}{v_p} = \frac{0.15}{1.5 \times 10^8} = 1\ \text{ns}$$
+
+The rule of thumb treats the trace as an ideal wire when $\ell < \lambda/10$,
+so the wavelength must exceed $10\ell = 1.5$ m. The frequency with that
+wavelength is
+
+$$f = \frac{v_p}{\lambda} = \frac{1.5 \times 10^8}{1.5} = 100\ \text{MHz}$$
+
+Below $100$ MHz we may treat the trace as a wire. Above it, we need the model
+that the rest of this lesson builds.
+:::
+::::
+
+::::{frame} Every Problem Has a Source, a Line, and a Load
 :::{present}
 <img src="../../viz/img/L03-two-port.svg"
      alt="A source with internal impedance connected through a transmission line of characteristic impedance Z0 to a load impedance ZL; the z axis runs from z equals minus ell at the source to z equals zero at the load"
@@ -218,14 +269,19 @@ textbook and every lesson that follows. The quantity $Z_0$ on the line is its
 today.
 ::::
 
-::::{frame} Cut the Line Into Short Sections
+::::{frame} Kirchhoff's Laws Still Hold on a Short Section
 :::{present}
-- Divide the line into sections of length $\Delta z$, each much shorter than a wavelength:
-
+<img src="../../viz/img/L03-chain.svg"
+     alt="A transmission line many wavelengths long, cut into identical sections of length delta z, each much shorter than a wavelength and each containing R prime, L prime, G prime, and C prime"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We cut the line into sections, each much shorter than a wavelength.
 $$\Delta z \ll \lambda$$
-
-- Each section is short enough for Kirchhoff's laws.
-- Write Kirchhoff's laws for one section, then let $\Delta z \to 0$.
+:::
+:::{step} The voltage and current are nearly constant across one section, so Kirchhoff's laws hold on it.
+:::
+:::{step} We write Kirchhoff's laws for one section, then shrink it.
+$$\Delta z \to 0$$
 :::
 
 Circuit theory fails on the whole line, but it still works on a short enough
@@ -243,11 +299,22 @@ the electric field between its conductors, and loses a little power in its
 metal and its dielectric. Four circuit elements capture those four effects.
 ::::
 
-::::{frame} The Lumped-Element Section
+::::{frame} Four Elements Model One Short Section
 :::{present}
 <img src="../../viz/img/L03-lumped-cell.svg"
      alt="One section of length delta z: series resistance R prime delta z and inductance L prime delta z along the top conductor, shunt conductance G prime delta z and capacitance C prime delta z between the conductors"
      style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} $R'$, in $\Omega$/m, is the resistance of the metal conductors.
+:::
+:::{step} $L'$, in H/m, comes from the magnetic field around the current.
+:::
+:::{step} $G'$, in S/m, is the leakage current through the dielectric.
+:::
+:::{step} $C'$, in F/m, comes from the electric field between the conductors.
+:::
+:::{takeaway}
+A prime means per meter: a section of length $\Delta z$ has inductance $L'\Delta z$.
 :::
 
 The figure shows one section. Two elements sit **in series** along the
@@ -258,17 +325,6 @@ $C'\Delta z$. The primes mark **per-unit-length** quantities: $L'$ is
 inductance per meter, so a section of length $\Delta z$ has inductance
 $L'\Delta z$. Doubling the length of the section doubles every element in it,
 which lets us take $\Delta z$ as small as we like.
-::::
-
-::::{frame} What Each Element Models
-:::{present}
-| Element | Units | Physical origin |
-| :-- | :-- | :-- |
-| $R'$ | $\Omega$/m | resistance of the metal conductors |
-| $L'$ | H/m | magnetic field around the current |
-| $G'$ | S/m | leakage current through the dielectric |
-| $C'$ | F/m | electric field between the conductors |
-:::
 
 Each element comes from a physical effect in the line.
 
@@ -290,15 +346,16 @@ $G'$ is not $1/R'$. The two describe different materials, in different
 places, and they are independent.
 ::::
 
-::::{frame} Typical Values: RG-58
+::::{frame} RG-58 Has 259 nH and 96.8 pF per Meter
 :::{present}
 | Parameter | Value |
 | :-- | :-- |
 | $L'$ | $259\ \text{nH/m}$ |
 | $C'$ | $96.8\ \text{pF/m}$ |
 | $R'$, $G'$ | small at low frequency |
-
-A 2 m length carries $518\ \text{nH}$ and $194\ \text{pF}$ in total.
+:::
+:::{takeaway}
+At 100 MHz, 2 m of this cable has reactances of $325\ \Omega$ and $8.2\ \Omega$, comparable to the $50\ \Omega$ circuit around it.
 :::
 
 The numbers above are the inductance and capacitance per meter of RG-58, a
@@ -315,11 +372,24 @@ one capacitor, though; it spreads them evenly along the length, and that
 distribution produces a traveling wave instead of a resonant circuit.
 ::::
 
-::::{frame} Kirchhoff's Voltage Law on One Section
+::::{frame} Kirchhoff's Voltage Law Gives the First Equation
 :::{present}
-Going around the loop from the input terminals to the output terminals:
-
+<img src="../../viz/img/L03-cell-kvl.svg"
+     alt="The lumped-element section with the series elements R prime delta z and L prime delta z highlighted and a loop drawn from the input terminals to the output terminals"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We sum the voltages around the loop, from the input terminals to the output terminals.
 $$v(z,t) - R'\Delta z\ i(z,t) - L'\Delta z \frac{\partial i(z,t)}{\partial t} - v(z+\Delta z,t) = 0$$
+:::
+:::{step} We move both voltages to the left and divide by $\Delta z$.
+$$\frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = -R'\ i(z,t) - L' \frac{\partial i(z,t)}{\partial t}$$
+:::
+:::{step} We let $\Delta z \to 0$, and the left side becomes a derivative.
+$$\lim_{\Delta z \to 0} \frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = \frac{\partial v(z,t)}{\partial z}$$
+:::
+:::{step} The voltage falls along the line at a rate that the current sets.
+:class: result
+$$-\frac{\partial v(z,t)}{\partial z} = R'\ i(z,t) + L' \frac{\partial i(z,t)}{\partial t}$$
 :::
 
 Now we apply Kirchhoff's voltage law to the section in the figure, keeping all
@@ -329,14 +399,6 @@ and across the series inductance by $L'\Delta z\ \partial i/\partial t$. What
 remains appears across the output terminals as $v(z+\Delta z,t)$. The partial
 derivative appears because the current now depends on both position and time,
 and the inductor responds only to its change in time.
-::::
-
-::::{frame} From the Voltage Law to a Derivative
-:::{present}
-$$\begin{aligned} v(z+\Delta z,t) - v(z,t) &= -R'\Delta z\ i(z,t) - L'\Delta z \frac{\partial i(z,t)}{\partial t} \\ \frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} &= -R'\ i(z,t) - L' \frac{\partial i(z,t)}{\partial t} \\ \lim_{\Delta z \to 0} \frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} &= \frac{\partial v(z,t)}{\partial z} \end{aligned}$$
-
-$$-\frac{\partial v(z,t)}{\partial z} = R'\ i(z,t) + L' \frac{\partial i(z,t)}{\partial t}$$
-:::
 
 The equation for one section still depends on the arbitrary length
 $\Delta z$. To remove it, we move the two voltages to the left side, so the
@@ -355,11 +417,24 @@ resistance and the rate of change of that current through the series
 inductance.
 ::::
 
-::::{frame} Kirchhoff's Current Law on One Section
+::::{frame} Kirchhoff's Current Law Gives the Second Equation
 :::{present}
-At the node where the shunt elements connect:
-
-$$i(z,t) - G'\Delta z\ v(z+\Delta z,t) - C'\Delta z \frac{\partial v(z+\Delta z,t)}{\partial t} - i(z+\Delta z,t) = 0$$
+<img src="../../viz/img/L03-cell-kcl.svg"
+     alt="The lumped-element section with the shunt elements G prime delta z and C prime delta z highlighted and a circle around the node on the top conductor where they connect"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We sum the currents at the node where the shunt elements connect.
+$$\begin{aligned} i(z,t) &- G'\Delta z\ v(z+\Delta z,t) - C'\Delta z \frac{\partial v(z+\Delta z,t)}{\partial t} \\ &- i(z+\Delta z,t) = 0 \end{aligned}$$
+:::
+:::{step} We move both currents to the left and divide by $\Delta z$.
+$$\frac{i(z+\Delta z,t) - i(z,t)}{\Delta z} = -G'\ v(z+\Delta z,t) - C' \frac{\partial v(z+\Delta z,t)}{\partial t}$$
+:::
+:::{step} We let $\Delta z \to 0$. The left side becomes a derivative, and the two ends of the section merge.
+$$v(z+\Delta z,t) \to v(z,t)$$
+:::
+:::{step} The current falls along the line at a rate that the voltage sets.
+:class: result
+$$-\frac{\partial i(z,t)}{\partial z} = G'\ v(z,t) + C' \frac{\partial v(z,t)}{\partial t}$$
 :::
 
 Kirchhoff's current law applies at the node on the top conductor where the
@@ -369,14 +444,6 @@ capacitance, $C'\Delta z\ \partial v/\partial t$, and the rest continues down
 the line as $i(z+\Delta z,t)$. The shunt elements see the voltage at the
 output terminals, $v(z+\Delta z,t)$, because the figure places them after the
 series elements.
-::::
-
-::::{frame} From the Current Law to a Derivative
-:::{present}
-$$\begin{aligned} \frac{i(z+\Delta z,t) - i(z,t)}{\Delta z} &= -G'\ v(z+\Delta z,t) - C' \frac{\partial v(z+\Delta z,t)}{\partial t} \\ \lim_{\Delta z \to 0}: \quad v(z+\Delta z,t) &\to v(z,t) \end{aligned}$$
-
-$$-\frac{\partial i(z,t)}{\partial z} = G'\ v(z,t) + C' \frac{\partial v(z,t)}{\partial t}$$
-:::
 
 The current law follows the same three steps. We move the two currents to the
 left side, divide by $\Delta z$, and let $\Delta z \to 0$. The left side
@@ -390,12 +457,15 @@ line at a rate set by the leakage through the dielectric and the charging of
 the capacitance between the conductors.
 ::::
 
-::::{frame} The Telegrapher's Equations
-:::{present}
-$$\begin{aligned} -\frac{\partial v(z,t)}{\partial z} &= R'\ i(z,t) + L' \frac{\partial i(z,t)}{\partial t} \\ -\frac{\partial i(z,t)}{\partial z} &= G'\ v(z,t) + C' \frac{\partial v(z,t)}{\partial t} \end{aligned}$$
-
-- Two coupled partial differential equations in $z$ and $t$.
-- Each one contains both $v$ and $i$.
+::::{frame} The Telegrapher's Equations Couple Voltage and Current
+:::{step} The voltage law gives the change in voltage along the line.
+$$-\frac{\partial v(z,t)}{\partial z} = R'\ i(z,t) + L' \frac{\partial i(z,t)}{\partial t}$$
+:::
+:::{step} The current law gives the change in current along the line.
+$$-\frac{\partial i(z,t)}{\partial z} = G'\ v(z,t) + C' \frac{\partial v(z,t)}{\partial t}$$
+:::
+:::{takeaway}
+Each equation contains both $v$ and $i$, so we cannot solve either one alone. Lesson 4 uncouples them.
 :::
 
 Together, the two results are the **telegrapher's equations**, worked out by
@@ -407,11 +477,17 @@ the change in current depends on the voltage, so we cannot solve either one by
 itself. Lesson 4 uncouples them.
 ::::
 
-::::{frame} The Lossless Line
+::::{frame} A Lossless Line Keeps Only L′ and C′
 :::{present}
-Set $R' = 0$ and $G' = 0$:
-
+<img src="../../viz/img/L03-cell-lossless.svg"
+     alt="The section of a lossless line: series inductance L prime delta z and shunt capacitance C prime delta z, with no resistance and no conductance"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We set $R' = 0$ and $G' = 0$ for perfect conductors and a perfect dielectric.
 $$\begin{aligned} -\frac{\partial v(z,t)}{\partial z} &= L' \frac{\partial i(z,t)}{\partial t} \\ -\frac{\partial i(z,t)}{\partial z} &= C' \frac{\partial v(z,t)}{\partial t} \end{aligned}$$
+:::
+:::{takeaway}
+With no loss, a current that changes in time changes the voltage along the line, and a voltage that changes in time changes the current along it.
 :::
 
 A **lossless line** has perfect conductors and a perfect dielectric, so

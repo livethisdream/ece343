@@ -211,7 +211,7 @@ fact; do not close on it.
 "You" survives for what the reader will do at a bench or an analyzer (§9).
 For the derivation and the reasoning, the lesson is something we do together.
 
-### 13. Titles are Title Case noun phrases
+### 13. Titles are Title Case, and may state the point in plain English
 
 > **Before:** What doubling the wire bought you
 >
@@ -233,7 +233,26 @@ For the derivation and the reasoning, the lesson is something we do together.
 >
 > **After:** The Impossible Antenna
 
-A title names the topic. It does not make the point; the frame does.
+A title is plain. The five edits above each replaced a clever or
+conversational title with a plain one, and that still holds.
+
+A title may also state the frame's point (Neil, 2026-12-22, asked whether a
+title may make the point the way the example deck's do: "yes, but in plain
+English"). It is a short sentence a person would say, with the fact in it
+and no flourish.
+
+> **Before:** The Lumped-Element Section
+>
+> **After:** Four Elements Model One Short Section
+
+> **Before:** Derivatives Become jω
+>
+> **After:** A Derivative in Time Becomes Multiplication by jω
+
+A noun-phrase title is still right where the frame has no single point to
+state: "Learning Objectives", "Where We Were", "Summary", "What's Next", and
+a "Worked Example: ..." or "Board Problem: ..." title, which names its
+subject after the colon.
 
 ### 14. Bold a term, not a claim
 
@@ -466,6 +485,49 @@ understands differently because of it. If nothing, cut it. If something, say
 that thing directly. Build anecdotes, history, and a count with no cause behind
 it are the usual offenders; a measurement from the kit stays when the lesson
 uses the number.
+
+### 27. A derivation builds one explained step at a time
+
+Neil, 2026-12-22, after a deck that taught this way: "the slides (the ones
+that don't have widgets and graphics) are a little too minimal. When we
+build slides, especially ones that have equation derivations, [they] need to
+have explanations or descriptions of each step that build with the slide."
+
+> **Before:** one present block holding the four lines of a derivation, with
+> every reason in the reading text below, which the room never sees.
+>
+> **After:** four `:::{step}` cards. Each opens with one sentence that says
+> what we did ("We move both voltages to the left and divide by Δz."), then
+> shows the equation that step gives. The cards appear one per advance, and
+> the last carries the result.
+
+The step's sentence is a complete sentence in the lesson's voice: "we" for
+the move, the reason in it where there is one. It does not repeat the
+equation in words, and it is not a label ("Step 2", "Divide"). The reading
+text below still tells the derivation in full; the steps are its outline,
+shown.
+
+The same form carries a method (the three moves of the lumped-element
+model), a set of definitions that belong to one figure (R′, L′, G′, C′), and
+a worked example. A worked example built this way shows its working, not
+only its answer.
+
+### 28. No slide is a wall of text, and none is bare
+
+Neil, 2026-12-22: "I'm less concerned about 'how many words' than I am 'no
+slide should be a wall of text'. Text and images/widgets working together to
+tell a story is the way."
+
+A frame that teaches something pairs its text with a figure, a widget, or a
+table that the text points at. A frame that is a title, a sentence, and an
+equation is too thin: draw the figure the equation describes (the section
+with the loop marked, the phasor in the complex plane) and put it beside the
+steps. The figure stays in place while the steps build.
+
+A frame may end with one `:::{takeaway}` bar: the sentence the room should
+leave the frame with. It states the result with its number or its mechanism
+(rule 23), in one or two plain sentences. It is not a kicker (rule 11) and
+not a restatement of the title.
 
 ## What he does *not* want changed
 

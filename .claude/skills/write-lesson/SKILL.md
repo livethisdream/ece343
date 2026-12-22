@@ -66,8 +66,9 @@ Every sentence, as you write it:
 - **Is in voice.** Complete sentences, active voice with the agent named,
   plain verbs, no kickers, no figurative or money framing, "we" for the
   lesson's own reasoning, first person for Neil and never "the instructor",
-  bold on terms not claims, Title Case noun-phrase frame titles, American
-  spelling (VOICE.md, all of it).
+  bold on terms not claims, Title Case frame titles that are plain and may
+  state the frame's point (VOICE 13), American spelling (VOICE.md, all of
+  it).
 - **Says where a result comes from.** Derived on the page, in full, or quoted
   with the lesson that derives it. Define every term the course has not; grep
   the earlier lessons before calling one undefined.
@@ -86,6 +87,22 @@ Every frame:
   frame (Neil, 2026-12-15): its present block is the problem statement
   alone, for working on the board, and the full solution is the reading
   text below it.
+- **A derivation, a method, or a worked example is a step frame** (Neil,
+  2026-12-22; VOICE 27 and 28). Write it as `:::{step} <one sentence saying
+  what we did>` blocks, each holding the equation that step gives, with the
+  result in the last one (`:class: result`). The steps build one per advance
+  in present mode. Put the figure the steps point at in a `:::{present}`
+  block before them, so it sits beside the steps and stays put; draw one if
+  the lesson has none. End the frame with a `:::{takeaway}` where one
+  sentence carries the result. L2 and L3 are the worked examples.
+  `check_density.py` budgets a step frame per card (24 words a step, 5 steps
+  a frame, 30 words a takeaway), not against the 40-word limit.
+- No frame is a title, a sentence, and an equation alone. Pair the text with
+  a figure, a widget, or a table (VOICE 28).
+- A figure beside a step column gets the narrow track: draw it on a canvas
+  about 6 in wide with 13 to 17 pt type, so its labels read from the back of
+  the room. `l03_figures.py`'s `lumped_cell()` is the pattern, including one
+  variant per frame that marks what that frame is about.
 - A non-trivial equation gets its own display line, and a derivation runs
   general to specific as one chain aligned on the equals signs.
 - The frame title is a directive argument, fences nest (`::::` frame, `:::`

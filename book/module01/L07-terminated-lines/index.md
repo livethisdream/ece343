@@ -336,7 +336,7 @@ $\Gamma = 0.5$, so $P = \frac{25}{100}\left(1 - 0.25\right) = 0.188\ \text{W}$,
 the same power we found from the load voltage and current.
 ::::
 
-::::{frame} Board Problem: A Source and a Quarter-Wave Line
+::::{frame} Example Problem: A Source and a Quarter-Wave Line
 :::{present}
 A source with $V_g = 20$ V and $Z_g = 50\ \Omega$ drives a $200\ \Omega$ load through a $\lambda/4$ section of $100\ \Omega$ line.
 
@@ -344,7 +344,7 @@ A source with $V_g = 20$ V and $Z_g = 50\ \Omega$ drives a $200\ \Omega$ load th
 - Find $\widetilde{V}$ and $\widetilde{I}$ at the load, and the power it absorbs.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We follow the four steps of the procedure. The line has $Z_0 = 100\ \Omega$, so
 the reflection coefficient of the load is

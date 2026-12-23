@@ -223,14 +223,14 @@ $0.5\lambda$ and the input returns to the load. Change the load and confirm
 that a matched load, $R_L = 50\ \Omega$ and $X_L = 0$, never moves.
 ::::
 
-::::{frame} Board Problem: An Unknown Load
+::::{frame} Example Problem: An Unknown Load
 :::{present}
 A measurement on a $50\ \Omega$ line finds $\text{VSWR} = 3$. The first voltage minimum is $0.1\lambda$ from the load.
 
 - Find $Z_L$ on the paper chart.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The VSWR circle crosses the right half of the real axis at $r = \text{VSWR}$,
 so we set the compass from the center to $r = 3$ and draw the circle. Its

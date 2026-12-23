@@ -356,14 +356,14 @@ would give $0.80$ cm there, wrong by a factor of $1.6$. Before using either
 limit, compute $\sigma/(\omega\epsilon)$.
 ::::
 
-::::{frame} Board Problem: A Material Between the Limits
+::::{frame} Example Problem: A Material Between the Limits
 :::{present}
 A 2.45 GHz wave enters a moist material modeled with $\epsilon_r = 52$, $\mu = \mu_0$, and $\sigma = 2$ S/m.
 
 Find $\alpha$, $\beta$, the skin depth, and the fraction of the field amplitude left 2 cm in.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 First we find which limit applies. The angular frequency, the product
 $\omega\epsilon$, and the loss tangent are

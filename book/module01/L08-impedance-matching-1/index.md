@@ -251,7 +251,7 @@ graphically on the Smith chart, where steps 2 through 4 become a rotation on a
 circle.
 ::::
 
-::::{frame} Board Problem: A Series Match
+::::{frame} Example Problem: A Series Match
 :::{present}
 $Z_L = 25 + j25\ \Omega$ terminates a $50\ \Omega$ line at $500$ MHz, where $\lambda = 40$ cm.
 
@@ -259,7 +259,7 @@ $Z_L = 25 + j25\ \Omega$ terminates a $50\ \Omega$ line at $500$ MHz, where $\la
 - Which one uses the shortest line?
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We follow the procedure. The normalized load is $z_L = 0.5 + j0.5$, and its
 reflection coefficient is

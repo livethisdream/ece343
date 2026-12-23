@@ -293,14 +293,14 @@ driver. An **open** end doubles the arriving step, and a **short** cancels it.
 In every case the final value is the DC divider.
 ::::
 
-::::{frame} Board Problem: A Reflection at the Source End
+::::{frame} Example Problem: A Reflection at the Source End
 :::{present}
 A $2\ \text{V}$ step source with $Z_s = 50\ \Omega$ drives a $50\ \Omega$ line with $v_p = 2\times10^{8}\ \text{m/s}$. The voltage at the source end is $1.00\ \text{V}$, then steps to $1.25\ \text{V}$ at $t = 15\ \text{ns}$ and stays.
 
 - Find $\ell$ and $Z_L$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 When the switch closes, the source sees only $Z_0$, so the first wave is
 

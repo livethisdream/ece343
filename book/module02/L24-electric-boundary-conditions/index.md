@@ -274,14 +274,14 @@ dielectric, the region with the larger permittivity.
 :::
 ::::
 
-::::{frame} Board Problem: An Oblique Boundary
+::::{frame} Example Problem: An Oblique Boundary
 :::{present}
 The plane $y = x$ separates air, region 1 at $y > x$, from a dielectric with $\epsilon_r = 3$, region 2. The boundary carries no free charge. Next to it in region 1, $\mathbf{E}_1 = \hat{\mathbf{x}}2 + \hat{\mathbf{y}}8$ V/m.
 
 Find $\mathbf{E}_2$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The boundary runs at an angle to the axes, so no single Cartesian component is
 the normal one. We build the normal and tangential parts of $\mathbf{E}_1$

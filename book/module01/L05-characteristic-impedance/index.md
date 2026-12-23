@@ -156,7 +156,7 @@ These are the velocity Lesson 3 quoted and the impedance Lesson 6 derives from
 the cable's dimensions.
 ::::
 
-::::{frame} Board Problem: Designing a Line
+::::{frame} Example Problem: Designing a Line
 :::{present}
 A lossless line must have $Z_0 = 75\ \Omega$ and $v_p = 2.4 \times 10^8$ m/s.
 
@@ -165,7 +165,7 @@ A lossless line must have $Z_0 = 75\ \Omega$ and $v_p = 2.4 \times 10^8$ m/s.
 - An incident wave has $V_0^+ = 6$ V. Find $I_0^+$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 A lossless line has
 

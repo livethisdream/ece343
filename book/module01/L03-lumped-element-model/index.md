@@ -210,7 +210,7 @@ What changes is how many periods fit inside that 10 ns.
 :::
 ::::
 
-::::{frame} Board Problem: A Trace on a Circuit Board
+::::{frame} Example Problem: A Trace on a Circuit Board
 :::{present}
 A microstrip trace $15$ cm long carries a signal at $v_p = 1.5 \times 10^8$ m/s.
 
@@ -219,7 +219,7 @@ A microstrip trace $15$ cm long carries a signal at $v_p = 1.5 \times 10^8$ m/s.
 - Find the highest frequency at which the trace is an ideal wire.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The wavelength on the trace at $1$ GHz is
 

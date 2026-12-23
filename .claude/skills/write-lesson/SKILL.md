@@ -16,9 +16,9 @@ draft against them once before the PR (section 4). No reviewer subagents, and
 no stop for Neil's pick.
 
 This covers every addition, not only whole lessons. One new frame, a worked
-example, a board problem, or a paragraph added to an old page is written the
+example, an example problem, or a paragraph added to an old page is written the
 same way: read `VOICE.md` first, write to it, and run section 3 and 4 on what
-you wrote. On 2026-12-15, 32 board problems went in with only "match the
+you wrote. On 2026-12-15, 32 example problems went in with only "match the
 page's voice" and `check_voice.py`; that is the mistake this paragraph is
 here to stop. If the work is handed to a subagent, the subagent reads
 `VOICE.md` and this skill before it writes.
@@ -83,10 +83,11 @@ Every frame:
 - A present block is two to four short bullets, a figure, a table, an
   equation chain, or a callout: 40 words at most, and it states the point,
   never a teaser for it. The connective prose goes outside the present
-  blocks, where read mode shows it. The one exception is a `Board Problem`
-  frame (Neil, 2026-12-15): its present block is the problem statement
-  alone, for working on the board, and the full solution is the reading
-  text below it.
+  blocks, where read mode shows it. The one exception is an `Example
+  Problem` frame (Neil, 2026-12-15; named "Board Problem" until 2026-12-23,
+  when Neil said "Board problem = example problem"): its present block is
+  the problem statement alone, for working in class, and the full solution
+  is the reading text below it.
 - **A derivation, a method, or a worked example is a step frame** (Neil,
   2026-12-22; VOICE 27 and 28). Write it as `:::{step} <one sentence saying
   what we did>` blocks, each holding the equation that step gives, with the

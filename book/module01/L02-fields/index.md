@@ -180,29 +180,26 @@ $\theta = 90^\circ$ it reaches $j$, which is why multiplying a complex number
 by $j$ rotates it $90^\circ$ counterclockwise.
 ::::
 
-::::{frame} Two Exponentials Make a Cosine or a Sine
+::::{frame} Two More Forms of Euler's Identity
 :::{present}
 <img src="../../viz/img/L02-conjugates.svg"
      alt="The complex numbers e to the j theta and e to the minus j theta as arrows to the unit circle, mirror images across the real axis, and their sum, a real number of length two cosine theta"
      style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} We replace $\theta$ with $-\theta$ in Euler's identity.
-$$e^{-j\theta} = \cos\theta - j\sin\theta$$
-:::
-:::{step} Adding the two exponentials cancels the sines.
+:::{step} The cosine is half the sum of $e^{j\theta}$ and its mirror image, $e^{-j\theta}$.
 $$\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}$$
 :::
-:::{step} Subtracting them cancels the cosines.
+:::{step} The sine is their difference, divided by $2j$.
 $$\sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$$
 :::
 
-Replacing $\theta$ with $-\theta$ in Euler's identity, and using
-$\cos(-\theta) = \cos\theta$ and $\sin(-\theta) = -\sin\theta$, gives the first
-line. Adding it to Euler's identity cancels the sine terms and leaves
-$2\cos\theta$; subtracting it cancels the cosine terms and leaves
-$2j\sin\theta$. Dividing gives the two expressions above. They also say that
-$\cos\theta = \text{Re}\left[e^{j\theta}\right]$, the real part of a point on
-the unit circle, which is the idea behind phasors.
+We can turn Euler's identity around to write a cosine or a sine in terms of
+exponentials. The figure shows why the first form works: $e^{-j\theta}$ is
+the mirror image of $e^{j\theta}$ across the real axis, so their imaginary
+parts cancel when we add them, and the sum is the real number $2\cos\theta$.
+You derive both forms in the first practice problem. The first one also says
+that $\cos\theta = \text{Re}\left[e^{j\theta}\right]$, the real part of a
+point on the unit circle, which is the idea behind phasors.
 ::::
 
 ::::{frame} A Phasor Is the Amplitude and Phase in One Number
@@ -321,7 +318,7 @@ sum is a cosine of amplitude 5 that lags $\cos\omega t$ by $53.1^\circ$.
 :::
 ::::
 
-::::{frame} Board Problem: A Wave on a Cable
+::::{frame} Example Problem: A Wave on a Cable
 :::{present}
 A $150$ MHz wave of amplitude $2$ V travels in $+x$ at $2 \times 10^8$ m/s. Its phase at $x = 0$, $t = 0$ is $60^\circ$.
 
@@ -329,7 +326,7 @@ A $150$ MHz wave of amplitude $2$ V travels in $+x$ at $2 \times 10^8$ m/s. Its 
 - Find its phasor at $x = 0$ and at $x = 0.5$ m.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 A wave that travels in $+x$ has the form $A\cos(\omega t - \beta x + \phi)$, so
 we need $\omega$ and $\beta$. The angular frequency is

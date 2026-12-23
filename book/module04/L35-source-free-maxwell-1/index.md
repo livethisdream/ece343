@@ -299,7 +299,7 @@ phase constant is the phase constant of the dielectric that fills it.
 :::
 ::::
 
-::::{frame} Board Problem: The Electric Field from H
+::::{frame} Example Problem: The Electric Field from H
 :::{present}
 In polystyrene, $\epsilon_r = 2.56$ and $\mu = \mu_0$, a 500 MHz field is
 
@@ -308,7 +308,7 @@ $$\widetilde{\mathbf{H}} = \hat{\mathbf{y}}\ 0.2\ e^{-j\beta z}\ \ \text{A/m}$$
 Find $\beta$ and $\lambda$. Then use the Ampere–Maxwell law in phasor form to find $\widetilde{\mathbf{E}}$ and $\mathbf{E}(z,t)$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We treat polystyrene as lossless, so the phase constant is the one from the
 Helmholtz Equation frame, with $\sqrt{\mu_0\epsilon_0} = 1/c$:

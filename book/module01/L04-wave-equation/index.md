@@ -277,7 +277,7 @@ $2\pi/3.15 = 2.0$ m. That is the 2 m wavelength Lesson 3 found for this cable
 at 100 MHz, now derived from $L'$ and $C'$.
 ::::
 
-::::{frame} Board Problem: An Incident Wave on a Lossy Line
+::::{frame} Example Problem: An Incident Wave on a Lossy Line
 :::{present}
 At $100$ MHz a line has $\gamma = 0.04 + j\pi$ per meter and carries only an incident wave, $V_0^+ = 8\angle 30^\circ$ V.
 
@@ -285,7 +285,7 @@ At $100$ MHz a line has $\gamma = 0.04 + j\pi$ per meter and carries only an inc
 - Find the loss in dB from there to $z = 0$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The line carries no reflected wave, so $V_0^- = 0$ and the general solution has
 one term. We split $\gamma$ into $\alpha = 0.04$ Np/m and $\beta = \pi$ rad/m:

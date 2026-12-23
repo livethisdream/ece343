@@ -251,7 +251,7 @@ and no flourish.
 
 A noun-phrase title is still right where the frame has no single point to
 state: "Learning Objectives", "Where We Were", "Summary", "What's Next", and
-a "Worked Example: ..." or "Board Problem: ..." title, which names its
+a "Worked Example: ..." or "Example Problem: ..." title, which names its
 subject after the colon.
 
 ### 14. Bold a term, not a claim

@@ -378,12 +378,12 @@ $251 \times 1.293/(2\pi) = 51.7\ \Omega$ again. A cable's impedance is set by
 the ratio of its radii and its dielectric.
 ::::
 
-::::{frame} Board Problem: A Parallel-Plate Line
+::::{frame} Example Problem: A Parallel-Plate Line
 :::{present}
 Two plates of width $w = 20$ mm, $d = 1$ mm apart in air, carry $I = 1$ A in opposite directions, uniform across the width. Treat each as an infinite sheet. Find $\mathbf{H}$ between and outside the plates, and $L'$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We use the coordinates of this lesson's current sheet. The top plate lies in
 the plane $z = d$ and carries its current along $+\hat{\mathbf{x}}$, and the

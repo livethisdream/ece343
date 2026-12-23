@@ -290,14 +290,14 @@ which is $96.8$ pF/m times $10$ V: the RG-58 $C'$ from Lesson 6.
 :::
 ::::
 
-::::{frame} Board Problem: Two Plates That Meet at an Angle
+::::{frame} Example Problem: Two Plates That Meet at an Angle
 :::{present}
 Two large flat plates in air lie in the half planes $\phi = 0$ and $\phi = 30^\circ$, insulated along the $z$ axis. The first is at $0\ \text{V}$; the second is at $60\ \text{V}$.
 
 Find $V$ between the plates, and $\mathbf{E}$ at $\rho = 5\ \text{cm}$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The plates are surfaces of constant $\phi$, so we use cylindrical coordinates.
 The plates are large, so nothing changes along $z$, and the boundary values

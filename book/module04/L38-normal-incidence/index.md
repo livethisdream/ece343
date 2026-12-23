@@ -353,14 +353,14 @@ $\tau = 1.172$, but the transmitted wave travels in the higher-impedance medium
 and carries 97.1% of the power, the same split as before.
 ::::
 
-::::{frame} Board Problem: Identify the Dielectric
+::::{frame} Example Problem: Identify the Dielectric
 :::{present}
 A wave in air with $E_0 = 100$ V/m strikes a lossless, nonmagnetic dielectric head-on. The field in the air has SWR $= 2$, with a minimum at the boundary.
 
 Find $\Gamma$, $\epsilon_{r2}$, and the transmitted field amplitude and power density.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The SWR gives the magnitude of the reflection coefficient, as it did on a
 line in Lesson 6:

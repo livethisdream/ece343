@@ -230,7 +230,7 @@ $0.314\lambda$ to find the two shunt solutions, where the amber point lands on
 the same circle.
 ::::
 
-::::{frame} Board Problem: A Series-Inductor Match
+::::{frame} Example Problem: A Series-Inductor Match
 :::{present}
 A load $Z_L = 20 - j30\ \Omega$ terminates a $50\ \Omega$ line at $2\ \text{GHz}$. Match it with a length of line and a series **inductor**.
 
@@ -238,7 +238,7 @@ A load $Z_L = 20 - j30\ \Omega$ terminates a $50\ \Omega$ line at $2\ \text{GHz}
 - Would the shortest line use the same element?
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We normalize the load and plot it where the $r = 0.4$ circle meets the
 $x = -0.6$ arc, in the lower half of the chart:

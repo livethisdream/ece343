@@ -467,7 +467,7 @@ be read first.
 :::
 ::::
 
-::::{frame} Board Problem: From H to E and Its Polarization
+::::{frame} Example Problem: From H to E and Its Polarization
 :::{present}
 A 1.5 GHz wave in a dielectric with $\epsilon_r = 4$ and $\mu = \mu_0$ has
 
@@ -476,7 +476,7 @@ $$\widetilde{\mathbf{H}} = 20\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^
 Find $\beta$, $\eta$, $\widetilde{\mathbf{E}}$, and the polarization.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The phase factor $e^{-j\beta z}$ shows that the wave travels along $+z$, so
 $\hat{\mathbf{k}} = \hat{\mathbf{z}}$. The phase constant, the intrinsic

@@ -296,14 +296,14 @@ sheet gives $D = \rho_s/2 = \rho_v d$ on each side, pointing away from it. The
 two forms agree. Divide by $\epsilon$ for $\mathbf{E}$.
 ::::
 
-::::{frame} Board Problem: A Cylinder With More Charge at Its Edge
+::::{frame} Example Problem: A Cylinder With More Charge at Its Edge
 :::{present}
 A long cylinder of radius $a = 2\ \text{cm}$ in free space carries $\rho_v = \rho_0\ \rho/a$, with $\rho_0 = 6\ \mu\text{C/m}^3$.
 
 Integrate the point form to find $\mathbf{E}$ at $\rho = 1\ \text{cm}$ and at $\rho = 4\ \text{cm}$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The cylinder is long and its charge depends only on $\rho$, so
 $\mathbf{D} = \hat{\boldsymbol{\rho}}\ D_\rho(\rho)$, and only the first term

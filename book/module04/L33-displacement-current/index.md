@@ -435,14 +435,14 @@ in place for about 26 days, which is why a charged insulator holds its
 charge.
 ::::
 
-::::{frame} Board Problem: Two Currents in a Lossy Dielectric
+::::{frame} Example Problem: Two Currents in a Lossy Dielectric
 :::{present}
 A material with $\epsilon_r = 6$ and $\sigma = 5\times10^{-3}$ S/m carries $E = 20\cos(2\pi\times10^7\ t)$ V/m.
 
 Find the conduction and displacement current densities, the amplitude of their sum, and the relaxation time.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The field oscillates at 10 MHz, so the angular frequency and the permittivity
 are

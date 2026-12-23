@@ -529,6 +529,14 @@ leave the frame with. It states the result with its number or its mechanism
 (rule 23), in one or two plain sentences. It is not a kicker (rule 11) and
 not a restatement of the title.
 
+**Color on a step frame is blue, with amber for the one thing pointed at**
+(Neil, 2026-12-23, on the first pilot: "there are some red/blue conflicts I
+don't love"). The step cards, the result card, and the takeaway are blue. A
+figure draws its main quantity in navy or blue and marks what the frame is
+about in amber (a projection, an angle, a sum, a current) or, on a circuit,
+in blue with the rest faded. Red is not a highlight color: it appears only
+where it is the physical convention, such as a positive charge.
+
 ## What he does *not* want changed
 
 His voice is direct, and that is deliberate. Do not soften it into hedged

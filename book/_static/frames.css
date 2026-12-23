@@ -436,8 +436,12 @@ iframe.viz {
 .step.bare::before { grid-row: 1; margin-top: 0; }
 .step.bare > .step-label { font-size: 1em; font-weight: 500; color: var(--ink); }
 /* A step that states a result rather than a move: `:class: result`. */
-.step.result { border-left-color: var(--red); background: var(--soft-red); }
-.step.result::before { background: var(--red); }
+/* Blue, not red (Neil, 2026-12-23: "there are some red/blue conflicts I
+   don't love"): the result is the same column's last card, so it is the same
+   color, filled. Red stays out of the step column. */
+.step.result { background: #0b2f57; border-color: #0b2f57; color: #fff; }
+.step.result::before { background: #fff; color: #0b2f57; }
+.step.result > .step-label, .step.result strong, .step.result a { color: #fff; }
 
 .takeaway {
   background: #0b2f57; color: #fff; border-radius: 6px;

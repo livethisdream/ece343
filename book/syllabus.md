@@ -193,7 +193,7 @@ objectives, shown on four **graded reviews**, the **final exam**, your
 | Graded reviews (GR 1 to GR 4) | 40% | Percent of course LOs mastered |
 | Final exam | 30% | Specification scale of 0, 0.5, or 1 per problem |
 | Engagement | 20% | Labs, practice problems, and EI |
-| Quizzes | 10% | Short quizzes during the semester |
+| Quizzes | 10% | Short, unannounced quizzes in class |
 
 ### Progress (midterm) grade
 
@@ -249,8 +249,8 @@ ways:
 
 ### Quizzes
 
-Quizzes are short and are an **individual effort**. We will
-announce their dates and format.
+Quizzes are short and are an **individual effort**. We give them in class,
+without notice, so come to each lesson prepared.
 
 ### Grade scale
 

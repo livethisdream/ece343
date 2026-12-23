@@ -99,7 +99,7 @@ USAFA · Dept. of Electrical &amp; Computer Engineering · Spring 2027
     <h2>Quizzes</h2>
     <p class="d-eyebrow">Individual</p>
     <p class="d-weight"><span class="d-w-num">10%</span> of course grade</p>
-    <p class="d-due">Short quizzes during the semester</p>
+    <p class="d-due">Short, unannounced quizzes in class</p>
     <a class="d-link" href="syllabus.html#quizzes">About the quizzes →</a>
   </div>
 </div>

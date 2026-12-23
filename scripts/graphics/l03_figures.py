@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
 
 NAVY, BLUE, PURPLE, GRAY, INK = "#004a85", "#0067b9", "#8e3a80", "#5b6573", "#15202b"
+TEAL = "#0b6b7d"   # the second colored quantity on a frame
 FILL = "#e3edf6"      # dielectric
 METAL = "#9aa8b6"     # conductor
 ROOT = Path(__file__).resolve().parents[2]
@@ -115,7 +116,7 @@ def electrical_length():
         v = np.cos(2 * np.pi * lam_frac * z)             # forward wave at t = 0
         ax.axhline(0, color="#c7d2e0", lw=1.0)
         ax.plot(z, v, color=NAVY, lw=2.6)
-        ax.plot([0, 1], [v[0], v[-1]], "o", color=PURPLE, ms=6, zorder=3)
+        ax.plot([0, 1], [v[0], v[-1]], "o", color=NAVY, ms=6, zorder=3)
         ax.set_xlim(-0.03, 1.03); ax.set_ylim(-1.35, 1.35)
         ax.set_xticks([0, 1]); ax.set_xticklabels(["source", "load"])
         ax.set_yticks([])
@@ -161,7 +162,7 @@ def terminal(ax, x, y):
     ax.add_patch(Circle((x, y), 0.08, fc="white", ec=INK, lw=1.4, zorder=4))
 
 
-HOT, FADE = "#0067b9", "#b9c2cc"   # what a frame is about, and the rest
+FADE = "#b9c2cc"   # elements a frame is not about
 
 
 def lumped_cell(name="L03-lumped-cell.svg", mode="all"):
@@ -177,27 +178,32 @@ def lumped_cell(name="L03-lumped-cell.svg", mode="all"):
     ax.set_aspect("equal"); ax.axis("off")
     yt, yb, xe = 2.0, 0.0, 9.4            # rails, and the output terminals
     lossless = mode == "lossless"
-    ser = HOT if mode == "kvl" else (FADE if mode == "kcl" else INK)
-    shu = HOT if mode == "kcl" else (FADE if mode == "kvl" else INK)
-    ser_lab = HOT if mode == "kvl" else (FADE if mode == "kcl" else NAVY)
-    shu_lab = HOT if mode == "kcl" else (FADE if mode == "kvl" else NAVY)
+    # On a Kirchhoff frame the two elements in the equation take the two
+    # colors their terms have in the steps (purple, then teal), and the other
+    # pair fades. Nothing else on the section is colored.
+    kvl, kcl = mode == "kvl", mode == "kcl"
+    r_c = PURPLE if kvl else (FADE if kcl else INK)
+    l_c = TEAL if kvl else (FADE if kcl else INK)
+    g_c = PURPLE if kcl else (FADE if kvl else INK)
+    c_c = TEAL if kcl else (FADE if kvl else INK)
+    lab_c = lambda col: NAVY if col == INK else col
     # top rail: terminal, R'dz, L'dz, junction, terminal
     if lossless:
         ax.plot([0, 2.9], [yt, yt], color=INK, lw=1.6)
     else:
         ax.plot([0, 0.9], [yt, yt], color=INK, lw=1.6)
-        resistor(ax, 0.9, yt, 2.5, yt, color=ser)
+        resistor(ax, 0.9, yt, 2.5, yt, color=r_c)
         ax.plot([2.5, 2.9], [yt, yt], color=INK, lw=1.6)
-    inductor(ax, 2.9, 4.5, yt, color=ser)
+    inductor(ax, 2.9, 4.5, yt, color=l_c)
     ax.plot([4.5, xe], [yt, yt], color=INK, lw=1.6)
     ax.plot([0, xe], [yb, yb], color=INK, lw=1.6)
     # shunt G'dz and C'dz
     xg, xc = 5.7, 7.3
     if not lossless:
-        ax.plot([xg, xg], [yt, 1.65], color=shu, lw=1.6)
-        resistor(ax, xg, 1.65, xg, 0.35, color=shu)
-        ax.plot([xg, xg], [0.35, yb], color=shu, lw=1.6)
-    capacitor(ax, xc, yt, yb, color=shu)
+        ax.plot([xg, xg], [yt, 1.65], color=g_c, lw=1.6)
+        resistor(ax, xg, 1.65, xg, 0.35, color=g_c)
+        ax.plot([xg, xg], [0.35, yb], color=g_c, lw=1.6)
+    capacitor(ax, xc, yt, yb, color=c_c)
     for x in ((xc,) if lossless else (xg, xc)):
         for y in (yt, yb):
             ax.add_patch(Circle((x, y), 0.05, fc=INK, ec=INK, zorder=3))
@@ -206,10 +212,10 @@ def lumped_cell(name="L03-lumped-cell.svg", mode="all"):
             terminal(ax, x, y)
     # element labels
     if not lossless:
-        lab(ax, 1.7, yt + 0.32, "R′Δz", color=ser_lab, va="bottom")
-        lab(ax, xg - 0.33, 1.0, "G′Δz", color=shu_lab, ha="right")
-    lab(ax, 3.7, yt + 0.48, "L′Δz", color=ser_lab, va="bottom")
-    lab(ax, xc + 0.4, 1.0, "C′Δz", color=shu_lab, ha="left")
+        lab(ax, 1.7, yt + 0.32, "R′Δz", color=lab_c(r_c), va="bottom")
+        lab(ax, xg - 0.33, 1.0, "G′Δz", color=lab_c(g_c), ha="right")
+    lab(ax, 3.7, yt + 0.48, "L′Δz", color=lab_c(l_c), va="bottom")
+    lab(ax, xc + 0.4, 1.0, "C′Δz", color=lab_c(c_c), ha="left")
     # port voltages and currents
     lab(ax, -0.3, 1.0, "v(z, t)", size=14, ha="right")
     ax.text(0, 1.5, "+", ha="center", va="center", fontsize=13, color=INK)
@@ -218,26 +224,26 @@ def lumped_cell(name="L03-lumped-cell.svg", mode="all"):
     ax.text(xe, 1.5, "+", ha="center", va="center", fontsize=13, color=INK)
     ax.text(xe, 0.45, "−", ha="center", va="center", fontsize=15, color=INK)
     ax.add_patch(FancyArrowPatch((0.15, yt), (0.75, yt), arrowstyle="-|>",
-                                 mutation_scale=14, color=PURPLE, lw=1.6))
-    lab(ax, -0.3, yt + 0.3, "i(z, t)", size=13, color=PURPLE, va="bottom")
+                                 mutation_scale=14, color=INK, lw=1.6))
+    lab(ax, -0.3, yt + 0.3, "i(z, t)", size=13, color=INK, va="bottom")
     ax.add_patch(FancyArrowPatch((xe - 0.75, yt), (xe - 0.15, yt), arrowstyle="-|>",
-                                 mutation_scale=14, color=PURPLE, lw=1.6))
-    lab(ax, xe + 0.3, yt + 0.3, "i(z + Δz, t)", size=13, color=PURPLE, va="bottom")
+                                 mutation_scale=14, color=INK, lw=1.6))
+    lab(ax, xe + 0.3, yt + 0.3, "i(z + Δz, t)", size=13, color=INK, va="bottom")
     if mode == "kvl":
         # the loop: up the input terminals, through the series elements, down
         # the output terminals, and back along the return conductor
         t = np.radians(np.linspace(250, -70, 120))
         cx, cy, rx, ry = xe / 2, 0.98, 3.9, 0.58
-        ax.plot(cx + rx * np.cos(t), cy + ry * np.sin(t), color=HOT, lw=1.5, ls=(0, (5, 3)), zorder=4)
+        ax.plot(cx + rx * np.cos(t), cy + ry * np.sin(t), color=GRAY, lw=1.5, ls=(0, (5, 3)), zorder=4)
         ax.add_patch(FancyArrowPatch((cx + rx * np.cos(t[-3]), cy + ry * np.sin(t[-3])),
                                      (cx + rx * np.cos(t[-1]), cy + ry * np.sin(t[-1])),
-                                     arrowstyle="-|>", mutation_scale=16, color=HOT, lw=1.5, zorder=4))
-        ax.text(2.6, 0.98, "loop", ha="center", va="center", fontsize=13, color=HOT)
+                                     arrowstyle="-|>", mutation_scale=16, color=GRAY, lw=1.5, zorder=4))
+        ax.text(2.6, 0.98, "loop", ha="center", va="center", fontsize=13, color=GRAY)
     if mode == "kcl":
         # the node the shunt elements hang from
-        ax.add_patch(Circle(((xg + xc) / 2, yt), 1.0, fc="none", ec=HOT, lw=1.5,
+        ax.add_patch(Circle(((xg + xc) / 2, yt), 1.0, fc="none", ec=GRAY, lw=1.5,
                             ls=(0, (5, 3)), zorder=4))
-        ax.text((xg + xc) / 2, yt + 1.12, "node", ha="center", va="bottom", fontsize=13, color=HOT)
+        ax.text((xg + xc) / 2, yt + 1.12, "node", ha="center", va="bottom", fontsize=13, color=GRAY)
     # length bracket
     ax.annotate("", xy=(xe, -0.55), xytext=(0, -0.55),
                 arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.2))
@@ -265,8 +271,8 @@ def chain():
     ax.text(-0.75, yt + 0.25, "source", ha="center", va="bottom", fontsize=13, color=GRAY)
     ax.text(n * w + 0.75, yt + 0.25, "load", ha="center", va="bottom", fontsize=13, color=GRAY)
     ax.annotate("", xy=(3 * w - 0.12, yb - 0.55), xytext=(2 * w + 0.12, yb - 0.55),
-                arrowprops=dict(arrowstyle="<|-|>", color=HOT, lw=1.2))
-    ax.text(2.5 * w, yb - 0.72, "Δz ≪ λ", ha="center", va="top", fontsize=16, color=HOT,
+                arrowprops=dict(arrowstyle="<|-|>", color=PURPLE, lw=1.2))
+    ax.text(2.5 * w, yb - 0.72, "Δz ≪ λ", ha="center", va="top", fontsize=16, color=PURPLE,
             fontstyle="italic")
     ax.annotate("", xy=(n * w, yt + 0.62), xytext=(0, yt + 0.62),
                 arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.2))

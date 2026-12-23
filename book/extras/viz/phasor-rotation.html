@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --mark:#8e3a80; --red:#b01e24; --grn:#3f7d34; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -130,7 +130,7 @@ function draw(){
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.width/(dpr*SCL), h = canvas.height/(dpr*SCL);
   ctx.clearRect(0,0,w,h);
-  const navy = cssVar('--navy'), mid = cssVar('--mid'), amber = cssVar('--amber'), ink3 = cssVar('--ink3');
+  const navy = cssVar('--navy'), mid = cssVar('--mid'), mark = cssVar('--mark'), ink3 = cssVar('--ink3');
   const phi = state.phiDeg*Math.PI/180, ang = state.wt + phi, A = state.A;
 
   // ---- left: complex plane ----
@@ -147,10 +147,10 @@ function draw(){
   arrow(cx, cy, cx + R*A*Math.cos(phi), cy - R*A*Math.sin(phi), '#b9d2e5', 1.6);
   // the rotating phasor and its projection
   const px = cx + R*A*Math.cos(ang), py = cy - R*A*Math.sin(ang);
-  ctx.setLineDash([4,3]); ctx.strokeStyle = amber; ctx.lineWidth = 1.2;
+  ctx.setLineDash([4,3]); ctx.strokeStyle = mark; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, cy); ctx.stroke(); ctx.setLineDash([]);
   arrow(cx, cy, px, py, navy, 2.6);
-  ctx.fillStyle = amber; ctx.beginPath(); ctx.arc(px, cy, 4, 0, 2*Math.PI); ctx.fill();
+  ctx.fillStyle = mark; ctx.beginPath(); ctx.arc(px, cy, 4, 0, 2*Math.PI); ctx.fill();
 
   // ---- right: v versus ωt ----
   const x0 = cx + R + 50, x1 = w - 16, yT = 22, yB = h - 30;
@@ -163,12 +163,12 @@ function draw(){
   ctx.strokeStyle = mid; ctx.lineWidth = 2.4; ctx.beginPath();
   for (let i=0; i<=400; i++){ const t = i/400*4*Math.PI, y = yFor(A*Math.cos(t + phi)); (i===0)?ctx.moveTo(xFor(t),y):ctx.lineTo(xFor(t),y); }
   ctx.stroke();
-  // The amber dot marks the same value in both panels: the projection on the
+  // The purple dot marks the same value in both panels: the projection on the
   // real axis at left, and the height of the trace at the present ωt at right.
   const yNow = yFor(A*Math.cos(ang));
-  ctx.setLineDash([3,3]); ctx.strokeStyle = amber; ctx.lineWidth = 1;
+  ctx.setLineDash([3,3]); ctx.strokeStyle = mark; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(xFor(state.wt), yT); ctx.lineTo(xFor(state.wt), yB); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = amber; ctx.beginPath(); ctx.arc(xFor(state.wt), yNow, 4.5, 0, 2*Math.PI); ctx.fill();
+  ctx.fillStyle = mark; ctx.beginPath(); ctx.arc(xFor(state.wt), yNow, 4.5, 0, 2*Math.PI); ctx.fill();
   const labs = ['0', 'π', '2π', '3π', '4π'];
   for (let k=0; k<=4; k++) stext(ctx, labs[k], xFor(k*Math.PI), yB + 12, 10.5, ink3, 'center', false);
   stext(ctx, 'v(t) = A cos(ωt + φ)', x0 + 4, 11, 11.5, navy, 'left', true);

@@ -103,8 +103,8 @@ panels.
 :::
 :::{step} A **wave** is a time-varying field that exists after its source stops, so it can carry energy.
 :::
-:::{step} A shape $f(x)$ that moves at speed $v$ has shifted by $v\Delta t$ after a time $\Delta t$.
-$$f(x) \to f(x - v\Delta t)$$
+:::{step} A shape $f(x)$ that moves at speed $v$ has shifted by $\class{q1}{v\Delta t}$ after a time $\Delta t$.
+$$f(x) \to f(x - \class{q1}{v\Delta t})$$
 :::
 :::{step} Any function of $x - vt$ moves in $+x$ at speed $v$.
 :class: result
@@ -130,11 +130,11 @@ $+x$ at speed $v$, and any function of $x + vt$ moves in $-x$.
 :::{step} The wave is a cosine in both time and position.
 $$y(x,t) = A\cos\left(\omega t - \beta x + \phi\right)$$
 :::
-:::{step} The argument changes by $2\pi$ in one period, which sets the **angular frequency**, in rad/s.
-$$\omega = \frac{2\pi}{T} = 2\pi f$$
+:::{step} The argument changes by $2\pi$ in one period $\class{q1}{T}$, which sets the **angular frequency**, in rad/s.
+$$\omega = \frac{2\pi}{\class{q1}{T}} = 2\pi f$$
 :::
-:::{step} It changes by $2\pi$ in one wavelength, which sets the **phase constant**, in rad/m.
-$$\beta = \frac{2\pi}{\lambda}$$
+:::{step} It changes by $2\pi$ in one wavelength $\class{q2}{\lambda}$, which sets the **phase constant**, in rad/m.
+$$\beta = \frac{2\pi}{\class{q2}{\lambda}}$$
 :::
 :::{step} We factor out $\omega$, and the wave is a function of $t - x/v_p$.
 :class: result
@@ -186,8 +186,8 @@ by $j$ rotates it $90^\circ$ counterclockwise.
      alt="The complex numbers e to the j theta and e to the minus j theta as arrows to the unit circle, mirror images across the real axis, and their sum, a real number of length two cosine theta"
      style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} The cosine is half the sum of $e^{j\theta}$ and its mirror image, $e^{-j\theta}$.
-$$\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}$$
+:::{step} The cosine is half the $\class{q1}{\text{sum}}$ of $e^{j\theta}$ and its mirror image, $e^{-j\theta}$.
+$$\cos\theta = \frac{\class{q1}{e^{j\theta} + e^{-j\theta}}}{2}$$
 :::
 :::{step} The sine is their difference, divided by $2j$.
 $$\sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$$
@@ -208,8 +208,8 @@ point on the unit circle, which is the idea behind phasors.
      alt="A phasor drawn in the complex plane as an arrow of length A at angle phi from the real axis; its projection on the real axis is A cosine phi, the value of the sinusoid at time zero"
      style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} A sinusoid at a known frequency has an amplitude $A$ and a phase $\phi$.
-$$v(t) = A\cos\left(\omega t + \phi\right)$$
+:::{step} A sinusoid at a known frequency has an amplitude $\class{q1}{A}$ and a phase $\class{q2}{\phi}$.
+$$v(t) = \class{q1}{A}\cos\left(\omega t + \class{q2}{\phi}\right)$$
 :::
 :::{step} By Euler's identity, the cosine is the real part of an exponential.
 $$v(t) = \text{Re}\left[A e^{j(\omega t + \phi)}\right]$$
@@ -219,7 +219,7 @@ $$v(t) = \text{Re}\left[\left(A e^{j\phi}\right) e^{j\omega t}\right]$$
 :::
 :::{step} That factor is the **phasor** $\widetilde{V}$.
 :class: result
-$$\widetilde{V} = A e^{j\phi} = A\angle\phi, \qquad v(t) = \text{Re}\left[\widetilde{V} e^{j\omega t}\right]$$
+$$\widetilde{V} = \class{q1}{A} e^{j\class{q2}{\phi}} = \class{q1}{A}\angle\class{q2}{\phi}, \qquad v(t) = \text{Re}\left[\widetilde{V} e^{j\omega t}\right]$$
 :::
 
 A sinusoid at a known frequency has only two things to specify: its amplitude
@@ -270,7 +270,7 @@ $$\frac{dv}{dt} = \text{Re}\left[j\omega\widetilde{V} e^{j\omega t}\right]$$
 :::
 :::{step} The phasor of $dv/dt$ is $j\omega$ times the phasor of $v$.
 :class: result
-$$\frac{dv}{dt} \ \longrightarrow\ j\omega\widetilde{V}$$
+$$\frac{dv}{dt} \ \longrightarrow\ \class{q1}{j\omega\widetilde{V}}$$
 :::
 :::{takeaway}
 The same rule gives an inductor the impedance $j\omega L$ and a capacitor the impedance $1/j\omega C$.
@@ -298,7 +298,7 @@ $$v(t) = 3\cos\omega t + 4\sin\omega t = 3\cos\omega t + 4\cos\left(\omega t - 9
 $$\widetilde{V} = 3 + 4\angle{-90^\circ} = 3 - j4$$
 :::
 :::{step} We convert the sum to polar form.
-$$\widetilde{V} = \sqrt{3^2 + 4^2}\ \angle \tan^{-1}\left(\frac{-4}{3}\right) = 5\angle{-53.1^\circ}$$
+$$\widetilde{V} = \sqrt{3^2 + 4^2}\ \angle \tan^{-1}\left(\frac{-4}{3}\right) = \class{q1}{5\angle{-53.1^\circ}}$$
 :::
 :::{step} The sum is one cosine at the same frequency.
 :class: result
@@ -371,7 +371,7 @@ $$\frac{0.5}{1.33} \times 360^\circ = 135^\circ$$
      style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The **electric field intensity** $\mathbf{E}$ is the force on a unit charge, in V/m.
-$$\mathbf{F} = q\mathbf{E}$$
+$$\class{q1}{\mathbf{F}} = q\mathbf{E}$$
 :::
 :::{step} The **electric flux density** $\mathbf{D}$ describes the same field by the charge that produces it, in C/m².
 $$\mathbf{D} = \epsilon\mathbf{E}$$
@@ -400,7 +400,7 @@ capacitance.
      style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The **magnetic flux density** $\mathbf{B}$ sets the force on a moving charge, in T.
-$$\mathbf{F} = q\mathbf{v} \times \mathbf{B}$$
+$$\class{q1}{\mathbf{F}} = q\mathbf{v} \times \mathbf{B}$$
 :::
 :::{step} The **magnetic field intensity** $\mathbf{H}$ describes the same field by the current that produces it, in A/m.
 $$\mathbf{B} = \mu\mathbf{H}$$
@@ -431,7 +431,7 @@ here; Lesson 35 derives it from Maxwell's equations.
 :::{step} The **current density** $\mathbf{J}$ is the current through a unit area, in A/m².
 :::
 :::{step} In a conductor it is proportional to $\mathbf{E}$, and the **conductivity** $\sigma$, in S/m, is the constant.
-$$\mathbf{J} = \sigma\mathbf{E}$$
+$$\class{q1}{\mathbf{J}} = \sigma\mathbf{E}$$
 :::
 :::{step} Conductivity spans more than twenty orders of magnitude.
 | Material | $\sigma$ (S/m) |

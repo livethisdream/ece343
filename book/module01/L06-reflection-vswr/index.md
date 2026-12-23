@@ -360,7 +360,7 @@ which may not tolerate it. The **rule of thumb** is that VSWR below 2 is a good
 match for most purposes.
 ::::
 
-::::{frame} Board Problem: The Load from the Standing Wave
+::::{frame} Example Problem: The Load from the Standing Wave
 :::{present}
 A probe on a $50\ \Omega$ line measures a VSWR of $2$. The first voltage minimum is $0.125\lambda$ from the load.
 
@@ -369,7 +369,7 @@ A probe on a $50\ \Omega$ line measures a VSWR of $2$. The first voltage minimum
 - Find the fraction of the incident power the load absorbs.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The VSWR gives the magnitude of the reflection coefficient:
 

@@ -228,14 +228,14 @@ every susceptance. Then set $33.9 + j17.9\ \Omega$ and $d = 0.0189\lambda$ to
 see the point the stub cancels.
 ::::
 
-::::{frame} Board Problem: The Shortest Open Stub
+::::{frame} Example Problem: The Shortest Open Stub
 :::{present}
 A load $Z_L = 25 - j50\ \Omega$ terminates a $50\ \Omega$ microstrip line. Design a single-stub tuner with an **open** shunt stub, as short as possible.
 
 - Find $d$ and $\ell$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We normalize the load and plot it in the lower half of the chart:
 

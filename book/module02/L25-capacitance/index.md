@@ -349,14 +349,14 @@ a good insulator carries the highest field in the part.
 :::
 ::::
 
-::::{frame} Board Problem: A Spherical Capacitor
+::::{frame} Example Problem: A Spherical Capacitor
 :::{present}
 A metal sphere of radius $a = 2\ \text{cm}$ sits at the center of a metal shell of inner radius $b = 5\ \text{cm}$. A dielectric with $\epsilon_r = 3$ fills the gap.
 
 Derive $C$, and find its value. At $100\ \text{V}$, find $\rho_s$ on the inner sphere.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We follow the four steps of the method. First, we place $+Q$ on the inner
 sphere and $-Q$ on the shell.

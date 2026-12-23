@@ -93,7 +93,9 @@ telegrapher's equations; L6 derives $\Gamma$ and the standing-wave magnitude.
 Present mode shows the chain; the depth text names each step. Prerequisite
 mathematics is the exception: a result from calculus is stated and
 illustrated, not derived (Neil, 2026-12-23, of L2: "The Euler formula and
-the Taylor series link is a distraction"). The only results
+the Taylor series link is a distraction"). A side result that follows in
+two lines of algebra is stated on the page and derived in the practice set
+(Neil, same day, of the cosine and sine forms of Euler's identity). The only results
 quoted without derivation are ones that need a later chapter, and the page
 says which lesson derives them (L6's coax $L'$ and $C'$).
 

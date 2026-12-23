@@ -405,14 +405,14 @@ result. The coaxial cable of Module 1 is the practical case, and Lesson 20
 finds this same field in one line, with Gauss's law.
 ::::
 
-::::{frame} Board Problem: The Field on the Axis of a Line Charge
+::::{frame} Example Problem: The Field on the Axis of a Line Charge
 :::{present}
 A uniform line charge $\rho_\ell = 5\ \text{nC/m}$ lies on the $z$ axis from $z = 0$ to $z = 2\ \text{m}$ in free space.
 
 Find $\mathbf{E}$ at the point $(0, 0, 3)\ \text{m}$, on the axis beyond the line's upper end.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We follow the lesson's three steps. The line and the field point both lie on
 the $z$ axis, so the geometry is one dimensional. The element at height $z'$

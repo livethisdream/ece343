@@ -376,14 +376,14 @@ $42.2^\circ$ the far face reflects the whole beam.
 :::
 ::::
 
-::::{frame} Board Problem: Identify the Material
+::::{frame} Example Problem: Identify the Material
 :::{present}
 A TM beam in air stops reflecting from a flat, nonmagnetic slab at $\theta_i = 60^\circ$.
 
 Find $n_2$, $\epsilon_{r2}$, and $\theta_t$. Find $\Gamma_\text{TE}$ at the same angle, and the critical angle for a beam inside the slab.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The TM reflection vanishes at the Brewster angle, so $\theta_B = 60^\circ$.
 The Brewster condition gives the index of the slab, and the index gives the

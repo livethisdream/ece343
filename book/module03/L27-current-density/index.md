@@ -445,12 +445,12 @@ of the copper around it, which is why the dielectric term in Lesson 5's
 attenuation was so small.
 ::::
 
-::::{frame} Board Problem: A Ground Electrode
+::::{frame} Example Problem: A Ground Electrode
 :::{present}
 A hemispherical metal electrode of radius $a = 0.5$ m sits flush with the surface of dry soil, $\sigma = 10^{-4}$ S/m. A current $I$ flows from it into the soil. Find the resistance between the electrode and distant ground.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 A metal conducts more than $10^{11}$ times better than this soil, so we treat
 the electrode as a single potential. We put the origin at the center of the

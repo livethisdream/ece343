@@ -19,10 +19,19 @@ end (\textbf{None} if you did not collaborate).}
 	$\cos\theta = \dfrac{e^{j\theta} + e^{-j\theta}}{2}$.
 	\begin{solution}[1.2in]
 	Replace $\theta$ with $-\theta$, using $\cos(-\theta) = \cos\theta$ and
-	$\sin(-\theta) = -\sin\theta$, then add the two:
+	$\sin(-\theta) = -\sin\theta$, then add the two and divide by 2:
 	\eq{
 		e^{-j\theta} &= \cos\theta - j\sin\theta \\
 		e^{j\theta} + e^{-j\theta} &= 2\cos\theta
+	}
+	\end{solution}
+
+	\part Derive $\sin\theta = \dfrac{e^{j\theta} - e^{-j\theta}}{2j}$ the same way.
+	\begin{solution}[1.2in]
+	Subtract the second expression from the first, so the cosines cancel, and
+	divide by $2j$:
+	\eq{
+		e^{j\theta} - e^{-j\theta} &= \cos\theta + j\sin\theta - \cos\theta + j\sin\theta = 2j\sin\theta
 	}
 	\end{solution}
 

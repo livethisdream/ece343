@@ -210,7 +210,7 @@ What changes is how many periods fit inside that 10 ns.
 :::
 ::::
 
-::::{frame} Board Problem: A Trace on a Circuit Board
+::::{frame} Example Problem: A Trace on a Circuit Board
 :::{present}
 A microstrip trace $15$ cm long carries a signal at $v_p = 1.5 \times 10^8$ m/s.
 
@@ -219,7 +219,7 @@ A microstrip trace $15$ cm long carries a signal at $v_p = 1.5 \times 10^8$ m/s.
 - Find the highest frequency at which the trace is an ideal wire.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The wavelength on the trace at $1$ GHz is
 
@@ -274,7 +274,7 @@ today.
      style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} We cut the line into sections, each much shorter than a wavelength.
-$$\Delta z \ll \lambda$$
+$$\class{q1}{\Delta z \ll \lambda}$$
 :::
 :::{step} The voltage and current are nearly constant across one section, so Kirchhoff's laws hold on it.
 :::
@@ -377,17 +377,17 @@ distribution produces a traveling wave instead of a resonant circuit.
      style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} We sum the voltages around the loop, from the input terminals to the output terminals.
-$$v(z,t) - R'\Delta z\ i(z,t) - L'\Delta z \frac{\partial i(z,t)}{\partial t} - v(z+\Delta z,t) = 0$$
+$$v(z,t) - \class{q1}{R'\Delta z\ i(z,t)} - \class{q2}{L'\Delta z \frac{\partial i(z,t)}{\partial t}} - v(z+\Delta z,t) = 0$$
 :::
 :::{step} We move both voltages to the left and divide by $\Delta z$.
-$$\frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = -R'\ i(z,t) - L' \frac{\partial i(z,t)}{\partial t}$$
+$$\frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = -\class{q1}{R'\ i(z,t)} - \class{q2}{L' \frac{\partial i(z,t)}{\partial t}}$$
 :::
 :::{step} We let $\Delta z \to 0$, and the left side becomes a derivative.
 $$\lim_{\Delta z \to 0} \frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = \frac{\partial v(z,t)}{\partial z}$$
 :::
 :::{step} The voltage falls along the line at a rate that the current sets.
 :class: result
-$$-\frac{\partial v(z,t)}{\partial z} = R'\ i(z,t) + L' \frac{\partial i(z,t)}{\partial t}$$
+$$-\frac{\partial v(z,t)}{\partial z} = \class{q1}{R'\ i(z,t)} + \class{q2}{L' \frac{\partial i(z,t)}{\partial t}}$$
 :::
 
 Now we apply Kirchhoff's voltage law to the section in the figure, keeping all
@@ -422,17 +422,17 @@ inductance.
      style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} We sum the currents at the node where the shunt elements connect.
-$$\begin{aligned} i(z,t) &- G'\Delta z\ v(z+\Delta z,t) - C'\Delta z \frac{\partial v(z+\Delta z,t)}{\partial t} \\ &- i(z+\Delta z,t) = 0 \end{aligned}$$
+$$\begin{aligned} i(z,t) &- \class{q1}{G'\Delta z\ v(z+\Delta z,t)} - \class{q2}{C'\Delta z \frac{\partial v(z+\Delta z,t)}{\partial t}} \\ &- i(z+\Delta z,t) = 0 \end{aligned}$$
 :::
 :::{step} We move both currents to the left and divide by $\Delta z$.
-$$\frac{i(z+\Delta z,t) - i(z,t)}{\Delta z} = -G'\ v(z+\Delta z,t) - C' \frac{\partial v(z+\Delta z,t)}{\partial t}$$
+$$\frac{i(z+\Delta z,t) - i(z,t)}{\Delta z} = -\class{q1}{G'\ v(z+\Delta z,t)} - \class{q2}{C' \frac{\partial v(z+\Delta z,t)}{\partial t}}$$
 :::
 :::{step} We let $\Delta z \to 0$. The left side becomes a derivative, and the two ends of the section merge.
 $$v(z+\Delta z,t) \to v(z,t)$$
 :::
 :::{step} The current falls along the line at a rate that the voltage sets.
 :class: result
-$$-\frac{\partial i(z,t)}{\partial z} = G'\ v(z,t) + C' \frac{\partial v(z,t)}{\partial t}$$
+$$-\frac{\partial i(z,t)}{\partial z} = \class{q1}{G'\ v(z,t)} + \class{q2}{C' \frac{\partial v(z,t)}{\partial t}}$$
 :::
 
 Kirchhoff's current law applies at the node on the top conductor where the

@@ -263,7 +263,7 @@ toward the open, and confirm that $R_L = 50\ \Omega$ lands on the center. Lesson
 11 uses the $d$ slider, the $y_{in}$ readout, and the Admittance switch.
 ::::
 
-::::{frame} Board Problem: A Load on a 75 Ω Line
+::::{frame} Example Problem: A Load on a 75 Ω Line
 :::{present}
 A load $Z_L = 45 - j90\ \Omega$ terminates a $75\ \Omega$ line. On the paper chart:
 
@@ -273,7 +273,7 @@ A load $Z_L = 45 - j90\ \Omega$ terminates a $75\ \Omega$ line. On the paper cha
 - Read the resistance at the left real-axis crossing.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The line is $75\ \Omega$, so we normalize by 75, not 50:
 

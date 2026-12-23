@@ -352,14 +352,14 @@ approaches that of a point charge, and close to the middle of a long wire or a
 large plate, it approaches that of a line or a sheet.
 ::::
 
-::::{frame} Board Problem: A Charge Inside a Charged Shell
+::::{frame} Example Problem: A Charge Inside a Charged Shell
 :::{present}
 A point charge $Q = 4\ \text{nC}$ sits at the origin in free space. A thin spherical shell of radius $a = 10\ \text{cm}$, centered on it, carries $\rho_s = -50\ \text{nC/m}^2$.
 
 Find $\mathbf{E}$ at $r = 5\ \text{cm}$ and at $r = 20\ \text{cm}$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We follow the four steps. The point charge and the uniform shell both look the
 same from every direction, so $\mathbf{D} = \hat{\mathbf{r}}\ D_r(r)$. The

@@ -299,14 +299,14 @@ pair is a uniform plane wave, which Lessons 35 through 37 derive directly from
 Maxwell's equations.
 ::::
 
-::::{frame} Board Problem: The Magnetic Field Inside a Capacitor
+::::{frame} Example Problem: The Magnetic Field Inside a Capacitor
 :::{present}
 Circular plates of radius 5 cm hold a uniform field $\mathbf{E} = \hat{\mathbf{z}}\ 10^4\sin(2\pi\times10^6\ t)$ V/m in the air between them.
 
 Find $\mathbf{H}$ between the plates, 2 cm from the axis.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 No conduction current flows in the air, so the Ampere–Maxwell law in integral
 form keeps only the displacement term:

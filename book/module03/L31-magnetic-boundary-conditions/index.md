@@ -361,12 +361,12 @@ $\hat{\mathbf{x}} + \hat{\mathbf{y}}2$ to $\hat{\mathbf{x}}6 -
 :::
 ::::
 
-::::{frame} Board Problem: A Surface Current for a Normal Field
+::::{frame} Example Problem: A Surface Current for a Normal Field
 :::{present}
 The plane $z = 0$ separates air, region 1 at $z > 0$, from a material with $\mu_r = 4$, region 2. Just above it, $\mathbf{H}_1 = \hat{\mathbf{x}}30 + \hat{\mathbf{z}}40$ A/m. What $\mathbf{J}_s$ makes $\mathbf{H}_2$ purely normal? Find $\mathbf{H}_2$ and $\mathbf{B}_2$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The normal points from region 2 into region 1, so
 $\hat{\mathbf{n}} = \hat{\mathbf{z}}$. The $z$ components are the normal

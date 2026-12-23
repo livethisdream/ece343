@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-23T04:48:19.604520</dc:date>
+    <dc:date>2026-12-23T17:19:21.203829</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -212,7 +212,7 @@ L 233.601724 149.993441
 L 233.759612 146.23892 
 L 233.779355 144.36 
 L 233.779355 144.36 
-" clip-path="url(#p288608e944)" style="fill: none; stroke: #c7d2e0; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#pc64d3e7ee0)" style="fill: none; stroke: #c7d2e0; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2"/>
@@ -257,17 +257,17 @@ L 162.942889 125.013163
 L 162.505369 124.60223 
 L 162.058763 124.201188 
 L 161.603296 123.81024 
-" clip-path="url(#p288608e944)" style="fill: none; stroke: #8e3a80; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pc64d3e7ee0)" style="fill: none; stroke: #5b6573; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
     <path d="M 201.837653 75.8608 
 L 259.315307 144.36 
-" clip-path="url(#p288608e944)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #5b6573; stroke-width: 1.2"/>
+" clip-path="url(#pc64d3e7ee0)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #5b6573; stroke-width: 1.2"/>
    </g>
    <g id="line2d_4">
     <path d="M 201.837653 212.8592 
 L 259.315307 144.36 
-" clip-path="url(#p288608e944)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #5b6573; stroke-width: 1.2"/>
+" clip-path="url(#pc64d3e7ee0)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #5b6573; stroke-width: 1.2"/>
    </g>
    <g id="text_1">
     <text style="font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #5b6573" x="274.018065" y="164.107298" transform="rotate(-0 274.018065 164.107298)">Re</text>
@@ -292,7 +292,7 @@ z
     <text style="font-style: italic; font-size: 12.24px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #004a85" x="217.490315" y="64.911404" transform="rotate(-0 217.490315 64.911404)">jθ</text>
    </g>
    <g id="text_5">
-    <text style="font-style: italic; font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="180.127742" y="134.615253" transform="rotate(-0 180.127742 134.615253)">θ</text>
+    <text style="font-style: italic; font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="180.127742" y="134.615253" transform="rotate(-0 180.127742 134.615253)">θ</text>
    </g>
    <g id="patch_6">
     <path d="M 144.36 144.36 
@@ -329,7 +329,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p288608e944">
+  <clipPath id="pc64d3e7ee0">
    <rect x="5.76" y="5.76" width="277.2" height="277.2"/>
   </clipPath>
  </defs>

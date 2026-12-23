@@ -279,12 +279,12 @@ is zero on the axis. Outside, the field is that of a line current. The two
 expressions agree at $\rho = a$, where the field is largest, $I/(2\pi a)$.
 ::::
 
-::::{frame} Board Problem: A Hollow Conductor
+::::{frame} Example Problem: A Hollow Conductor
 :::{present}
 A long copper tube with inner radius $a = 2$ mm and outer radius $b = 4$ mm carries $I = 6$ A, uniform over its wall. Find $H_\phi(\rho)$ in all three regions, and evaluate it at $\rho = 3$ mm and at $\rho = b$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The tube has the symmetry of the round wire, so
 $\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$. We take the path to be a

@@ -245,7 +245,7 @@ chart, where finding $d$ becomes a rotation on a circle and finding the stub
 length becomes reading a second point off the chart's edge.
 ::::
 
-::::{frame} Board Problem: A Shorted-Stub Match
+::::{frame} Example Problem: A Shorted-Stub Match
 :::{present}
 $Z_L = 100 + j50\ \Omega$ terminates a $50\ \Omega$ line at $1$ GHz, where $\lambda = 20$ cm.
 
@@ -253,7 +253,7 @@ $Z_L = 100 + j50\ \Omega$ terminates a $50\ \Omega$ line at $1$ GHz, where $\lam
 - Find $d$ and $\ell_s$ in centimeters.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We follow the procedure. The normalized load is $z_L = 2 + j1$, so its
 normalized admittance is

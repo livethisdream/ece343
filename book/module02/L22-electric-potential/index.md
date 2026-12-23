@@ -374,14 +374,14 @@ allowed in a region with no charge.
 :::
 ::::
 
-::::{frame} Board Problem: Potential Above a Charged Disk
+::::{frame} Example Problem: Potential Above a Charged Disk
 :::{present}
 A disk of radius $a = 10\ \text{cm}$ in the plane $z = 0$, centered on the $z$ axis, carries $\rho_s = 20\ \text{nC/m}^2$ in free space.
 
 Derive $V(z)$ on the axis for $z > 0$. Then find $V$ and $\mathbf{E}$ at $z = 10\ \text{cm}$.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 We divide the disk into elements of area $ds = \rho'\ d\rho'\ d\phi'$, each
 with charge $dQ = \rho_s\ \rho'\ d\rho'\ d\phi'$. The element at radius $\rho'$

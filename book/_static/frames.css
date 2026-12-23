@@ -438,13 +438,10 @@ iframe.viz {
 .step.bare { align-items: center; }
 .step.bare::before { grid-row: 1; margin-top: 0; }
 .step.bare > .step-label { font-size: 1em; font-weight: 500; color: var(--ink); }
-/* A step that states a result rather than a move: `:class: result`. */
-/* Green, light (Neil, 2026-12-23: first "there are some red/blue conflicts
-   I don't love", then of a dark navy card, "I hate that dark blue ...
-   Green?"). The result is a pale green card with a green edge and badge, and
-   the takeaway is a pale blue bar: no red, and no dark fills. */
-.step.result { background: rgba(26, 127, 75, .11); border-color: rgba(26, 127, 75, .45); }
-.step.result::before { background: #1a7f4b; }
+/* A step that states a result rather than a move: `:class: result`. It looks
+   like every other step (Neil, 2026-12-23, of a green result card: "What's
+   the green card telling me?!"); the one difference, below, is that it stays
+   at full strength after later steps come in. No color marks a result. */
 
 .takeaway {
   background: var(--soft); color: var(--ink); border: 1px solid var(--rule);

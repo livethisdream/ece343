@@ -328,12 +328,12 @@ the center at a smaller $\sin\theta$.
 :::
 ::::
 
-::::{frame} Board Problem: A Half-Circle Detour
+::::{frame} Example Problem: A Half-Circle Detour
 :::{present}
 A long wire on the $x$ axis carries $I = 3$ A toward $+x$. Between $x = -a$ and $x = a$ it follows a half circle of radius $a = 4$ cm through $y > 0$. Find $\mathbf{H}$ and $B$ at the origin.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 The path has three pieces, two straight and one curved, and the field at the
 origin is the sum of their Biot-Savart integrals. On the two straight pieces

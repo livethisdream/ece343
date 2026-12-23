@@ -387,14 +387,14 @@ $91.0\%$ enters the acrylic, and $R + T = 1$.
 :::
 ::::
 
-::::{frame} Board Problem: A TE Wave Through a Window
+::::{frame} Example Problem: A TE Wave Through a Window
 :::{present}
 A TE wave in air strikes a glass pane, $n = 1.50$, at $\theta_i = 50^\circ$, and leaves through the far face into air.
 
 Find $\theta_t$ and $\Gamma_\text{TE}$ at each face, and the fraction of the power that gets through. Ignore multiple reflections.
 :::
 
-:::{admonition} Board problem — solution
+:::{admonition} Example problem — solution
 :class: tip
 At the first face, Snell's law gives the angle in the glass:
 

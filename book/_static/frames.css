@@ -436,17 +436,17 @@ iframe.viz {
 .step.bare::before { grid-row: 1; margin-top: 0; }
 .step.bare > .step-label { font-size: 1em; font-weight: 500; color: var(--ink); }
 /* A step that states a result rather than a move: `:class: result`. */
-/* Blue, not red (Neil, 2026-12-23: "there are some red/blue conflicts I
-   don't love"): the result is the same column's last card, so it is the same
-   color, filled. Red stays out of the step column. */
-.step.result { background: #0b2f57; border-color: #0b2f57; color: #fff; }
-.step.result::before { background: #fff; color: #0b2f57; }
-.step.result > .step-label, .step.result strong, .step.result a { color: #fff; }
+/* Green, light (Neil, 2026-12-23: first "there are some red/blue conflicts
+   I don't love", then of a dark navy card, "I hate that dark blue ...
+   Green?"). The result is a pale green card with a green edge and badge, and
+   the takeaway is a pale blue bar: no red, and no dark fills. */
+.step.result { background: rgba(26, 127, 75, .11); border-color: rgba(26, 127, 75, .35); border-left-color: #1a7f4b; }
+.step.result::before { background: #1a7f4b; }
 
 .takeaway {
-  background: #0b2f57; color: #fff; border-radius: 6px;
+  background: var(--soft); color: var(--ink); border: 1px solid var(--rule);
+  border-left: 4px solid var(--blue); border-radius: 6px;
   padding: .6em 1em; font-weight: 600; line-height: 1.35;
-  box-shadow: var(--shadow);
 }
 .takeaway p { margin: 0; max-width: none; color: inherit; }
 .takeaway a { color: inherit; }

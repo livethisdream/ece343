@@ -531,7 +531,9 @@ not a restatement of the title.
 
 **Color on a step frame is blue, with amber for the one thing pointed at**
 (Neil, 2026-12-23, on the first pilot: "there are some red/blue conflicts I
-don't love"). The step cards, the result card, and the takeaway are blue. A
+don't love"; and of a dark navy result card, "I hate that dark blue ...
+Green?"). The step cards and the takeaway are light blue, and the result
+card is pale green. Nothing on a slide is a dark filled box. A
 figure draws its main quantity in navy or blue and marks what the frame is
 about in amber (a projection, an angle, a sum, a current) or, on a circuit,
 in blue with the rest faded. Red is not a highlight color: it appears only

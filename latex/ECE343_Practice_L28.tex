@@ -163,6 +163,61 @@ seen from above.
 		$H$ = \ansbox[1.3in]{$25.0$ A/m}
 	\end{minipage}
 
+	\newpage
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Place the loop in the plane $z = 0$, centered on the $z$ axis, with
+		its sides parallel to the $x$ and $y$ axes and the current
+		counterclockwise seen from above. Find the field $\mathbf{H}_1$ that the
+		side at $x = 4$ cm produces at the point $P = (0, 0, 3)$~cm on the axis.
+		\begin{solution}[2.8in]
+		$P$ is on the bisecting plane of the side, at a distance
+		$\rho = \sqrt{4^2 + 3^2} = 5$ cm from it, so the finite-wire result
+		applies with $L = s$:
+		\eq{
+			H_\text{side} = \dfrac{(2)(0.08)}{4\pi(0.05)\sqrt{0.05^2 + 0.04^2}} = 3.98\ \text{A/m}
+		}
+		The field circles the side. The current runs along $+\hat{\mathbf{y}}$,
+		and the unit vector from the side to $P$ is
+		$\hat{\boldsymbol{\rho}} = -0.8\ \hat{\mathbf{x}} + 0.6\ \hat{\mathbf{z}}$,
+		so the direction of the field is their cross product:
+		\eq{
+			\hat{\mathbf{y}}\times\lp -0.8\ \hat{\mathbf{x}} + 0.6\ \hat{\mathbf{z}}\rp &= 0.6\ \hat{\mathbf{x}} + 0.8\ \hat{\mathbf{z}} \\
+			\mathbf{H}_1 = 3.98\lp 0.6\ \hat{\mathbf{x}} + 0.8\ \hat{\mathbf{z}}\rp &= 2.39\ \hat{\mathbf{x}} + 3.18\ \hat{\mathbf{z}}\ \text{A/m}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\mathbf{H}_1$ = \ansbox[1.8in]{$2.39\ \hat{\mathbf{x}} + 3.18\ \hat{\mathbf{z}}$ A/m}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Use symmetry to find the total field $\mathbf{H}$ at $P$, and state
+		which components cancel. Then write $H$ for a height $h$ on the axis and
+		check that it gives your answer to part (a) at $h = 0$.
+		\begin{solution}[2.8in]
+		The side at $x = -4$ cm carries its current along $-\hat{\mathbf{y}}$ and
+		has $\hat{\boldsymbol{\rho}} = 0.8\ \hat{\mathbf{x}} + 0.6\ \hat{\mathbf{z}}$,
+		so its field is $-2.39\ \hat{\mathbf{x}} + 3.18\ \hat{\mathbf{z}}$~A/m.
+		The $x$ components of this pair cancel, and so do the $y$
+		components of the sides at $y = \pm 4$ cm. The four $z$ components add:
+		\eq{
+			\mathbf{H} &= 4\lp 3.18\rp\hat{\mathbf{z}} = 12.7\ \hat{\mathbf{z}}\ \text{A/m} \\
+		}
+		At a height $h$, each side is $\rho = \sqrt{h^2 + s^2/4}$ from the
+		point, and the fraction $(s/2)/\rho$ of its field is along $\hat{\mathbf{z}}$:
+		\eq{
+			H(h) &= 4\ \dfrac{I s}{4\pi\rho\sqrt{\rho^2 + s^2/4}}\mycdot\dfrac{s/2}{\rho}
+			= \dfrac{I s^2}{2\pi\rho^2\sqrt{\rho^2 + s^2/4}} \\
+			H(0) &= \dfrac{I s^2}{2\pi\lp s^2/4\rp\lp s/\sqrt{2}\rp} = \dfrac{2\sqrt{2}\ I}{\pi s} = 22.5\ \text{A/m}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\mathbf{H}$ = \ansbox[1.3in]{$12.7\ \hat{\mathbf{z}}$ A/m}
+	\end{minipage}
+
 \end{parts}
 
 \newpage

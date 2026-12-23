@@ -155,15 +155,15 @@ line by following a crest.
 ::::{frame} Euler's Identity Links Exponentials to Sinusoids
 :::{present}
 <img src="../../viz/img/L02-unit-circle.svg"
-     alt="The complex number e to the j theta as an arrow from the origin to the unit circle at angle theta, with its real part cosine theta along the real axis and its imaginary part sine theta along the imaginary axis"
+     alt="The complex number e to the j theta as an arrow from the origin to the unit circle at angle theta. A horizontal leg of length cosine theta along the real axis and a vertical leg j sine theta reach the same point. The top of the circle is the point j."
      style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The complex number $e^{j\theta}$ is a point on the unit circle at angle $\theta$ from the real axis.
 $$\left\vert e^{j\theta} \right\vert = 1$$
 :::
-:::{step} Its real part is $\cos\theta$, and its imaginary part is $\sin\theta$.
+:::{step} We reach the point by going $\class{q1}{\cos\theta}$ along the real axis, then $\class{q2}{\sin\theta}$ in the $\class{q2}{j}$ direction.
 :class: result
-$$e^{j\theta} = \cos\theta + j\sin\theta$$
+$$e^{j\theta} = \class{q1}{\cos\theta} + \class{q2}{j\sin\theta}$$
 :::
 :::{step} At $\theta = 90^\circ$ the point is $j$, so multiplying by $j$ turns a complex number $90^\circ$ counterclockwise.
 $$e^{j90^\circ} = j$$
@@ -172,8 +172,9 @@ $$e^{j90^\circ} = j$$
 **Euler's identity** connects the complex exponential to the sinusoids. It is a
 result from calculus, and we use it here without proof. The complex number
 $e^{j\theta}$ has magnitude 1, so it is a point on the unit circle in the
-complex plane, at angle $\theta$ from the real axis. The horizontal distance
-to that point is $\cos\theta$, and the vertical distance is $\sin\theta$.
+complex plane, at angle $\theta$ from the real axis. In the figure, the amber leg
+is the real part, $\cos\theta$, and the teal leg is the imaginary part,
+$j\sin\theta$; together they reach the same point as the arrow.
 As $\theta$ increases, the point moves counterclockwise around the circle. At
 $\theta = 90^\circ$ it reaches $j$, which is why multiplying a complex number
 by $j$ rotates it $90^\circ$ counterclockwise.

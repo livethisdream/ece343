@@ -548,6 +548,15 @@ spot"). Reading text runs about 75 characters a line. A title frame has no
 small label above the title; the course and lesson go in the line below it.
 Card titles are `h2`, so headings never skip a level.
 
+**A term in an equation takes the color its figure draws it in** (Neil,
+2026-12-23, of L2's Euler slide: "How does the green card on that slide
+relate to the image?"). Where a step's equation names parts of the figure,
+write `\class{q1}{...}` (amber) and `\class{q2}{...}` (teal) around those
+terms and draw the same parts in `AMBER` and `TEAL`. Label the figure with
+the term as the equation writes it ($j\sin\theta$, not $\sin\theta$), and
+show in the figure anything a step refers to. Two colored quantities a frame
+at most.
+
 ## What he does *not* want changed
 
 His voice is direct, and that is deliberate. Do not soften it into hedged

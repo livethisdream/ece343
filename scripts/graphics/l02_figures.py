@@ -41,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
 
 NAVY, BLUE, AMBER, RED, GRAY, INK = "#004a85", "#0067b9", "#8a5a00", "#b01e24", "#5b6573", "#15202b"
+TEAL = "#0b6b7d"   # the second highlighted quantity, where a frame needs two
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "book/extras/viz/img"
 plt.rcParams.update({"svg.fonttype": "none", "font.size": 13, "text.color": INK})
@@ -218,12 +219,16 @@ def unit_circle(conj=False):
         ax.text(0, -1.62, "the sum is real", ha="center", va="top", fontsize=13, color=GRAY)
         save(fig, "L02-conjugates.svg")
         return
-    ax.plot([c, c], [0, sn], color=AMBER, lw=1.4, ls="--")
-    ax.plot([0, c], [sn, sn], color=AMBER, lw=1.4, ls="--")
+    # Tip to tail, in the colors the equation uses: cos θ along the real axis,
+    # then j sin θ straight up to the point.
     ax.plot([0, c], [0, 0], color=AMBER, lw=3.0, solid_capstyle="butt", zorder=2)
-    ax.plot([0, 0], [0, sn], color=AMBER, lw=3.0, solid_capstyle="butt", zorder=2)
+    ax.plot([c, c], [0, sn], color=TEAL, lw=3.0, solid_capstyle="butt", zorder=2)
     ax.text(c / 2, -0.09, "cos θ", ha="center", va="top", fontsize=15, color=AMBER, fontstyle="italic")
-    ax.text(-0.08, sn / 2, "sin θ", ha="right", va="center", fontsize=15, color=AMBER, fontstyle="italic")
+    # Reads up the leg: set level, the label would run across the circle.
+    ax.text(c + 0.06, sn / 2 - 0.09, "j sin θ", ha="left", va="center", fontsize=14, color=TEAL,
+            fontstyle="italic", rotation=90)
+    ax.plot(0, 1, "o", ms=7, color=NAVY, zorder=4)
+    ax.text(-0.09, 1.07, "j", ha="right", va="bottom", fontsize=16, color=NAVY, fontstyle="italic")
     ax.text(-0.78, -0.92, "radius 1", ha="right", va="top", fontsize=12.5, color=GRAY)
     save(fig, "L02-unit-circle.svg")
 

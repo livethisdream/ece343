@@ -126,6 +126,87 @@ $\widetilde{\mathbf{E}}_i = \hat{\mathbf{y}}\ E_0\ e^{-j\beta_1\lp x\sin\theta_i
 		reflected = \ansbox[1.3in]{$32.0\%$}
 	\end{minipage}
 
+	\newpage
+	\part For the rest of this question, $E_0 = 10$ V/m (real). The phase of each
+	wave is $\beta\ \hat{\mathbf{k}}\cdot\mathbf{r}$. Find $\beta_1$ and $\beta_2$, and
+	the $x$ and $z$ components of the vector $\beta\hat{\mathbf{k}}$ for the incident,
+	reflected, and transmitted waves.
+	\begin{solution}[1.7in]
+	\eq{
+		\beta_1 &= \dfrac{\omega}{c} = \dfrac{2\pi\lp 10\ee{9}\rp}{2.998\ee{8}} = 209.58\ \text{rad/m}, \qquad
+		\beta_2 = n_2\beta_1 = 419.16\ \text{rad/m} \\
+		\beta_1\hat{\mathbf{k}}_i &= 209.58\lp\hat{\mathbf{x}}\sin 60^\circ + \hat{\mathbf{z}}\cos 60^\circ\rp
+		= \hat{\mathbf{x}}\ 181.5 + \hat{\mathbf{z}}\ 104.8\ \text{rad/m} \\
+		\beta_1\hat{\mathbf{k}}_r &= 209.58\lp\hat{\mathbf{x}}\sin 60^\circ - \hat{\mathbf{z}}\cos 60^\circ\rp
+		= \hat{\mathbf{x}}\ 181.5 - \hat{\mathbf{z}}\ 104.8\ \text{rad/m} \\
+		\beta_2\hat{\mathbf{k}}_t &= 419.16\lp\hat{\mathbf{x}}\ 0.4330 + \hat{\mathbf{z}}\ 0.9014\rp
+		= \hat{\mathbf{x}}\ 181.5 + \hat{\mathbf{z}}\ 377.8\ \text{rad/m}
+	}
+	The three $x$ components are equal, which is the phase matching of Question 1.
+	\end{solution}
+
+	\vspace{4pt}
+	\hfill incident: \ansbox[1.9in]{$\hat{\mathbf{x}}\ 181.5 + \hat{\mathbf{z}}\ 104.8$ rad/m}
+	\hfill reflected: \ansbox[1.9in]{$\hat{\mathbf{x}}\ 181.5 - \hat{\mathbf{z}}\ 104.8$ rad/m}
+
+	\vspace{4pt}
+	\hfill transmitted: \ansbox[1.9in]{$\hat{\mathbf{x}}\ 181.5 + \hat{\mathbf{z}}\ 377.8$ rad/m}
+
+	\part Write the electric field phasors of the incident, reflected, and
+	transmitted waves with numbers, with $x$ and $z$ in meters.
+	\begin{solution}[1in]
+	Each field is along $\hat{\mathbf{y}}$ with the phase of part (d). The amplitudes are
+	$E_0 = 10.0$ V/m, $\Gamma_\text{TE}E_0 = -0.566\times 10 = -5.66$ V/m, and
+	$\tau_\text{TE}E_0 = 0.434\times 10 = 4.34$ V/m.
+	\end{solution}
+
+	\vspace{4pt}
+	\hfill $\widetilde{\mathbf{E}}_i$ = \ansbox[2.6in]{$\hat{\mathbf{y}}\ 10.0\ e^{-j\lp 181.5x + 104.8z\rp}$ V/m}
+
+	\vspace{4pt}
+	\hfill $\widetilde{\mathbf{E}}_r$ = \ansbox[2.6in]{$-\hat{\mathbf{y}}\ 5.66\ e^{-j\lp 181.5x - 104.8z\rp}$ V/m}
+
+	\vspace{4pt}
+	\hfill $\widetilde{\mathbf{E}}_t$ = \ansbox[2.6in]{$\hat{\mathbf{y}}\ 4.34\ e^{-j\lp 181.5x + 377.8z\rp}$ V/m}
+
+	\newpage
+	\part Write the magnetic field phasors of the three waves as vectors, in mA/m.
+	\begin{solution}[2in]
+	We put the numbers into the magnetic fields of part (a). Each one carries the
+	phase factor of its electric field.
+	\eq{
+		\dfrac{E_0}{\eta_1}\lp-\hat{\mathbf{x}}\cos 60^\circ + \hat{\mathbf{z}}\sin 60^\circ\rp
+		&= \dfrac{10}{376.7}\lp-\hat{\mathbf{x}}\ 0.500 + \hat{\mathbf{z}}\ 0.866\rp
+		= -\hat{\mathbf{x}}\ 13.3 + \hat{\mathbf{z}}\ 23.0\ \text{mA/m} \\
+		\dfrac{\Gamma_\text{TE}E_0}{\eta_1}\lp\hat{\mathbf{x}}\cos 60^\circ + \hat{\mathbf{z}}\sin 60^\circ\rp
+		&= \dfrac{-5.66}{376.7}\lp\hat{\mathbf{x}}\ 0.500 + \hat{\mathbf{z}}\ 0.866\rp
+		= -\hat{\mathbf{x}}\ 7.51 - \hat{\mathbf{z}}\ 13.0\ \text{mA/m} \\
+		\dfrac{\tau_\text{TE}E_0}{\eta_2}\lp-\hat{\mathbf{x}}\cos\theta_t + \hat{\mathbf{z}}\sin\theta_t\rp
+		&= \dfrac{4.34}{188.4}\lp-\hat{\mathbf{x}}\ 0.901 + \hat{\mathbf{z}}\ 0.433\rp
+		= -\hat{\mathbf{x}}\ 20.8 + \hat{\mathbf{z}}\ 9.98\ \text{mA/m}
+	}
+	\end{solution}
+
+	\vspace{4pt}
+	\hfill $\widetilde{\mathbf{H}}_i$ = \ansbox[3.4in]{$\lp-\hat{\mathbf{x}}\ 13.3 + \hat{\mathbf{z}}\ 23.0\rp e^{-j\lp 181.5x + 104.8z\rp}$ mA/m}
+
+	\vspace{4pt}
+	\hfill $\widetilde{\mathbf{H}}_r$ = \ansbox[3.4in]{$\lp-\hat{\mathbf{x}}\ 7.51 - \hat{\mathbf{z}}\ 13.0\rp e^{-j\lp 181.5x - 104.8z\rp}$ mA/m}
+
+	\vspace{4pt}
+	\hfill $\widetilde{\mathbf{H}}_t$ = \ansbox[3.4in]{$\lp-\hat{\mathbf{x}}\ 20.8 + \hat{\mathbf{z}}\ 9.98\rp e^{-j\lp 181.5x + 377.8z\rp}$ mA/m}
+
+	\part Show that your fields keep tangential $\mathbf{E}$ and tangential
+	$\mathbf{H}$ continuous at $z = 0$.
+	\begin{solution}[1.5in]
+	At $z = 0$ all six fields carry the same factor $e^{-j181.5x}$, so we compare the
+	amplitudes. The tangential components are $E_y$ and $H_x$:
+	\eq{
+		E_y:&\quad 10.0 - 5.66 = 4.34\ \text{V/m} \\
+		H_x:&\quad -13.3 - 7.51 = -20.8\ \text{mA/m}
+	}
+	\end{solution}
+
 \end{parts}
 
 \newpage

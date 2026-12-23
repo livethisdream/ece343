@@ -253,6 +253,91 @@ $\epsilon_r = 3$. At $t = 0$ a free charge density $\rho_0$ sits inside it.
 
 \end{parts}
 
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{A loop moving through a nonuniform field.} A static field
+$\mathbf{B} = \hat{\mathbf{z}}\ B_0e^{ay}$, with $B_0 = 0.8$ T and
+$a = -0.5\ \text{m}^{-1}$, fills a region. A rectangular loop lies in the $xy$
+plane, with sides of length $\ell = 1$ m along $x$ and $w = 10$ cm along $y$, and
+a $2.5\ \ohms$ resistor in one side. The loop moves along $-\hat{\mathbf{y}}$ at
+$v = 250$ m/s, so its lower side is at $y_0 = b - vt$ with $b = 0.5$ m. We
+traverse the loop counterclockwise as seen from $+z$.
+\begin{parts}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the flux through the loop in terms of $y_0$, and its value at
+		$t = 0$.
+		\begin{solution}[1.6in]
+		The normal is $\hat{\mathbf{z}}$, and $\mathbf{B}$ depends only on $y$:
+		\eq{
+			\Phi &= \int_{y_0}^{y_0 + w} B_0e^{ay}\ \ell\ dy
+			= \dfrac{B_0\ell}{a}\ e^{ay_0}\left(e^{aw} - 1\right)
+		}
+		At $t = 0$, $y_0 = 0.5$ m, so $e^{ay_0} = e^{-0.25} = 0.7788$ and
+		$e^{aw} - 1 = e^{-0.05} - 1 = -0.04877$:
+		\eq{
+			\Phi = \dfrac{0.8 \times 1}{-0.5}\ (0.7788)(-0.04877) = 60.8\ \text{mWb}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\Phi$ at $t = 0$ = \ansbox[1.1in]{$60.8$ mWb}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the EMF around the loop at $t = 0$.
+		\begin{solution}[1.5in]
+		The flux changes because $y_0$ changes, with $dy_0/dt = -v$:
+		\eq{
+			\oint_C \mathbf{E}\mycdot d\mathbf{l} &= -\dfrac{d\Phi}{dt}
+			= -\dfrac{d\Phi}{dy_0}\dfrac{dy_0}{dt} \\
+			&= vB_0\ell\ e^{ay_0}\left(e^{aw} - 1\right) \\
+			&= (250)(0.8)(1)(0.7788)(-0.04877) = -7.60\ \text{V}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		EMF = \ansbox[1.2in]{$-7.60$ V}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the current at $t = 0$ and its direction as seen from $+z$.
+		Explain the direction with Lenz's law.
+		\begin{solution}[1.5in]
+		The current is $I = 7.60/2.5 = 3.04$ A. Because $a < 0$, the field is stronger at smaller $y$, so the flux along
+		$+\hat{\mathbf{z}}$ grows as the loop moves down. Lenz's law requires an
+		induced field along $-\hat{\mathbf{z}}$ inside the loop, which a clockwise
+		current produces, in agreement with the negative EMF.
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$I$ = \ansbox[1.2in]{$3.04$ A}
+
+		\vspace{4pt}
+		direction = \ansbox[1.2in]{clockwise}
+	\end{minipage}
+
+	\part Each side along $x$ is a bar of length $\ell$ moving at $v$ through the
+	field at its own $y$. Show that the two bars' EMFs, $vB\ell$ each, combine to
+	the answer of part (b).
+	\begin{solution}[1.6in]
+	The force per unit charge is
+	$\mathbf{v}\times\mathbf{B} = (-\hat{\mathbf{y}}\ v)\times(\hat{\mathbf{z}}\ B) = -\hat{\mathbf{x}}\ vB$.
+	It is perpendicular to the sides along $y$, so they contribute nothing. The
+	path runs along $+\hat{\mathbf{x}}$ on the lower side and
+	$-\hat{\mathbf{x}}$ on the upper side:
+	\eq{
+		\text{lower side, } y = 0.5\ \text{m}:&\quad -vB\ell = -250 \times 0.8e^{-0.25} \times 1 = -155.8\ \text{V} \\
+		\text{upper side, } y = 0.6\ \text{m}:&\quad +vB\ell = +250 \times 0.8e^{-0.30} \times 1 = +148.2\ \text{V} \\
+		\text{total}:&\quad -155.8 + 148.2 = -7.6\ \text{V}
+	}
+	\end{solution}
+
+\end{parts}
+
 \vspace{1.5em}
 \noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
 

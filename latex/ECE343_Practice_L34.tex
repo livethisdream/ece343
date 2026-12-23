@@ -233,6 +233,82 @@ $8\ \Omega$ load. The core has a cross-sectional area of $10\ \text{cm}^2$.
 
 \end{parts}
 
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{A loop beside a wire.} A long straight wire along the $z$ axis,
+in air, carries the current $i = 8\sin(\pi\times10^{6}\ t)$ A along
+$+\hat{\mathbf{z}}$. A rectangular loop lies in a plane that contains the wire.
+Its two sides parallel to the wire are $3$ m long, one at $\rho = 1$ m and the
+other at $\rho = 3$ m. Treat the wire as infinitely long and the fields as
+quasi-static, and take the loop's normal along $\hat{\boldsymbol{\phi}}$.
+\begin{parts}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Use Ampere's law to find $\mathbf{H}$ at a distance $\rho$ from the
+		wire, and its amplitude at the loop's near side.
+		\begin{solution}[1.3in]
+		The path is a circle of radius $\rho$ about the wire. By symmetry
+		$\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$, and in the quasi-static
+		approximation we neglect the displacement current:
+		\eq{
+			2\pi\rho\ H_\phi &= i \\
+			\mathbf{H} &= \hat{\boldsymbol{\phi}}\ \dfrac{8}{2\pi\rho}\sin(\pi\times10^{6}\ t) \\
+			&= \hat{\boldsymbol{\phi}}\ \dfrac{1.27}{\rho}\sin(\pi\times10^{6}\ t)\ \text{A/m}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		at $1$ m: \ansbox[1.2in]{$1.27$ A/m}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the flux through the loop.
+		\begin{solution}[1.7in]
+		$\mathbf{B} = \mu_0\mathbf{H}$ is along the normal and depends on $\rho$, so
+		we integrate over the loop with $ds = d\rho\ dz$:
+		\eq{
+			\Phi &= \int_0^3\int_1^3 \dfrac{\mu_0 i}{2\pi\rho}\ d\rho\ dz
+			= \dfrac{\mu_0 i}{2\pi}\ (3)\ln\dfrac{3}{1} \\
+			&= \dfrac{(4\pi\times10^{-7})(8)(3)(1.099)}{2\pi}\sin(\pi\times10^{6}\ t) \\
+			&= 5.27\sin(\pi\times10^{6}\ t)\ \ \mu\text{Wb}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\Phi$ amplitude = \ansbox[1.2in]{$5.27\ \mu$Wb}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Use Faraday's law to find the EMF induced around the loop.
+		\begin{solution}[1.2in]
+		\eq{
+			\oint_C \mathbf{E}\mycdot d\mathbf{l} &= -\dfrac{d\Phi}{dt} \\
+			&= -(5.27\times10^{-6})(\pi\times10^{6})\cos(\pi\times10^{6}\ t) \\
+			&= -(16.6\ \text{V})\cos(\pi\times10^{6}\ t)
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		amplitude = \ansbox[1.2in]{$16.6$ V}
+	\end{minipage}
+
+	\part Just after $t = 0$ the wire's current is positive and increasing. Which
+	way does the induced current flow in the loop's near side? Explain with Lenz's
+	law.
+	\begin{solution}[1in]
+	The induced current flows along $-\hat{\mathbf{z}}$ in the near side, opposite
+	to the wire's current, and returns along $+\hat{\mathbf{z}}$ in the far side.
+	The flux along $\hat{\boldsymbol{\phi}}$ is growing, so the induced field inside
+	the loop must point along $-\hat{\boldsymbol{\phi}}$. A current along
+	$-\hat{\mathbf{z}}$ at $\rho = 1$ m makes a field along
+	$-\hat{\boldsymbol{\phi}}$ at larger $\rho$, inside the loop.
+	\end{solution}
+
+\end{parts}
+
 \vspace{1.5em}
 \noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
 

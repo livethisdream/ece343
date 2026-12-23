@@ -541,7 +541,9 @@ nav .theme-switch-button {
   flex-direction: column;
   padding: 16px 26px 14px;
   background: var(--panel, #fff);
-  border: 1px solid var(--card-rule, #d8e2ec);
+  /* A quiet gray-blue rule at rest (Neil, 2026-12-23: "I don't know that I
+     like the blue outline for the cards"); the blue comes in on hover. */
+  border: 1px solid var(--rule, #d8e2ec);
   border-radius: 28px;
   box-shadow: var(--card-shadow, none);
   color: var(--ink, #15202b) !important;

@@ -91,7 +91,8 @@ Every frame:
 - **A derivation, a method, or a worked example is a step frame** (Neil,
   2026-12-22; VOICE 27 and 28). Write it as `:::{step} <one sentence saying
   what we did>` blocks, each holding the equation that step gives, with the
-  result in the last one (`:class: result`). The steps build one per advance
+  result in the last one (`:class: result`, which keeps it at full
+  strength and adds no color). The steps build one per advance
   in present mode. Put the figure the steps point at in a `:::{present}`
   block before them, so it sits beside the steps and stays put; draw one if
   the lesson has none. End the frame with a `:::{takeaway}` where one
@@ -104,6 +105,10 @@ Every frame:
   about 6 in wide with 13 to 17 pt type, so its labels read from the back of
   the room. `l03_figures.py`'s `lumped_cell()` is the pattern, including one
   variant per frame that marks what that frame is about.
+- Color and every other form of emphasis mean something (Neil, 2026-12-23;
+  VOICE 28). Each color, fill, bold, or box draws a distinction the cadet
+  can name from the slide alone; if you cannot say what it marks, leave it
+  out.
 - Figure color on a step frame: navy or blue for the main quantity, purple
   (teal for a second)
   for the one thing the frame points at, the rest faded. No red highlights

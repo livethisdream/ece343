@@ -529,11 +529,24 @@ leave the frame with. It states the result with its number or its mechanism
 (rule 23), in one or two plain sentences. It is not a kicker (rule 11) and
 not a restatement of the title.
 
+**Color and every other form of emphasis mean something** (Neil,
+2026-12-23: "This has to be a rule: colors and other forms of emphasis mean
+something. They direct your eyes to an important distinction."). Before a
+color, a fill, a bold, a box, or a larger size goes on a slide or a figure,
+name the distinction it draws for the cadet: this term is that leg of the
+figure, this element is the one the step is about, this word is a term being
+defined. If the reader could not say what it marks from the slide alone, it
+comes out. Decoration is not a reason, and neither is "this is the result":
+the green result card failed this test. The rules below are cases of this
+one.
+
 **Color on a step frame is blue, with purple for the one thing pointed at**
 (Neil, 2026-12-23, on the first pilot: "there are some red/blue conflicts I
 don't love"; and of a dark navy result card, "I hate that dark blue ...
-Green?"). The step cards and the takeaway are light blue, and the result
-card is pale green. Nothing on a slide is a dark filled box. A
+Green?"). The step cards and the takeaway are light blue. The result
+step is a card like the others: a pale green result card came out the same
+day ("What's the green card telling me?!"), because a color nothing on the
+slide explains tells the reader nothing. Nothing on a slide is a dark filled box. A
 figure draws its main quantity in navy or blue and marks what the frame is
 about in purple (a projection, an angle, a sum, a current; Neil,
 2026-12-23: "Use teal and purple", in place of an amber that read as brown) or, on a circuit,

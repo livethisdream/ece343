@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Electrostatics Lab</h1>
 
 <div class="title-rule"></div>
 
 Today you compute the fields of Module 2 on a grid in Python and check them against the results you derived by hand.
 
-Lesson 26 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 26 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

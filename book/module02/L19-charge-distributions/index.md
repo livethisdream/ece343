@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Surface and Volume Charge</h1>
 
 <div class="title-rule"></div>
 
 Today we integrate Coulomb's law over a ring, a disk, a sheet, and a sphere.
 
-Lesson 19 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 19 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

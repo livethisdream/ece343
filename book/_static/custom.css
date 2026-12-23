@@ -109,8 +109,7 @@ body, .bd-article {
 .admonition.key-concept,
 div.admonition.key-concept {
   border: 1px solid #b8c9e8 !important;
-  border-left: 5px solid #004a85 !important;
-  border-radius: 0 6px 6px 0 !important;
+  border-radius: 6px !important;
   background-color: #f0f5fa !important;
   padding: 0 !important;
   overflow: hidden;
@@ -174,8 +173,7 @@ div.admonition.key-concept > *:not(.admonition-title) {
 .admonition.type-along,
 div.admonition.type-along {
   border: 1px solid #b9d2e5 !important;
-  border-left: 5px solid #0067b9 !important;
-  border-radius: 0 6px 6px 0 !important;
+  border-radius: 6px !important;
   background-color: #f6fbff !important;
   padding: 0 !important;
   overflow: hidden;
@@ -218,8 +216,7 @@ div.admonition.type-along > *:not(.admonition-title) {
 /* --- Example Problem boxes -------------------------------- */
 div.admonition.example-problem {
   border: 1px solid #ddb896;
-  border-left: 5px solid #7b3000;
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   background-color: #fdf6f1;
   padding: 0;
   overflow: hidden;
@@ -308,7 +305,6 @@ div.admonition.example-problem > *:not(.admonition-title) {
 }
 .bd-article table tbody tr:hover {
   background-color: var(--tbl-hover, #f0f5fa);
-  box-shadow: inset 3px 0 0 var(--blue, #0067b9);
 }
 .bd-article table tbody tr:nth-child(even) td,
 .bd-article table tbody tr:hover td {
@@ -565,7 +561,7 @@ nav .theme-switch-button {
   font-weight: 600;
   letter-spacing: 0.08em;
 }
-.bd-article .block-card h3 {
+.bd-article .block-card h2 {
   margin: 4px 0 6px;
   font-size: 16px;
   font-weight: 700;
@@ -601,21 +597,20 @@ nav .theme-switch-button {
 }
 .bd-article .deliverable-card {
   border: 1px solid var(--tps-rule, #d8e2ec);
-  border-left: 5px solid #00205B;
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
   padding: 16px 20px 14px;
   background: #f8fbff;
 }
 .bd-article .deliverable-card .d-eyebrow {
-  margin: 0;
+  margin: 0 0 10px;
   font-size: 12px;
   font-weight: 600;
   color: #1f6098;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.bd-article .deliverable-card h3 {
-  margin: 4px 0 10px;
+.bd-article .deliverable-card h2 {
+  margin: 0 0 4px;
   font-size: 22px;
   font-weight: 700;
   color: #00205B;
@@ -671,8 +666,7 @@ nav .theme-switch-button {
 .admonition.ground-rules,
 div.admonition.ground-rules {
   border: 1px solid #ddb896 !important;
-  border-left: 5px solid #7b3000 !important;
-  border-radius: 0 6px 6px 0 !important;
+  border-radius: 6px !important;
   background-color: #fdf6f1 !important;
   padding: 0 !important;
   overflow: hidden;
@@ -904,8 +898,7 @@ audio.lesson-demo {
   padding: 14px 16px 12px 18px;
   background: #fff;
   border: 1px solid var(--tps-rule, #d8e2ec);
-  border-left: 4px solid #0067b9;
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   color: var(--ink, #15202b) !important;
   text-decoration: none !important;
   transition: border-color 0.12s ease, background 0.12s ease;
@@ -913,7 +906,6 @@ audio.lesson-demo {
 .bd-article .mt-card:hover {
   background: #f5f9fc;
   border-color: #0067b9;
-  border-left-color: #004a85;
 }
 .bd-article .mt-card .mt-kind {
   font-size: 12px;
@@ -923,7 +915,7 @@ audio.lesson-demo {
   color: #5b6573;
   margin-bottom: 2px;
 }
-.bd-article .mt-card h4 {
+.bd-article .mt-card h2 {
   margin: 2px 0 4px;
   font-size: 15px;
   font-weight: 700;
@@ -935,10 +927,6 @@ audio.lesson-demo {
   color: #3b4651;
   line-height: 1.45;
 }
-.bd-article .mt-card.mt-lesson    { border-left-color: #0067b9; }
-.bd-article .mt-card.mt-flashcards { border-left-color: #14a8c8; }
-.bd-article .mt-card.mt-slides     { border-left-color: #1d7a4d; }
-.bd-article .mt-card.mt-practice   { border-left-color: #8a5a00; }
 .bd-article .mt-card.mt-lesson .mt-kind    { color: #0067b9; }
 .bd-article .mt-card.mt-flashcards .mt-kind { color: #0c8aa5; }
 .bd-article .mt-card.mt-slides .mt-kind     { color: #1d7a4d; }
@@ -1249,7 +1237,6 @@ html[data-theme="dark"] .bd-article table tbody tr:nth-child(even) {
 }
 html[data-theme="dark"] .bd-article table tbody tr:hover {
   background-color: #2a323d;
-  box-shadow: inset 3px 0 0 #5aa3e5;
 }
 html[data-theme="dark"] .bd-article table tbody tr:nth-child(even) td,
 html[data-theme="dark"] .bd-article table tbody tr:hover td {
@@ -1271,7 +1258,6 @@ html[data-theme="dark"] .admonition.key-concept,
 html[data-theme="dark"] div.admonition.key-concept {
   background-color: #1a2838 !important;
   border-color: #2a4a6a !important;
-  border-left-color: #5aa3e5 !important;
 }
 html[data-theme="dark"] .admonition.key-concept > .admonition-title,
 html[data-theme="dark"] div.admonition.key-concept > p.admonition-title {
@@ -1282,7 +1268,6 @@ html[data-theme="dark"] .admonition.type-along,
 html[data-theme="dark"] div.admonition.type-along {
   background-color: #17232f !important;
   border-color: #2a4a6a !important;
-  border-left-color: #5aa3e5 !important;
 }
 html[data-theme="dark"] .admonition.type-along > .admonition-title,
 html[data-theme="dark"] div.admonition.type-along > p.admonition-title {
@@ -1292,7 +1277,6 @@ html[data-theme="dark"] div.admonition.type-along > p.admonition-title {
 html[data-theme="dark"] div.admonition.example-problem {
   background-color: #2a1f16;
   border-color: #6a4a2c;
-  border-left-color: #c47030;
 }
 html[data-theme="dark"] div.admonition.example-problem > p.admonition-title {
   background-color: #6a3410;
@@ -1302,7 +1286,6 @@ html[data-theme="dark"] .admonition.ground-rules,
 html[data-theme="dark"] div.admonition.ground-rules {
   background-color: #2a1f16 !important;
   border-color: #6a4a2c !important;
-  border-left-color: #c47030 !important;
 }
 html[data-theme="dark"] .admonition.ground-rules > .admonition-title,
 html[data-theme="dark"] div.admonition.ground-rules > p.admonition-title {
@@ -1341,8 +1324,8 @@ html[data-theme="dark"] .bd-article .mt-card {
 }
 html[data-theme="dark"] .bd-article .block-card .num { color: #a9b6c4; }
 html[data-theme="dark"] .bd-article .block-card footer { color: #6fcf9c; }
-html[data-theme="dark"] .bd-article .block-card h3,
-html[data-theme="dark"] .bd-article .mt-card h4 {
+html[data-theme="dark"] .bd-article .block-card h2,
+html[data-theme="dark"] .bd-article .mt-card h2 {
   color: #b4d4f0;
 }
 html[data-theme="dark"] .bd-article .block-card p,
@@ -1359,9 +1342,8 @@ html[data-theme="dark"] .bd-article .mt-card:hover {
 html[data-theme="dark"] .bd-article .deliverable-card {
   background: #232a33;
   border-color: #3a4552;
-  border-left-color: #5aa3e5;
 }
-html[data-theme="dark"] .bd-article .deliverable-card h3,
+html[data-theme="dark"] .bd-article .deliverable-card h2,
 html[data-theme="dark"] .bd-article .deliverable-card .d-w-num,
 html[data-theme="dark"] .bd-article .deliverable-card .d-due strong {
   color: #b4d4f0;
@@ -1470,8 +1452,7 @@ html[data-theme="dark"] .sy-globaltoc li.toctree-l2.current > a .sy-icon { color
 .admonition.tip,
 div.admonition.tip {
   border: 1px solid #b9d2e5 !important;
-  border-left: 5px solid #0067b9 !important;
-  border-radius: 0 6px 6px 0 !important;
+  border-radius: 6px !important;
   background-color: #ffffff !important;
   padding: 0 !important;
   overflow: hidden;
@@ -1510,8 +1491,7 @@ div.admonition.tip > *:not(.admonition-title) {
 .admonition.note,
 div.admonition.note {
   border: 1px solid #cddce9 !important;
-  border-left: 4px solid #b9d2e5 !important;
-  border-radius: 0 6px 6px 0 !important;
+  border-radius: 6px !important;
   background-color: #f5f9fc !important;
   padding: 0 !important;
   overflow: hidden;
@@ -1555,7 +1535,6 @@ html[data-theme="dark"] .admonition.tip,
 html[data-theme="dark"] div.admonition.tip {
   background-color: #1e2731 !important;
   border-color: #2a4a6a !important;
-  border-left-color: #5aa3e5 !important;
 }
 html[data-theme="dark"] .admonition.tip > .admonition-title,
 html[data-theme="dark"] div.admonition.tip > p.admonition-title {
@@ -1567,7 +1546,6 @@ html[data-theme="dark"] .admonition.note,
 html[data-theme="dark"] div.admonition.note {
   background-color: #232a33 !important;
   border-color: #3a4552 !important;
-  border-left-color: #56708a !important;
 }
 html[data-theme="dark"] .admonition.note > .admonition-title,
 html[data-theme="dark"] div.admonition.note > p.admonition-title {
@@ -1630,7 +1608,6 @@ html:not([data-theme="light"]) .bd-article table tbody tr:nth-child(even) {
 }
 html:not([data-theme="light"]) .bd-article table tbody tr:hover {
   background-color: #2a323d;
-  box-shadow: inset 3px 0 0 #5aa3e5;
 }
 html:not([data-theme="light"]) .bd-article table tbody tr:nth-child(even) td,
 html:not([data-theme="light"]) .bd-article table tbody tr:hover td {
@@ -1648,7 +1625,6 @@ html:not([data-theme="light"]) .admonition.key-concept,
 html:not([data-theme="light"]) div.admonition.key-concept {
   background-color: #1a2838 !important;
   border-color: #2a4a6a !important;
-  border-left-color: #5aa3e5 !important;
 }
 html:not([data-theme="light"]) .admonition.key-concept > .admonition-title,
 html:not([data-theme="light"]) div.admonition.key-concept > p.admonition-title {
@@ -1658,7 +1634,6 @@ html:not([data-theme="light"]) .admonition.type-along,
 html:not([data-theme="light"]) div.admonition.type-along {
   background-color: #17232f !important;
   border-color: #2a4a6a !important;
-  border-left-color: #5aa3e5 !important;
 }
 html:not([data-theme="light"]) .admonition.type-along > .admonition-title,
 html:not([data-theme="light"]) div.admonition.type-along > p.admonition-title {
@@ -1667,7 +1642,6 @@ html:not([data-theme="light"]) div.admonition.type-along > p.admonition-title {
 html:not([data-theme="light"]) div.admonition.example-problem {
   background-color: #2a1f16;
   border-color: #6a4a2c;
-  border-left-color: #c47030;
 }
 html:not([data-theme="light"]) div.admonition.example-problem > p.admonition-title {
   background-color: #6a3410;
@@ -1676,7 +1650,6 @@ html:not([data-theme="light"]) .admonition.ground-rules,
 html:not([data-theme="light"]) div.admonition.ground-rules {
   background-color: #2a1f16 !important;
   border-color: #6a4a2c !important;
-  border-left-color: #c47030 !important;
 }
 html:not([data-theme="light"]) .admonition.ground-rules > .admonition-title,
 html:not([data-theme="light"]) div.admonition.ground-rules > p.admonition-title {
@@ -1709,8 +1682,8 @@ html:not([data-theme="light"]) .bd-article .mt-card {
 }
 html:not([data-theme="light"]) .bd-article .block-card .num { color: #a9b6c4; }
 html:not([data-theme="light"]) .bd-article .block-card footer { color: #6fcf9c; }
-html:not([data-theme="light"]) .bd-article .block-card h3,
-html:not([data-theme="light"]) .bd-article .mt-card h4 {
+html:not([data-theme="light"]) .bd-article .block-card h2,
+html:not([data-theme="light"]) .bd-article .mt-card h2 {
   color: #b4d4f0;
 }
 html:not([data-theme="light"]) .bd-article .block-card p,
@@ -1725,9 +1698,8 @@ html:not([data-theme="light"]) .bd-article .mt-card:hover {
 html:not([data-theme="light"]) .bd-article .deliverable-card {
   background: #232a33;
   border-color: #3a4552;
-  border-left-color: #5aa3e5;
 }
-html:not([data-theme="light"]) .bd-article .deliverable-card h3,
+html:not([data-theme="light"]) .bd-article .deliverable-card h2,
 html:not([data-theme="light"]) .bd-article .deliverable-card .d-w-num,
 html:not([data-theme="light"]) .bd-article .deliverable-card .d-due strong {
   color: #b4d4f0;
@@ -1824,7 +1796,6 @@ html:not([data-theme="light"]) .admonition.tip,
 html:not([data-theme="light"]) div.admonition.tip {
   background-color: #1e2731 !important;
   border-color: #2a4a6a !important;
-  border-left-color: #5aa3e5 !important;
 }
 html:not([data-theme="light"]) .admonition.tip > .admonition-title,
 html:not([data-theme="light"]) div.admonition.tip > p.admonition-title {
@@ -1835,10 +1806,19 @@ html:not([data-theme="light"]) .admonition.note,
 html:not([data-theme="light"]) div.admonition.note {
   background-color: #232a33 !important;
   border-color: #3a4552 !important;
-  border-left-color: #56708a !important;
 }
 html:not([data-theme="light"]) .admonition.note > .admonition-title,
 html:not([data-theme="light"]) div.admonition.note > p.admonition-title {
   color: #82bce8 !important;
 }
+}
+
+/* Card titles are h2, so a page's headings never skip a level (h1 straight
+   to a card's h3 or h4 fails a screen reader's outline). They keep the small
+   card look: none of the page h2's rule, size, or spacing. */
+.bd-article .block-card h2,
+.bd-article .deliverable-card h2,
+.bd-article .mt-card h2 {
+  border: none; padding: 0; line-height: 1.25; letter-spacing: 0;
+  text-transform: none;
 }

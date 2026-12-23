@@ -8,15 +8,13 @@ nav: Magnetostatics
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Module 03</div>
-
 <h1 class="frame-title">Magnetostatics</h1>
 
 <div class="title-rule"></div>
 
 Steady currents: the source of a line's current and inductance.
 
-Lessons 27–32 · Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
+Module 3 · Lessons 27–32 · ECE 343 Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} The Big Picture
@@ -47,17 +45,17 @@ Module 2 held the charges at rest. This module lets them move at a steady rate. 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L27-current-density/index.html">
     <span class="mt-kind">Lesson · L27</span>
-    <h4>Current Density, Conductivity, and Resistance</h4>
+    <h2>Current Density, Conductivity, and Resistance</h2>
     <p>Current through a surface, Ohm's law in point form, and what makes a good conductor. Objectives 6.1, 6.2, 6.3.</p>
   </a>
   <a class="mt-card mt-lesson" href="L28-magnetic-fields/index.html">
     <span class="mt-kind">Lesson · L28</span>
-    <h4>Magnetic Fields and Gauss's Law for Magnetism</h4>
+    <h2>Magnetic Fields and Gauss's Law for Magnetism</h2>
     <p>The Biot-Savart law, and why magnetic field lines always close. Objectives 7.1, 7.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L29-amperes-law/index.html">
     <span class="mt-kind">Lesson · L29</span>
-    <h4>Ampere's Law</h4>
+    <h2>Ampere's Law</h2>
     <p>Integral and point forms of Ampere's law, and the field of a line current. Objective 7.3.</p>
   </a>
 </div>
@@ -68,17 +66,17 @@ Module 2 held the charges at rest. This module lets them move at a steady rate. 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L30-amperes-law-applied/index.html">
     <span class="mt-kind">Lesson · L30</span>
-    <h4>Ampere's Law Applied</h4>
+    <h2>Ampere's Law Applied</h2>
     <p>Ampere's law applied to practical current distributions. Objective 7.3.</p>
   </a>
   <a class="mt-card mt-lesson" href="L31-magnetic-boundary-conditions/index.html">
     <span class="mt-kind">Lesson · L31</span>
-    <h4>Magnetic Boundary Conditions</h4>
+    <h2>Magnetic Boundary Conditions</h2>
     <p>Magnetic materials, and the field on both sides of a boundary. Objective 7.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L32-lab-magnetostatics/index.html">
     <span class="mt-kind">Lab · L32</span>
-    <h4>Magnetostatics Lab</h4>
+    <h2>Magnetostatics Lab</h2>
     <p>A team lab: Biot-Savart in Python for a wire, a loop, a Helmholtz pair, and a solenoid, then a hand-wound coil measured with a linear Hall sensor. Objectives 7.1, 7.2, 7.3, 7.4.</p>
   </a>
 </div>

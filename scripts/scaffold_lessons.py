@@ -287,15 +287,13 @@ frame_view: true
 ::::{{frame}}
 :class: title-frame
 
-<div class="course-mark">{COURSE} · {TERM}</div>
-
 <h1 class="frame-title">{title}</h1>
 
 <div class="title-rule"></div>
 
 {synopsis}
 
-Lesson {num} · Module {mnum}: {m['name']} · {INSTRUCTORS}
+{COURSE} · Lesson {num} · Module {mnum}: {m['name']} · {INSTRUCTORS}
 ::::
 
 ::::{{frame}} Learning Objectives
@@ -343,7 +341,7 @@ def module_index_md(mnum):
         cards.append(
             f"""  <a class="mt-card mt-lesson" href="{slug}/index.html">
     <span class="mt-kind">{kind} · L{num}</span>
-    <h4>{title}</h4>
+    <h2>{title}</h2>
     <p>{synopsis} {obj_label(lo_ids)}.</p>
   </a>"""
         )
@@ -370,15 +368,13 @@ nav: {m['name']}
 ::::{{frame}}
 :class: title-frame
 
-<div class="course-mark">{COURSE} · Module {mnum:02d}</div>
-
 <h1 class="frame-title">{m['name']}</h1>
 
 <div class="title-rule"></div>
 
 {m['tagline']}
 
-Lessons {first}–{last} · {COURSE_TITLE} · {INSTRUCTORS}
+Module {mnum} · Lessons {first}–{last} · {COURSE} {COURSE_TITLE} · {INSTRUCTORS}
 ::::
 
 ::::{{frame}} The Big Picture

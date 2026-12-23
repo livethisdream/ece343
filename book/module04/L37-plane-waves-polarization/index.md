@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Uniform Plane Waves and Polarization</h1>
 
 <div class="title-rule"></div>
 
 Today we find the fields of a uniform plane wave and the path its electric field traces.
 
-Lesson 37 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 37 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

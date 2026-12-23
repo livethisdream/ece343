@@ -8,15 +8,13 @@ nav: Foundations
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Module 01</div>
-
 <h1 class="frame-title">Foundations</h1>
 
 <div class="title-rule"></div>
 
 Electrically long transmission lines: the bridge between circuits and wave theory.
 
-Lessons 1–16 · Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
+Module 1 · Lessons 1–16 · ECE 343 Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} The Big Picture
@@ -64,17 +62,17 @@ This module transitions from the circuit theory you understand, which holds for 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L01-course-intro/index.html">
     <span class="mt-kind">Lesson · L1</span>
-    <h4>Course Introduction</h4>
+    <h2>Course Introduction</h2>
     <p>What you will learn, how you will be assessed, and where electromagnetics shows up in the systems you will operate. Objectives 1.1, 1.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L02-fields/index.html">
     <span class="mt-kind">Lesson · L2</span>
-    <h4>Fields, Parameters, and Field Quantities</h4>
+    <h2>Fields, Parameters, and Field Quantities</h2>
     <p>Scalar and vector fields, phasors and Euler's identity, and the quantities that describe electric and magnetic fields. Objectives 2.1, 2.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L03-lumped-element-model/index.html">
     <span class="mt-kind">Lesson · L3</span>
-    <h4>The Lumped-Element Model</h4>
+    <h2>The Lumped-Element Model</h2>
     <p>When a pair of wires stops being a short circuit, and how to model a line as a cascade of tiny circuits. Objective 3.1.</p>
   </a>
 </div>
@@ -85,17 +83,17 @@ This module transitions from the circuit theory you understand, which holds for 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L04-wave-equation/index.html">
     <span class="mt-kind">Lesson · L4</span>
-    <h4>The Wave Equation</h4>
+    <h2>The Wave Equation</h2>
     <p>The telegrapher's equations in phasor form, the wave equation for voltage and current, and its traveling-wave solution. Objective 3.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="L05-characteristic-impedance/index.html">
     <span class="mt-kind">Lesson · L5</span>
-    <h4>Characteristic Impedance and Wave Propagation</h4>
+    <h2>Characteristic Impedance and Wave Propagation</h2>
     <p>Propagation, phase, and attenuation constants, and the characteristic impedance of a line. Objective 3.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L06-reflection-vswr/index.html">
     <span class="mt-kind">Lesson · L6</span>
-    <h4>Coaxial Lines, Reflection Coefficient, and VSWR</h4>
+    <h2>Coaxial Lines, Reflection Coefficient, and VSWR</h2>
     <p>The coaxial line, the reflection coefficient at a load, standing waves, and VSWR. Objectives 3.2, 3.3.</p>
   </a>
 </div>
@@ -106,17 +104,17 @@ This module transitions from the circuit theory you understand, which holds for 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L07-terminated-lines/index.html">
     <span class="mt-kind">Lesson · L7</span>
-    <h4>Terminated Transmission Lines</h4>
+    <h2>Terminated Transmission Lines</h2>
     <p>Input impedance of a terminated line, and the special cases: shorted, open, and quarter-wave lines. Objectives 3.3, 3.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L08-impedance-matching-1/index.html">
     <span class="mt-kind">Lesson · L8</span>
-    <h4>Impedance Matching I</h4>
+    <h2>Impedance Matching I</h2>
     <p>Matching a load to a source with a length of transmission line. Objective 3.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L09-impedance-matching-2/index.html">
     <span class="mt-kind">Lesson · L9</span>
-    <h4>Impedance Matching II</h4>
+    <h2>Impedance Matching II</h2>
     <p>Matching with a parallel component or a shorted or open stub. Objective 3.4.</p>
   </a>
 </div>
@@ -127,17 +125,17 @@ This module transitions from the circuit theory you understand, which holds for 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L10-smith-charts-1/index.html">
     <span class="mt-kind">Lesson · L10</span>
-    <h4>Smith Charts I</h4>
+    <h2>Smith Charts I</h2>
     <p>The Smith chart: what it plots and how to read it. Objective 3.5.</p>
   </a>
   <a class="mt-card mt-lesson" href="L11-smith-charts-2/index.html">
     <span class="mt-kind">Lesson · L11</span>
-    <h4>Smith Charts II</h4>
+    <h2>Smith Charts II</h2>
     <p>Working transmission-line problems on the Smith chart. Objectives 3.5, 3.6.</p>
   </a>
   <a class="mt-card mt-lesson" href="L12-smith-charts-3/index.html">
     <span class="mt-kind">Lesson · L12</span>
-    <h4>Smith Charts III</h4>
+    <h2>Smith Charts III</h2>
     <p>Designing matching networks on the Smith chart. Objective 3.6.</p>
   </a>
 </div>
@@ -148,17 +146,17 @@ This module transitions from the circuit theory you understand, which holds for 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L13-smith-charts-4/index.html">
     <span class="mt-kind">Lesson · L13</span>
-    <h4>Smith Charts IV</h4>
+    <h2>Smith Charts IV</h2>
     <p>Matching with series components, parallel components, and stubs. Objective 3.6.</p>
   </a>
   <a class="mt-card mt-lesson" href="L14-transients/index.html">
     <span class="mt-kind">Lesson · L14</span>
-    <h4>Transients</h4>
+    <h2>Transients</h2>
     <p>A step launched down a line: bounce diagrams and the transient response at the load. Objective 3.7.</p>
   </a>
   <a class="mt-card mt-lesson" href="L15-lab-reflection-1/index.html">
     <span class="mt-kind">Lab · L15</span>
-    <h4>Reflection and Transmission Coefficient Lab I</h4>
+    <h2>Reflection and Transmission Coefficient Lab I</h2>
     <p>Calibrate a vector network analyzer, then measure known loads. Objective 3.8.</p>
   </a>
 </div>
@@ -169,7 +167,7 @@ This module transitions from the circuit theory you understand, which holds for 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L16-lab-reflection-2/index.html">
     <span class="mt-kind">Lab · L16</span>
-    <h4>Reflection and Transmission Coefficient Lab II</h4>
+    <h2>Reflection and Transmission Coefficient Lab II</h2>
     <p>Characterize an unknown device from its measured reflection and transmission. Objective 3.8.</p>
   </a>
 </div>

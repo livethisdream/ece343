@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Ampere's Law</h1>
 
 <div class="title-rule"></div>
 
 Today we find the magnetic field of a symmetric current without integrating the Biot-Savart law.
 
-Lesson 29 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 29 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

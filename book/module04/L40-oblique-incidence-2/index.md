@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Oblique Incidence II</h1>
 
 <div class="title-rule"></div>
 
 Today we find the TM coefficients, the angle where TM reflection vanishes, and the angle past which every wave reflects.
 
-Lesson 40 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 40 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

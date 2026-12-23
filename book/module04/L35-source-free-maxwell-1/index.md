@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Maxwell's Equations in a Lossless, Source-Free Region I</h1>
 
 <div class="title-rule"></div>
 
 Today we write Maxwell's equations with phasors and turn them into one wave equation for each field.
 
-Lesson 35 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 35 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

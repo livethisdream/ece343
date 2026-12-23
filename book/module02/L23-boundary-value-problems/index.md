@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Boundary Value Problems and Electric Potential</h1>
 
 <div class="title-rule"></div>
 
 Today we find the potential from the voltages on the conductors, without knowing where the charge sits.
 
-Lesson 23 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 23 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

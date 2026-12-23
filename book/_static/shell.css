@@ -201,8 +201,8 @@ li::marker { color: var(--blue); }
 /* ---- callout -------------------------------------------------------- */
 .callout {
   background: var(--soft);
-  border-left: 4px solid var(--blue);
-  border-radius: 0 3px 3px 0;   /* the strip's edge stays square */
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   padding: clamp(.8rem, 2vh, 1.15rem) clamp(1rem, 2.4vw, 1.5rem);
   display: flex; flex-direction: column; gap: .6em;
 }
@@ -564,7 +564,7 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
 @media (max-width: 44rem) {
   .frame .block-card, .frame .deliverable-card { padding: .6rem .85rem; }
   .frame .block-card { padding: .6rem 1.2rem; border-radius: 22px; }
-  .frame .block-card h3, .frame .deliverable-card h3 { font-size: .98rem; }
+  .frame .block-card h2, .frame .deliverable-card h2 { font-size: .98rem; }
   .frame .block-card p, .frame .deliverable-card p { font-size: .84rem; line-height: 1.4; }
   .frame .block-grid, .frame .deliverable-cards { gap: .45rem; }
 }
@@ -725,3 +725,21 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
   font-size: var(--step--1); letter-spacing: .1em; text-transform: uppercase;
   font-weight: 700; color: var(--muted); margin: .9em 0 .2em; padding-left: .5rem;
 }
+
+/* ---- measure and paragraph endings ------------------------------------ */
+/* No paragraph ends on one stranded word, on a reading page or a frame. */
+.page p, .page li, .frame p, .frame li, .step-label { text-wrap: pretty; }
+/* Read mode: body text outside a slide's stage runs about 75 characters a
+   line, not the full 62rem of the frame. Present mode sets its own sizes. */
+/* The frame's one grid column takes the full width, so capping the text does
+   not shrink the frame's box and every frame keeps the same left edge. */
+[data-mode="read"] .frame { grid-template-columns: minmax(0, 1fr); }
+[data-mode="read"] .frame .wrap > p:not(.rubric),   /* .rubric is the frame title */
+[data-mode="read"] .frame .wrap > ul,
+[data-mode="read"] .frame .wrap > ol { max-width: 40rem; }
+
+/* A box's title bar spans the box: the page-wide 62ch cap on <p> is measured
+   in the title's smaller type, which left the bar short of the right edge.
+   A long equation scrolls inside its box instead of running past the border. */
+.admonition > .admonition-title { max-width: none !important; }
+.admonition .math { max-width: 100%; overflow-x: auto; overflow-y: hidden; }

@@ -7,8 +7,6 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">USAFA · Dept. of Electrical &amp; Computer Engineering · Spring 2027</div>
-
 <h1 class="frame-title">Intro to Electromagnetics</h1>
 
 <div class="title-rule"></div>
@@ -16,6 +14,8 @@ frame_view: true
 Where circuits stop being enough.
 
 Four modules, 41 lessons, from the transmission line to the plane wave.
+
+USAFA · Dept. of Electrical &amp; Computer Engineering · Spring 2027
 
 <div class="hero-pills">
 <div class="hero-cta hero-grid" style="--cols: 4; --cols-phone: 2">
@@ -40,13 +40,13 @@ Four modules, 41 lessons, from the transmission line to the plane wave.
 <div class="block-grid">
   <a class="block-card" href="module01/index.html">
     <span class="num">01</span>
-    <h3>Foundations</h3>
+    <h2>Foundations</h2>
     <p>We move from circuit theory, which holds for electrically short wires, to wave theory, which applies for electrically long lines.</p>
     <footer>Lessons 1–16</footer>
   </a>
   <a class="block-card" href="module02/index.html">
     <span class="num">02</span>
-    <h3>Electrostatics</h3>
+    <h2>Electrostatics</h2>
     <p>We find the source of a line's voltage and capacitance: the electric field of charges at rest.</p>
     <footer>Lessons 17–26</footer>
   </a>
@@ -58,13 +58,13 @@ Four modules, 41 lessons, from the transmission line to the plane wave.
 <div class="block-grid">
   <a class="block-card" href="module03/index.html">
     <span class="num">03</span>
-    <h3>Magnetostatics</h3>
+    <h2>Magnetostatics</h2>
     <p>We let the charges move at a steady rate and find the magnetic field and the inductance they produce.</p>
     <footer>Lessons 27–32</footer>
   </a>
   <a class="block-card" href="module04/index.html">
     <span class="num">04</span>
-    <h3>Dynamic Fields</h3>
+    <h2>Dynamic Fields</h2>
     <p>We let the fields change in time, complete Maxwell's equations, and find the wave of Module 1 in open space.</p>
     <footer>Lessons 33–41</footer>
   </a>
@@ -75,22 +75,22 @@ Four modules, 41 lessons, from the transmission line to the plane wave.
 
 <div class="deliverable-cards">
   <div class="deliverable-card">
+    <h2>Graded Reviews</h2>
     <p class="d-eyebrow">Per objective · Individual</p>
-    <h3>Graded Reviews</h3>
     <p class="d-weight"><span class="d-w-num">60%</span> of course grade</p>
     <p class="d-due">Four GRs, one per module · each learning objective scored Mastered or Not Yet Mastered</p>
     <a class="d-link" href="syllabus.html#graded-reviews">How mastery grading works →</a>
   </div>
   <div class="deliverable-card">
+    <h2>Final Exam</h2>
     <p class="d-eyebrow">Individual</p>
-    <h3>Final Exam</h3>
     <p class="d-weight"><span class="d-w-num">25%</span> of course grade</p>
     <p class="d-due">During the assigned period in finals week</p>
     <a class="d-link" href="syllabus.html#the-final-exam">How it is graded →</a>
   </div>
   <div class="deliverable-card">
+    <h2>Engagement</h2>
     <p class="d-eyebrow">Ongoing</p>
-    <h3>Engagement</h3>
     <p class="d-weight"><span class="d-w-num">15%</span> of course grade</p>
     <p class="d-due">Practice problems, EI, and an optional research paper</p>
     <a class="d-link" href="syllabus.html#engagement-credits-ec">Ways to earn engagement →</a>

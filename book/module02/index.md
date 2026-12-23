@@ -8,15 +8,13 @@ nav: Electrostatics
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Module 02</div>
-
 <h1 class="frame-title">Electrostatics</h1>
 
 <div class="title-rule"></div>
 
 Charges at rest: the source of a line's voltage and capacitance.
 
-Lessons 17–26 · Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
+Module 2 · Lessons 17–26 · ECE 343 Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} The Big Picture
@@ -47,17 +45,17 @@ Module 1 took a line's capacitance per unit length as given. This module finds i
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L17-vector-analysis/index.html">
     <span class="mt-kind">Lesson · L17</span>
-    <h4>Vector and Coordinate System Review</h4>
+    <h2>Vector and Coordinate System Review</h2>
     <p>Gradient, divergence, curl, and the Laplacian in three coordinate systems; surface and volume integrals; Stokes' and the divergence theorem. Objectives 4.1, 4.2, 4.3.</p>
   </a>
   <a class="mt-card mt-lesson" href="L18-coulombs-law/index.html">
     <span class="mt-kind">Lesson · L18</span>
-    <h4>Coulomb's Law</h4>
+    <h2>Coulomb's Law</h2>
     <p>The electric field of point charges, by superposition. Objective 5.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="L19-charge-distributions/index.html">
     <span class="mt-kind">Lesson · L19</span>
-    <h4>Surface and Volume Charge</h4>
+    <h2>Surface and Volume Charge</h2>
     <p>The field of a charge distribution, by direct integration. Objective 5.1.</p>
   </a>
 </div>
@@ -68,17 +66,17 @@ Module 1 took a line's capacitance per unit length as given. This module finds i
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L20-gauss-integral/index.html">
     <span class="mt-kind">Lesson · L20</span>
-    <h4>Gauss's Law (Integral Form)</h4>
+    <h2>Gauss's Law (Integral Form)</h2>
     <p>Using symmetry and a Gaussian surface to find the field without integrating Coulomb's law. Objective 5.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L21-gauss-differential/index.html">
     <span class="mt-kind">Lesson · L21</span>
-    <h4>Gauss's Law (Differential Form)</h4>
+    <h2>Gauss's Law (Differential Form)</h2>
     <p>The point form of Gauss's law, and charge density from a known field. Objective 5.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L22-electric-potential/index.html">
     <span class="mt-kind">Lesson · L22</span>
-    <h4>Electric Potential</h4>
+    <h2>Electric Potential</h2>
     <p>Work, potential, and the electric field as the gradient of the potential. Objective 5.3.</p>
   </a>
 </div>
@@ -89,17 +87,17 @@ Module 1 took a line's capacitance per unit length as given. This module finds i
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L23-boundary-value-problems/index.html">
     <span class="mt-kind">Lesson · L23</span>
-    <h4>Boundary Value Problems and Electric Potential</h4>
+    <h2>Boundary Value Problems and Electric Potential</h2>
     <p>Laplace's equation for the parallel-plate capacitor and the coaxial line. Objective 5.3.</p>
   </a>
   <a class="mt-card mt-lesson" href="L24-electric-boundary-conditions/index.html">
     <span class="mt-kind">Lesson · L24</span>
-    <h4>Electric Boundary Conditions</h4>
+    <h2>Electric Boundary Conditions</h2>
     <p>Conductors, dielectrics, and the field on both sides of a material boundary. Objective 5.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L25-capacitance/index.html">
     <span class="mt-kind">Lesson · L25</span>
-    <h4>Boundary Conditions and Capacitance</h4>
+    <h2>Boundary Conditions and Capacitance</h2>
     <p>Capacitance from the field, and boundary conditions put to work. Objective 5.4.</p>
   </a>
 </div>
@@ -110,7 +108,7 @@ Module 1 took a line's capacitance per unit length as given. This module finds i
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L26-lab-electrostatics/index.html">
     <span class="mt-kind">Lab · L26</span>
-    <h4>Electrostatics Lab</h4>
+    <h2>Electrostatics Lab</h2>
     <p>A team lab in Python: fields by superposition, Gauss's law on a grid, and the coax's C′ from Laplace's equation. Objectives 5.1, 5.2, 5.3, 5.4.</p>
   </a>
 </div>

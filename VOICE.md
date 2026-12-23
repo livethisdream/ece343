@@ -539,12 +539,14 @@ about in amber (a projection, an angle, a sum, a current) or, on a circuit,
 in blue with the rest faded. Red is not a highlight color: it appears only
 where it is the physical convention, such as a positive charge.
 
-**Edges line up** (Neil, 2026-12-23). A color strip on the edge of a box sits
-on a square edge: "No rectangle over oval stuff," so a box with a strip has
-square corners on that side. On a reading page a table stays in the text
+**Edges line up** (Neil, 2026-12-23). No box carries a color bar down one
+side: "No rectangle over oval stuff." A box is a full thin border and a tint,
+and a title bar spans the whole box. On a reading page a table stays in the text
 column, so its edges line up with the heading and paragraph above it ("the
 full LO table goes all the way across the page and the heading is at a weird
-spot").
+spot"). Reading text runs about 75 characters a line. A title frame has no
+small label above the title; the course and lesson go in the line below it.
+Card titles are `h2`, so headings never skip a level.
 
 ## What he does *not* want changed
 

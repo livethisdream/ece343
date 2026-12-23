@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Smith Charts III</h1>
 
 <div class="title-rule"></div>
 
 Today we match a load with a length of line and one capacitor or inductor.
 
-Lesson 12 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 12 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

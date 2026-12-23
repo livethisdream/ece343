@@ -222,6 +222,115 @@ $\mathbf{F} = \hat{\boldsymbol{\phi}}\,\rho$ circulates around the $z$ axis.
 
 \end{parts}
 
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{A curl in spherical coordinates.} The field
+\eq{ \mathbf{H} = \hat{\mathbf{r}}\,2r\sin\theta\cos\phi + \hat{\boldsymbol{\theta}}\,r\cos\theta\cos\phi - \hat{\boldsymbol{\phi}}\,r\sin\phi }
+is the gradient of $f = r^2\sin\theta\cos\phi$.
+\begin{parts}
+
+	\part Use the spherical form of the curl to find all three components of
+	$\nabla\times\mathbf{H}$.
+	\begin{solution}[2.6in]
+	We take the components one at a time, with $H_r = 2r\sin\theta\cos\phi$,
+	$H_\theta = r\cos\theta\cos\phi$, and $H_\phi = -r\sin\phi$:
+	\eq{
+		(\nabla\times\mathbf{H})_r &= \dfrac{1}{r\sin\theta}\left[\dfrac{\partial\left(-r\sin\theta\sin\phi\right)}{\partial\theta} - \dfrac{\partial\left(r\cos\theta\cos\phi\right)}{\partial\phi}\right]
+		= \dfrac{-r\cos\theta\sin\phi + r\cos\theta\sin\phi}{r\sin\theta} = 0 \\
+		(\nabla\times\mathbf{H})_\theta &= \dfrac{1}{r}\left[\dfrac{1}{\sin\theta}\dfrac{\partial\left(2r\sin\theta\cos\phi\right)}{\partial\phi} - \dfrac{\partial\left(-r^2\sin\phi\right)}{\partial r}\right]
+		= \dfrac{-2r\sin\phi + 2r\sin\phi}{r} = 0 \\
+		(\nabla\times\mathbf{H})_\phi &= \dfrac{1}{r}\left[\dfrac{\partial\left(r^2\cos\theta\cos\phi\right)}{\partial r} - \dfrac{\partial\left(2r\sin\theta\cos\phi\right)}{\partial\theta}\right]
+		= \dfrac{2r\cos\theta\cos\phi - 2r\cos\theta\cos\phi}{r} = 0
+	}
+	Every component is zero, so $\nabla\times\mathbf{H} = 0$ everywhere.
+	\end{solution}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Use your answer and Stokes' theorem to find the circulation of
+		$\mathbf{H}$ around any closed path. Explain your answer.
+		\begin{solution}[0.9in]
+		Stokes' theorem turns the circulation into the surface integral of the
+		curl over any surface the path bounds. The curl is zero at every point
+		of that surface, so
+		\eq{ \oint_C \mathbf{H}\cdot d\mathbf{l} = \int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s} = 0 }
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\oint_C \mathbf{H}\cdot d\mathbf{l}$ = \ansbox[1.3in]{$0$}
+	\end{minipage}
+
+\end{parts}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{Circulation around a tilted rectangle.} The rectangle with
+corners $(0, 0, 0)$, $(1, 0, 0)$, $(1, 4, 4)$, and $(0, 4, 4)$ lies in the plane
+$z = y$, which is not a coordinate plane. The path $C$ visits the corners in
+that order and returns to the origin. The field is
+$\mathbf{F} = \hat{\mathbf{x}}\,z^2 - \hat{\mathbf{y}}\,x^2$.
+\begin{parts}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the circulation of $\mathbf{F}$ around $C$ directly, one edge
+		at a time.
+		\begin{solution}[2.6in]
+		\emph{Edge 1}, from $(0,0,0)$ to $(1,0,0)$: $d\mathbf{l} = \hat{\mathbf{x}}\,dx$
+		and $F_x = z^2 = 0$, so the integral is 0.
+
+		\emph{Edge 2}, from $(1,0,0)$ to $(1,4,4)$: $x = 1$ and $z = y$, so
+		$d\mathbf{l} = \left(\hat{\mathbf{y}} + \hat{\mathbf{z}}\right)dy$ and
+		$\mathbf{F}\cdot d\mathbf{l} = -x^2\,dy = -dy$:
+		\eq{ \int_0^4 (-1)\,dy = -4 }
+		\emph{Edge 3}, from $(1,4,4)$ to $(0,4,4)$: $d\mathbf{l} = \hat{\mathbf{x}}\,dx$
+		and $F_x = z^2 = 16$:
+		\eq{ \int_1^0 16\,dx = -16 }
+		\emph{Edge 4}, from $(0,4,4)$ to $(0,0,0)$: $x = 0$, so
+		$\mathbf{F}\cdot d\mathbf{l} = -x^2\,dy = 0$ and the integral is 0.
+		\eq{ \oint_C \mathbf{F}\cdot d\mathbf{l} = 0 - 4 - 16 + 0 = -20 }
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\oint_C \mathbf{F}\cdot d\mathbf{l}$ = \ansbox[1.3in]{$-20$}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the same circulation with Stokes' theorem. Write
+		$d\mathbf{s} = \hat{\mathbf{n}}\,ds$, with the unit normal
+		$\hat{\mathbf{n}}$ set by the right-hand rule, and show that the two
+		answers agree.
+		\begin{solution}[2.8in]
+		Edge 1 runs along $\hat{\mathbf{x}}$ and edge 2 along
+		$\hat{\mathbf{y}} + \hat{\mathbf{z}}$, so the right-hand rule puts the
+		normal along
+		$\hat{\mathbf{x}}\times\left(\hat{\mathbf{y}} + \hat{\mathbf{z}}\right) = -\hat{\mathbf{y}} + \hat{\mathbf{z}}$:
+		\eq{
+			\hat{\mathbf{n}} &= \dfrac{-\hat{\mathbf{y}} + \hat{\mathbf{z}}}{\sqrt{2}} \\
+			\nabla\times\mathbf{F} &= \hat{\mathbf{y}}\,\dfrac{\partial\left(z^2\right)}{\partial z} + \hat{\mathbf{z}}\,\dfrac{\partial\left(-x^2\right)}{\partial x}
+			= \hat{\mathbf{y}}\,2z - \hat{\mathbf{z}}\,2x \\
+			\left(\nabla\times\mathbf{F}\right)\cdot\hat{\mathbf{n}} &= \dfrac{-2z - 2x}{\sqrt{2}}
+		}
+		A step $dy$ in $y$ moves a point $\sqrt{2}\,dy$ along the slope, so
+		$ds = \sqrt{2}\,dx\,dy$. On the surface $z = y$:
+		\eq{
+			\int_S \left(\nabla\times\mathbf{F}\right)\cdot\hat{\mathbf{n}}\,ds
+			&= \int_0^4\!\!\int_0^1 \dfrac{-2y - 2x}{\sqrt{2}}\,\sqrt{2}\,dx\,dy \\
+			&= \int_0^4 \left(-2y - 1\right)dy = -16 - 4 = -20
+		}
+		This matches part (a).
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\hat{\mathbf{n}}$ = \ansbox[1.3in]{$(-\hat{\mathbf{y}} + \hat{\mathbf{z}})/\sqrt{2}$}
+
+		\vspace{4pt}
+		$\int_S (\nabla\times\mathbf{F})\cdot d\mathbf{s}$ = \ansbox[1in]{$-20$}
+	\end{minipage}
+
+\end{parts}
+
 \vspace{1.5em}
 \noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
 

@@ -103,7 +103,8 @@ Every frame:
   about 6 in wide with 13 to 17 pt type, so its labels read from the back of
   the room. `l03_figures.py`'s `lumped_cell()` is the pattern, including one
   variant per frame that marks what that frame is about.
-- Figure color on a step frame: navy or blue for the main quantity, amber
+- Figure color on a step frame: navy or blue for the main quantity, purple
+  (teal for a second)
   for the one thing the frame points at, the rest faded. No red highlights
   (Neil, 2026-12-23); red only where it is the convention, as for a positive
   charge (VOICE 28).

@@ -155,29 +155,29 @@ line by following a crest.
 ::::{frame} Euler's Identity Links Exponentials to Sinusoids
 :::{present}
 <img src="../../viz/img/L02-unit-circle.svg"
-     alt="The complex number e to the j theta as an arrow from the origin to the unit circle at angle theta, with its real part cosine theta along the real axis and its imaginary part sine theta along the imaginary axis"
+     alt="The complex number e to the j theta as an arrow from the origin to the unit circle at angle theta. A horizontal leg of length cosine theta along the real axis and a vertical leg j sine theta reach the same point. The top of the circle is the point j."
      style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} We write the Taylor series of $e^{x}$ and substitute $x = j\theta$.
-$$e^{j\theta} = \sum_{n=0}^{\infty} \frac{(j\theta)^n}{n!} = 1 + j\theta - \frac{\theta^2}{2!} - j\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + \cdots$$
+:::{step} The complex number $e^{j\theta}$ is a point on the unit circle at angle $\theta$ from the real axis.
+$$\left\vert e^{j\theta} \right\vert = 1$$
 :::
-:::{step} The powers of $j$ cycle through $1, j, -1, -j$, so we group the real terms and the imaginary terms.
-$$e^{j\theta} = \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) + j\left(\theta - \frac{\theta^3}{3!} + \cdots\right)$$
-:::
-:::{step} The two groups are the Taylor series of $\cos\theta$ and $\sin\theta$.
+:::{step} We reach the point by going $\class{q1}{\cos\theta}$ along the real axis, then $\class{q2}{\sin\theta}$ in the $\class{q2}{j}$ direction.
 :class: result
-$$e^{j\theta} = \cos\theta + j\sin\theta$$
+$$e^{j\theta} = \class{q1}{\cos\theta} + \class{q2}{j\sin\theta}$$
+:::
+:::{step} At $\theta = 90^\circ$ the point is $j$, so multiplying by $j$ turns a complex number $90^\circ$ counterclockwise.
+$$e^{j90^\circ} = j$$
 :::
 
-**Euler's identity** connects the complex exponential to the sinusoids. We write
-the Taylor series of $e^x$, which converges for every $x$, and substitute
-$x = j\theta$. The powers of $j$ cycle through $1, j, -1, -j$, so the even
-powers of $\theta$ are real with alternating signs, and the odd powers are
-imaginary with alternating signs. Grouping the real terms and the imaginary
-terms, the real part is exactly the Taylor series of $\cos\theta$, and the
-imaginary part is the Taylor series of $\sin\theta$. Geometrically,
-$e^{j\theta}$ is a point on the unit circle in the complex plane at angle
-$\theta$ from the real axis.
+**Euler's identity** connects the complex exponential to the sinusoids. It is a
+result from calculus, and we use it here without proof. The complex number
+$e^{j\theta}$ has magnitude 1, so it is a point on the unit circle in the
+complex plane, at angle $\theta$ from the real axis. In the figure, the purple leg
+is the real part, $\cos\theta$, and the teal leg is the imaginary part,
+$j\sin\theta$; together they reach the same point as the arrow.
+As $\theta$ increases, the point moves counterclockwise around the circle. At
+$\theta = 90^\circ$ it reaches $j$, which is why multiplying a complex number
+by $j$ rotates it $90^\circ$ counterclockwise.
 ::::
 
 ::::{frame} Two Exponentials Make a Cosine or a Sine
@@ -252,8 +252,8 @@ dependence at the end.
 The left panel shows the complex number $\widetilde{V} e^{j\omega t}$. Its
 length is the amplitude $A$, and it rotates counterclockwise at $\omega$
 radians per second; the faint arrow is the phasor $\widetilde{V}$ itself, its
-position at $t = 0$. The amber dot on the real axis is its real part, which is
-the voltage $v(t)$ at this instant, and the same value appears as the amber dot
+position at $t = 0$. The purple dot on the real axis is its real part, which is
+the voltage $v(t)$ at this instant, and the same value appears as the purple dot
 on the sinusoid at right. Change $\phi$ and the whole sinusoid shifts in time;
 change $A$ and it grows or shrinks. A phasor is a snapshot of the rotating arrow
 at $t = 0$, and that snapshot is enough to rebuild the whole signal.
@@ -487,7 +487,7 @@ dielectrics in common cables.
 | Scalar, vector field | A magnitude, or a magnitude and direction, at every point | $V$; $\mathbf{E}$, $\mathbf{H}$ |
 | Wave | A function of $x - vt$ | moves in $+x$ at speed $v$ |
 | Sinusoidal wave | $A\cos(\omega t - \beta x + \phi)$ | $\omega = 2\pi f$, $\beta = 2\pi/\lambda$, $v_p = f\lambda$ |
-| Euler's identity | From the Taylor series of $e^{j\theta}$ | $e^{j\theta} = \cos\theta + j\sin\theta$ |
+| Euler's identity | A point on the unit circle at angle $\theta$ | $e^{j\theta} = \cos\theta + j\sin\theta$ |
 | Phasor | Amplitude and phase as one complex number | $v(t) = \text{Re}[\widetilde{V} e^{j\omega t}]$ |
 | Time derivative | Multiplies the phasor by $j\omega$ | $\frac{dv}{dt} \to j\omega\widetilde{V}$ |
 | $\mathbf{E}$, $\mathbf{D}$ | Electric field, flux density | V/m, C/m²; $\epsilon_0 = 8.854 \times 10^{-12}$ F/m |

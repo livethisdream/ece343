@@ -529,13 +529,14 @@ leave the frame with. It states the result with its number or its mechanism
 (rule 23), in one or two plain sentences. It is not a kicker (rule 11) and
 not a restatement of the title.
 
-**Color on a step frame is blue, with amber for the one thing pointed at**
+**Color on a step frame is blue, with purple for the one thing pointed at**
 (Neil, 2026-12-23, on the first pilot: "there are some red/blue conflicts I
 don't love"; and of a dark navy result card, "I hate that dark blue ...
 Green?"). The step cards and the takeaway are light blue, and the result
 card is pale green. Nothing on a slide is a dark filled box. A
 figure draws its main quantity in navy or blue and marks what the frame is
-about in amber (a projection, an angle, a sum, a current) or, on a circuit,
+about in purple (a projection, an angle, a sum, a current; Neil,
+2026-12-23: "Use teal and purple", in place of an amber that read as brown) or, on a circuit,
 in blue with the rest faded. Red is not a highlight color: it appears only
 where it is the physical convention, such as a positive charge.
 
@@ -547,6 +548,15 @@ full LO table goes all the way across the page and the heading is at a weird
 spot"). Reading text runs about 75 characters a line. A title frame has no
 small label above the title; the course and lesson go in the line below it.
 Card titles are `h2`, so headings never skip a level.
+
+**A term in an equation takes the color its figure draws it in** (Neil,
+2026-12-23, of L2's Euler slide: "How does the green card on that slide
+relate to the image?"). Where a step's equation names parts of the figure,
+write `\class{q1}{...}` (purple) and `\class{q2}{...}` (teal) around those
+terms and draw the same parts in `PURPLE` and `TEAL`. Label the figure with
+the term as the equation writes it ($j\sin\theta$, not $\sin\theta$), and
+show in the figure anything a step refers to. Two colored quantities a frame
+at most.
 
 ## What he does *not* want changed
 

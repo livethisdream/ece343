@@ -26,7 +26,7 @@ from matplotlib.patches import Circle, Rectangle, FancyArrowPatch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
 
-NAVY, BLUE, AMBER, GRAY, INK = "#004a85", "#0067b9", "#8a5a00", "#5b6573", "#15202b"
+NAVY, BLUE, PURPLE, GRAY, INK = "#004a85", "#0067b9", "#8e3a80", "#5b6573", "#15202b"
 FILL = "#e3edf6"      # dielectric
 METAL = "#9aa8b6"     # conductor
 ROOT = Path(__file__).resolve().parents[2]
@@ -115,7 +115,7 @@ def electrical_length():
         v = np.cos(2 * np.pi * lam_frac * z)             # forward wave at t = 0
         ax.axhline(0, color="#c7d2e0", lw=1.0)
         ax.plot(z, v, color=NAVY, lw=2.6)
-        ax.plot([0, 1], [v[0], v[-1]], "o", color=AMBER, ms=6, zorder=3)
+        ax.plot([0, 1], [v[0], v[-1]], "o", color=PURPLE, ms=6, zorder=3)
         ax.set_xlim(-0.03, 1.03); ax.set_ylim(-1.35, 1.35)
         ax.set_xticks([0, 1]); ax.set_xticklabels(["source", "load"])
         ax.set_yticks([])
@@ -218,11 +218,11 @@ def lumped_cell(name="L03-lumped-cell.svg", mode="all"):
     ax.text(xe, 1.5, "+", ha="center", va="center", fontsize=13, color=INK)
     ax.text(xe, 0.45, "−", ha="center", va="center", fontsize=15, color=INK)
     ax.add_patch(FancyArrowPatch((0.15, yt), (0.75, yt), arrowstyle="-|>",
-                                 mutation_scale=14, color=AMBER, lw=1.6))
-    lab(ax, -0.3, yt + 0.3, "i(z, t)", size=13, color=AMBER, va="bottom")
+                                 mutation_scale=14, color=PURPLE, lw=1.6))
+    lab(ax, -0.3, yt + 0.3, "i(z, t)", size=13, color=PURPLE, va="bottom")
     ax.add_patch(FancyArrowPatch((xe - 0.75, yt), (xe - 0.15, yt), arrowstyle="-|>",
-                                 mutation_scale=14, color=AMBER, lw=1.6))
-    lab(ax, xe + 0.3, yt + 0.3, "i(z + Δz, t)", size=13, color=AMBER, va="bottom")
+                                 mutation_scale=14, color=PURPLE, lw=1.6))
+    lab(ax, xe + 0.3, yt + 0.3, "i(z + Δz, t)", size=13, color=PURPLE, va="bottom")
     if mode == "kvl":
         # the loop: up the input terminals, through the series elements, down
         # the output terminals, and back along the return conductor

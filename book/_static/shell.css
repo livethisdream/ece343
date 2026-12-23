@@ -743,3 +743,18 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
    A long equation scrolls inside its box instead of running past the border. */
 .admonition > .admonition-title { max-width: none !important; }
 .admonition .math { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+/* ---- a color per quantity ---------------------------------------------- */
+/* A term in an equation takes the color its figure draws it in (Neil,
+   2026-12-23: "How does the green card on that slide relate to the image?").
+   Write \class{q1}{...} and \class{q2}{...} in the math; the figure uses
+   PURPLE and TEAL from scripts/graphics (Neil, 2026-12-23: "Use teal and
+   purple"). Two at most on a frame. */
+.q1 { color: #8e3a80; }
+.q2 { color: #0b6b7d; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .q1 { color: #dda0d4; }
+  html:not([data-theme="light"]) .q2 { color: #62c6d8; }
+}
+html[data-theme="dark"] .q1 { color: #dda0d4; }
+html[data-theme="dark"] .q2 { color: #62c6d8; }

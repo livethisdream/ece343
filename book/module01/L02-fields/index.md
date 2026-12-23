@@ -158,26 +158,25 @@ line by following a crest.
      alt="The complex number e to the j theta as an arrow from the origin to the unit circle at angle theta, with its real part cosine theta along the real axis and its imaginary part sine theta along the imaginary axis"
      style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} We write the Taylor series of $e^{x}$ and substitute $x = j\theta$.
-$$e^{j\theta} = \sum_{n=0}^{\infty} \frac{(j\theta)^n}{n!} = 1 + j\theta - \frac{\theta^2}{2!} - j\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + \cdots$$
+:::{step} The complex number $e^{j\theta}$ is a point on the unit circle at angle $\theta$ from the real axis.
+$$\left\vert e^{j\theta} \right\vert = 1$$
 :::
-:::{step} The powers of $j$ cycle through $1, j, -1, -j$, so we group the real terms and the imaginary terms.
-$$e^{j\theta} = \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) + j\left(\theta - \frac{\theta^3}{3!} + \cdots\right)$$
-:::
-:::{step} The two groups are the Taylor series of $\cos\theta$ and $\sin\theta$.
+:::{step} Its real part is $\cos\theta$, and its imaginary part is $\sin\theta$.
 :class: result
 $$e^{j\theta} = \cos\theta + j\sin\theta$$
 :::
+:::{step} At $\theta = 90^\circ$ the point is $j$, so multiplying by $j$ turns a complex number $90^\circ$ counterclockwise.
+$$e^{j90^\circ} = j$$
+:::
 
-**Euler's identity** connects the complex exponential to the sinusoids. We write
-the Taylor series of $e^x$, which converges for every $x$, and substitute
-$x = j\theta$. The powers of $j$ cycle through $1, j, -1, -j$, so the even
-powers of $\theta$ are real with alternating signs, and the odd powers are
-imaginary with alternating signs. Grouping the real terms and the imaginary
-terms, the real part is exactly the Taylor series of $\cos\theta$, and the
-imaginary part is the Taylor series of $\sin\theta$. Geometrically,
-$e^{j\theta}$ is a point on the unit circle in the complex plane at angle
-$\theta$ from the real axis.
+**Euler's identity** connects the complex exponential to the sinusoids. It is a
+result from calculus, and we use it here without proof. The complex number
+$e^{j\theta}$ has magnitude 1, so it is a point on the unit circle in the
+complex plane, at angle $\theta$ from the real axis. The horizontal distance
+to that point is $\cos\theta$, and the vertical distance is $\sin\theta$.
+As $\theta$ increases, the point moves counterclockwise around the circle. At
+$\theta = 90^\circ$ it reaches $j$, which is why multiplying a complex number
+by $j$ rotates it $90^\circ$ counterclockwise.
 ::::
 
 ::::{frame} Two Exponentials Make a Cosine or a Sine
@@ -487,7 +486,7 @@ dielectrics in common cables.
 | Scalar, vector field | A magnitude, or a magnitude and direction, at every point | $V$; $\mathbf{E}$, $\mathbf{H}$ |
 | Wave | A function of $x - vt$ | moves in $+x$ at speed $v$ |
 | Sinusoidal wave | $A\cos(\omega t - \beta x + \phi)$ | $\omega = 2\pi f$, $\beta = 2\pi/\lambda$, $v_p = f\lambda$ |
-| Euler's identity | From the Taylor series of $e^{j\theta}$ | $e^{j\theta} = \cos\theta + j\sin\theta$ |
+| Euler's identity | A point on the unit circle at angle $\theta$ | $e^{j\theta} = \cos\theta + j\sin\theta$ |
 | Phasor | Amplitude and phase as one complex number | $v(t) = \text{Re}[\widetilde{V} e^{j\omega t}]$ |
 | Time derivative | Multiplies the phasor by $j\omega$ | $\frac{dv}{dt} \to j\omega\widetilde{V}$ |
 | $\mathbf{E}$, $\mathbf{D}$ | Electric field, flux density | V/m, C/m²; $\epsilon_0 = 8.854 \times 10^{-12}$ F/m |

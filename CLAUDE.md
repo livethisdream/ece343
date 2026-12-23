@@ -90,7 +90,10 @@ uses is derived on the page, step by step, as one chain from the general form
 to the specific one (444's `VOICE.md` rule 19): L3 goes from Kirchhoff's laws
 on a lossy section, through the difference quotient and the limit, to the
 telegrapher's equations; L6 derives $\Gamma$ and the standing-wave magnitude.
-Present mode shows the chain; the depth text names each step. The only results
+Present mode shows the chain; the depth text names each step. Prerequisite
+mathematics is the exception: a result from calculus is stated and
+illustrated, not derived (Neil, 2026-12-23, of L2: "The Euler formula and
+the Taylor series link is a distraction"). The only results
 quoted without derivation are ones that need a later chapter, and the page
 says which lesson derives them (L6's coax $L'$ and $C'$).
 

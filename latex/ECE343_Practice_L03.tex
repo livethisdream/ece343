@@ -254,6 +254,24 @@ side of the series elements.
 	}
 	\end{solution}
 
+	\newpage
+	\part Starting from your result in part (b), divide by $\Delta z$ and take the
+	limit as $\Delta z \to 0$ to derive the second telegrapher's equation. State
+	what happens to $v(z+\Delta z,t)$ in the limit.
+	\begin{solution}[3in]
+	We move the two currents to one side and divide by $\Delta z$:
+	\eq{
+		\dfrac{i(z+\Delta z,t) - i(z,t)}{\Delta z} &= -G^{\prime}\ v(z+\Delta z,t) - C^{\prime} \partd{v(z+\Delta z,t)}{t}
+	}
+	As $\Delta z \to 0$, the left side is the definition of the partial derivative
+	of $i$ with respect to $z$. On the right side, the points $z$ and
+	$z+\Delta z$ merge, so $v(z+\Delta z,t) \to v(z,t)$:
+	\eq{
+		\partd{i(z,t)}{z} &= -G^{\prime}\ v(z,t) - C^{\prime} \partd{v(z,t)}{t} \\
+		-\partd{i(z,t)}{z} &= G^{\prime}\ v(z,t) + C^{\prime} \partd{v(z,t)}{t}
+	}
+	\end{solution}
+
 \end{parts}
 
 \newpage

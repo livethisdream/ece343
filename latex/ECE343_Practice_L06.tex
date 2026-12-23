@@ -315,6 +315,63 @@ $75\ \ohms$ antenna through $50\ \ohms$ coaxial cable.
 
 \end{parts}
 
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{The reflected wave.} A load $\myz{L} = 20 - j60\ \ohms$
+terminates a $60\ \ohms$ line. At the load, $z = 0$, the incident voltage wave
+has the phasor $V_0^+ = 7\angle 30^\circ\ \text{mV}$.
+\begin{parts}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find $\Gamma$ in rectangular and polar form.
+		\begin{solution}[1.5in]
+		\eq{
+			\Gamma &= \dfrac{-40-j60}{80-j60} = \dfrac{(-40-j60)(80+j60)}{80^2+60^2} \\
+			&= \dfrac{400 - j7200}{10{,}000} = 0.04 - j0.72 \\
+			&= 0.721\angle -86.8^\circ
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\Gamma$ = \ansbox[1.3in]{$0.721\angle -86.8^\circ$}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the magnitude and phase of the reflected voltage phasor,
+		$V_0^-$.
+		\begin{solution}[1.1in]
+		We multiply the magnitudes and add the phases:
+		\eq{
+			V_0^- &= \Gamma V_0^+ = \left(0.721\angle -86.8^\circ\right)\left(7\angle 30^\circ\right) \\
+			&= 5.05\angle -56.8^\circ\ \text{mV}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$V_0^-$ = \ansbox[1.3in]{$5.05\angle -56.8^\circ\ \text{mV}$}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the total voltage phasor at the load, $\widetilde{V}(0)$.
+		\begin{solution}[1.4in]
+		The voltage at the load is the sum of the two waves:
+		\eq{
+			\widetilde{V}(0) &= V_0^+ + V_0^- = V_0^+\left(1+\Gamma\right) \\
+			1 + \Gamma &= 1.04 - j0.72 = 1.265\angle -34.7^\circ \\
+			\widetilde{V}(0) &= \left(7\angle 30^\circ\right)\left(1.265\angle -34.7^\circ\right) \\
+			&= 8.85\angle -4.7^\circ\ \text{mV}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\widetilde{V}(0)$ = \ansbox[1.3in]{$8.85\angle -4.7^\circ\ \text{mV}$}
+	\end{minipage}
+
+\end{parts}
+
 \vspace{1.5em}
 \noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
 

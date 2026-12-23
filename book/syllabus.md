@@ -250,7 +250,8 @@ ways:
 ### Quizzes
 
 Quizzes are short and are an **individual effort**. We give them in class,
-without notice, so come to each lesson prepared.
+without notice, and you take them on Gradescope, so come to each lesson
+prepared.
 
 ### Grade scale
 

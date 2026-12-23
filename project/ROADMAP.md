@@ -16,7 +16,8 @@ working rules apply here.
   (34 in all), so they still match the slides and the assessments.
 - **Grade weights** (Neil, 2026-12-23): graded reviews 40%, final exam 30%,
   engagement 20% (labs and practice problems), quizzes 10%. The LO assessments
-  are the four GRs. Quizzes are in class and unannounced.
+  are the four GRs. Quizzes are in class and unannounced, likely
+  taken on Gradescope.
 - **The L15-L16 lab is a team lab** (Neil, 2026-10-29): two or three cadets
   to a station, one report per team for both periods, where 444's labs are
   individual. The 2027 packet keeps the 2025 procedure and fixes its errors:

@@ -198,14 +198,14 @@ objectives, shown on four **graded reviews**, the **final exam**, your
 ### Progress (midterm) grade
 
 The progress grade reported at the midpoint is computed from what you have
-done by then. The final exam has not happened yet, so it carries no weight,
-and the other three components keep their proportions:
+done by then. Only GR 1 is complete at that point, and the final exam has not
+happened yet:
 
 | Component | Weight in the progress grade |
 | :- | :-: |
-| Graded reviews | 57% |
-| Engagement | 29% |
-| Quizzes | 14% |
+| GR 1 | 40% |
+| Engagement (labs and practice problems) | 40% |
+| Quizzes | 20% |
 
 The progress grade is a report, not a component of the final grade.
 

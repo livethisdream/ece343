@@ -339,6 +339,157 @@ $50\ \ohms$ line that is $3\lambda/8$ long and ends in a $100\ \ohms$ resistor.
 
 \end{parts}
 
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{A complex load.} A load $\myz{L} = 25 + j25\ \ohms$ terminates
+a $50\ \ohms$ line that is $0.3\lambda$ long.
+\begin{parts}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find $\Gamma$ in rectangular and in polar form.
+		\begin{solution}[1.5in]
+		\eq{
+			\Gamma &= \dfrac{25 + j25 - 50}{25 + j25 + 50} = \dfrac{-25 + j25}{75 + j25} \\
+			&= \dfrac{(-1 + j)(3 - j)}{3^2 + 1^2} = \dfrac{-2 + j4}{10} \\
+			&= -0.2 + j0.4 = 0.447\angle 116.6^\circ
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\Gamma$ = \ansbox[1.3in]{$-0.2 + j0.4$}
+
+		\vspace{4pt}
+		$\Gamma$ = \ansbox[1.3in]{$0.447\angle 116.6^\circ$}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find $\myz{in}$ from the transmission line equation.
+		\begin{solution}[2.6in]
+		$\beta\ell = 360^\circ \times 0.3 = 108^\circ$, so
+		$\tan\beta\ell = -3.078$:
+		\eq{
+			\myz{in} &= 50\,\dfrac{25 + j25 + j50(-3.078)}{50 + j(25 + j25)(-3.078)} \\
+			&= 50\,\dfrac{25 - j128.88}{126.94 - j76.94} \\
+			&= 50\,\dfrac{(25 - j128.88)(126.94 + j76.94)}{126.94^2 + 76.94^2} \\
+			&= 50\,\dfrac{13{,}090 - j14{,}437}{22{,}034} = 29.7 - j32.8\ \ohms
+		}
+		In the denominator, $j \times j25 \times (-3.078) = +76.94$, which adds to
+		the 50.
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\myz{in}$ = \ansbox[1.3in]{$29.7 - j32.8\ \ohms$}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Check part (b) with the reflection coefficient. Find
+		$\Gamma e^{-j2\beta\ell}$ in polar form, then compute
+		\[ \myz{in} = \myz{0}\,\dfrac{1 + \Gamma e^{-j2\beta\ell}}{1 - \Gamma e^{-j2\beta\ell}}. \]
+		\begin{solution}[2.4in]
+		$2\beta\ell = 216^\circ$, so the line subtracts $216^\circ$ from the
+		phase of $\Gamma$:
+		\eq{
+			\Gamma e^{-j2\beta\ell} &= 0.447\angle\lp 116.6^\circ - 216^\circ\rp \\
+			&= 0.447\angle{-99.4^\circ} = -0.0733 - j0.4412 \\
+			\myz{in} &= 50\,\dfrac{0.9267 - j0.4412}{1.0733 + j0.4412} \\
+			&= 50\,\dfrac{0.800 - j0.882}{1.347} = 29.7 - j32.8\ \ohms
+		}
+		The two methods agree.
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\Gamma e^{-j2\beta\ell}$ = \ansbox[1.3in]{$0.447\angle{-99.4^\circ}$}
+
+		\vspace{4pt}
+		$\myz{in}$ = \ansbox[1.3in]{$29.7 - j32.8\ \ohms$}
+	\end{minipage}
+
+\end{parts}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{Input impedance against length, in Python.} The same load,
+$\myz{L} = 25 + j25\ \ohms$, terminates a $50\ \ohms$ line of adjustable length
+$\ell$. Write $\myz{in} = R_\text{in} + jX_\text{in}$.
+\begin{parts}
+
+	\part Write a short Python script that computes $\myz{in}$ for lengths from
+	$0$ to $0.5\lambda$ and plots $R_\text{in}$ and $X_\text{in}$ against
+	$\ell/\lambda$ on one set of axes. Attach your script and your plot.
+	\begin{solution}[0.5in]
+	{\footnotesize
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+Z0 = 50
+ZL = 25 + 25j
+l = np.linspace(0, 0.5, 2001)       # line length in wavelengths
+t = np.tan(2*np.pi*l)               # tan(beta*l)
+Zin = Z0*(ZL + 1j*Z0*t)/(Z0 + 1j*ZL*t)
+plt.plot(l, Zin.real, label="R_in")
+plt.plot(l, Zin.imag, label="X_in")
+plt.axhline(0, color="gray", lw=0.5)
+plt.xlabel("length / wavelength")
+plt.ylabel("ohms")
+plt.legend()
+plt.show()
+# print each length where X_in changes sign
+for k in np.where(np.diff(np.sign(Zin.imag)) != 0)[0]:
+    print(f"l = {l[k]:.3f} wavelengths, R_in = {Zin.real[k]:.1f} ohms")
+\end{verbatim}
+	}
+	The script prints $0.162$ wavelengths with $R_\text{in} = 130.9\ \ohms$
+	and $0.412$ wavelengths with $R_\text{in} = 19.1\ \ohms$. On the plot,
+	$R_\text{in}$ is largest at the first zero of $X_\text{in}$ and smallest
+	at the second.
+	\end{solution}
+
+	\part Read from your plot the two lengths where $\myz{in}$ is purely real,
+	and the value of $\myz{in}$ at each.
+	\begin{solution}[0.5in]
+	$X_\text{in} = 0$ at $\ell_1 = 0.162\lambda$, where
+	$\myz{in} = 130.9\ \ohms$, and at $\ell_2 = 0.412\lambda$, where
+	$\myz{in} = 19.1\ \ohms$.
+	\end{solution}
+
+	\hfill $\ell_1$ = \ansbox[0.8in]{$0.162\lambda$}
+	$\myz{in}$ = \ansbox[0.8in]{$130.9\ \ohms$}
+	\quad $\ell_2$ = \ansbox[0.8in]{$0.412\lambda$}
+	$\myz{in}$ = \ansbox[0.8in]{$19.1\ \ohms$}
+
+	\part Find the VSWR, $\myz{0} \times \text{VSWR}$, and
+	$\myz{0}/\text{VSWR}$.
+	\begin{solution}[0.9in]
+	$\text{VSWR} = \frac{1 + 0.447}{1 - 0.447} = \frac{1.447}{0.553} = 2.62$,
+	so $\myz{0} \times \text{VSWR} = 50 \times 2.618 = 130.9\ \ohms$ and
+	$\myz{0}/\text{VSWR} = 50/2.618 = 19.1\ \ohms$. These are the two real
+	values of part (b).
+	\end{solution}
+
+	\hfill VSWR = \ansbox[0.9in]{$2.62$}
+	$\myz{0} \times \text{VSWR}$ = \ansbox[0.9in]{$130.9\ \ohms$}
+	$\myz{0}/\text{VSWR}$ = \ansbox[0.9in]{$19.1\ \ohms$}
+
+	\part State where the two lengths of part (b) fall on the standing wave of
+	Lesson 6, and explain why $\myz{in}$ is real there.
+	\begin{solution}[1.2in]
+	The first voltage maximum is at
+	$d_\text{max} = \frac{\theta_\Gamma}{4\pi}\lambda = \frac{116.6^\circ}{720^\circ}\lambda = 0.162\lambda$,
+	which is $\ell_1$, and the first voltage minimum is $\lambda/4$ farther from
+	the load, at $0.412\lambda$, which is $\ell_2$. At a voltage maximum the
+	reflected voltage adds in phase with the incident voltage, so
+	$\Gamma e^{-j2\beta\ell} = \vert\Gamma\vert$ and
+	$\myz{in} = \myz{0}\frac{1 + \vert\Gamma\vert}{1 - \vert\Gamma\vert} = \myz{0} \times \text{VSWR}$.
+	At a voltage minimum $\Gamma e^{-j2\beta\ell} = -\vert\Gamma\vert$ and
+	$\myz{in} = \myz{0}/\text{VSWR}$.
+	\end{solution}
+
+\end{parts}
+
 \vspace{1.5em}
 \noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
 

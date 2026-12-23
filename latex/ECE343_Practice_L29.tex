@@ -194,6 +194,79 @@ $10$ A in opposite directions, as in a two-wire line.
 
 \end{parts}
 
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{Two perpendicular wires.} Wire 1 is parallel to the $z$ axis,
+passes through the point $(4, 0, 0)$ cm, and carries $2$~A in the $+z$
+direction. Wire 2 is parallel to the $x$ axis, passes through the point
+$(0, 3, 4)$ cm, and carries $5$ A in the $-x$ direction. Both wires are long
+and straight. The field of each wire circles it: at a point $P$ its direction
+is $\hat{\boldsymbol{\ell}}\times\hat{\mathbf{r}}$, where
+$\hat{\boldsymbol{\ell}}$ is the direction of the current and
+$\hat{\mathbf{r}}$ points from the nearest point of the wire to $P$, just as
+$\hat{\mathbf{z}}\times\hat{\boldsymbol{\rho}} = \hat{\boldsymbol{\phi}}$ for a
+wire on the $z$ axis.
+\begin{parts}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the field $\mathbf{H}_1$ of wire 1 at the origin.
+		\begin{solution}[1.5in]
+		The nearest point of wire 1 is $(4, 0, 0)$ cm, so the origin is
+		$\rho = 4$ cm from the wire and $\hat{\mathbf{r}} = -\hat{\mathbf{x}}$:
+		\eq{
+			\hat{\boldsymbol{\ell}}\times\hat{\mathbf{r}} &= \hat{\mathbf{z}}\times\lp -\hat{\mathbf{x}}\rp = -\hat{\mathbf{y}} \\
+			\mathbf{H}_1 &= -\hat{\mathbf{y}}\ \dfrac{2}{2\pi \times 0.04} = -7.96\ \hat{\mathbf{y}}\ \text{A/m}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\mathbf{H}_1$ = \ansbox[1.5in]{$-7.96\ \hat{\mathbf{y}}$ A/m}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the field $\mathbf{H}_2$ of wire 2 at the origin.
+		\begin{solution}[2.2in]
+		The nearest point of wire 2 is $(0, 3, 4)$ cm. The vector from it to the
+		origin is $-3\ \hat{\mathbf{y}} - 4\ \hat{\mathbf{z}}$ cm, so
+		$\rho = \sqrt{3^2 + 4^2} = 5$ cm and
+		$\hat{\mathbf{r}} = -0.6\ \hat{\mathbf{y}} - 0.8\ \hat{\mathbf{z}}$:
+		\eq{
+			\hat{\boldsymbol{\ell}}\times\hat{\mathbf{r}} &= \lp -\hat{\mathbf{x}}\rp\times\lp -0.6\ \hat{\mathbf{y}} - 0.8\ \hat{\mathbf{z}}\rp
+			= -0.8\ \hat{\mathbf{y}} + 0.6\ \hat{\mathbf{z}} \\
+			H_2 &= \dfrac{5}{2\pi \times 0.05} = 15.9\ \text{A/m} \\
+			\mathbf{H}_2 &= 15.9\lp -0.8\ \hat{\mathbf{y}} + 0.6\ \hat{\mathbf{z}}\rp = -12.7\ \hat{\mathbf{y}} + 9.55\ \hat{\mathbf{z}}\ \text{A/m}
+		}
+		The cross product uses $\hat{\mathbf{x}}\times\hat{\mathbf{y}} = \hat{\mathbf{z}}$
+		and $\hat{\mathbf{x}}\times\hat{\mathbf{z}} = -\hat{\mathbf{y}}$.
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\mathbf{H}_2$ = \ansbox[1.7in]{$-12.7\ \hat{\mathbf{y}} + 9.55\ \hat{\mathbf{z}}$ A/m}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the total field $\mathbf{H}$ at the origin and its magnitude.
+		\begin{solution}[1.5in]
+		The two fields add as vectors, component by component:
+		\eq{
+			\mathbf{H} &= \mathbf{H}_1 + \mathbf{H}_2 = \lp -7.96 - 12.7\rp\hat{\mathbf{y}} + 9.55\ \hat{\mathbf{z}} \\
+			&= -20.7\ \hat{\mathbf{y}} + 9.55\ \hat{\mathbf{z}}\ \text{A/m} \\
+			|\mathbf{H}| &= \sqrt{20.7^2 + 9.55^2} = 22.8\ \text{A/m}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\mathbf{H}$ = \ansbox[1.7in]{$-20.7\ \hat{\mathbf{y}} + 9.55\ \hat{\mathbf{z}}$ A/m}
+
+		\vspace{4pt}
+		$|\mathbf{H}|$ = \ansbox[1.3in]{$22.8$ A/m}
+	\end{minipage}
+
+\end{parts}
+
 \vspace{1.5em}
 \noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
 

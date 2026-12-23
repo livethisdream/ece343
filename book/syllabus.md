@@ -183,26 +183,29 @@ each assessment is scored **Mastered** or **Not Yet Mastered**.
 ## Grading
 
 Grades in this course are based on your **mastery** of the learning
-objectives, shown on four **graded reviews**, your **engagement** with the
-course material, and the **final exam**.
+objectives, shown on four **graded reviews**, the **final exam**, your
+**engagement** with the course material, and **quizzes**.
 
 ### Final grade
 
 | Component | Weight | Evaluation method |
 | :- | :-: | :- |
-| Graded reviews (GR 1 to GR 4) | 60% | Percent of course LOs mastered |
-| Final exam | 25% | Specification scale of 0, 0.5, or 1 per problem |
-| Engagement | 15% | Practice problems, EI, and an optional research paper |
+| Graded reviews (GR 1 to GR 4) | 40% | Percent of course LOs mastered |
+| Final exam | 30% | Specification scale of 0, 0.5, or 1 per problem |
+| Engagement | 20% | Labs, practice problems, and EI |
+| Quizzes | 10% | Short, unannounced quizzes in class |
 
 ### Progress (midterm) grade
 
 The progress grade reported at the midpoint is computed from what you have
-done by then. The final exam has not happened yet, so it carries no weight:
+done by then. Only GR 1 is complete at that point, and the final exam has not
+happened yet:
 
 | Component | Weight in the progress grade |
 | :- | :-: |
-| Graded reviews | 75% |
-| Engagement | 25% |
+| GR 1 | 40% |
+| Engagement (labs and practice problems) | 40% |
+| Quizzes | 20% |
 
 The progress grade is a report, not a component of the final grade.
 
@@ -237,14 +240,18 @@ problem.
 You may earn engagement points by engaging with the course content in these
 ways:
 
+- **Labs.** Each module has a lab. You earn credit for taking the measurements
+  and turning in the completed lab packet.
 - **Practice problems.** Graded for a genuine, documented attempt, not for
   correctness.
 - **Attending Extra Instruction (EI).** Book time with an instructor and come
   with specific questions.
-- **Research paper.** Up to 5 engagement points for a research paper on a
-  relevant, pre-approved topic. It must be in **IEEE format**, contain at
-  least **3 scholarly references**, and meet the submission standards in this
-  syllabus.
+
+### Quizzes
+
+Quizzes are short and are an **individual effort**. We give them in class,
+without notice, and you take them on Gradescope, so come to each lesson
+prepared.
 
 ### Grade scale
 

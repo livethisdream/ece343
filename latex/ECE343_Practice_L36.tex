@@ -177,6 +177,42 @@ $3.7\times10^{7}$ S/m; both have $\mu = \mu_0$.
 		depth = \ansbox[1.3in]{$11.6\ \m$}
 	\end{minipage}
 
+	\begin{minipage}[t]{0.58\linewidth}
+		\part A transmitter just below the surface produces a field of amplitude
+		$200\ \mu$V/m in the seawater of part (c). A submarine's receiver at a depth
+		of $30$ m needs at least $0.1\ \mu$V/m. Find the highest frequency at which
+		the receiver still gets the field it needs, and confirm that seawater is a
+		good conductor at that frequency.
+		\begin{solution}[2.2in]
+		The field must fall by no more than the factor $0.1/200$ in $30$ m:
+		\eq{
+			e^{-30\alpha} &= \frac{0.1}{200} = 5\times10^{-4} \\
+			\alpha &= \frac{\ln 2000}{30} = \frac{7.60}{30} = 0.253\ \text{Np/m}
+		}
+		In a good conductor $\alpha = \sqrt{\pi f\mu_0\sigma}$, so
+		\eq{
+			f &= \frac{\alpha^2}{\pi\mu_0\sigma} = \frac{0.2534^2}{\pi\times4\pi\times10^{-7}\times4} \\
+			&= \frac{0.0642}{1.579\times10^{-5}} = 4.07\ \text{kHz}
+		}
+		A higher frequency has a larger $\alpha$ and leaves less than
+		$0.1\ \mu$V/m at $30$ m. We check the limit:
+		\eq{
+			\frac{\sigma}{\omega\epsilon} = \frac{4}{2\pi\times4065\times81\times8.854\times10^{-12}} = 2.2\times10^{5}
+		}
+		The ratio is far above one, so the good-conductor formula holds.
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\alpha$ = \ansbox[1.3in]{$0.253$ Np/m}
+
+		\vspace{4pt}
+		$f$ = \ansbox[1.3in]{$4.07$ kHz}
+
+		\vspace{4pt}
+		$\sigma/(\omega\epsilon)$ = \ansbox[1.3in]{$2.2\times10^{5}$}
+	\end{minipage}
+
 \end{parts}
 
 \vspace{1.5em}

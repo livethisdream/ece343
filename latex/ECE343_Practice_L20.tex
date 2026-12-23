@@ -223,6 +223,80 @@ $-\rho_s$ lies in the plane $z = d$.
 
 \end{parts}
 
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{A hollow cylinder of charge.} An infinitely long hollow
+cylinder in free space, centered on the $z$ axis, has inner radius
+$a = 1\ \text{cm}$ and outer radius $b = 3\ \text{cm}$. A uniform charge density
+$\rho_v = 2\ \mu\text{C/m}^3$ fills it between $\rho = a$ and $\rho = b$, and
+there is no charge anywhere else.
+\begin{parts}
+
+	\part Derive $\mathbf{E}$ in each of the three regions $\rho < a$,
+	$a < \rho < b$, and $\rho > b$.
+	\begin{solution}[2.8in]
+	By symmetry $\mathbf{D} = \rhohat D_\rho(\rho)$. On a closed cylinder of
+	radius $\rho$ and length $L$, the top and bottom contribute nothing, so
+	$2\pi\rho L D_\rho = Q_\text{encl}$, as in Question 3.
+
+	For $\rho < a$, the Gaussian cylinder lies in the hollow:
+	$Q_\text{encl} = 0$, so $\mathbf{E} = 0$.
+
+	For $a < \rho < b$, the charge starts at $a$ and the Gaussian cylinder
+	encloses it out to $\rho$:
+	\eq{
+		Q_\text{encl} &= \int_0^L\!\!\int_0^{2\pi}\!\!\int_a^{\rho} \rho_v\, \rho^{\prime}\, d\rho^{\prime}\, d\phi\, dz = \rho_v \pi \lp \rho^2 - a^2 \rp L \\
+		2\pi\rho L D_\rho &= \rho_v \pi \lp \rho^2 - a^2 \rp L
+		\quad\Longrightarrow\quad \mathbf{E} = \rhohat\, \dfrac{\rho_v \lp \rho^2 - a^2 \rp}{2\epsilon_0\rho}
+	}
+	For $\rho > b$, the radial integral stops at $b$:
+	\eq{
+		2\pi\rho L D_\rho &= \rho_v \pi \lp b^2 - a^2 \rp L
+		\quad\Longrightarrow\quad \mathbf{E} = \rhohat\, \dfrac{\rho_v \lp b^2 - a^2 \rp}{2\epsilon_0\rho}
+	}
+	\end{solution}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find $E$ at $\rho = 0.5\ \text{cm}$, $2\ \text{cm}$, and $5\ \text{cm}$.
+		\begin{solution}[1.5in]
+		At $0.5\ \text{cm}$ we are in the hollow, so $E = 0$.
+		\eq{
+			E(2\ \text{cm}) &= \dfrac{2\ee{-6}\lp 0.02^2 - 0.01^2 \rp}{2\times8.854\ee{-12}\times0.02} \\
+			&= 1.69\ \text{kV/m} \\
+			E(5\ \text{cm}) &= \dfrac{2\ee{-6}\lp 0.03^2 - 0.01^2 \rp}{2\times8.854\ee{-12}\times0.05} \\
+			&= 1.81\ \text{kV/m}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$E(0.5\text{ cm})$ = \ansbox[1.1in]{$0$}
+
+		\vspace{4pt}
+		$E(2\text{ cm})$ = \ansbox[1.1in]{$1.69$ kV/m}
+
+		\vspace{4pt}
+		$E(5\text{ cm})$ = \ansbox[1.1in]{$1.81$ kV/m}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Outside the cylinder the field is that of a line charge on the
+		$z$ axis. Find its $\rho_\ell$.
+		\begin{solution}[1in]
+		We set the field for $\rho > b$ equal to $\rho_\ell/2\pi\epsilon_0\rho$:
+		\eq{
+			\rho_\ell &= \rho_v \pi \lp b^2 - a^2 \rp \\
+			&= (2\ee{-6})\,\pi\lp 0.03^2 - 0.01^2 \rp = 5.03\ \text{nC/m}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\rho_\ell$ = \ansbox[1.3in]{$5.03$ nC/m}
+	\end{minipage}
+
+\end{parts}
+
 \vspace{1.5em}
 \noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
 

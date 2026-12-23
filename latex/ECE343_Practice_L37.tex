@@ -105,6 +105,31 @@ field is
 	As a check, $\mathbf{E}\times\mathbf{H}$ points along $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$, the direction of travel.
 	\end{solution}
 
+	\begin{minipage}[t]{0.58\linewidth}
+		\part A second wave at the same frequency travels in a lossless, nonmagnetic
+		dielectric, where its field is
+		\[
+			\mathbf{E} = \hat{\mathbf{z}}\ 2\cos\left(2\pi\times10^{9}\ t - 62.83y\right)\ \text{V/m}
+		\]
+		Find $v_p$ and the dielectric's $\epsilon_r$ from $\omega$ and $\beta$.
+		\begin{solution}[1.4in]
+		We read $\omega = 2\pi\times10^{9}$ rad/s and $\beta = 62.83$ rad/m from the
+		field. With $\mu = \mu_0$, $\beta = \omega\sqrt{\epsilon_r}/c$:
+		\eq{
+			v_p &= \dfrac{\omega}{\beta} = \dfrac{2\pi\times10^{9}}{62.83} = 1.00\times10^{8}\ \text{m/s} \\
+			\epsilon_r &= \left(\dfrac{\beta c}{\omega}\right)^2 = \left(\dfrac{c}{v_p}\right)^2
+			= \left(\dfrac{3.00\times10^{8}}{1.00\times10^{8}}\right)^2 = 9.00
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$v_p$ = \ansbox[1.3in]{$1.00\times10^{8}$ m/s}
+
+		\vspace{4pt}
+		$\epsilon_r$ = \ansbox[1.3in]{$9.00$}
+	\end{minipage}
+
 \end{parts}
 
 \newpage

@@ -245,6 +245,106 @@ travels in air and strikes a flat perfect conductor that fills $z > 0$.
 
 \end{parts}
 
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\question \textbf{A magnetic medium and a field with two components.} This question
+departs from the conditions at the top of the set in two ways: medium 2 is magnetic,
+and the incident electric field has two components. A 300 MHz plane wave travels in
+a lossless, nonmagnetic dielectric with $\epsilon_{r1} = 4$ and strikes a lossless
+material with $\epsilon_{r2} = 2$ and $\mu_{r2} = 8$. The incident field is
+\[ \mathbf{E}_i(z,t) = \hat{\mathbf{x}}\ 10\cos\lp\omega t - \beta_1 z\rp
++ \hat{\mathbf{y}}\ 20\cos\lp\omega t - \beta_1 z + \pi/3\rp\ \text{V/m} \]
+\begin{parts}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the intrinsic impedance of each medium.
+		\begin{solution}[1in]
+		With $\eta = \sqrt{\mu/\epsilon} = \eta_0\sqrt{\mu_r/\epsilon_r}$,
+		\eq{
+			\eta_1 &= \dfrac{376.7}{\sqrt{4}} = 188.4\ \ohms \\
+			\eta_2 &= 376.7\sqrt{\dfrac{8}{2}} = 753.4\ \ohms
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\eta_1$ = \ansbox[1.3in]{$188.4\ \ohms$}
+
+		\vspace{4pt}
+		$\eta_2$ = \ansbox[1.3in]{$753.4\ \ohms$}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find $\Gamma$ and $\tau$.
+		\begin{solution}[1in]
+		\eq{
+			\Gamma &= \dfrac{753.4 - 188.4}{753.4 + 188.4} = \dfrac{565.0}{941.8} = +0.600 \\
+			\tau &= 1 + \Gamma = 1.60
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\Gamma$ = \ansbox[1.3in]{$+0.600$}
+
+		\vspace{4pt}
+		$\tau$ = \ansbox[1.3in]{$1.60$}
+	\end{minipage}
+
+	\begin{minipage}[t]{0.58\linewidth}
+		\part Find the phase constants $\beta_1$ and $\beta_2$.
+		\begin{solution}[1.2in]
+		With $\beta = \omega\sqrt{\mu\epsilon} = \lp\omega/c\rp\sqrt{\mu_r\epsilon_r}$,
+		\eq{
+			\dfrac{\omega}{c} &= \dfrac{2\pi\lp 300\ee{6}\rp}{2.998\ee{8}} = 6.287\ \text{rad/m} \\
+			\beta_1 &= 6.287\sqrt{4} = 12.57\ \text{rad/m} \\
+			\beta_2 &= 6.287\sqrt{8\times 2} = 25.15\ \text{rad/m}
+		}
+		\end{solution}
+	\end{minipage}\hfill%
+	\begin{minipage}[t]{0.37\linewidth}
+		\raggedleft \vspace{12pt}
+		$\beta_1$ = \ansbox[1.3in]{$12.57$ rad/m}
+
+		\vspace{4pt}
+		$\beta_2$ = \ansbox[1.3in]{$25.15$ rad/m}
+	\end{minipage}
+
+	\part Write the reflected and transmitted electric fields in the time domain,
+	with $z$ in meters.
+	\begin{solution}[1.1in]
+	At normal incidence both components are tangential to the boundary, so the same
+	$\Gamma$ and $\tau$ apply to each. Both coefficients are real and positive, so
+	they scale each amplitude and leave each phase unchanged. The reflected wave
+	travels in $-z$ in medium 1, so its phase is $\omega t + \beta_1 z$. The
+	transmitted wave travels in $+z$ in medium 2, so its phase is $\omega t - \beta_2 z$.
+	The amplitudes are $0.600\times 10 = 6.00$ and $0.600\times 20 = 12.0$ V/m for the
+	reflected wave, and $1.60\times 10 = 16.0$ and $1.60\times 20 = 32.0$ V/m for the
+	transmitted wave.
+	\end{solution}
+
+	\vspace{4pt}
+	\hfill $\mathbf{E}_r(z,t)$ = \ansbox[4.6in]{$\hat{\mathbf{x}}\ 6.00\cos\lp\omega t + 12.57z\rp + \hat{\mathbf{y}}\ 12.0\cos\lp\omega t + 12.57z + \pi/3\rp$ V/m}
+
+	\vspace{4pt}
+	\hfill $\mathbf{E}_t(z,t)$ = \ansbox[4.6in]{$\hat{\mathbf{x}}\ 16.0\cos\lp\omega t - 25.15z\rp + \hat{\mathbf{y}}\ 32.0\cos\lp\omega t - 25.15z + \pi/3\rp$ V/m}
+
+	\newpage
+	\part Show that your fields keep tangential $\mathbf{E}$ continuous at $z = 0$ at
+	every time $t$.
+	\begin{solution}[1.5in]
+	At $z = 0$ the total field in medium 1 is
+	\eq{
+		\mathbf{E}_i(0,t) + \mathbf{E}_r(0,t)
+		&= \hat{\mathbf{x}}\lp 10 + 6.00\rp\cos\lp\omega t\rp + \hat{\mathbf{y}}\lp 20 + 12.0\rp\cos\lp\omega t + \pi/3\rp \\
+		&= \hat{\mathbf{x}}\ 16.0\cos\lp\omega t\rp + \hat{\mathbf{y}}\ 32.0\cos\lp\omega t + \pi/3\rp\ \text{V/m} = \mathbf{E}_t(0,t)
+	}
+	The three waves share $\omega$, and each component keeps its phase, so the two
+	sides agree at every $t$ and not only at one instant.
+	\end{solution}
+
+\end{parts}
+
 \vspace{1.5em}
 \noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
 

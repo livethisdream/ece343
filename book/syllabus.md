@@ -61,19 +61,30 @@ each assessment is scored **Mastered** or **Not Yet Mastered**.
 
 **Chapter 1: Introduction**
 
+:::{table}
+:class: no-head
+
 | LO | Description |
 | :-: | :- |
 | 1.1 | I can articulate what I will learn and how I will be assessed in this course. |
 | 1.2 | I can articulate practical applications of electromagnetics. |
+:::
 
 **Chapter 2: Fields**
+
+:::{table}
+:class: no-head
 
 | LO | Description |
 | :-: | :- |
 | 2.1 | I can recall the definition of scalar fields, vector fields, phasors, and Euler's identity. |
 | 2.2 | I can explain the basic terms and quantities used to describe electromagnetic fields. |
+:::
 
 **Chapter 3: Transmission Lines**
+
+:::{table}
+:class: no-head
 
 | LO | Description |
 | :-: | :- |
@@ -85,18 +96,26 @@ each assessment is scored **Mastered** or **Not Yet Mastered**.
 | 3.6 | I can use a Smith Chart to design a matching network for a given source and load, using series components, parallel components, shorted stubs, and open stubs. |
 | 3.7 | I can plot the transient response of a load connected to a source through a transmission line. |
 | 3.8 | I can measure the reflection coefficient across a range of frequencies and interpret the measurement using a network analyzer. |
+:::
 
 ### Module 2: Electrostatics
 
 **Chapter 4: Vector Analysis**
+
+:::{table}
+:class: no-head
 
 | LO | Description |
 | :-: | :- |
 | 4.1 | I can recognize and apply common vector calculus operations, such as: gradient, divergence, curl, and Laplacian in the three major coordinate systems. |
 | 4.2 | I can calculate surface and volume integrals in rectangular, cylindrical, and spherical coordinate systems. |
 | 4.3 | I can differentiate between Stokes' Theorem and the Divergence Theorem and apply them to various problems to simplify integrals. |
+:::
 
 **Chapter 5: Electrostatics**
+
+:::{table}
+:class: no-head
 
 | LO | Description |
 | :-: | :- |
@@ -104,18 +123,26 @@ each assessment is scored **Mastered** or **Not Yet Mastered**.
 | 5.2 | I can apply the integral and differential forms of Gauss's Law to calculate the electric field due to charge density in various geometries, including rectangular, cylindrical, and spherical coordinate systems. |
 | 5.3 | I can calculate the electric field from the scalar electric potential in a variety of geometries. |
 | 5.4 | I can apply the electric field boundary conditions to calculate electric fields on both sides of a material boundary. |
+:::
 
 ### Module 3: Magnetostatics
 
 **Chapter 6: Steady Current and Conductivity**
+
+:::{table}
+:class: no-head
 
 | LO | Description |
 | :-: | :- |
 | 6.1 | I can calculate the total current through a surface area given a current distribution. |
 | 6.2 | I can use Ohm's Law for electromagnetics to calculate the relationship between a current distribution and an electric field. |
 | 6.3 | I can articulate and identify what makes a material a good conductor and how conductivity relates to resistance. |
+:::
 
 **Chapter 7: Magnetostatics**
+
+:::{table}
+:class: no-head
 
 | LO | Description |
 | :-: | :- |
@@ -123,18 +150,26 @@ each assessment is scored **Mastered** or **Not Yet Mastered**.
 | 7.2 | I can articulate the meaning of both the integral form and point form of Gauss's Law for magnetism. |
 | 7.3 | I can use Ampere's Law to calculate the magnetic field at an observation point for simple magnetostatic systems. |
 | 7.4 | I can apply the magnetic field boundary conditions to calculate magnetic fields on both sides of a material boundary. |
+:::
 
 ### Module 4: Dynamic Fields
 
 **Chapter 8: Dynamic Fields**
+
+:::{table}
+:class: no-head
 
 | LO | Description |
 | :-: | :- |
 | 8.1 | I can articulate the significance of the displacement current and calculate it, given a time-varying electric field. |
 | 8.2 | I can articulate the meaning of and calculate the relaxation time for a variety of materials. |
 | 8.3 | I know the forms of Maxwell's equations for time-varying fields and use them to calculate electric and magnetic fields for a variety of physical systems. |
+:::
 
 **Chapter 9: Plane Waves**
+
+:::{table}
+:class: no-head
 
 | LO | Description |
 | :-: | :- |
@@ -143,6 +178,7 @@ each assessment is scored **Mastered** or **Not Yet Mastered**.
 | 9.3 | I can calculate the electric and magnetic fields for a UPW. |
 | 9.4 | I can articulate the concept of polarization and determine the polarization for various UPWs. |
 | 9.5 | I can determine the reflection and transmission of UPW at a boundary for Transverse Electric (TE) and Transverse Magnetic (TM) waves, using boundary conditions. |
+:::
 
 ## Grading
 

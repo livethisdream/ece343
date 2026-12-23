@@ -274,8 +274,22 @@ div.admonition.example-problem > *:not(.admonition-title) {
      header's text starts exactly above the column's text. */
   padding: 0.5em 1.05em;
   border: none;
+  /* An open header: colored text over a rule, not a filled bar (Neil,
+     2026-12-23: "Does the header for each LO table have to be filled in?"). */
+  border-bottom: 2px solid var(--blue, #0067b9);
   text-align: left;
 }
+/* A table whose columns need no labels (Neil, 2026-12-23, of the LO tables:
+   "Are the headers even necessary??"). The header row stays in the markup for
+   a screen reader and is taken off the screen; a rule closes the top. */
+.bd-article table.no-head thead {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.bd-article table.no-head { border-top: 2px solid var(--blue, #0067b9); }
+/* One width for the number column, so the sentences start at the same place
+   in every one of these tables down the page. */
+.bd-article table.no-head td:first-child { width: 4.2em; }
 .bd-article table tbody td {
   padding: 0.45em 0.85em;
   border-bottom: 1px solid var(--tbl-rule, #b9d2e5);
@@ -1219,10 +1233,11 @@ html[data-theme="dark"] .bd-article :not(pre) > code {
 
 /* Tables — the biggest offender */
 html[data-theme="dark"] .bd-article table thead tr {
-  background-color: #1e4e7a;
+  background-color: transparent;
 }
 html[data-theme="dark"] .bd-article table thead th {
-  color: #ffffff;
+  color: #8cc4ee;
+  border-bottom-color: #5aa3e5;
 }
 html[data-theme="dark"] .bd-article table tbody td {
   color: #e6edf3 !important;
@@ -1599,10 +1614,11 @@ html:not([data-theme="light"]) .bd-article :not(pre) > code {
   color: #82bce8;
 }
 html:not([data-theme="light"]) .bd-article table thead tr {
-  background-color: #1e4e7a;
+  background-color: transparent;
 }
 html:not([data-theme="light"]) .bd-article table thead th {
-  color: #ffffff;
+  color: #8cc4ee;
+  border-bottom-color: #5aa3e5;
 }
 html:not([data-theme="light"]) .bd-article table tbody td {
   color: #e6edf3 !important;

@@ -49,8 +49,8 @@
   /* Table skin. custom.css styles the tables and used to hardcode these as
      light-mode literals -- including `color:#000 !important` on every cell,
      which went invisible the moment the palette flipped. Tokens instead. */
-  --tbl-head:     #0067b9;
-  --tbl-head-ink: #ffffff;
+  --tbl-head:     transparent;
+  --tbl-head-ink: #004a85;
   --tbl-stripe:   #f5f9fc;
   --tbl-hover:    #f0f5fa;
   --tbl-rule:     #b9d2e5;
@@ -91,7 +91,7 @@
     --key-soft:    rgba(169, 180, 192, 0.10);
     --fig-far:     #1d3350;
     --fig-line:    #93a3b5;
-    --tbl-head:     #17334f;
+    --tbl-head:     transparent;
     --tbl-head-ink: #cfe4f6;
     --tbl-stripe:   rgba(140, 196, 238, 0.07);
     --tbl-hover:    rgba(140, 196, 238, 0.13);
@@ -125,7 +125,7 @@
   --key-soft:    rgba(169, 180, 192, 0.10);
   --fig-far:     #1d3350;
   --fig-line:    #93a3b5;
-  --tbl-head:     #17334f;
+  --tbl-head:     transparent;
   --tbl-head-ink: #cfe4f6;
   --tbl-stripe:   rgba(140, 196, 238, 0.07);
   --tbl-hover:    rgba(140, 196, 238, 0.13);

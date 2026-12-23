@@ -192,7 +192,7 @@ objectives, shown on four **graded reviews**, the **final exam**, your
 | :- | :-: | :- |
 | Graded reviews (GR 1 to GR 4) | 40% | Percent of course LOs mastered |
 | Final exam | 30% | Specification scale of 0, 0.5, or 1 per problem |
-| Engagement | 20% | Labs, practice problems, EI, and an optional research paper |
+| Engagement | 20% | Labs, practice problems, and EI |
 | Quizzes | 10% | Short quizzes during the semester |
 
 ### Progress (midterm) grade
@@ -246,10 +246,6 @@ ways:
   correctness.
 - **Attending Extra Instruction (EI).** Book time with an instructor and come
   with specific questions.
-- **Research paper.** Up to 5 engagement points for a research paper on a
-  relevant, pre-approved topic. It must be in **IEEE format**, contain at
-  least **3 scholarly references**, and meet the submission standards in this
-  syllabus.
 
 ### Quizzes
 

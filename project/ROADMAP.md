@@ -14,8 +14,9 @@ working rules apply here.
   L33-L41).
 - **Objectives are the Spring 2025 list**, numbered by textbook chapter
   (34 in all), so they still match the slides and the assessments.
-- **Grades and weights are the same as 2025** for now: LO assessments 40%,
-  GRs 20%, final exam 25%, engagement 15%.
+- **Grade weights** (Neil, 2026-12-23): graded reviews 40%, final exam 30%,
+  engagement 20% (labs and practice problems), quizzes 10%. The LO assessments
+  are the four GRs. Quiz dates and format are not set yet.
 - **The L15-L16 lab is a team lab** (Neil, 2026-10-29): two or three cadets
   to a station, one report per team for both periods, where 444's labs are
   individual. The 2027 packet keeps the 2025 procedure and fixes its errors:

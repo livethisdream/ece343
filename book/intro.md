@@ -77,23 +77,30 @@ USAFA · Dept. of Electrical &amp; Computer Engineering · Spring 2027
   <div class="deliverable-card">
     <h2>Graded Reviews</h2>
     <p class="d-eyebrow">Per objective · Individual</p>
-    <p class="d-weight"><span class="d-w-num">60%</span> of course grade</p>
+    <p class="d-weight"><span class="d-w-num">40%</span> of course grade</p>
     <p class="d-due">Four GRs, one per module · each learning objective scored Mastered or Not Yet Mastered</p>
     <a class="d-link" href="syllabus.html#graded-reviews">How mastery grading works →</a>
   </div>
   <div class="deliverable-card">
     <h2>Final Exam</h2>
     <p class="d-eyebrow">Individual</p>
-    <p class="d-weight"><span class="d-w-num">25%</span> of course grade</p>
+    <p class="d-weight"><span class="d-w-num">30%</span> of course grade</p>
     <p class="d-due">During the assigned period in finals week</p>
     <a class="d-link" href="syllabus.html#the-final-exam">How it is graded →</a>
   </div>
   <div class="deliverable-card">
     <h2>Engagement</h2>
     <p class="d-eyebrow">Ongoing</p>
-    <p class="d-weight"><span class="d-w-num">15%</span> of course grade</p>
-    <p class="d-due">Practice problems, EI, and an optional research paper</p>
+    <p class="d-weight"><span class="d-w-num">20%</span> of course grade</p>
+    <p class="d-due">Labs, practice problems, EI, and an optional research paper</p>
     <a class="d-link" href="syllabus.html#engagement-credits-ec">Ways to earn engagement →</a>
+  </div>
+  <div class="deliverable-card">
+    <h2>Quizzes</h2>
+    <p class="d-eyebrow">Individual</p>
+    <p class="d-weight"><span class="d-w-num">10%</span> of course grade</p>
+    <p class="d-due">Short quizzes during the semester</p>
+    <a class="d-link" href="syllabus.html#quizzes">About the quizzes →</a>
   </div>
 </div>
 ::::

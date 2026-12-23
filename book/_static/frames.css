@@ -410,7 +410,10 @@ iframe.viz {
   display: grid; grid-template-columns: auto minmax(0, 1fr);
   column-gap: .75em; row-gap: .1em; align-items: start;
   background: var(--panel); border: 1px solid var(--rule);
-  border-left: 4px solid var(--blue); border-radius: 6px;
+  /* A color strip sits on a square edge (Neil, 2026-12-23: the strips must
+     "line up with the edge of the box. No rectangle over oval stuff"), so
+     only the far corners are rounded. */
+  border-left: 4px solid var(--blue); border-radius: 0 6px 6px 0;
   padding: .5em .85em .45em .7em; box-shadow: var(--shadow);
   transition: opacity .18s ease;
 }
@@ -445,7 +448,7 @@ iframe.viz {
 
 .takeaway {
   background: var(--soft); color: var(--ink); border: 1px solid var(--rule);
-  border-left: 4px solid var(--blue); border-radius: 6px;
+  border-left: 4px solid var(--blue); border-radius: 0 6px 6px 0;
   padding: .6em 1em; font-weight: 600; line-height: 1.35;
 }
 .takeaway p { margin: 0; max-width: none; color: inherit; }

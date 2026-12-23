@@ -49,11 +49,10 @@ body.chrome-away .hud { transform: translateX(-50%) translateY(160%); opacity: 0
 .page .module-toc,
 .page .schedule-grid,
 .page .deliverable-cards,
-.page .hero,
-.page .pst-scrollable-table-container,
-.page .table-scroll,
-.page > table,
-.page section > table { grid-column: wide; }
+.page .hero { grid-column: wide; }
+/* Tables stay in the text column (Neil, 2026-12-23: "the full LO table goes
+   all the way across the page and the heading is at a weird spot"), so a
+   table's edges line up with the heading and the paragraph above it. */
 
 /* ---- document rhythm --------------------------------------------------- */
 /* shell.css sets margin:0 on p/h1/h2 because a frame lays out with flex gap.

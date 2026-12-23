@@ -270,7 +270,9 @@ div.admonition.example-problem > *:not(.admonition-title) {
 .bd-article table thead th {
   color: var(--tbl-head-ink, #ffffff);
   font-weight: 600;
-  padding: 0.5em 0.85em;
+  /* 1.05em of the smaller header type equals the body cell's .85em, so a
+     header's text starts exactly above the column's text. */
+  padding: 0.5em 1.05em;
   border: none;
   text-align: left;
 }
@@ -544,7 +546,7 @@ nav .theme-switch-button {
 }
 .bd-article .block-card .num {
   font-family: 'JetBrains Mono', 'Menlo', monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: #5b6573;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -565,7 +567,7 @@ nav .theme-switch-button {
   flex: 1;
 }
 .bd-article .block-card footer {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--card-foot, #1d7a4d);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -592,7 +594,7 @@ nav .theme-switch-button {
 }
 .bd-article .deliverable-card .d-eyebrow {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #1f6098;
   letter-spacing: 0.12em;
@@ -900,7 +902,7 @@ audio.lesson-demo {
   border-left-color: #004a85;
 }
 .bd-article .mt-card .mt-kind {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.10em;
@@ -1322,6 +1324,8 @@ html[data-theme="dark"] .bd-article .mt-card {
   border-color: #3a4552;
   color: #e6edf3 !important;
 }
+html[data-theme="dark"] .bd-article .block-card .num { color: #a9b6c4; }
+html[data-theme="dark"] .bd-article .block-card footer { color: #6fcf9c; }
 html[data-theme="dark"] .bd-article .block-card h3,
 html[data-theme="dark"] .bd-article .mt-card h4 {
   color: #b4d4f0;
@@ -1687,6 +1691,8 @@ html:not([data-theme="light"]) .bd-article .mt-card {
   border-color: #3a4552;
   color: #e6edf3 !important;
 }
+html:not([data-theme="light"]) .bd-article .block-card .num { color: #a9b6c4; }
+html:not([data-theme="light"]) .bd-article .block-card footer { color: #6fcf9c; }
 html:not([data-theme="light"]) .bd-article .block-card h3,
 html:not([data-theme="light"]) .bd-article .mt-card h4 {
   color: #b4d4f0;

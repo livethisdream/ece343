@@ -172,7 +172,7 @@ $$e^{j90^\circ} = j$$
 **Euler's identity** connects the complex exponential to the sinusoids. It is a
 result from calculus, and we use it here without proof. The complex number
 $e^{j\theta}$ has magnitude 1, so it is a point on the unit circle in the
-complex plane, at angle $\theta$ from the real axis. In the figure, the amber leg
+complex plane, at angle $\theta$ from the real axis. In the figure, the purple leg
 is the real part, $\cos\theta$, and the teal leg is the imaginary part,
 $j\sin\theta$; together they reach the same point as the arrow.
 As $\theta$ increases, the point moves counterclockwise around the circle. At
@@ -252,8 +252,8 @@ dependence at the end.
 The left panel shows the complex number $\widetilde{V} e^{j\omega t}$. Its
 length is the amplitude $A$, and it rotates counterclockwise at $\omega$
 radians per second; the faint arrow is the phasor $\widetilde{V}$ itself, its
-position at $t = 0$. The amber dot on the real axis is its real part, which is
-the voltage $v(t)$ at this instant, and the same value appears as the amber dot
+position at $t = 0$. The purple dot on the real axis is its real part, which is
+the voltage $v(t)$ at this instant, and the same value appears as the purple dot
 on the sinusoid at right. Change $\phi$ and the whole sinusoid shifts in time;
 change $A$ and it grows or shrinks. A phasor is a snapshot of the rotating arrow
 at $t = 0$, and that snapshot is enough to rebuild the whole signal.

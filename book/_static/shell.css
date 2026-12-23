@@ -748,12 +748,13 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
 /* A term in an equation takes the color its figure draws it in (Neil,
    2026-12-23: "How does the green card on that slide relate to the image?").
    Write \class{q1}{...} and \class{q2}{...} in the math; the figure uses
-   AMBER and TEAL from scripts/graphics. Two at most on a frame. */
-.q1 { color: #8a5a00; }
+   PURPLE and TEAL from scripts/graphics (Neil, 2026-12-23: "Use teal and
+   purple"). Two at most on a frame. */
+.q1 { color: #8e3a80; }
 .q2 { color: #0b6b7d; }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .q1 { color: #e3b35c; }
+  html:not([data-theme="light"]) .q1 { color: #dda0d4; }
   html:not([data-theme="light"]) .q2 { color: #62c6d8; }
 }
-html[data-theme="dark"] .q1 { color: #e3b35c; }
+html[data-theme="dark"] .q1 { color: #dda0d4; }
 html[data-theme="dark"] .q2 { color: #62c6d8; }

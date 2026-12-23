@@ -40,7 +40,7 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
 
-NAVY, BLUE, AMBER, RED, GRAY, INK = "#004a85", "#0067b9", "#8a5a00", "#b01e24", "#5b6573", "#15202b"
+NAVY, BLUE, PURPLE, RED, GRAY, INK = "#004a85", "#0067b9", "#8e3a80", "#b01e24", "#5b6573", "#15202b"
 TEAL = "#0b6b7d"   # the second highlighted quantity, where a frame needs two
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "book/extras/viz/img"
@@ -125,8 +125,8 @@ def traveling_pulse():
     ax.text(a + shift + 0.4, 1.08, "f(x − vΔt) at t + Δt", ha="center", va="bottom", fontsize=14,
             color=NAVY, fontstyle="italic")
     ax.annotate("", xy=(a + shift, 0.55), xytext=(a, 0.55),
-                arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=1.8))
-    ax.text(a + shift / 2, 0.6, "vΔt", ha="center", va="bottom", fontsize=15, color=AMBER, fontstyle="italic")
+                arrowprops=dict(arrowstyle="-|>", color=PURPLE, lw=1.8))
+    ax.text(a + shift / 2, 0.6, "vΔt", ha="center", va="bottom", fontsize=15, color=PURPLE, fontstyle="italic")
     ax.axhline(0, color="#c7d2e0", lw=1.2)
     ax.set_xlim(0, 10); ax.set_ylim(-0.08, 1.35)
     ax.set_xticks([]); ax.set_yticks([])
@@ -172,15 +172,15 @@ def sinusoid():
         ax.plot(u, np.cos(2 * np.pi * u), color=NAVY, lw=2.6)
         ax.axhline(0, color="#c7d2e0", lw=1.2)
         ax.annotate("", xy=(2, 1.22), xytext=(1, 1.22),
-                    arrowprops=dict(arrowstyle="<|-|>", color=AMBER, lw=1.6, mutation_scale=14))
-        ax.text(1.5, 1.3, span, ha="center", va="bottom", fontsize=15, color=AMBER, fontstyle="italic")
+                    arrowprops=dict(arrowstyle="<|-|>", color=PURPLE, lw=1.6, mutation_scale=14))
+        ax.text(1.5, 1.3, span, ha="center", va="bottom", fontsize=15, color=PURPLE, fontstyle="italic")
         for xx in (1, 2):
-            ax.plot([xx, xx], [1.0, 1.22], color=AMBER, lw=1.0, ls=":")
+            ax.plot([xx, xx], [1.0, 1.22], color=PURPLE, lw=1.0, ls=":")
         ax.text(2.66, 0, var, ha="left", va="center", fontsize=15, color=GRAY, fontstyle="italic")
         ax.text(0.02, -1.18, where, ha="left", va="top", fontsize=12.5, color=GRAY)
         ax.annotate("", xy=(0.5, 0), xytext=(0.5, -1),
-                    arrowprops=dict(arrowstyle="<|-|>", color=AMBER, lw=1.4, mutation_scale=12))
-        ax.text(0.42, -0.5, "A", ha="right", va="center", fontsize=14, color=AMBER, fontstyle="italic")
+                    arrowprops=dict(arrowstyle="<|-|>", color=PURPLE, lw=1.4, mutation_scale=12))
+        ax.text(0.42, -0.5, "A", ha="right", va="center", fontsize=14, color=PURPLE, fontstyle="italic")
         ax.set_xlim(0, 2.85); ax.set_ylim(-1.5, 1.75)
         bare(ax)
     fig.subplots_adjust(hspace=0.25)
@@ -206,24 +206,24 @@ def unit_circle(conj=False):
     arrow(ax, (0, 0), (c, sn), color=NAVY, lw=2.6)
     sup(ax, c + 0.06, sn + 0.1, "e", "jθ", color=NAVY, size=17)
     a = np.linspace(0, th, 40)
-    ax.plot(0.3 * np.cos(a), 0.3 * np.sin(a), color=AMBER, lw=1.5)
-    ax.text(0.4, 0.17, "θ", fontsize=15, color=AMBER, fontstyle="italic", ha="center", va="center")
+    ax.plot(0.3 * np.cos(a), 0.3 * np.sin(a), color=PURPLE, lw=1.5)
+    ax.text(0.4, 0.17, "θ", fontsize=15, color=PURPLE, fontstyle="italic", ha="center", va="center")
     if conj:
         arrow(ax, (0, 0), (c, -sn), color=BLUE, lw=2.6)
         sup(ax, c + 0.06, -sn - 0.1, "e", "−jθ", color=BLUE, size=17)
         ax.plot([c, 2 * c], [sn, 0], color=GRAY, lw=1.2, ls="--")
         ax.plot([c, 2 * c], [-sn, 0], color=GRAY, lw=1.2, ls="--")
-        arrow(ax, (0, 0), (2 * c, 0), color=AMBER, lw=2.8)
-        ax.text(2 * c + 0.08, 0.1, "2 cos θ", ha="left", va="bottom", fontsize=15, color=AMBER,
+        arrow(ax, (0, 0), (2 * c, 0), color=PURPLE, lw=2.8)
+        ax.text(2 * c + 0.08, 0.1, "2 cos θ", ha="left", va="bottom", fontsize=15, color=PURPLE,
                 fontstyle="italic")
         ax.text(0, -1.62, "the sum is real", ha="center", va="top", fontsize=13, color=GRAY)
         save(fig, "L02-conjugates.svg")
         return
     # Tip to tail, in the colors the equation uses: cos θ along the real axis,
     # then j sin θ straight up to the point.
-    ax.plot([0, c], [0, 0], color=AMBER, lw=3.0, solid_capstyle="butt", zorder=2)
+    ax.plot([0, c], [0, 0], color=PURPLE, lw=3.0, solid_capstyle="butt", zorder=2)
     ax.plot([c, c], [0, sn], color=TEAL, lw=3.0, solid_capstyle="butt", zorder=2)
-    ax.text(c / 2, -0.09, "cos θ", ha="center", va="top", fontsize=15, color=AMBER, fontstyle="italic")
+    ax.text(c / 2, -0.09, "cos θ", ha="center", va="top", fontsize=15, color=PURPLE, fontstyle="italic")
     # Reads up the leg: set level, the label would run across the circle.
     ax.text(c + 0.06, sn / 2 - 0.09, "j sin θ", ha="left", va="center", fontsize=14, color=TEAL,
             fontstyle="italic", rotation=90)
@@ -243,13 +243,13 @@ def phasor(mode="plain"):
         ax.text(0.12, 1.3, "Im", ha="left", va="top", fontsize=13, color=GRAY)
         arrow(ax, (0, 0), (3, 0), color=NAVY, lw=2.6)
         arrow(ax, (3, 0), (3, -4), color=BLUE, lw=2.6)
-        arrow(ax, (0, 0), (3, -4), color=AMBER, lw=2.8)
+        arrow(ax, (0, 0), (3, -4), color=PURPLE, lw=2.8)
         ax.text(1.5, 0.18, "3", ha="center", va="bottom", fontsize=16, color=NAVY)
         ax.text(3.18, -2.0, "−j4", ha="left", va="center", fontsize=16, color=BLUE)
-        ax.text(1.25, -2.35, "5", ha="right", va="center", fontsize=16, color=AMBER)
+        ax.text(1.25, -2.35, "5", ha="right", va="center", fontsize=16, color=PURPLE)
         a = np.linspace(0, -np.arctan2(4, 3), 40)
-        ax.plot(0.9 * np.cos(a), 0.9 * np.sin(a), color=AMBER, lw=1.5)
-        ax.text(1.12, -0.42, "−53.1°", ha="left", va="center", fontsize=14, color=AMBER)
+        ax.plot(0.9 * np.cos(a), 0.9 * np.sin(a), color=PURPLE, lw=1.5)
+        ax.text(1.12, -0.42, "−53.1°", ha="left", va="center", fontsize=14, color=PURPLE)
         ax.set_xlim(-1.3, 5.8); ax.set_ylim(-5.0, 1.5)
         save(fig, "L02-phasor-sum.svg")
         return
@@ -259,16 +259,16 @@ def phasor(mode="plain"):
     c, sn = A * np.cos(ph), A * np.sin(ph)
     arrow(ax, (0, 0), (c, sn), color=NAVY, lw=2.8)
     a = np.linspace(0, ph, 40)
-    ax.plot(0.36 * np.cos(a), 0.36 * np.sin(a), color=AMBER, lw=1.5)
-    ax.text(0.47, 0.14, "ϕ", fontsize=15, color=AMBER, fontstyle="italic", ha="center", va="center")
+    ax.plot(0.36 * np.cos(a), 0.36 * np.sin(a), color=PURPLE, lw=1.5)
+    ax.text(0.47, 0.14, "ϕ", fontsize=15, color=PURPLE, fontstyle="italic", ha="center", va="center")
     if mode == "plain":
         ax.text(c + 0.05, sn + 0.12, "Ṽ = A∠ϕ", ha="center", va="bottom", fontsize=16, color=NAVY,
                 fontstyle="italic")
         ax.text(c / 2 - 0.1, sn / 2 + 0.12, "A", ha="right", va="bottom", fontsize=15, color=NAVY,
                 fontstyle="italic")
-        ax.plot([c, c], [0, sn], color=AMBER, lw=1.4, ls="--")
-        ax.plot([0, c], [0, 0], color=AMBER, lw=3.0, solid_capstyle="butt", zorder=2)
-        ax.text(c / 2, -0.09, "A cos ϕ", ha="center", va="top", fontsize=15, color=AMBER,
+        ax.plot([c, c], [0, sn], color=PURPLE, lw=1.4, ls="--")
+        ax.plot([0, c], [0, 0], color=PURPLE, lw=3.0, solid_capstyle="butt", zorder=2)
+        ax.text(c / 2, -0.09, "A cos ϕ", ha="center", va="top", fontsize=15, color=PURPLE,
                 fontstyle="italic")
         ax.text(0, -1.62, "the real part is v(t) at t = 0", ha="center", va="top", fontsize=13,
                 color=GRAY)
@@ -276,8 +276,8 @@ def phasor(mode="plain"):
         return
     ax.text(c + 0.06, sn + 0.06, "Ṽ", ha="left", va="bottom", fontsize=17, color=NAVY, fontstyle="italic")
     k = 1.3
-    arrow(ax, (0, 0), (-k * sn, k * c), color=AMBER, lw=2.8)
-    ax.text(-k * sn - 0.04, k * c + 0.06, "jωṼ", ha="center", va="bottom", fontsize=17, color=AMBER,
+    arrow(ax, (0, 0), (-k * sn, k * c), color=PURPLE, lw=2.8)
+    ax.text(-k * sn - 0.04, k * c + 0.06, "jωṼ", ha="center", va="bottom", fontsize=17, color=PURPLE,
             fontstyle="italic")
     q = 0.16
     ux, uy = np.cos(ph), np.sin(ph)
@@ -303,8 +303,8 @@ def e_force():
     ax.add_patch(Circle((2.7, 1.55), 0.2, fc=RED, ec=INK, lw=1.0, zorder=4))
     ax.text(2.7, 1.55, "+", ha="center", va="center", fontsize=13, color="white", zorder=5)
     ax.text(2.42, 1.55, "q", ha="right", va="center", fontsize=16, color=RED, fontstyle="italic")
-    arrow(ax, (2.7, 1.33), (2.7, 0.45), color=AMBER, lw=3.0, ms=18)
-    ax.text(2.86, 0.85, "F = qE", ha="left", va="center", fontsize=16, color=AMBER, fontstyle="italic")
+    arrow(ax, (2.7, 1.33), (2.7, 0.45), color=PURPLE, lw=3.0, ms=18)
+    ax.text(2.86, 0.85, "F = qE", ha="left", va="center", fontsize=16, color=PURPLE, fontstyle="italic")
     ax.text(5.15, 1.2, "ε", ha="left", va="center", fontsize=18, color=GRAY, fontstyle="italic")
     ax.set_xlim(-0.2, 5.6); ax.set_ylim(-0.8, 3.15)
     save(fig, "L02-e-force.svg")
@@ -330,8 +330,8 @@ def b_force():
     ax.text(0.92, 0.85, "q", ha="right", va="center", fontsize=16, color=RED, fontstyle="italic")
     arrow(ax, (1.42, 0.85), (2.75, 0.85), color=NAVY, lw=2.8, ms=18)
     ax.text(2.82, 0.85, "v", ha="left", va="center", fontsize=17, color=NAVY, fontweight="bold")
-    arrow(ax, (1.2, 1.07), (1.2, 2.3), color=AMBER, lw=3.0, ms=18)
-    ax.text(1.36, 2.15, "F = qv × B", ha="left", va="center", fontsize=16, color=AMBER, fontstyle="italic")
+    arrow(ax, (1.2, 1.07), (1.2, 2.3), color=PURPLE, lw=3.0, ms=18)
+    ax.text(1.36, 2.15, "F = qv × B", ha="left", va="center", fontsize=16, color=PURPLE, fontstyle="italic")
     ax.set_xlim(0, 5.4); ax.set_ylim(0, 3.95)
     save(fig, "L02-b-force.svg")
 
@@ -344,8 +344,8 @@ def conductor():
     ax.add_patch(Ellipse((5.0, 1.2), 0.5, 1.4, fc="#d8ad7c", ec=INK, lw=1.2, zorder=3))
     ax.add_patch(Ellipse((0.4, 1.2), 0.5, 1.4, fc="#e9c9a3", ec=INK, lw=1.2, zorder=1))
     for y in (0.85, 1.2, 1.55):
-        arrow(ax, (1.0, y), (4.2, y), color=AMBER, lw=2.0, ms=14, z=4)
-    ax.text(2.6, 2.02, "J = σE", ha="center", va="bottom", fontsize=17, color=AMBER, fontstyle="italic")
+        arrow(ax, (1.0, y), (4.2, y), color=PURPLE, lw=2.0, ms=14, z=4)
+    ax.text(2.6, 2.02, "J = σE", ha="center", va="bottom", fontsize=17, color=PURPLE, fontstyle="italic")
     arrow(ax, (1.0, 0.02), (4.2, 0.02), color=NAVY, lw=2.4, ms=16)
     ax.text(4.3, 0.02, "E", ha="left", va="center", fontsize=17, color=NAVY, fontweight="bold")
     ax.annotate("area A", xy=(5.05, 1.5), xytext=(5.5, 2.45), fontsize=13.5, color=GRAY,

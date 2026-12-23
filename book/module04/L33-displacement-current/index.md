@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Faraday's Law and Displacement Current</h1>
 
 <div class="title-rule"></div>
 
 Today we let the fields change in time.
 
-Lesson 33 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 33 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

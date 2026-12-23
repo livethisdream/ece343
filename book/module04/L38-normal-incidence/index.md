@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Normal Incidence</h1>
 
 <div class="title-rule"></div>
 
 Today a plane wave meets a boundary head-on, and the boundary conditions decide how much of it reflects.
 
-Lesson 38 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 38 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

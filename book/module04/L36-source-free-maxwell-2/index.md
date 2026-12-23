@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Plane-Wave Solutions and Lossy Media</h1>
 
 <div class="title-rule"></div>
 
 Today we solve the Helmholtz equation, then add conductivity and find how fast a wave decays.
 
-Lesson 36 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 36 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

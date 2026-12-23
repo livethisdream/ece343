@@ -161,7 +161,7 @@ def terminal(ax, x, y):
     ax.add_patch(Circle((x, y), 0.08, fc="white", ec=INK, lw=1.4, zorder=4))
 
 
-RED, FADE = "#b01e24", "#b9c2cc"
+HOT, FADE = "#0067b9", "#b9c2cc"   # what a frame is about, and the rest
 
 
 def lumped_cell(name="L03-lumped-cell.svg", mode="all"):
@@ -177,10 +177,10 @@ def lumped_cell(name="L03-lumped-cell.svg", mode="all"):
     ax.set_aspect("equal"); ax.axis("off")
     yt, yb, xe = 2.0, 0.0, 9.4            # rails, and the output terminals
     lossless = mode == "lossless"
-    ser = RED if mode == "kvl" else (FADE if mode == "kcl" else INK)
-    shu = RED if mode == "kcl" else (FADE if mode == "kvl" else INK)
-    ser_lab = RED if mode == "kvl" else (FADE if mode == "kcl" else NAVY)
-    shu_lab = RED if mode == "kcl" else (FADE if mode == "kvl" else NAVY)
+    ser = HOT if mode == "kvl" else (FADE if mode == "kcl" else INK)
+    shu = HOT if mode == "kcl" else (FADE if mode == "kvl" else INK)
+    ser_lab = HOT if mode == "kvl" else (FADE if mode == "kcl" else NAVY)
+    shu_lab = HOT if mode == "kcl" else (FADE if mode == "kvl" else NAVY)
     # top rail: terminal, R'dz, L'dz, junction, terminal
     if lossless:
         ax.plot([0, 2.9], [yt, yt], color=INK, lw=1.6)
@@ -228,16 +228,16 @@ def lumped_cell(name="L03-lumped-cell.svg", mode="all"):
         # the output terminals, and back along the return conductor
         t = np.radians(np.linspace(250, -70, 120))
         cx, cy, rx, ry = xe / 2, 0.98, 3.9, 0.58
-        ax.plot(cx + rx * np.cos(t), cy + ry * np.sin(t), color=RED, lw=1.5, ls=(0, (5, 3)), zorder=4)
+        ax.plot(cx + rx * np.cos(t), cy + ry * np.sin(t), color=HOT, lw=1.5, ls=(0, (5, 3)), zorder=4)
         ax.add_patch(FancyArrowPatch((cx + rx * np.cos(t[-3]), cy + ry * np.sin(t[-3])),
                                      (cx + rx * np.cos(t[-1]), cy + ry * np.sin(t[-1])),
-                                     arrowstyle="-|>", mutation_scale=16, color=RED, lw=1.5, zorder=4))
-        ax.text(2.6, 0.98, "loop", ha="center", va="center", fontsize=13, color=RED)
+                                     arrowstyle="-|>", mutation_scale=16, color=HOT, lw=1.5, zorder=4))
+        ax.text(2.6, 0.98, "loop", ha="center", va="center", fontsize=13, color=HOT)
     if mode == "kcl":
         # the node the shunt elements hang from
-        ax.add_patch(Circle(((xg + xc) / 2, yt), 1.0, fc="none", ec=RED, lw=1.5,
+        ax.add_patch(Circle(((xg + xc) / 2, yt), 1.0, fc="none", ec=HOT, lw=1.5,
                             ls=(0, (5, 3)), zorder=4))
-        ax.text((xg + xc) / 2, yt + 1.12, "node", ha="center", va="bottom", fontsize=13, color=RED)
+        ax.text((xg + xc) / 2, yt + 1.12, "node", ha="center", va="bottom", fontsize=13, color=HOT)
     # length bracket
     ax.annotate("", xy=(xe, -0.55), xytext=(0, -0.55),
                 arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.2))
@@ -257,16 +257,16 @@ def chain():
     for k in range(n):
         hot = k == 2
         ax.add_patch(Rectangle((k * w + 0.12, yb - 0.22), w - 0.24, yt - yb + 0.44,
-                               fc="#fbe9ea" if hot else FILL, ec=RED if hot else BLUE,
+                               fc=NAVY if hot else FILL, ec=NAVY if hot else "#9db7d1",
                                lw=1.6 if hot else 1.1, zorder=3))
         ax.text(k * w + w / 2, (yt + yb) / 2, "R′ L′\nG′ C′", ha="center", va="center",
-                fontsize=12.5, color=RED if hot else NAVY, fontstyle="italic", zorder=4,
+                fontsize=12.5, color="white" if hot else GRAY, fontstyle="italic", zorder=4,
                 linespacing=1.35)
     ax.text(-0.75, yt + 0.25, "source", ha="center", va="bottom", fontsize=13, color=GRAY)
     ax.text(n * w + 0.75, yt + 0.25, "load", ha="center", va="bottom", fontsize=13, color=GRAY)
     ax.annotate("", xy=(3 * w - 0.12, yb - 0.55), xytext=(2 * w + 0.12, yb - 0.55),
-                arrowprops=dict(arrowstyle="<|-|>", color=RED, lw=1.2))
-    ax.text(2.5 * w, yb - 0.72, "Δz ≪ λ", ha="center", va="top", fontsize=16, color=RED,
+                arrowprops=dict(arrowstyle="<|-|>", color=HOT, lw=1.2))
+    ax.text(2.5 * w, yb - 0.72, "Δz ≪ λ", ha="center", va="top", fontsize=16, color=HOT,
             fontstyle="italic")
     ax.annotate("", xy=(n * w, yt + 0.62), xytext=(0, yt + 0.62),
                 arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.2))

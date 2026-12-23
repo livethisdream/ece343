@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Magnetic Boundary Conditions</h1>
 
 <div class="title-rule"></div>
 
 Today we find what the magnetic field must do where one material meets another.
 
-Lesson 31 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 31 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

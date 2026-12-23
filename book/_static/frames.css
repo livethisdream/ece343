@@ -410,7 +410,10 @@ iframe.viz {
   display: grid; grid-template-columns: auto minmax(0, 1fr);
   column-gap: .75em; row-gap: .1em; align-items: start;
   background: var(--panel); border: 1px solid var(--rule);
-  border-left: 4px solid var(--blue); border-radius: 6px;
+  /* No color bar down the side (Neil, 2026-12-23: "No rectangle over oval
+     stuff"; a design check then flagged every side stripe on the site). The
+     box is a full thin border and a tint; the number badge marks a step. */
+  border-radius: 6px;
   padding: .5em .85em .45em .7em; box-shadow: var(--shadow);
   transition: opacity .18s ease;
 }
@@ -436,13 +439,17 @@ iframe.viz {
 .step.bare::before { grid-row: 1; margin-top: 0; }
 .step.bare > .step-label { font-size: 1em; font-weight: 500; color: var(--ink); }
 /* A step that states a result rather than a move: `:class: result`. */
-.step.result { border-left-color: var(--red); background: var(--soft-red); }
-.step.result::before { background: var(--red); }
+/* Green, light (Neil, 2026-12-23: first "there are some red/blue conflicts
+   I don't love", then of a dark navy card, "I hate that dark blue ...
+   Green?"). The result is a pale green card with a green edge and badge, and
+   the takeaway is a pale blue bar: no red, and no dark fills. */
+.step.result { background: rgba(26, 127, 75, .11); border-color: rgba(26, 127, 75, .45); }
+.step.result::before { background: #1a7f4b; }
 
 .takeaway {
-  background: #0b2f57; color: #fff; border-radius: 6px;
+  background: var(--soft); color: var(--ink); border: 1px solid var(--rule);
+  border-radius: 6px;
   padding: .6em 1em; font-weight: 600; line-height: 1.35;
-  box-shadow: var(--shadow);
 }
 .takeaway p { margin: 0; max-width: none; color: inherit; }
 .takeaway a { color: inherit; }
@@ -531,7 +538,7 @@ html.builds[data-mode="present"] .frame .steps { cursor: pointer; }
 @media (max-width: 430px) {
   [data-mode="present"] .frame .deliverable-cards { margin: 6px 0; gap: 6px; }
   [data-mode="present"] .frame .deliverable-card { padding: 9px 14px 8px; }
-  [data-mode="present"] .frame .deliverable-card h3 { margin: 1px 0 3px; font-size: 19px; }
+  [data-mode="present"] .frame .deliverable-card h2 { margin: 1px 0 3px; font-size: 19px; }
   [data-mode="present"] .frame .deliverable-card .d-weight { margin: 0 0 2px; }
   [data-mode="present"] .frame .deliverable-card .d-due { margin: 0 0 4px; }
 }

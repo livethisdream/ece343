@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Vector and Coordinate System Review</h1>
 
 <div class="title-rule"></div>
 
 Today we sharpen the vector calculus that every lesson in Module 2 uses.
 
-Lesson 17 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 17 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

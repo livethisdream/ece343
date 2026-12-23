@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Reflection and Transmission Coefficient Lab II</h1>
 
 <div class="title-rule"></div>
 
 Today you identify a device you cannot see from what it reflects and what it passes.
 
-Lesson 16 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 16 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

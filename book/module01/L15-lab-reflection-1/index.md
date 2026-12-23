@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Reflection and Transmission Coefficient Lab I</h1>
 
 <div class="title-rule"></div>
 
 Today you calibrate a network analyzer and measure loads whose reflection coefficients you can predict.
 
-Lesson 15 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 15 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

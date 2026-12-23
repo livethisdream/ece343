@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Smith Charts I</h1>
 
 <div class="title-rule"></div>
 
 Today we map every passive impedance onto one chart of the reflection coefficient.
 
-Lesson 10 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 10 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

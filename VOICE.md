@@ -529,6 +529,25 @@ leave the frame with. It states the result with its number or its mechanism
 (rule 23), in one or two plain sentences. It is not a kicker (rule 11) and
 not a restatement of the title.
 
+**Color on a step frame is blue, with amber for the one thing pointed at**
+(Neil, 2026-12-23, on the first pilot: "there are some red/blue conflicts I
+don't love"; and of a dark navy result card, "I hate that dark blue ...
+Green?"). The step cards and the takeaway are light blue, and the result
+card is pale green. Nothing on a slide is a dark filled box. A
+figure draws its main quantity in navy or blue and marks what the frame is
+about in amber (a projection, an angle, a sum, a current) or, on a circuit,
+in blue with the rest faded. Red is not a highlight color: it appears only
+where it is the physical convention, such as a positive charge.
+
+**Edges line up** (Neil, 2026-12-23). No box carries a color bar down one
+side: "No rectangle over oval stuff." A box is a full thin border and a tint,
+and a title bar spans the whole box. On a reading page a table stays in the text
+column, so its edges line up with the heading and paragraph above it ("the
+full LO table goes all the way across the page and the heading is at a weird
+spot"). Reading text runs about 75 characters a line. A title frame has no
+small label above the title; the course and lesson go in the line below it.
+Card titles are `h2`, so headings never skip a level.
+
 ## What he does *not* want changed
 
 His voice is direct, and that is deliberate. Do not soften it into hedged

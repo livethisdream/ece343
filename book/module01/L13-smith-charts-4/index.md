@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Smith Charts IV</h1>
 
 <div class="title-rule"></div>
 
 Today we build the matching element out of the line itself.
 
-Lesson 13 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 13 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

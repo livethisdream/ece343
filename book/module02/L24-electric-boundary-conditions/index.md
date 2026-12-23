@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Electric Boundary Conditions</h1>
 
 <div class="title-rule"></div>
 
 Today we find what the electric field must do where one material meets another.
 
-Lesson 24 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 24 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

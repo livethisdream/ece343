@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-22T19:41:44.483383</dc:date>
+    <dc:date>2026-12-23T00:20:26.299312</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -102,7 +102,7 @@ L 80.026702 91.412345
 L 79.385162 91.955942 
 L 78.73088 92.484133 
 L 78.064225 92.99662 
-" clip-path="url(#p2e9b1c644d)" style="fill: none; stroke: #8a5a00; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#p3bd91c944a)" style="fill: none; stroke: #8a5a00; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <text style="font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #5b6573" x="276.900845" y="56.852427" transform="rotate(-0 276.900845 56.852427)">Re</text>
@@ -133,12 +133,12 @@ z
    <g id="patch_7">
     <path d="M 56.844507 64.703662 
 Q 115.788169 143.295211 172.853534 219.382364 
-" style="fill: none; stroke: #b01e24; stroke-width: 2.8; stroke-linecap: round"/>
+" style="fill: none; stroke: #8a5a00; stroke-width: 2.8; stroke-linecap: round"/>
     <path d="M 171.573534 212.342364 
 L 172.853534 219.382364 
 L 166.453534 216.182364 
 z
-" style="fill: #b01e24; stroke: #b01e24; stroke-width: 2.8; stroke-linecap: round"/>
+" style="fill: #8a5a00; stroke: #8a5a00; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="text_3">
     <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #004a85" x="115.788169" y="53.771048" transform="rotate(-0 115.788169 53.771048)">3</text>
@@ -147,7 +147,7 @@ z
     <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #0067b9" x="181.80507" y="149.115524" transform="rotate(-0 181.80507 149.115524)">−j4</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #b01e24" x="105.964225" y="162.869045" transform="rotate(-0 105.964225 162.869045)">5</text>
+    <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #8a5a00" x="105.964225" y="162.869045" transform="rotate(-0 105.964225 162.869045)">5</text>
    </g>
    <g id="text_6">
     <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #8a5a00" x="100.855775" y="86.300661" transform="rotate(-0 100.855775 86.300661)">−53.1°</text>
@@ -155,7 +155,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p2e9b1c644d">
+  <clipPath id="p3bd91c944a">
    <rect x="5.76" y="5.76" width="279" height="255.422535"/>
   </clipPath>
  </defs>

@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Magnetostatics Lab</h1>
 
 <div class="title-rule"></div>
 
 Today you compute the magnetic fields of Module 3 in Python, then wind a coil and measure its field.
 
-Lesson 32 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 32 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Spring 2027</div>
-
 <h1 class="frame-title">Ampere's Law Applied</h1>
 
 <div class="title-rule"></div>
 
 Today we find the field inside a coax, a solenoid, and a toroid, and derive the inductance per meter of a coaxial line.
 
-Lesson 30 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+ECE 343 · Lesson 30 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} Learning Objectives

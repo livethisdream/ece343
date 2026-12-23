@@ -8,15 +8,13 @@ nav: Dynamic Fields
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 343 · Module 04</div>
-
 <h1 class="frame-title">Dynamic Fields</h1>
 
 <div class="title-rule"></div>
 
 Time-varying fields: the wave of Module 1, now in open space.
 
-Lessons 33–41 · Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
+Module 4 · Lessons 33–41 · ECE 343 Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
 ::::
 
 ::::{frame} The Big Picture
@@ -54,17 +52,17 @@ Modules 2 and 3 treated the electric and magnetic fields separately, because nei
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L33-displacement-current/index.html">
     <span class="mt-kind">Lesson · L33</span>
-    <h4>Faraday's Law and Displacement Current</h4>
+    <h2>Faraday's Law and Displacement Current</h2>
     <p>Induction, the displacement current that completes Ampere's law, and relaxation time. Objectives 8.1, 8.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L34-maxwells-equations/index.html">
     <span class="mt-kind">Lesson · L34</span>
-    <h4>Maxwell's Equations</h4>
+    <h2>Maxwell's Equations</h2>
     <p>The full set of Maxwell's equations for time-varying fields. Objective 8.3.</p>
   </a>
   <a class="mt-card mt-lesson" href="L35-source-free-maxwell-1/index.html">
     <span class="mt-kind">Lesson · L35</span>
-    <h4>Maxwell's Equations in a Lossless, Source-Free Region I</h4>
+    <h2>Maxwell's Equations in a Lossless, Source-Free Region I</h2>
     <p>Decoupling Maxwell's equations for time-varying fields. Objective 9.1.</p>
   </a>
 </div>
@@ -75,17 +73,17 @@ Modules 2 and 3 treated the electric and magnetic fields separately, because nei
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L36-source-free-maxwell-2/index.html">
     <span class="mt-kind">Lesson · L36</span>
-    <h4>Plane-Wave Solutions and Lossy Media</h4>
+    <h2>Plane-Wave Solutions and Lossy Media</h2>
     <p>The Helmholtz equation and its solutions, continued. Objective 9.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="L37-plane-waves-polarization/index.html">
     <span class="mt-kind">Lesson · L37</span>
-    <h4>Uniform Plane Waves and Polarization</h4>
+    <h2>Uniform Plane Waves and Polarization</h2>
     <p>The uniform plane wave, the fields that make it up, and its polarization. Objectives 9.2, 9.3, 9.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L38-normal-incidence/index.html">
     <span class="mt-kind">Lesson · L38</span>
-    <h4>Normal Incidence</h4>
+    <h2>Normal Incidence</h2>
     <p>A plane wave striking a boundary head-on: reflection and transmission. Objective 9.5.</p>
   </a>
 </div>
@@ -96,17 +94,17 @@ Modules 2 and 3 treated the electric and magnetic fields separately, because nei
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L39-oblique-incidence-1/index.html">
     <span class="mt-kind">Lesson · L39</span>
-    <h4>Oblique Incidence I</h4>
+    <h2>Oblique Incidence I</h2>
     <p>A plane wave meeting a boundary at an angle. Objective 9.5.</p>
   </a>
   <a class="mt-card mt-lesson" href="L40-oblique-incidence-2/index.html">
     <span class="mt-kind">Lesson · L40</span>
-    <h4>Oblique Incidence II</h4>
+    <h2>Oblique Incidence II</h2>
     <p>Oblique incidence, continued: TE and TM waves. Objective 9.5.</p>
   </a>
   <a class="mt-card mt-lesson" href="L41-lab-incidence/index.html">
     <span class="mt-kind">Lab · L41</span>
-    <h4>Incidence Lab</h4>
+    <h2>Incidence Lab</h2>
     <p>A team lab in Python: FDTD simulations of a pulse at a dielectric and a beam at acrylic, measuring Γ, τ, Snell's law, the Brewster angle, and total internal reflection. Objective 9.5.</p>
   </a>
 </div>

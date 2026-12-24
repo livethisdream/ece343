@@ -517,6 +517,78 @@ html.builds[data-mode="present"] .frame .steps { cursor: pointer; }
   [data-mode="present"] .frame.cut .takeaway { font-size: .8rem; padding: .4em .65em; }
 }
 
+/* ---- more than one way to lay out a build ------------------------------ */
+/* Neil, 2026-12-24, of three lessons that all came out "figure on the left,
+   numbered steps on the right": "does every slide have to have that exact
+   same format?" No. The layout follows what the frame is doing, and the
+   frame's `:class:` picks it. Each is the same `:::{step}` markup, so read
+   mode, print, and a phone are unchanged: these rules are present mode on a
+   screen wide enough for a row.
+
+   chain         a derivation with no picture: the equations run down the
+                 middle as one chain, and each step's sentence is the note
+                 beside its line. The frame has steps and no figure.
+   compare       two or three cases side by side: each step is a panel, with
+                 its own small figure and its result.
+   figure-first  the picture is the point: the figure takes the full width
+                 and the steps are a row of captions under it.            */
+@media (min-width: 900px) {
+  [data-mode="present"] .frame.chain .wrap,
+  [data-mode="present"] .frame.compare .wrap,
+  [data-mode="present"] .frame.figure-first .wrap { max-width: 76rem; }
+
+  /* chain */
+  [data-mode="present"] .frame.chain .present.steps { max-width: none; gap: 0; }
+  [data-mode="present"] .frame.chain .step {
+    grid-template-columns: 2.1em minmax(0, 13fr) minmax(0, 9fr);
+    column-gap: 1.3em; align-items: center;
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+    border-top: 1px solid var(--rule);
+    padding: clamp(.45rem, 1.7vh, 1rem) .2em;
+  }
+  [data-mode="present"] .frame.chain .step:first-child { border-top: 0; }
+  [data-mode="present"] .frame.chain .step::before { grid-row: 1; grid-column: 1; margin-top: 0; }
+  [data-mode="present"] .frame.chain .step > .step-body { grid-row: 1; grid-column: 2; }
+  [data-mode="present"] .frame.chain .step > .step-label {
+    grid-row: 1; grid-column: 3; font-weight: 500; color: var(--muted);
+    font-size: .98em; line-height: 1.35;
+  }
+  [data-mode="present"] .frame.chain .step div.math { font-size: 1.22em; padding: 0; }
+  [data-mode="present"] .frame.chain .step.current > .step-label { color: var(--ink); }
+
+  /* compare, and the caption row of figure-first */
+  [data-mode="present"] .frame.compare .present.steps,
+  [data-mode="present"] .frame.figure-first .present.steps {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    max-width: none; align-items: stretch; gap: clamp(.6rem, 1.4vw, 1.1rem);
+  }
+  [data-mode="present"] .frame.compare .step { align-content: start; row-gap: .5em; }
+  [data-mode="present"] .frame.compare .step::before { grid-row: 1; }
+  [data-mode="present"] .frame.compare .step > .step-body { grid-column: 1 / -1; }
+  [data-mode="present"] .frame.compare .step img {
+    display: block; margin: 0 auto; max-height: 34vh; width: auto; max-width: 100%;
+  }
+  [data-mode="present"] .frame.compare .step div.math { font-size: 1.05em; }
+
+  /* figure-first */
+  [data-mode="present"] .frame.cut.figure-first .stage.with-steps {
+    grid-template-columns: minmax(0, 1fr); gap: clamp(.6rem, 1.6vh, 1rem);
+  }
+  /* Full width, whatever the file's own size: `contain` keeps its shape
+     when the height limit binds first. */
+  [data-mode="present"] .frame.cut.figure-first .present:not(.steps) p { max-width: none; }
+  [data-mode="present"] .frame.cut.figure-first .present:not(.steps) img {
+    width: 100% !important; max-width: 100% !important; height: auto;
+    max-height: 28vh; object-fit: contain;
+  }
+  [data-mode="present"] .frame.figure-first .step { align-content: start; }
+}
+/* A panel's figure inside a card: keep it small where the cards stack. */
+.frame.compare .step img { display: block; margin: .2em auto; max-width: min(100%, 300px); }
+@media (max-width: 430px) {
+  [data-mode="present"] .frame.cut.compare .step img { max-height: 11vh; width: auto; }
+}
+
 /* A read-only frame is a beat that exists on the page and not in class: a
    derivation, a link list, a preview of the practice set. Present mode skips
    it, and frames.js leaves it out of the counter and the contents overlay in

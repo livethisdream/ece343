@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="288.72pt" height="288.72pt" viewBox="0 0 288.72 288.72" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T04:40:18.251385</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 288.72 
+L 288.72 288.72 
+L 288.72 0 
+L 0 0 
+L 0 288.72 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 5.76 282.96 
+L 282.96 282.96 
+L 282.96 5.76 
+L 5.76 5.76 
+L 5.76 282.96 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18.08 215.2 
+Q 144.36 215.2 269.298359 215.2 
+" style="fill: none; stroke: #5b6573; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 264.498359 212.8 
+L 269.298359 215.2 
+L 264.498359 217.6 
+z
+" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 73.52 270.64 
+Q 73.52 144.36 73.52 19.421641 
+" style="fill: none; stroke: #5b6573; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 71.12 24.221641 
+L 73.52 19.421641 
+L 75.92 24.221641 
+z
+" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_1">
+    <path d="M 73.52 215.2 
+L 162.224 215.2 
+" clip-path="url(#pf773af7291)" style="fill: none; stroke: #8e3a80; stroke-width: 3.4"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 162.224 215.2 
+L 162.224 77.216 
+" clip-path="url(#pf773af7291)" style="fill: none; stroke: #0b6b7d; stroke-width: 3.4"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #5b6573" x="270.64" y="237.64975" transform="rotate(-0 270.64 237.64975)">Re</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #5b6573" x="80.912" y="30.67375" transform="rotate(-0 80.912 30.67375)">Im</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 73.52 215.2 
+Q 117.872 146.208 160.531161 79.849305 
+" style="fill: none; stroke: #004a85; stroke-width: 2.8; stroke-linecap: round"/>
+    <path d="M 154.378541 83.502423 
+L 160.531161 79.849305 
+L 159.762084 86.963272 
+z
+" style="fill: #004a85; stroke: #004a85; stroke-width: 2.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-style: italic; font-size: 19px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="117.872" y="244.69425" transform="rotate(-0 117.872 244.69425)">α</text>
+   </g>
+   <g id="text_4">
+    <text style="font-style: italic; font-size: 19px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b6b7d" x="172.08" y="153.119621" transform="rotate(-0 172.08 153.119621)">jβ</text>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #004a85" x="105.552" y="129.063781" transform="rotate(-0 105.552 129.063781)">γ</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf773af7291">
+   <rect x="5.76" y="5.76" width="277.2" height="277.2"/>
+  </clipPath>
+ </defs>
+</svg>

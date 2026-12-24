@@ -5,7 +5,7 @@ frame_view: true
 # L5 - Characteristic Impedance and Wave Propagation
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Characteristic Impedance and Wave Propagation</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we read the impedance, speed, wavelength, and loss of a line out of the wave solution.
 
 Module 1: Foundations · Lesson 5
+
+<div class="title-hero"><img src="../../viz/img/L05-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -51,9 +53,24 @@ because the voltage and current must still satisfy the first-order phasor
 equation shown here. That equation is where we start.
 ::::
 
-::::{frame} The Current in Each Wave
+::::{frame} The Voltage Solution Gives the Current in Each Wave
 :::{present}
-$$\begin{aligned} -\frac{d\widetilde{V}(z)}{dz} &= \gamma V_0^+ e^{-\gamma z} - \gamma V_0^- e^{+\gamma z} \\ \left(R' + j\omega L'\right)\widetilde{I}(z) &= \gamma V_0^+ e^{-\gamma z} - \gamma V_0^- e^{+\gamma z} \\ \widetilde{I}(z) &= \frac{\gamma}{R' + j\omega L'}\left(V_0^+ e^{-\gamma z} - V_0^- e^{+\gamma z}\right) \end{aligned}$$
+<img src="../../viz/img/L05-two-waves.svg"
+     alt="The incident voltage wave, traveling from the source toward the load and decaying as it goes, and the reflected voltage wave, traveling from the load toward the source and decaying as it goes"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We differentiate the voltage solution, and each exponential brings down its exponent.
+$$-\frac{d\widetilde{V}(z)}{dz} = \gamma \class{q1}{V_0^+ e^{-\gamma z}} - \gamma \class{q2}{V_0^- e^{+\gamma z}}$$
+:::
+:::{step} The first-order phasor equation says the same quantity equals the series impedance times the current.
+$$\left(R' + j\omega L'\right)\widetilde{I}(z) = \gamma \class{q1}{V_0^+ e^{-\gamma z}} - \gamma \class{q2}{V_0^- e^{+\gamma z}}$$
+:::
+:::{step} We divide by the series impedance.
+:class: result
+$$\widetilde{I}(z) = \frac{\gamma}{R' + j\omega L'}\left(\class{q1}{V_0^+ e^{-\gamma z}} - \class{q2}{V_0^- e^{+\gamma z}}\right)$$
+:::
+:::{takeaway}
+The voltage constants alone give the current everywhere on the line, and the two waves enter it with opposite signs.
 :::
 
 We differentiate the voltage solution with respect to $z$. Each exponential
@@ -61,16 +78,31 @@ $e^{\mp\gamma z}$ brings down a factor of $\mp\gamma$, and the minus sign on the
 left side flips both signs. The first-order phasor equation says this same
 quantity equals $\left(R' + j\omega L'\right)\widetilde{I}(z)$, so we set the
 two equal and divide by the series impedance. The result gives the current
-everywhere on the line in terms of the voltage constants alone. The two waves
-appear with opposite signs: the reflected wave's current flows in the $-z$
-direction, the direction it travels.
+everywhere on the line in terms of the voltage constants alone. The figure
+shows the two waves those constants belong to: the incident wave, in purple,
+travels toward the load, and the reflected wave, in teal, travels toward the
+source. The two appear in the current with opposite signs: the reflected
+wave's current flows in the $-z$ direction, the direction it travels.
 ::::
 
-::::{frame} Characteristic Impedance
+::::{frame} Voltage and Current in Each Wave Are in the Ratio Z₀
 :::{present}
-$$\begin{aligned} Z_0 &= \frac{R' + j\omega L'}{\gamma} = \frac{R' + j\omega L'}{\sqrt{\left(R' + j\omega L'\right)\left(G' + j\omega C'\right)}} = \sqrt{\frac{R' + j\omega L'}{G' + j\omega C'}} \\ \widetilde{I}(z) &= \frac{V_0^+}{Z_0} e^{-\gamma z} - \frac{V_0^-}{Z_0} e^{+\gamma z} \end{aligned}$$
-
-$$I_0^+ = \frac{V_0^+}{Z_0}, \qquad I_0^- = -\frac{V_0^-}{Z_0}$$
+<img src="../../viz/img/L05-wave-currents.svg"
+     alt="Two conductors carrying the incident wave, with a current of V zero plus over Z zero flowing in plus z on the top conductor and returning on the bottom one; and the same two conductors carrying the reflected wave, with a current of V zero minus over Z zero flowing in minus z on the top conductor"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The factor in front has units of $1/\Omega$. Its reciprocal is the **characteristic impedance**.
+$$Z_0 = \frac{R' + j\omega L'}{\gamma}$$
+:::
+:::{step} We write $\gamma$ as its square root and cancel.
+$$Z_0 = \frac{R' + j\omega L'}{\sqrt{\left(R' + j\omega L'\right)\left(G' + j\omega C'\right)}} = \sqrt{\frac{R' + j\omega L'}{G' + j\omega C'}}$$
+:::
+:::{step} We replace the factor with $1/Z_0$ in the current.
+$$\widetilde{I}(z) = \class{q1}{\frac{V_0^+}{Z_0}} e^{-\gamma z} - \class{q2}{\frac{V_0^-}{Z_0}} e^{+\gamma z}$$
+:::
+:::{step} We match terms with the current solution of Lesson 4.
+:class: result
+$$I_0^+ = \class{q1}{\frac{V_0^+}{Z_0}}, \qquad I_0^- = -\class{q2}{\frac{V_0^-}{Z_0}}$$
 :::
 
 The factor $\gamma/(R' + j\omega L')$ has units of inverse ohms, so we define
@@ -81,15 +113,24 @@ series impedance over the shunt admittance. Replacing the factor with $1/Z_0$
 in the current solution and comparing with
 $\widetilde{I}(z) = I_0^+ e^{-\gamma z} + I_0^- e^{+\gamma z}$ term by term
 gives the two current constants. In the incident wave, voltage and current are
-in the ratio $Z_0$; in the reflected wave, the ratio is $-Z_0$.
+in the ratio $Z_0$; in the reflected wave, the ratio is $-Z_0$. The figure
+shows what the minus sign means: on the top conductor, the incident wave's
+current flows in $+z$ and the reflected wave's current flows in $-z$.
 ::::
 
-::::{frame} What Z0 Means
+::::{frame} What Z₀ Means
 :::{present}
-- Voltage over current in **one** traveling wave.
-- Set by geometry and materials, not length.
-- Not a resistor: a lossless $50\ \Omega$ line dissipates nothing.
-- An infinitely long line looks like $Z_0$.
+<img src="../../viz/img/L05-infinite-line.svg"
+     alt="A source connected to a line with no end, which carries only an incident wave; and the same source connected to an impedance Z zero, which it cannot tell apart from the endless line"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} $Z_0$ is the voltage over the current in **one** traveling wave.
+:::
+:::{step} The cross section and the materials set it, so every length of the same cable has the same $Z_0$.
+:::
+:::{step} It is not a resistor: a lossless $50\ \Omega$ line dissipates nothing.
+:::
+:::{step} A line with no end has no reflected wave, so its source sees exactly $\class{q1}{Z_0}$.
 :::
 
 The characteristic impedance is easy to misread as the impedance of the line,
@@ -104,11 +145,21 @@ $Z_0$. Once a reflected wave is present, the ratio of total voltage to total
 current changes along the line, and Lesson 7 computes it.
 ::::
 
-::::{frame} Phase Velocity
+::::{frame} A Crest Moves at the Phase Velocity
 :::{present}
-Follow a point of constant phase on the incident wave:
-
-$$\begin{aligned} \omega t - \beta z &= \text{constant} \\ \omega - \beta \frac{dz}{dt} &= 0 \\ v_p = \frac{dz}{dt} &= \frac{\omega}{\beta} \end{aligned}$$
+<img src="../../viz/img/L05-phase-velocity.svg"
+     alt="The incident wave along z at a time t and at a later time t plus delta t; the same crest has moved a distance delta z in the plus z direction"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A crest is a point of constant phase on the incident wave.
+$$\omega t - \beta z = \text{constant}$$
+:::
+:::{step} We differentiate with respect to $t$, because the crest's position $z$ changes with time.
+$$\omega - \beta \frac{dz}{dt} = 0$$
+:::
+:::{step} The crest moves $\class{q1}{\Delta z}$ in a time $\Delta t$, and its speed is the **phase velocity**.
+:class: result
+$$v_p = \frac{dz}{dt} = \frac{\omega}{\beta}$$
 :::
 
 Lesson 4 showed that a crest of the incident wave moves in the $+z$ direction.
@@ -119,11 +170,21 @@ $dz/dt$ gives the speed of the crest. That speed is the **phase velocity**
 $v_p$, the speed at which any point of constant phase moves along the line.
 ::::
 
-::::{frame} Wavelength
+::::{frame} One Wavelength Is 2π of Phase
 :::{present}
-The phase repeats every $2\pi$:
-
-$$\begin{aligned} \beta\lambda &= 2\pi \\ \lambda &= \frac{2\pi}{\beta} = \frac{2\pi}{\omega / v_p} = \frac{v_p}{f} \end{aligned}$$
+<img src="../../viz/img/L05-wavelength.svg"
+     alt="The incident wave along z at one instant, with one wavelength lambda between two crests; a second axis shows the phase beta z, which advances by two pi over that wavelength"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} At one instant, the wave repeats each time the phase $\beta z$ advances by $2\pi$. That distance is the **wavelength** $\class{q1}{\lambda}$.
+$$\beta\class{q1}{\lambda} = 2\pi$$
+:::
+:::{step} The phase constant $\beta$ is the phase change per meter.
+$$\class{q1}{\lambda} = \frac{2\pi}{\beta}$$
+:::
+:::{step} We substitute $\beta = \omega/v_p$ and $\omega = 2\pi f$.
+:class: result
+$$\class{q1}{\lambda} = \frac{2\pi}{\omega / v_p} = \frac{v_p}{f}$$
 :::
 
 At a fixed instant, the cosine $\cos(\omega t - \beta z)$ repeats each time
@@ -135,13 +196,24 @@ $\omega = 2\pi f$ recovers $\lambda = v_p/f$, the relation Lesson 3 used to
 decide when a line is electrically long.
 ::::
 
-::::{frame} The Lossless Line
+::::{frame} A Lossless Line Has One Speed and a Real Z₀
 :::{present}
-With $R' = 0$ and $G' = 0$:
-
-$$\begin{aligned} \beta &= \omega\sqrt{L'C'} \\ v_p &= \frac{\omega}{\beta} = \frac{1}{\sqrt{L'C'}} \\ Z_0 &= \sqrt{\frac{j\omega L'}{j\omega C'}} = \sqrt{\frac{L'}{C'}} \end{aligned}$$
-
-- RG-58: $v_p = 2.0 \times 10^8$ m/s, $Z_0 = 51.7\ \Omega$.
+<img src="../../viz/img/L03-cell-lossless.svg"
+     alt="The section of a lossless line: series inductance L prime delta z and shunt capacitance C prime delta z, with no resistance and no conductance"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} With $R' = 0$ and $G' = 0$, Lesson 4 found $\alpha = 0$ and a phase constant proportional to frequency.
+$$\beta = \omega\sqrt{L'C'}$$
+:::
+:::{step} The frequency cancels in the phase velocity.
+$$v_p = \frac{\omega}{\beta} = \frac{1}{\sqrt{L'C'}}$$
+:::
+:::{step} The factors of $j\omega$ cancel in the characteristic impedance, which leaves a real number.
+$$Z_0 = \sqrt{\frac{j\omega L'}{j\omega C'}} = \sqrt{\frac{L'}{C'}}$$
+:::
+:::{step} RG-58 has $L' = 259$ nH/m and $C' = 96.8$ pF/m.
+:class: result
+$$v_p = 2.0 \times 10^8\ \text{m/s}, \qquad Z_0 = 51.7\ \Omega$$
 :::
 
 Lesson 4 found $\alpha = 0$ and $\beta = \omega\sqrt{L'C'}$ for a lossless line.
@@ -198,11 +270,24 @@ and the smaller product $L'C'$ raises $v_p$.
 :::
 ::::
 
-::::{frame} The Low-Loss Line
+::::{frame} Small Losses Add a Real Part to γ
 :::{present}
-For $R' \ll \omega L'$ and $G' \ll \omega C'$:
-
-$$\begin{aligned} \gamma &= j\omega\sqrt{L'C'} \sqrt{1 + \frac{R'}{j\omega L'}} \sqrt{1 + \frac{G'}{j\omega C'}} \\ &\approx j\omega\sqrt{L'C'} \left(1 + \frac{R'}{2j\omega L'}\right)\left(1 + \frac{G'}{2j\omega C'}\right) \\ &\approx j\omega\sqrt{L'C'} + \frac{R'}{2}\sqrt{\frac{C'}{L'}} + \frac{G'}{2}\sqrt{\frac{L'}{C'}} \end{aligned}$$
+<img src="../../viz/img/L05-sqrt-approx.svg"
+     alt="The square root of one plus x and the straight line one plus x over two, plotted for x from zero to one; the two agree for small x and are 0.4 percent apart at x equals 0.2"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We start from the propagation constant of Lesson 4.
+$$\gamma = \sqrt{\left(R' + j\omega L'\right)\left(G' + j\omega C'\right)}$$
+:::
+:::{step} We factor $j\omega L'$ and $j\omega C'$ out of the two terms.
+$$\gamma = j\omega\sqrt{L'C'} \sqrt{1 + \frac{R'}{j\omega L'}} \sqrt{1 + \frac{G'}{j\omega C'}}$$
+:::
+:::{step} For $R' \ll \omega L'$ and $G' \ll \omega C'$ both ratios are small, and $\sqrt{1 + x} \approx \class{q1}{1 + x/2}$.
+$$\gamma \approx j\omega\sqrt{L'C'} \left(1 + \frac{R'}{2j\omega L'}\right)\left(1 + \frac{G'}{2j\omega C'}\right)$$
+:::
+:::{step} We multiply out and drop the product of the two small terms.
+:class: result
+$$\gamma \approx j\omega\sqrt{L'C'} + \frac{R'}{2}\sqrt{\frac{C'}{L'}} + \frac{G'}{2}\sqrt{\frac{L'}{C'}}$$
 :::
 
 Real cables have small losses, and we want $\alpha$ without carrying the full
@@ -210,26 +295,42 @@ square root. We factor $j\omega L'$ out of the series impedance and
 $j\omega C'$ out of the shunt admittance, which pulls out the lossless
 $\gamma$ and leaves two square roots of the form $\sqrt{1 + x}$, where $x$ is
 small. For small $x$, $\sqrt{1 + x} \approx 1 + x/2$, the first two terms of its
-Taylor series. Multiplying out the two factors produces a term with the product
+Taylor series. The figure plots both sides for real $x$: the line, in purple,
+follows the square root closely near $x = 0$, and the two are 0.4% apart at
+$x = 0.2$. The same two terms hold for a small complex $x$. Multiplying out
+the two factors produces a term with the product
 of two small quantities, which we drop. Multiplying $j\omega\sqrt{L'C'}$
 through the remaining terms, the $j\omega$ cancels in each correction, and they
 come out real.
 ::::
 
-::::{frame} Attenuation on a Low-Loss Line
+::::{frame} The Real Part of γ Is the Attenuation
 :::{present}
-$$\alpha \approx \frac{R'}{2Z_0} + \frac{G' Z_0}{2}, \qquad \beta \approx \omega\sqrt{L'C'}, \qquad Z_0 \approx \sqrt{\frac{L'}{C'}}$$
-
-Amplitude falls as $e^{-\alpha z}$, so over a length $\ell$:
-
+<img src="../../viz/img/L05-decay.svg"
+     alt="A wave along a lossy line at one instant: its crests fall under an envelope e to the minus alpha z, with a length ell along the line"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The real part of $\gamma$ is the attenuation constant, written with $Z_0 \approx \sqrt{L'/C'}$.
+$$\alpha \approx \frac{R'}{2Z_0} + \frac{G' Z_0}{2}$$
+:::
+:::{step} The imaginary part is the lossless phase constant, so small losses do not change the speed or the wavelength.
+$$\beta \approx \omega\sqrt{L'C'}$$
+:::
+:::{step} The amplitude of the incident wave falls as $\class{q1}{e^{-\alpha z}}$.
+$$\left\vert V_0^+ e^{-\gamma z} \right\vert = \left\vert V_0^+ \right\vert \class{q1}{e^{-\alpha z}}$$
+:::
+:::{step} Over a length $\ell$, the loss in decibels is $8.686$ dB for each neper of $\alpha\ell$.
+:class: result
 $$\text{loss} = 20\log_{10} e^{\alpha\ell} = 8.686\ \alpha\ell\ \text{dB}$$
 :::
 
 The real part of $\gamma$ is the attenuation constant. Recognizing
 $\sqrt{L'/C'}$ as the lossless $Z_0$, the conductor term is $R'/2Z_0$ and the
-dielectric term is $G' Z_0/2$. The imaginary part is unchanged from the lossless
+dielectric term is $G' Z_0/2$. The imaginary part is the same as on the lossless
 line, so to first order the losses change how fast the wave decays but not its
-speed or wavelength. The voltage amplitude falls by $e^{-\alpha\ell}$ over a
+speed or wavelength. The magnitude of $e^{-\gamma z}$ is $e^{-\alpha z}$,
+the purple envelope in the figure, because $e^{-j\beta z}$ has magnitude 1.
+The voltage amplitude therefore falls by $e^{-\alpha\ell}$ over a
 length $\ell$. Expressing the ratio in decibels,
 $20\log_{10} e^{\alpha\ell} = 20\alpha\ell\log_{10} e$, and
 $20\log_{10} e = 8.686$, so one neper is $8.686$ dB.
@@ -237,12 +338,25 @@ $20\log_{10} e = 8.686$, so one neper is $8.686$ dB.
 
 ::::{frame} Worked Example: RG-58 at 100 MHz
 :::{present}
-| Quantity | Value |
-| :-- | :-- |
-| $R'$, from the equation sheet | $1.31\ \Omega$/m |
-| $G'$ | $1.22 \times 10^{-5}$ S/m |
-| $\alpha = \frac{R'}{2Z_0} + \frac{G' Z_0}{2}$ | $0.0130$ Np/m |
-| Loss | $0.113$ dB/m, or $11.3$ dB per 100 m |
+<img src="../../viz/img/L05-coax-loss.svg"
+     alt="The cross section of a coaxial cable with inner radius a and outer radius b: the surface of the center conductor and the inner surface of the shield, where the current flows, set R prime, and the dielectric between them sets G prime"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The equation sheet gives $\class{q1}{R'}$ from the surface resistance of copper, $R_s = 2.61\ \text{m}\Omega$.
+$$\class{q1}{R'} = \frac{R_s}{2\pi}\left(\frac{1}{a} + \frac{1}{b}\right) = 1.31\ \Omega/\text{m}$$
+:::
+:::{step} The loss tangent of the dielectric gives $\class{q2}{G'}$.
+$$\class{q2}{G'} = \omega C' \tan\delta = 1.22 \times 10^{-5}\ \text{S/m}$$
+:::
+:::{step} We add the conductor term and the dielectric term.
+$$\alpha = \frac{\class{q1}{R'}}{2Z_0} + \frac{\class{q2}{G'} Z_0}{2} = 0.0127 + 0.0003 = 0.0130\ \text{Np/m}$$
+:::
+:::{step} We convert nepers to decibels.
+:class: result
+$$8.686 \times 0.0130 = 0.113\ \text{dB/m}$$
+:::
+:::{takeaway}
+RG-58 loses $11.3$ dB per 100 m at 100 MHz, and the conductors cause almost all of it.
 :::
 
 :::{admonition} Worked example — how much RG-58 loses
@@ -282,8 +396,18 @@ the smooth, solid conductors the formula assumes.
 ::::{frame} Loss Grows With Frequency
 :::{present}
 <img src="../../viz/img/L05-attenuation.svg"
-     alt="Attenuation of RG-58 in dB per 100 m from 1 MHz to 10 GHz: conductor loss rising as the square root of frequency dominates dielectric loss rising in proportion to frequency; the total is 11.3 dB at 100 MHz and 37.5 dB at 1 GHz"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+     alt="Attenuation of RG-58 in dB per 100 m from 1 MHz to 10 GHz: the conductor term, R prime over 2 Z zero, rising as the square root of frequency, dominates the dielectric term, G prime Z zero over 2, rising in proportion to frequency; the total is 11.3 dB at 100 MHz and 37.5 dB at 1 GHz"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The conductor term rises as $\sqrt{f}$, because the current crowds into a thinner layer of copper.
+$$\class{q1}{\frac{R'}{2Z_0}} \propto \sqrt{f}$$
+:::
+:::{step} The dielectric term rises in proportion to $f$.
+$$\class{q2}{\frac{G' Z_0}{2}} = \frac{\omega C' \tan\delta\ Z_0}{2} \propto f$$
+:::
+:::{step} The conductors dominate across the whole range, and the total more than triples from 100 MHz to 1 GHz.
+:class: result
+$$11.3 \to 37.5\ \text{dB per 100 m}$$
 :::
 
 The figure plots the two terms of $\alpha$ for RG-58 from 1 MHz to 10 GHz. The
@@ -298,15 +422,25 @@ $11.3$ dB per 100 m at 100 MHz to $37.5$ dB per 100 m at 1 GHz.
 
 ::::{frame} When Loss Matters
 :::{present}
-- 2 m lab cable, 100 MHz: $0.23$ dB. Treat it as lossless.
-- 30 m run to a rooftop antenna, 1 GHz: $11$ dB, over 90% of the power.
+<img src="../../viz/img/L05-power-remaining.svg"
+     alt="The fraction of the input power remaining along a length of RG-58 at 100 MHz and at 1 GHz: 95 percent remains after 2 m at 100 MHz, and 7.5 percent remains after 30 m at 1 GHz"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A 2 m lab cable at 100 MHz delivers $\class{q1}{95\%}$ of the power, so we treat it as lossless.
+$$0.113 \times 2 = 0.23\ \text{dB}$$
+:::
+:::{step} A 30 m run to a rooftop antenna at 1 GHz delivers $\class{q2}{7.5\%}$ of the power.
+$$0.375 \times 30 = 11\ \text{dB}$$
+:::
+:::{takeaway}
+The lossless model is a good approximation whenever $\alpha\ell$ is small.
 :::
 
 The lossless model is a good approximation whenever $\alpha\ell$ is small. A
 2 m cable on the bench at 100 MHz loses $0.113 \times 2 = 0.23$ dB, about 5% of
 the power, which is why the labs in this module treat their cables as lossless.
 A 30 m run from a radio to a rooftop antenna at 1 GHz is different: even the
-ideal model gives $0.375 \times 30 = 11$ dB, so less than a tenth of the
+ideal model gives $0.375 \times 30 = 11$ dB, so only 7.5% of the
 transmitter's power reaches the antenna. That is why long runs at high
 frequency use larger, lower-loss cable, and why a link budget always includes
 the cable.

@@ -61,9 +61,13 @@ and "no slide should be a wall of text. Text and images/widgets working
 together to tell a story is the way"). A derivation, a method, or a worked
 example is written as `:::{step} <sentence>` blocks beside a figure, with a
 `:::{takeaway}` bar where one sentence carries the result; present mode shows
-one step per advance. Frame titles may state the point in plain English.
-**L2 and L3 are the pilot** for this format; the other lessons have not been
-moved to it. `VOICE.md` rules 13, 27, and 28 and the `write-lesson` skill hold
+one step per advance. A frame's `:class:` picks one of four layouts for the
+build (beside a figure, `chain`, `compare`, `figure-first`), and no more than
+two frames in a row share one (Neil, 2026-12-24: "does every slide have to
+have that exact same format?"). Frame titles may state the point in plain English.
+**L2 through L6 are in this format** (L2 and L3 were the pilot); the rest
+move a few lessons at a time, in lesson order (Neil, 2026-12-24). **L4 is the
+sample for mixed layouts**; L2, L3, L5, and L6 still use the one layout. `VOICE.md` rules 13, 27, and 28 and the `write-lesson` skill hold
 the rules. The step and takeaway pieces of the shell (`book/_ext/frames.py`,
 `book/_static/frames.css`, `book/_static/frames.js`) were built here first, at
 Neil's direction ("343 first, as it's closest to the boat"), and still have
@@ -78,8 +82,8 @@ and a `<div class="title-hero"><img src="../../viz/img/LNN-hero.svg" alt=""></di
 as its last line. Heroes are purpose-made, one function a lesson in
 `scripts/graphics/hero_figures.py`: no labels, axes, or caption, mid-tone
 strokes on a transparent ground so they read on the light and the dark page,
-and plain paths (the first Lesson 2 hero was an 11 MB stream plot). **L2 and
-L3 have heroes**; the others get theirs with the step-frame rollout.
+and plain paths (the first Lesson 2 hero was an 11 MB stream plot). **L2
+through L6 have heroes**; the others get theirs with the step-frame rollout.
 
 Lessons move to the 444 format one at a time. **L3 and L6 are the worked
 examples** (pilot, 2026-10-18): L3 for a lesson built on figures and a

@@ -109,6 +109,11 @@ Every frame:
   about 6 in wide with 13 to 17 pt type, so its labels read from the back of
   the room. `l03_figures.py`'s `lumped_cell()` is the pattern, including one
   variant per frame that marks what that frame is about.
+- Pick the layout for each build (`VOICE.md`, "The layout follows what the
+  frame is doing"): steps beside a figure, `chain` for algebra with no
+  figure, `compare` for two or three cases in panels, `figure-first` for a
+  wide figure with captions under it. No more than two frames in a row share
+  a layout, and a figure the steps never point at does not get half a slide.
 - Color and every other form of emphasis mean something (Neil, 2026-12-23;
   VOICE 28). Each color, fill, bold, or box draws a distinction the cadet
   can name from the slide alone; if you cannot say what it marks, leave it

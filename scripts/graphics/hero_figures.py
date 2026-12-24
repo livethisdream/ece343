@@ -124,7 +124,78 @@ def l03():
     save(fig, "L03-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03}
+def l04():
+    """Lesson 4, the wave equation: its two solutions. Each row is one instant.
+    The upper wave travels toward the load and the lower one back toward the
+    source, and each decays in its own direction of travel."""
+    fig, ax = plt.subplots(figsize=(6.6, 6.0))
+    ax.axis("off")
+    z = np.linspace(0, 3, 240)
+    rows, gap = 6, 1.0
+    for k in range(rows):
+        a = 0.5 + 0.5 * k / (rows - 1)          # later instants are stronger
+        t = 0.09 * k
+        fwd = np.exp(-0.42 * z) * np.cos(2 * np.pi * (t - z))
+        bwd = np.exp(-0.42 * (3 - z)) * np.cos(2 * np.pi * (t + z))
+        ax.plot(z, 0.62 * fwd + (2 * rows - k) * gap, color=to_rgba(PURPLE, a), lw=3.2,
+                solid_capstyle="round")
+        ax.plot(z, 0.62 * bwd + (rows - k) * gap, color=to_rgba(TEAL, a), lw=3.2,
+                solid_capstyle="round")
+    # one crest of each wave, followed from row to row
+    ks = np.arange(rows)
+    zf = 0.35 + 0.09 * ks
+    ax.plot(zf, 0.62 * np.exp(-0.42 * zf) + (2 * rows - ks) * gap, "o", ms=7, color=BLUE)
+    zb = 2.65 - 0.09 * ks
+    ax.plot(zb, 0.62 * np.exp(-0.42 * (3 - zb)) + (rows - ks) * gap, "o", ms=7, color=BLUE)
+    ax.set_xlim(-0.05, 3.05); ax.set_ylim(0.2, 2 * rows * gap + 0.8)
+    save(fig, "L04-hero.svg")
+
+
+def l05():
+    """Lesson 5, wave propagation: one decaying wave at successive instants,
+    each row a little later, so the crests run down the page at the phase
+    velocity."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.0))
+    ax.axis("off")
+    z = np.linspace(0, 1, 260)
+    rows, cycles, step = 13, 2.6, 0.085
+    env = np.exp(-1.1 * z)
+    for k in range(rows):
+        y0 = -k
+        ph = 2 * np.pi * (cycles * z - step * k)
+        ax.plot(z, y0 + 0.95 * env * np.cos(ph), color=to_rgba(BLUE, 0.55 + 0.45 * k / (rows - 1)),
+                lw=2.2, solid_capstyle="round")
+    # two crests followed from row to row, and the envelope on the last row
+    for n, col in ((0, PURPLE), (1, TEAL)):
+        zc = np.array([(n + step * k) / cycles for k in range(rows)])
+        yc = -np.arange(rows) + 0.95 * np.exp(-1.1 * zc)
+        ax.plot(zc, yc, color=col, lw=2.4, alpha=0.9, solid_capstyle="round")
+        ax.plot(zc, yc, "o", ms=6.5, color=col)
+    ax.set_xlim(-0.02, 1.02); ax.set_ylim(-rows - 0.1, 1.2)
+    save(fig, "L05-hero.svg")
+
+
+def l06():
+    """Lesson 6, reflection and VSWR: a wave on a line and its reflection from
+    the load add to a standing wave. Snapshots of the voltage through one
+    period fill the envelope they never leave."""
+    fig, ax = plt.subplots(figsize=(7.0, 5.4))
+    ax.axis("off")
+    g = 0.5                                   # |Γ|, a real load larger than Z0
+    z = np.linspace(-1.5, 0, 400)             # wavelengths; the load is at 0
+    bz = 2 * np.pi * z
+    v = np.exp(-1j * bz) + g * np.exp(1j * bz)
+    for k, wt in enumerate(np.linspace(0, 2 * np.pi, 16, endpoint=False)):
+        ax.plot(z, (v * np.exp(1j * wt)).real, color=to_rgba(BLUE, 0.3 + 0.035 * k), lw=1.6)
+    env = np.abs(v)
+    ax.plot(z, env, color=PURPLE, lw=3.4, solid_capstyle="round")
+    ax.plot(z, -env, color=PURPLE, lw=3.4, solid_capstyle="round")
+    ax.plot([0.012, 0.012], [-1.85, 1.85], color=TEAL, lw=7, solid_capstyle="round")   # the load
+    ax.set_xlim(-1.52, 0.04); ax.set_ylim(-1.95, 1.95)
+    save(fig, "L06-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

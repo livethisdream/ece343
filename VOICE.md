@@ -541,6 +541,28 @@ comes out. Decoration is not a reason, and neither is "this is the result":
 the green result card failed this test. The rules below are cases of this
 one.
 
+
+**The layout follows what the frame is doing** (Neil, 2026-12-24, of three
+lessons that all came out figure-left, steps-right: "does every slide have to
+have that exact same format?"). A build is still `:::{step}` blocks; the
+frame's `:class:` picks how they sit in present mode:
+
+- no class: steps beside a figure. Use it when the figure is what the steps
+  walk through, such as a phasor diagram or a circuit whose parts the steps
+  name.
+- `chain`: a derivation that is algebra, with no figure. The equations run
+  down the middle as one chain and each step's sentence is the note beside
+  its line. No color here, since there is no figure for a color to match.
+- `compare`: two or three cases side by side. Each step is a panel with its
+  own small figure (an `<img>` in the step body) and its result.
+- `figure-first`: the picture is the point. A wide figure takes the full
+  width and the steps are a row of short captions under it.
+
+No more than two frames in a row use the same layout. A figure that sits
+beside a build without changing or being pointed at by the steps is not
+earning half the slide: use `chain`, or draw the figure the steps need.
+Leave a blank line after the frame's `:class:` line.
+
 **Color on a step frame is blue, with purple for the one thing pointed at**
 (Neil, 2026-12-23, on the first pilot: "there are some red/blue conflicts I
 don't love"; and of a dark navy result card, "I hate that dark blue ...

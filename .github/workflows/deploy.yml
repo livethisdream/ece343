@@ -7,11 +7,15 @@ on:
     branches:
       - main
   pull_request: # allow for testing build artifcats before merge
-  # Once a day, so a practice solution posts on the morning it is due
-  # (scripts/release_solutions.py). 11:23 UTC is 04:23 or 05:23 in Colorado.
-  schedule:
-    - cron: '23 11 * * *'
+  # "Run workflow" on the Actions tab, with the number of the lesson that just
+  # met: that releases the practice solutions from two lessons back. Left
+  # blank, it rebuilds the site as it stands.
   workflow_dispatch:
+    inputs:
+      lesson:
+        description: 'The lesson that just met (1 to 41). Releases the solutions for that lesson minus 2 and earlier.'
+        required: false
+        type: string
 
 # This job installs dependencies, builds the book, and pushes it to `gh-pages`
 jobs:
@@ -32,6 +36,23 @@ jobs:
         with:
           python-version: '3.10'
 
+      # A lesson number given on "Run workflow" is recorded in the repo, so
+      # every later build keeps the same solutions released.
+      - name: Record the lesson that just met
+        if: github.event_name == 'workflow_dispatch' && inputs.lesson != ''
+        env:
+          LESSON: ${{ inputs.lesson }}
+        run: |
+          case "$LESSON" in (*[!0-9]*) echo "not a lesson number: $LESSON"; exit 1;; esac
+          [ "$LESSON" -le 41 ] || { echo "there are 41 lessons"; exit 1; }
+          echo "$LESSON" > scripts/current_lesson.txt
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qam "Lesson $LESSON has met: release practice solutions through Lesson $((LESSON > 2 ? LESSON - 2 : 0))"
+            git push
+          fi
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 
@@ -42,7 +63,7 @@ jobs:
         run: python scripts/verify/check_voice.py -q
 
       # Practice solutions are held back until two lessons later. Fetch them
-      # from the private repo and copy in only the ones whose date has passed.
+      # from the private repo and copy in only the ones that are released.
       - name: Fetch the practice solutions
         if: env.HAS_FACULTY_KEY == 'true'
         uses: actions/checkout@v4
@@ -52,7 +73,7 @@ jobs:
           path: _faculty
           sparse-checkout: Practice/solutions
 
-      - name: Release the solutions that are due
+      - name: Release the practice solutions
         run: python scripts/release_solutions.py --src _faculty/Practice/solutions
 
       # Build the book

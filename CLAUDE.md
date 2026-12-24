@@ -140,19 +140,22 @@ Two things that bit the pilot:
 
 ## Practice solutions are held back
 
-**The solutions for lesson N post on the day lesson N+2 meets** (Neil,
+**The solutions for lesson N post once lesson N+2 has met** (Neil,
 2026-12-23: "Hold the files back, release when lesson N+2 meets"). Until then
-the file is not on the site at all.
+the file is not on the site at all. The release follows the course, not a
+calendar (Neil, 2026-12-24: "We flex as needed and get through what we get
+through").
 
 - The sources and the built SOLUTIONS PDFs are in the private repo,
   `ece343-faculty/Practice/`. `.gitignore` here blocks
   `book/extras/practice/*_SOLUTIONS.pdf`; never commit one.
-- `scripts/lesson_dates.json` holds the date each lesson meets.
-  `scripts/release_solutions.py` copies in the solutions that are due, and the
-  deploy workflow runs it every morning and on every push, reading the private
-  repo with the `FACULTY_DEPLOY_KEY` secret. A lesson with no date releases
-  nothing. The last sets, which have no lesson two later, post when the last
-  lesson meets.
+- `scripts/current_lesson.txt` holds the number of the last lesson that has
+  met. Neil sets it from the Actions tab: "GitHub Pages" → "Run workflow" →
+  the lesson number. The workflow commits the number and redeploys. Editing
+  the file and pushing does the same.
+- `scripts/release_solutions.py` copies in the released solutions on every
+  deploy, reading the private repo with the `FACULTY_DEPLOY_KEY` secret. The
+  last sets, which have no lesson two later, post when Lesson 41 has met.
 - A lesson page links both PDFs as before. `book/_ext/practice_release.py`
   swaps a solutions link whose file is absent for "Solutions post when Lesson
   N+2 meets", so a local build without the private repo has no dead links.

@@ -61,9 +61,13 @@ and "no slide should be a wall of text. Text and images/widgets working
 together to tell a story is the way"). A derivation, a method, or a worked
 example is written as `:::{step} <sentence>` blocks beside a figure, with a
 `:::{takeaway}` bar where one sentence carries the result; present mode shows
-one step per advance. Frame titles may state the point in plain English.
+one step per advance. A frame's `:class:` picks one of four layouts for the
+build (beside a figure, `chain`, `compare`, `figure-first`), and no more than
+two frames in a row share one (Neil, 2026-12-24: "does every slide have to
+have that exact same format?"). Frame titles may state the point in plain English.
 **L2 through L6 are in this format** (L2 and L3 were the pilot); the rest
-move a few lessons at a time, in lesson order (Neil, 2026-12-24). `VOICE.md` rules 13, 27, and 28 and the `write-lesson` skill hold
+move a few lessons at a time, in lesson order (Neil, 2026-12-24). **L4 is the
+sample for mixed layouts**; L2, L3, L5, and L6 still use the one layout. `VOICE.md` rules 13, 27, and 28 and the `write-lesson` skill hold
 the rules. The step and takeaway pieces of the shell (`book/_ext/frames.py`,
 `book/_static/frames.css`, `book/_static/frames.js`) were built here first, at
 Neil's direction ("343 first, as it's closest to the boat"), and still have

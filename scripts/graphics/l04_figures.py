@@ -8,15 +8,17 @@
                            its real part α and its imaginary part jβ
     L04-roots.svg          the two roots of the characteristic equation, −γ
                            and +γ, in the complex plane
-    L04-two-solutions.svg  the magnitudes of the two exponential solutions
-                           along the line
+    L04-sol-minus.svg      the magnitude of e^(−γz) along the line
+    L04-sol-plus.svg       the magnitude of e^(+γz) along the line
     L04-snapshot.svg       the two terms of v(z, t) at one instant, each a
                            sinusoid inside an exponential envelope
     L04-travel.svg         each term at two instants, with one crest followed
 
-Every figure sits beside a step column, so each is drawn on a small canvas
-with large type. In the last three the first term of the solution is purple
-and the second teal, as in the steps beside them.
+Most figures sit beside a step column, so each is drawn on a small canvas
+with large type. The two solution figures are panels of a compare frame, and
+the travel figure is wide, because it takes the full width of its frame. In
+all of these the first term of the solution is purple and the second teal,
+as in the steps with them.
 
 Labels are plain Unicode (see CLAUDE.md).
 
@@ -159,17 +161,17 @@ def _line_axis(ax, y0, ylo, yhi, ends=True):
         ax.text(0, ylo, "load", ha="right", va="bottom", fontsize=13, color=GRAY)
 
 
-def two_solutions():
-    """|e^(−γz)| falls toward the load and |e^(+γz)| rises toward it."""
-    fig, ax = plt.subplots(figsize=(5.8, 4.2))
-    _line_axis(ax, 0, -0.32, 2.15)
-    ax.plot(Z, np.exp(-ALPHA * Z), color=PURPLE, lw=3.0)
-    ax.plot(Z, np.exp(ALPHA * Z), color=TEAL, lw=3.0)
-    sup(ax, -2.75, np.exp(ALPHA * 2.75) + 0.2, "e", "−γz", size=19, color=PURPLE)
-    sup(ax, -2.75, np.exp(-ALPHA * 2.75) - 0.24, "e", "+γz", size=19, color=TEAL)
-    ax.text(-NLAM - 0.1, 1.08, "magnitude", ha="center", va="center", fontsize=13, color=GRAY,
-            rotation=90)
-    save(fig, "L04-two-solutions.svg")
+def solution(k):
+    """One panel: |e^(−γz)| falls as z increases (k = 0), |e^(+γz)| rises
+    (k = 1). The two share a scale so the panels compare."""
+    fig, ax = plt.subplots(figsize=(4.6, 2.9))
+    _line_axis(ax, 0, -0.3, 2.15)
+    col, sgn, name = ((PURPLE, -1, "−γz"), (TEAL, +1, "+γz"))[k]
+    y = np.exp(sgn * ALPHA * Z)
+    ax.fill_between(Z, 0, y, color=col, alpha=0.10, lw=0)
+    ax.plot(Z, y, color=col, lw=3.2)
+    sup(ax, -1.65, 1.95, "e", name, size=20, color=col)
+    save(fig, ("L04-sol-minus.svg", "L04-sol-plus.svg")[k])
 
 
 def _terms(t):
@@ -197,14 +199,14 @@ def snapshot():
 
 
 def travel():
-    """Each term a quarter period apart: the crest of the first has moved
-    toward the load, and the crest of the second toward the source."""
-    fig, axs = plt.subplots(2, 1, figsize=(5.8, 4.9))
+    """Each term a quarter period apart, side by side: the crest of the first
+    has moved toward the load, and the crest of the second toward the source."""
+    fig, axs = plt.subplots(1, 2, figsize=(12.4, 3.5))
     t0, t1 = 0.0, 0.25
     for ax, k, col in ((axs[0], 0, PURPLE), (axs[1], 1, TEAL)):
-        _line_axis(ax, 0, -2.25, 2.6, ends=ax is axs[1])
+        _line_axis(ax, 0, -2.25, 2.75)
         ax.plot(Z, _terms(t0)[k], color=col, lw=2.0, alpha=0.32)
-        ax.plot(Z, _terms(t1)[k], color=col, lw=2.6)
+        ax.plot(Z, _terms(t1)[k], color=col, lw=2.8)
         # the crest nearest the middle of the line, at each instant
         zc = (-1.5 + t0, -1.5 + t1) if k == 0 else (-1.5 - t0, -1.5 - t1)
         amp = [np.exp((-ALPHA if k == 0 else ALPHA) * z) for z in zc]
@@ -219,7 +221,9 @@ def travel():
                 va="center", fontsize=15, color=col, alpha=0.6, fontstyle="italic")
         ax.text(zc[1] + (0.24 if k == 0 else -0.24), ya, "t + Δt", ha="left" if k == 0 else "right",
                 va="center", fontsize=15, color=col, fontstyle="italic")
-    fig.subplots_adjust(hspace=0.08)
+        ax.text(-NLAM, 2.6, ("first term", "second term")[k], ha="left", va="center",
+                fontsize=15, color=col, fontweight="bold")
+    fig.subplots_adjust(wspace=0.12, left=0.02, right=0.98)
     save(fig, "L04-travel.svg")
 
 
@@ -228,6 +232,7 @@ if __name__ == "__main__":
     cell_phasor("L04-cell-lossless.svg", lossless=True)
     gamma_plane()
     roots()
-    two_solutions()
+    solution(0)
+    solution(1)
     snapshot()
     travel()

@@ -130,19 +130,16 @@ $\left(G' + j\omega C'\right)\Delta z$.
 ::::
 
 ::::{frame} Differentiating and Substituting Uncouples the Voltage
-:::{present}
-<img src="../../viz/img/L04-cell-phasor.svg"
-     alt="One section of the line in phasor form: the series resistance and inductance together are the impedance R prime plus j omega L prime, times delta z, and the shunt conductance and capacitance together are the admittance G prime plus j omega C prime, times delta z"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
-:::
+:class: chain
+
 :::{step} We differentiate the first phasor equation with respect to $z$.
-$$-\frac{d^2\widetilde{V}(z)}{dz^2} = \class{q1}{\left(R' + j\omega L'\right)}\frac{d\widetilde{I}(z)}{dz}$$
+$$-\frac{d^2\widetilde{V}(z)}{dz^2} = \left(R' + j\omega L'\right)\frac{d\widetilde{I}(z)}{dz}$$
 :::
 :::{step} Substituting the second phasor equation removes the current.
-$$-\frac{d^2\widetilde{V}(z)}{dz^2} = -\class{q1}{\left(R' + j\omega L'\right)}\class{q2}{\left(G' + j\omega C'\right)}\widetilde{V}(z)$$
+$$-\frac{d^2\widetilde{V}(z)}{dz^2} = -\left(R' + j\omega L'\right)\left(G' + j\omega C'\right)\widetilde{V}(z)$$
 :::
 :::{step} We name the product of the two factors $\gamma^2$.
-$$\gamma^2 = \class{q1}{\left(R' + j\omega L'\right)}\class{q2}{\left(G' + j\omega C'\right)}$$
+$$\gamma^2 = \left(R' + j\omega L'\right)\left(G' + j\omega C'\right)$$
 :::
 :::{step} We multiply by $-1$ and move everything to the left, which gives the **wave equation** for the voltage.
 :class: result
@@ -199,16 +196,13 @@ $\alpha$ and $\beta$ for a real cable.
 ::::
 
 ::::{frame} The Current Obeys the Same Equation
-:::{present}
-<img src="../../viz/img/L04-cell-phasor.svg"
-     alt="One section of the line in phasor form: the series resistance and inductance together are the impedance R prime plus j omega L prime, times delta z, and the shunt conductance and capacitance together are the admittance G prime plus j omega C prime, times delta z"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
-:::
+:class: chain
+
 :::{step} We differentiate the second phasor equation with respect to $z$.
-$$-\frac{d^2\widetilde{I}(z)}{dz^2} = \class{q2}{\left(G' + j\omega C'\right)}\frac{d\widetilde{V}(z)}{dz}$$
+$$-\frac{d^2\widetilde{I}(z)}{dz^2} = \left(G' + j\omega C'\right)\frac{d\widetilde{V}(z)}{dz}$$
 :::
 :::{step} We substitute the first phasor equation for $d\widetilde{V}/dz$.
-$$-\frac{d^2\widetilde{I}(z)}{dz^2} = -\class{q2}{\left(G' + j\omega C'\right)}\class{q1}{\left(R' + j\omega L'\right)}\widetilde{I}(z)$$
+$$-\frac{d^2\widetilde{I}(z)}{dz^2} = -\left(G' + j\omega C'\right)\left(R' + j\omega L'\right)\widetilde{I}(z)$$
 :::
 :::{step} The product is the same $\gamma^2$, because multiplication does not depend on order.
 :class: result
@@ -259,20 +253,20 @@ roots are mirror images through the origin, as the figure shows.
 ::::
 
 ::::{frame} The General Solution Is a Sum of Two Exponentials
-:::{present}
-<img src="../../viz/img/L04-two-solutions.svg"
-     alt="The magnitudes of the two solutions along the line from the source to the load: e to the minus gamma z falls toward the load, and e to the plus gamma z rises toward the load"
-     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:class: compare
+
+:::{step} The root $-\gamma$ gives a solution whose magnitude falls as $z$ increases.
+<img src="../../viz/img/L04-sol-minus.svg"
+     alt="The magnitude of e to the minus gamma z along the line: it falls from the source to the load">
 :::
-:::{step} Each root gives one solution.
-$$\class{q1}{e^{-\gamma z}} \qquad \text{and} \qquad \class{q2}{e^{+\gamma z}}$$
+:::{step} The root $+\gamma$ gives a solution whose magnitude rises as $z$ increases.
+<img src="../../viz/img/L04-sol-plus.svg"
+     alt="The magnitude of e to the plus gamma z along the line: it rises from the source to the load">
 :::
-:::{step} The wave equation is linear, so the **general solution** is the sum of the two, each with its own complex constant.
+:::{step} The wave equation is linear, so the **general solution** is their sum, each with its own complex constant.
 :class: result
 $$\widetilde{V}(z) = V_0^+ \class{q1}{e^{-\gamma z}} + V_0^- \class{q2}{e^{+\gamma z}}$$
-:::
-:::{step} The current has the same form, with its own constants.
-:class: result
+
 $$\widetilde{I}(z) = I_0^+ \class{q1}{e^{-\gamma z}} + I_0^- \class{q2}{e^{+\gamma z}}$$
 :::
 :::{takeaway}
@@ -282,7 +276,7 @@ The source and the load set the constants, and Lesson 5 relates $I_0^\pm$ to $V_
 Each root gives one solution, and because the wave equation is linear, any sum
 of solutions is also a solution. A second-order equation has exactly two
 independent solutions, so the **general solution** is the sum of the two, each
-with its own constant. The figure plots the magnitude of each exponential
+with its own constant. The two figures plot the magnitude of each exponential
 from the source to the load: the magnitude of $e^{-\gamma z}$ is
 $e^{-\alpha z}$, which falls as $z$ increases, and the magnitude of
 $e^{+\gamma z}$ is $e^{\alpha z}$, which rises. We name the constants
@@ -324,10 +318,12 @@ touch $e^{-\alpha z}$, and the crests of the second touch $e^{\alpha z}$.
 ::::
 
 ::::{frame} One Wave Travels Toward the Load and One Toward the Source
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L04-travel.svg"
-     alt="Each term of the voltage at two instants. A crest of the first term has moved toward the load and shrunk. A crest of the second term has moved toward the source and shrunk."
-     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+     alt="Each term of the voltage at two instants, side by side. A crest of the first term has moved toward the load and shrunk. A crest of the second term has moved toward the source and shrunk."
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} A crest of the first term sits where the argument of its cosine is zero.
 $$\omega t - \beta z + \phi^+ = 0$$

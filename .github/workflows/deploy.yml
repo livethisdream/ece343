@@ -7,6 +7,11 @@ on:
     branches:
       - main
   pull_request: # allow for testing build artifcats before merge
+  # Once a day, so a practice solution posts on the morning it is due
+  # (scripts/release_solutions.py). 11:23 UTC is 04:23 or 05:23 in Colorado.
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
 
 # This job installs dependencies, builds the book, and pushes it to `gh-pages`
 jobs:
@@ -16,6 +21,11 @@ jobs:
       contents: write
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }} # only run one of these jobs at a time
+    env:
+      # A read-only deploy key for the private ece343-faculty repo, which holds
+      # the practice solutions. Without the secret the site builds with every
+      # solution held back.
+      HAS_FACULTY_KEY: ${{ secrets.FACULTY_DEPLOY_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +40,20 @@ jobs:
       # says which rule; voice_rules.json, if present, demotes a rule to WARN.
       - name: Voice check
         run: python scripts/verify/check_voice.py -q
+
+      # Practice solutions are held back until two lessons later. Fetch them
+      # from the private repo and copy in only the ones whose date has passed.
+      - name: Fetch the practice solutions
+        if: env.HAS_FACULTY_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: livethisdream/ece343-faculty
+          ssh-key: ${{ secrets.FACULTY_DEPLOY_KEY }}
+          path: _faculty
+          sparse-checkout: Practice/solutions
+
+      - name: Release the solutions that are due
+        run: python scripts/release_solutions.py --src _faculty/Practice/solutions
 
       # Build the book
       - name: Build the book

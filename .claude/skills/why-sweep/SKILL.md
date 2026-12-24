@@ -30,7 +30,7 @@ Read `project/ECE343_PROJECT.md` Status for anything recent on this lesson.
 
 Read the lesson page (`book/module*/L<NN>-*/index.md`), its deck
 (`book/extras/slides/L<NN>-*.md`), and the practice source
-(`latex/ECE343_Practice_L<NN>.tex`) in full. List the gaps, ranked by student
+(`../ece343-faculty/Practice/ECE343_Practice_L<NN>.tex`) in full. List the gaps, ranked by student
 impact. Look for:
 
 - **A result with no mechanism.** L12's examples: "the current reverses around
@@ -107,7 +107,7 @@ it does, trim the new text.
   committing timestamp-only diffs.
 - Build practice PDFs only with lualatex and the real `latex-tools` macros.
   Attach `livethisdream/latex-tools`, clone it to `/workspace/latex-tools`, then
-  `TEXINPUTS=/workspace/latex-tools/tex/latex//: bash latex/build_practice.sh <NN>`.
+  `TEXINPUTS=/workspace/latex-tools/tex/latex//: bash ../ece343-faculty/Practice/build_practice.sh <NN>`.
   Check `pdfinfo` reports LuaTeX as the producer.
 - An older present equation can already overflow at 390px. The overflow check
   below catches it; fix it in the same PR.

@@ -345,6 +345,13 @@ figcaption { color: var(--muted); font-size: var(--step--1); max-width: 62ch; }
   border-color: var(--key-ink);
 }
 
+/* A solutions PDF that has not posted yet (book/_ext/practice_release.py).
+   Plain text, not a pill: there is nothing to click. */
+.doc-pending {
+  display: inline-flex; align-items: center;
+  font-size: var(--step--1); line-height: 1.35; color: var(--key-ink);
+}
+
 /* A row of them, not a bulleted list. `:class: doc-links` on the frame (or
    on any container) turns the list it wraps into the row; the chips wrap to
    the next line on a phone rather than overflowing the frame. */

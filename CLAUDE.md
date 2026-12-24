@@ -25,6 +25,7 @@ it before any work.
 | `book/moduleNN/index.md` | module landing page, generated |
 | `book/extras/legacy/*.pdf` | the Spring 2025 Beamer slides and fill-in handouts, served at `/legacy/` |
 | `book/extras/handouts/*.pdf` | equation sheet and Smith charts |
+| `book/extras/practice/*_blank.pdf` | practice sets, blank copies only; the sources and solutions are in `ece343-faculty/Practice/`, whose `build_practice.sh` publishes the blank here |
 | `book/extras/labs/*.pdf` | lab packets, blank copies only; the sources and keys are in `ece343-faculty/Labs/`, whose `build_lab.sh` publishes the blank here |
 | `scripts/scaffold_lessons.py` | the manifest: lessons, objectives, readings, legacy decks |
 
@@ -78,8 +79,9 @@ one bundle:
 | the frame lesson | `book/moduleNN/LNN-<slug>/index.md` (replaces the generated page) |
 | its figures | `book/extras/viz/img/LNN-*.svg`, from `scripts/graphics/lNN_*.py` |
 | a widget, where one earns its place | `book/extras/viz/<name>.html` |
-| its practice set | `latex/ECE343_Practice_LNN.tex` |
-| the built PDFs (committed) | `book/extras/practice/ECE343_LNN_Practice_{blank,SOLUTIONS}.pdf` |
+| its practice set (private repo) | `ece343-faculty/Practice/ECE343_Practice_LNN.tex` |
+| the blank PDF (committed here) | `book/extras/practice/ECE343_LNN_Practice_blank.pdf` |
+| the solutions PDF (committed in the private repo) | `ece343-faculty/Practice/solutions/ECE343_LNN_Practice_SOLUTIONS.pdf` |
 
 Then set the lesson's decks to `[]` in the manifest and update its row in the
 Spring 2025 slide tables on `book/materials.md`.
@@ -111,7 +113,7 @@ jupyter-book build book/ --all            # 0 warnings
 scripts/verify/check_frames.py LNN        # every frame fits one screen
 scripts/verify/check_page.py moduleNN/LNN-<slug>/index.html
 scripts/verify/check_widget.py book/extras/viz/<name>.html   # if any
-TEXINPUTS=<latex-tools>/tex/latex//: bash latex/build_practice.sh NN
+TEXINPUTS=<latex-tools>/tex/latex//: bash ../ece343-faculty/Practice/build_practice.sh NN
 ```
 
 Two things that bit the pilot:
@@ -122,6 +124,29 @@ Two things that bit the pilot:
   with a subscript.
 - **Write primes as `^{\prime}` in practice sets**, never `'`. A bare `R'` in
   math inside a `\question` overflows TeX's input stack with the house macros.
+
+## Practice solutions are held back
+
+**The solutions for lesson N post on the day lesson N+2 meets** (Neil,
+2026-12-23: "Hold the files back, release when lesson N+2 meets"). Until then
+the file is not on the site at all.
+
+- The sources and the built SOLUTIONS PDFs are in the private repo,
+  `ece343-faculty/Practice/`. `.gitignore` here blocks
+  `book/extras/practice/*_SOLUTIONS.pdf`; never commit one.
+- `scripts/lesson_dates.json` holds the date each lesson meets.
+  `scripts/release_solutions.py` copies in the solutions that are due, and the
+  deploy workflow runs it every morning and on every push, reading the private
+  repo with the `FACULTY_DEPLOY_KEY` secret. A lesson with no date releases
+  nothing. The last sets, which have no lesson two later, post when the last
+  lesson meets.
+- A lesson page links both PDFs as before. `book/_ext/practice_release.py`
+  swaps a solutions link whose file is absent for "Solutions post when Lesson
+  N+2 meets", so a local build without the private repo has no dead links.
+  To preview with every solution:
+  `scripts/release_solutions.py --src ../ece343-faculty/Practice/solutions --all`.
+- After editing a set, rebuild it and commit in **both** repos: the blank here,
+  the source and the SOLUTIONS PDF there.
 
 ## Build and verify
 
@@ -137,8 +162,8 @@ scripts/verify/check_bar.py
 
 This repo is **public**. The Beamer slide sources, assessments, keys, grades,
 and anything answer-bearing live in the private `livethisdream/ece343-faculty`,
-never here. Practice-set sources in `latex/` are the exception: their worked
-solutions are published anyway, as in 444.
+never here. That includes the practice-set sources and their worked
+solutions, which this course holds back where 444 publishes them.
 Only built PDFs a cadet should see are committed. `.gitignore` blocks the usual
 names, but check every PDF before adding it.
 

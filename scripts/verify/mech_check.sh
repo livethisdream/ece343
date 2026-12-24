@@ -65,10 +65,11 @@ MOD="$(basename "$(dirname "$(dirname "$page")")" | sed 's/^module0*//')"
   && ok "lesson page non-stub (module $MOD)" || bad "lesson page missing/stub"
 [ -s "$REPO/book/extras/slides/$LNN.md" ] && ok "deck md" || bad "deck md missing"
 [ -s "$REPO/book/extras/slides/$LNN.html" ] && ok "deck html" || bad "deck html missing"
-tex="$REPO/latex/ECE343_Practice_L$NN.tex"
+PRIV="${ECE343_FACULTY:-$REPO/../ece343-faculty}/Practice"   # sources and solutions are private
+tex="$PRIV/ECE343_Practice_L$NN.tex"
 [ -s "$tex" ] && ok "practice tex" || bad "practice tex missing"
 b="$REPO/book/extras/practice/ECE343_L${NN}_Practice_blank.pdf"
-s="$REPO/book/extras/practice/ECE343_L${NN}_Practice_SOLUTIONS.pdf"
+s="$PRIV/solutions/ECE343_L${NN}_Practice_SOLUTIONS.pdf"
 [ -s "$b" ] && [ -s "$s" ] && ok "practice PDFs present" || bad "practice PDFs missing"
 
 widgets="$(grep -oE 'viz/[a-z0-9-]+\.html' "$page" 2>/dev/null | sed 's|viz/||' | sort -u)"
@@ -80,7 +81,7 @@ done
   || bad "page references no interactive graphic"
 
 # 2. practice compiles clean
-if ( cd "$REPO" && bash latex/build_practice.sh "$NN" >"/tmp/mc_build_$NN.log" 2>&1 ); then
+if ( cd "$REPO" && bash "$PRIV/build_practice.sh" "$NN" >"/tmp/mc_build_$NN.log" 2>&1 ); then
   ok "pdflatex builds"
 else
   bad "pdflatex build failed (see /tmp/mc_build_$NN.log)"

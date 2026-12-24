@@ -60,3 +60,8 @@ GR/
 Final/
 PP/
 latex/*Assessment*.tex
+
+# Practice solutions are held back until two lessons later. They live in the
+# private ece343-faculty repo; scripts/release_solutions.py copies the ones
+# that are due into this folder at deploy time. Never commit one here.
+book/extras/practice/*_SOLUTIONS.pdf

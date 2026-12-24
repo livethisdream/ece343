@@ -151,7 +151,31 @@ def l04():
     save(fig, "L04-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04}
+def l05():
+    """Lesson 5, wave propagation: one decaying wave at successive instants,
+    each row a little later, so the crests run down the page at the phase
+    velocity."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.0))
+    ax.axis("off")
+    z = np.linspace(0, 1, 260)
+    rows, cycles, step = 13, 2.6, 0.085
+    env = np.exp(-1.1 * z)
+    for k in range(rows):
+        y0 = -k
+        ph = 2 * np.pi * (cycles * z - step * k)
+        ax.plot(z, y0 + 0.95 * env * np.cos(ph), color=to_rgba(BLUE, 0.55 + 0.45 * k / (rows - 1)),
+                lw=2.2, solid_capstyle="round")
+    # two crests followed from row to row, and the envelope on the last row
+    for n, col in ((0, PURPLE), (1, TEAL)):
+        zc = np.array([(n + step * k) / cycles for k in range(rows)])
+        yc = -np.arange(rows) + 0.95 * np.exp(-1.1 * zc)
+        ax.plot(zc, yc, color=col, lw=2.4, alpha=0.9, solid_capstyle="round")
+        ax.plot(zc, yc, "o", ms=6.5, color=col)
+    ax.set_xlim(-0.02, 1.02); ax.set_ylim(-rows - 0.1, 1.2)
+    save(fig, "L05-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

@@ -5,7 +5,7 @@ frame_view: true
 # L4 - The Wave Equation
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">The Wave Equation</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we turn the telegrapher's equations into a wave equation and solve it.
 
 Module 1: Foundations · Lesson 4
+
+<div class="title-hero"><img src="../../viz/img/L04-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -56,12 +58,25 @@ on position, so we write it $\widetilde{V}(z)$: its magnitude is the amplitude
 of the sinusoid at $z$, and its angle is the phase there.
 ::::
 
-::::{frame} Time Derivatives Become jω
+::::{frame} Phasors Turn a Derivative in Time into jω
 :::{present}
-$$\begin{aligned} \frac{\partial v(z,t)}{\partial t} &= \frac{\partial}{\partial t} \text{Re}\left[\widetilde{V}(z) e^{j\omega t}\right] \\ &= \text{Re}\left[\widetilde{V}(z) \frac{\partial}{\partial t} e^{j\omega t}\right] \\ &= \text{Re}\left[j\omega \widetilde{V}(z) e^{j\omega t}\right] \end{aligned}$$
-
-- The phasor of $\partial v/\partial t$ is $j\omega \widetilde{V}(z)$.
-- The phasor of $\partial v/\partial z$ is $d\widetilde{V}/dz$.
+<img src="../../viz/img/L02-phasor-derivative.svg"
+     alt="A phasor V in the complex plane and the phasor j omega V, drawn 90 degrees counterclockwise from it"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The phasor $\widetilde{V}(z)$ does not depend on time, so the derivative acts only on $e^{j\omega t}$.
+$$\frac{\partial v(z,t)}{\partial t} = \frac{\partial}{\partial t} \text{Re}\left[\widetilde{V}(z) e^{j\omega t}\right] = \text{Re}\left[\widetilde{V}(z) \frac{\partial}{\partial t} e^{j\omega t}\right]$$
+:::
+:::{step} Differentiating the exponential brings down a factor of $j\omega$.
+$$\frac{\partial v(z,t)}{\partial t} = \text{Re}\left[j\omega \widetilde{V}(z) e^{j\omega t}\right]$$
+:::
+:::{step} The phasor of $\partial v/\partial t$ is $j\omega$ times the phasor of $v$.
+:class: result
+$$\frac{\partial v(z,t)}{\partial t} \ \longrightarrow\ \class{q1}{j\omega \widetilde{V}(z)}$$
+:::
+:::{step} Only $\widetilde{V}(z)$ depends on $z$, so a derivative in $z$ stays a derivative, and it is an ordinary one.
+:class: result
+$$\frac{\partial v(z,t)}{\partial z} \ \longrightarrow\ \frac{d\widetilde{V}(z)}{dz}$$
 :::
 
 We take the derivative of $v(z,t)$ with respect to time. Taking the real part
@@ -80,7 +95,21 @@ $d\widetilde{V}/dz$, not a partial one.
 
 ::::{frame} The Telegrapher's Equations in Phasor Form
 :::{present}
-$$\begin{aligned} -\frac{d\widetilde{V}(z)}{dz} &= R'\ \widetilde{I}(z) + j\omega L'\ \widetilde{I}(z) = \left(R' + j\omega L'\right)\widetilde{I}(z) \\ -\frac{d\widetilde{I}(z)}{dz} &= G'\ \widetilde{V}(z) + j\omega C'\ \widetilde{V}(z) = \left(G' + j\omega C'\right)\widetilde{V}(z) \end{aligned}$$
+<img src="../../viz/img/L04-cell-phasor.svg"
+     alt="One section of the line in phasor form: the series resistance and inductance together are the impedance R prime plus j omega L prime, times delta z, and the shunt conductance and capacitance together are the admittance G prime plus j omega C prime, times delta z"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} In the voltage equation we replace $v$ with $\widetilde{V}$, $i$ with $\widetilde{I}$, and $\partial/\partial t$ with $j\omega$.
+$$-\frac{d\widetilde{V}(z)}{dz} = R'\ \widetilde{I}(z) + j\omega L'\ \widetilde{I}(z)$$
+:::
+:::{step} Both terms multiply $\widetilde{I}(z)$, and the factor that remains is the **series impedance** per meter.
+$$-\frac{d\widetilde{V}(z)}{dz} = \class{q1}{\left(R' + j\omega L'\right)}\widetilde{I}(z)$$
+:::
+:::{step} The current equation changes the same way, and its factor is the **shunt admittance** per meter.
+$$-\frac{d\widetilde{I}(z)}{dz} = G'\ \widetilde{V}(z) + j\omega C'\ \widetilde{V}(z) = \class{q2}{\left(G' + j\omega C'\right)}\widetilde{V}(z)$$
+:::
+:::{takeaway}
+The two equations still couple $\widetilde{V}$ and $\widetilde{I}$, but each is now an ordinary differential equation in $z$.
 :::
 
 We replace each quantity in the telegrapher's equations with its phasor: $v$
@@ -92,13 +121,32 @@ $R' + j\omega L'$ is the series impedance of the line per meter, and
 $G' + j\omega C'$ is its shunt admittance per meter. The equations are still
 coupled, but they are now ordinary differential equations in one variable,
 $z$, with constant coefficients.
+
+The figure draws the section of Lesson 3 with those two factors. The series
+resistance and inductance act together as one impedance,
+$\left(R' + j\omega L'\right)\Delta z$, and the shunt conductance and
+capacitance act together as one admittance,
+$\left(G' + j\omega C'\right)\Delta z$.
 ::::
 
-::::{frame} Uncoupling the Voltage
+::::{frame} Differentiating and Substituting Uncouples the Voltage
 :::{present}
-$$\begin{aligned} -\frac{d^2\widetilde{V}(z)}{dz^2} &= \left(R' + j\omega L'\right)\frac{d\widetilde{I}(z)}{dz} \\ &= -\left(R' + j\omega L'\right)\left(G' + j\omega C'\right)\widetilde{V}(z) \end{aligned}$$
-
-$$\frac{d^2\widetilde{V}(z)}{dz^2} - \gamma^2\ \widetilde{V}(z) = 0, \qquad \gamma^2 = \left(R' + j\omega L'\right)\left(G' + j\omega C'\right)$$
+<img src="../../viz/img/L04-cell-phasor.svg"
+     alt="One section of the line in phasor form: the series resistance and inductance together are the impedance R prime plus j omega L prime, times delta z, and the shunt conductance and capacitance together are the admittance G prime plus j omega C prime, times delta z"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We differentiate the first phasor equation with respect to $z$.
+$$-\frac{d^2\widetilde{V}(z)}{dz^2} = \class{q1}{\left(R' + j\omega L'\right)}\frac{d\widetilde{I}(z)}{dz}$$
+:::
+:::{step} Substituting the second phasor equation removes the current.
+$$-\frac{d^2\widetilde{V}(z)}{dz^2} = -\class{q1}{\left(R' + j\omega L'\right)}\class{q2}{\left(G' + j\omega C'\right)}\widetilde{V}(z)$$
+:::
+:::{step} We name the product of the two factors $\gamma^2$.
+$$\gamma^2 = \class{q1}{\left(R' + j\omega L'\right)}\class{q2}{\left(G' + j\omega C'\right)}$$
+:::
+:::{step} We multiply by $-1$ and move everything to the left, which gives the **wave equation** for the voltage.
+:class: result
+$$\frac{d^2\widetilde{V}(z)}{dz^2} - \gamma^2\ \widetilde{V}(z) = 0$$
 :::
 
 To get an equation in $\widetilde{V}$ alone, we differentiate the first
@@ -113,20 +161,31 @@ series impedance and the shunt admittance $\gamma^2$, because the solution
 depends on its square root.
 ::::
 
-::::{frame} The Propagation Constant
+::::{frame} The Propagation Constant Is Complex
 :::{present}
-$$\gamma = \sqrt{\left(R' + j\omega L'\right)\left(G' + j\omega C'\right)} = \alpha + j\beta$$
-
-| Part | Name | Units |
-| :-- | :-- | :-- |
-| $\gamma$ | propagation constant | 1/m |
-| $\alpha$ | attenuation constant | Np/m |
-| $\beta$ | phase constant | rad/m |
+<img src="../../viz/img/L04-gamma-plane.svg"
+     alt="The propagation constant gamma as an arrow in the first quadrant of the complex plane. A horizontal leg alpha along the real axis and a vertical leg j beta reach the same point."
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The **propagation constant** $\gamma$ is the square root of $\gamma^2$, in 1/m.
+$$\gamma = \sqrt{\left(R' + j\omega L'\right)\left(G' + j\omega C'\right)}$$
+:::
+:::{step} Its real part is the **attenuation constant** $\class{q1}{\alpha}$, in Np/m.
+$$\gamma = \class{q1}{\alpha} + \class{q2}{j\beta}$$
+:::
+:::{step} Its imaginary part is the **phase constant** $\class{q2}{\beta}$, in rad/m.
+:::
+:::{step} Of the two square roots, we choose the one with $\alpha \ge 0$ and $\beta > 0$.
+:::
+:::{takeaway}
+A wave that travels a distance $z$ has its amplitude multiplied by $e^{-\alpha z}$, and $\alpha z$ is the loss in nepers. One neper is $8.686$ dB.
 :::
 
 The square root $\gamma$ is the **propagation constant**. It is complex,
 because the series impedance and the shunt admittance are complex, so we write
-it as a real part $\alpha$ and an imaginary part $\beta$. A square root has two
+it as a real part $\alpha$ and an imaginary part $\beta$. The figure draws
+$\gamma$ in the complex plane, with $\alpha$ along the real axis and $j\beta$
+parallel to the imaginary axis. A square root has two
 values that differ only in sign; we choose the root with $\alpha \ge 0$ and
 $\beta > 0$, and the solution below carries both signs anyway. The units of
 $\gamma$ are inverse meters, since $\gamma z$ must be dimensionless. We mark
@@ -141,9 +200,22 @@ $\alpha$ and $\beta$ for a real cable.
 
 ::::{frame} The Current Obeys the Same Equation
 :::{present}
-$$\begin{aligned} -\frac{d^2\widetilde{I}(z)}{dz^2} &= \left(G' + j\omega C'\right)\frac{d\widetilde{V}(z)}{dz} \\ &= -\left(G' + j\omega C'\right)\left(R' + j\omega L'\right)\widetilde{I}(z) \end{aligned}$$
-
+<img src="../../viz/img/L04-cell-phasor.svg"
+     alt="One section of the line in phasor form: the series resistance and inductance together are the impedance R prime plus j omega L prime, times delta z, and the shunt conductance and capacitance together are the admittance G prime plus j omega C prime, times delta z"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We differentiate the second phasor equation with respect to $z$.
+$$-\frac{d^2\widetilde{I}(z)}{dz^2} = \class{q2}{\left(G' + j\omega C'\right)}\frac{d\widetilde{V}(z)}{dz}$$
+:::
+:::{step} We substitute the first phasor equation for $d\widetilde{V}/dz$.
+$$-\frac{d^2\widetilde{I}(z)}{dz^2} = -\class{q2}{\left(G' + j\omega C'\right)}\class{q1}{\left(R' + j\omega L'\right)}\widetilde{I}(z)$$
+:::
+:::{step} The product is the same $\gamma^2$, because multiplication does not depend on order.
+:class: result
 $$\frac{d^2\widetilde{I}(z)}{dz^2} - \gamma^2\ \widetilde{I}(z) = 0$$
+:::
+:::{takeaway}
+Differentiating and substituting **uncouples** the two equations: each one now contains a single unknown function.
 :::
 
 The same three steps uncouple the current. We differentiate the second phasor
@@ -154,11 +226,24 @@ obeys exactly the same wave equation as the voltage. The two equations are now
 **uncoupled**: each one contains a single unknown function.
 ::::
 
-::::{frame} Solving the Wave Equation
+::::{frame} An Exponential Solves the Wave Equation
 :::{present}
-Assume $\widetilde{V}(z) = A e^{sz}$:
-
-$$\begin{aligned} s^2 A e^{sz} - \gamma^2 A e^{sz} &= 0 \\ s^2 - \gamma^2 &= 0 \\ s &= \pm\gamma \end{aligned}$$
+<img src="../../viz/img/L04-roots.svg"
+     alt="The two roots of the characteristic equation in the complex plane: plus gamma in the first quadrant and minus gamma, its mirror image through the origin, in the third"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We assume an exponential, because each derivative of $e^{sz}$ returns the same exponential times $s$.
+$$\widetilde{V}(z) = A e^{sz}$$
+:::
+:::{step} We substitute it into the wave equation.
+$$s^2 A e^{sz} - \gamma^2 A e^{sz} = 0$$
+:::
+:::{step} The factor $A e^{sz}$ is never zero, so we divide it out, which leaves the **characteristic equation**.
+$$s^2 - \gamma^2 = 0$$
+:::
+:::{step} The characteristic equation has two roots, $s = \pm\gamma$.
+:class: result
+$$s = \class{q1}{-\gamma} \qquad \text{and} \qquad s = \class{q2}{+\gamma}$$
 :::
 
 The wave equation is a second-order linear differential equation with
@@ -169,33 +254,60 @@ times a constant. Each derivative brings down a factor of $s$, so the second
 derivative is $s^2 A e^{sz}$. Substituting into the wave equation, the factor
 $A e^{sz}$ appears in both terms and is never zero, so we can divide it out.
 What remains is the **characteristic equation**, $s^2 - \gamma^2 = 0$, and its
-two roots are $s = +\gamma$ and $s = -\gamma$.
+two roots are $s = +\gamma$ and $s = -\gamma$. In the complex plane the two
+roots are mirror images through the origin, as the figure shows.
 ::::
 
-::::{frame} The General Solution
+::::{frame} The General Solution Is a Sum of Two Exponentials
 :::{present}
-$$\begin{aligned} \widetilde{V}(z) &= V_0^+ e^{-\gamma z} + V_0^- e^{+\gamma z} \\ \widetilde{I}(z) &= I_0^+ e^{-\gamma z} + I_0^- e^{+\gamma z} \end{aligned}$$
-
-- $V_0^\pm$ and $I_0^\pm$ are complex constants.
-- The source and the load set them; Lesson 5 relates $I_0^\pm$ to $V_0^\pm$.
+<img src="../../viz/img/L04-two-solutions.svg"
+     alt="The magnitudes of the two solutions along the line from the source to the load: e to the minus gamma z falls toward the load, and e to the plus gamma z rises toward the load"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Each root gives one solution.
+$$\class{q1}{e^{-\gamma z}} \qquad \text{and} \qquad \class{q2}{e^{+\gamma z}}$$
+:::
+:::{step} The wave equation is linear, so the **general solution** is the sum of the two, each with its own complex constant.
+:class: result
+$$\widetilde{V}(z) = V_0^+ \class{q1}{e^{-\gamma z}} + V_0^- \class{q2}{e^{+\gamma z}}$$
+:::
+:::{step} The current has the same form, with its own constants.
+:class: result
+$$\widetilde{I}(z) = I_0^+ \class{q1}{e^{-\gamma z}} + I_0^- \class{q2}{e^{+\gamma z}}$$
+:::
+:::{takeaway}
+The source and the load set the constants, and Lesson 5 relates $I_0^\pm$ to $V_0^\pm$.
 :::
 
 Each root gives one solution, and because the wave equation is linear, any sum
 of solutions is also a solution. A second-order equation has exactly two
 independent solutions, so the **general solution** is the sum of the two, each
-with its own constant. We name the constants $V_0^+$ and $V_0^-$ for reasons the
-next two frames make clear. The current has the same form with its own
+with its own constant. The figure plots the magnitude of each exponential
+from the source to the load: the magnitude of $e^{-\gamma z}$ is
+$e^{-\alpha z}$, which falls as $z$ increases, and the magnitude of
+$e^{+\gamma z}$ is $e^{\alpha z}$, which rises. We name the constants
+$V_0^+$ and $V_0^-$ for reasons the next two frames make clear. The current has the same form with its own
 constants, $I_0^+$ and $I_0^-$. The four constants are not independent: the
 current and voltage must still satisfy the first-order phasor equations, and
 Lesson 5 uses that to find $I_0^\pm$ from $V_0^\pm$. The source and load set
 the rest, which is the subject of Lesson 6.
 ::::
 
-::::{frame} Back to the Time Domain
+::::{frame} In Time, Each Term Is a Sinusoid Inside an Exponential Envelope
 :::{present}
-With $\gamma = \alpha + j\beta$ and $V_0^\pm = \left\vert V_0^\pm\right\vert e^{j\phi^\pm}$:
-
-$$\begin{aligned} v(z,t) &= \text{Re}\left[\widetilde{V}(z) e^{j\omega t}\right] \\ &= \text{Re}\left[\left\vert V_0^+\right\vert e^{j\phi^+} e^{-\alpha z} e^{-j\beta z} e^{j\omega t} + \left\vert V_0^-\right\vert e^{j\phi^-} e^{\alpha z} e^{j\beta z} e^{j\omega t}\right] \\ &= \left\vert V_0^+\right\vert e^{-\alpha z} \cos\left(\omega t - \beta z + \phi^+\right) + \left\vert V_0^-\right\vert e^{\alpha z} \cos\left(\omega t + \beta z + \phi^-\right) \end{aligned}$$
+<img src="../../viz/img/L04-snapshot.svg"
+     alt="The two terms of the voltage along the line at one instant. The first is a sinusoid whose envelope, e to the minus alpha z, shrinks toward the load. The second is a sinusoid whose envelope, e to the alpha z, shrinks toward the source."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We multiply the phasor by $e^{j\omega t}$ and take the real part.
+$$v(z,t) = \text{Re}\left[\widetilde{V}(z) e^{j\omega t}\right]$$
+:::
+:::{step} We write $\gamma = \alpha + j\beta$, and each constant as a magnitude and a phase, $V_0^\pm = \left\vert V_0^\pm\right\vert e^{j\phi^\pm}$.
+$$\begin{aligned} v(z,t) = \text{Re}\big[ &\left\vert V_0^+\right\vert e^{j\phi^+} e^{-\alpha z} e^{-j\beta z} e^{j\omega t} \\ &+ \left\vert V_0^-\right\vert e^{j\phi^-} e^{\alpha z} e^{j\beta z} e^{j\omega t}\big] \end{aligned}$$
+:::
+:::{step} The real factors come outside the real part, and the real part of $e^{j\theta}$ is $\cos\theta$.
+:class: result
+$$\begin{aligned} v(z,t) = &\ \class{q1}{\left\vert V_0^+\right\vert e^{-\alpha z} \cos\left(\omega t - \beta z + \phi^+\right)} \\ &+ \class{q2}{\left\vert V_0^-\right\vert e^{\alpha z} \cos\left(\omega t + \beta z + \phi^-\right)} \end{aligned}$$
 :::
 
 To see what the solution looks like on the line, we return to the time domain:
@@ -206,14 +318,28 @@ $e^{\mp j\beta z}$. The real exponentials and the magnitudes are real numbers,
 so they come outside the real part. The remaining imaginary exponentials
 combine into a single $e^{j(\cdot)}$, and the real part of $e^{j\theta}$ is
 $\cos\theta$. The result is two sinusoids, each multiplied by an exponential in
-$z$.
+$z$. The figure shows each term along the line at one instant. The exponential
+is the **envelope** of the sinusoid, drawn dashed: the crests of the first term
+touch $e^{-\alpha z}$, and the crests of the second touch $e^{\alpha z}$.
 ::::
 
-::::{frame} Which Way Each Wave Travels
+::::{frame} One Wave Travels Toward the Load and One Toward the Source
 :::{present}
-- Constant $\omega t - \beta z$: as $t$ grows, $z$ grows. The first term travels toward the load.
-- Constant $\omega t + \beta z$: the second term travels toward the source.
-- Each decays in its own direction of travel.
+<img src="../../viz/img/L04-travel.svg"
+     alt="Each term of the voltage at two instants. A crest of the first term has moved toward the load and shrunk. A crest of the second term has moved toward the source and shrunk."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A crest of the first term sits where the argument of its cosine is zero.
+$$\omega t - \beta z + \phi^+ = 0$$
+:::
+:::{step} Its position grows as $t$ grows, so the first term travels in $+z$, toward the load.
+$$\class{q1}{z = \frac{\omega t + \phi^+}{\beta}}$$
+:::
+:::{step} A crest of the second term moves in $-z$, toward the source.
+$$\class{q2}{z = -\frac{\omega t + \phi^-}{\beta}}$$
+:::
+:::{takeaway}
+The voltage on any line is the sum of an **incident** wave and a **reflected** wave, and each decays in its own direction of travel.
 :::
 
 A crest of the first term sits wherever its cosine argument
@@ -225,7 +351,9 @@ $\left\vert V_0^+\right\vert e^{-\alpha z}$ shrinks as it goes. That is why we
 named its constant $V_0^+$. In the second term the crest sits at
 $z = -(\omega t + \phi^-)/\beta$, which moves in the $-z$ direction, toward the
 source; its amplitude $\left\vert V_0^-\right\vert e^{\alpha z}$ shrinks as $z$
-decreases, so this wave also decays in its own direction of travel. The voltage
+decreases, so this wave also decays in its own direction of travel. The figure
+draws each term at a time $t$, faded, and again a quarter of a period later,
+and marks one crest at both times. The voltage
 on any line is the sum of an **incident** wave and a **reflected** wave.
 ::::
 
@@ -255,13 +383,24 @@ traveling wave. Lesson 6 shows that the sum forms a standing wave, and that the
 load sets the size of the backward wave.
 ::::
 
-::::{frame} The Lossless Line
+::::{frame} On a Lossless Line the Waves Do Not Decay
 :::{present}
-Set $R' = 0$ and $G' = 0$:
-
-$$\begin{aligned} \gamma &= \sqrt{\left(j\omega L'\right)\left(j\omega C'\right)} = \sqrt{-\omega^2 L'C'} = j\omega\sqrt{L'C'} \\ \alpha &= 0, \qquad \beta = \omega\sqrt{L'C'} \end{aligned}$$
-
-- RG-58 at 100 MHz: $\beta = 3.15$ rad/m.
+<img src="../../viz/img/L04-cell-lossless.svg"
+     alt="One section of a lossless line in phasor form: the series impedance j omega L prime delta z and the shunt admittance j omega C prime delta z, with no resistance and no conductance"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We set $R' = 0$ and $G' = 0$, which leaves a negative real number under the square root.
+$$\gamma = \sqrt{\class{q1}{\left(j\omega L'\right)}\class{q2}{\left(j\omega C'\right)}} = \sqrt{-\omega^2 L'C'} = j\omega\sqrt{L'C'}$$
+:::
+:::{step} The propagation constant is purely imaginary, so the attenuation constant is zero.
+:class: result
+$$\alpha = 0, \qquad \beta = \omega\sqrt{L'C'}$$
+:::
+:::{step} RG-58 has $L' = 259$ nH/m and $C' = 96.8$ pF/m, which set its phase constant at 100 MHz.
+$$\beta = 2\pi \times 10^8 \sqrt{259 \times 10^{-9} \times 96.8 \times 10^{-12}} = 3.15\ \text{rad/m}$$
+:::
+:::{takeaway}
+The phase changes by $2\pi$ every $2\pi/3.15 = 2.0$ m, which is the wavelength Lesson 3 found for this cable at 100 MHz.
 :::
 
 On a lossless line the product under the square root is $j^2\omega^2 L'C'$,

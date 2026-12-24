@@ -124,7 +124,34 @@ def l03():
     save(fig, "L03-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03}
+def l04():
+    """Lesson 4, the wave equation: its two solutions. Each row is one instant.
+    The upper wave travels toward the load and the lower one back toward the
+    source, and each decays in its own direction of travel."""
+    fig, ax = plt.subplots(figsize=(6.6, 6.0))
+    ax.axis("off")
+    z = np.linspace(0, 3, 240)
+    rows, gap = 6, 1.0
+    for k in range(rows):
+        a = 0.5 + 0.5 * k / (rows - 1)          # later instants are stronger
+        t = 0.09 * k
+        fwd = np.exp(-0.42 * z) * np.cos(2 * np.pi * (t - z))
+        bwd = np.exp(-0.42 * (3 - z)) * np.cos(2 * np.pi * (t + z))
+        ax.plot(z, 0.62 * fwd + (2 * rows - k) * gap, color=to_rgba(PURPLE, a), lw=3.2,
+                solid_capstyle="round")
+        ax.plot(z, 0.62 * bwd + (rows - k) * gap, color=to_rgba(TEAL, a), lw=3.2,
+                solid_capstyle="round")
+    # one crest of each wave, followed from row to row
+    ks = np.arange(rows)
+    zf = 0.35 + 0.09 * ks
+    ax.plot(zf, 0.62 * np.exp(-0.42 * zf) + (2 * rows - ks) * gap, "o", ms=7, color=BLUE)
+    zb = 2.65 - 0.09 * ks
+    ax.plot(zb, 0.62 * np.exp(-0.42 * (3 - zb)) + (rows - ks) * gap, "o", ms=7, color=BLUE)
+    ax.set_xlim(-0.05, 3.05); ax.set_ylim(0.2, 2 * rows * gap + 0.8)
+    save(fig, "L04-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

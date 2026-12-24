@@ -124,7 +124,27 @@ def l03():
     save(fig, "L03-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03}
+def l06():
+    """Lesson 6, reflection and VSWR: a wave on a line and its reflection from
+    the load add to a standing wave. Snapshots of the voltage through one
+    period fill the envelope they never leave."""
+    fig, ax = plt.subplots(figsize=(7.0, 5.4))
+    ax.axis("off")
+    g = 0.5                                   # |Γ|, a real load larger than Z0
+    z = np.linspace(-1.5, 0, 400)             # wavelengths; the load is at 0
+    bz = 2 * np.pi * z
+    v = np.exp(-1j * bz) + g * np.exp(1j * bz)
+    for k, wt in enumerate(np.linspace(0, 2 * np.pi, 16, endpoint=False)):
+        ax.plot(z, (v * np.exp(1j * wt)).real, color=to_rgba(BLUE, 0.3 + 0.035 * k), lw=1.6)
+    env = np.abs(v)
+    ax.plot(z, env, color=PURPLE, lw=3.4, solid_capstyle="round")
+    ax.plot(z, -env, color=PURPLE, lw=3.4, solid_capstyle="round")
+    ax.plot([0.012, 0.012], [-1.85, 1.85], color=TEAL, lw=7, solid_capstyle="round")   # the load
+    ax.set_xlim(-1.52, 0.04); ax.set_ylim(-1.95, 1.95)
+    save(fig, "L06-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L06": l06}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

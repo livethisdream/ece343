@@ -13,7 +13,7 @@ frame_view: true
 
 Today we let the fields change in time.
 
-ECE 343 · Lesson 33 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 33
 ::::
 
 ::::{frame} Learning Objectives

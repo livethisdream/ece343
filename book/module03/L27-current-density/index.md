@@ -13,7 +13,7 @@ frame_view: true
 
 Today we describe current at a point and derive the resistance of a conductor from it.
 
-ECE 343 · Lesson 27 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+Module 3: Magnetostatics · Lesson 27
 ::::
 
 ::::{frame} Learning Objectives

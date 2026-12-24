@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the TM coefficients, the angle where TM reflection vanishes, and the angle past which every wave reflects.
 
-ECE 343 · Lesson 40 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 40
 ::::
 
 ::::{frame} Learning Objectives

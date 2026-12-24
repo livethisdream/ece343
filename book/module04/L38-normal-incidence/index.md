@@ -13,7 +13,7 @@ frame_view: true
 
 Today a plane wave meets a boundary head-on, and the boundary conditions decide how much of it reflects.
 
-ECE 343 · Lesson 38 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 38
 ::::
 
 ::::{frame} Learning Objectives

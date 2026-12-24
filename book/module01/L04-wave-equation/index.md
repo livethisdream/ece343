@@ -13,7 +13,7 @@ frame_view: true
 
 Today we turn the telegrapher's equations into a wave equation and solve it.
 
-ECE 343 · Lesson 4 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 4
 ::::
 
 ::::{frame} Learning Objectives

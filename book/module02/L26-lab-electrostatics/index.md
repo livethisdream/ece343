@@ -13,7 +13,7 @@ frame_view: true
 
 Today you compute the fields of Module 2 on a grid in Python and check them against the results you derived by hand.
 
-ECE 343 · Lesson 26 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 26
 ::::
 
 ::::{frame} Learning Objectives

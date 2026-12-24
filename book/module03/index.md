@@ -14,7 +14,7 @@ nav: Magnetostatics
 
 Steady currents: the source of a line's current and inductance.
 
-Module 3 · Lessons 27–32 · ECE 343 Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
+Module 3 · Lessons 27–32
 ::::
 
 ::::{frame} The Big Picture

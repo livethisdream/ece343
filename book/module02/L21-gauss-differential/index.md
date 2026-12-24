@@ -13,7 +13,7 @@ frame_view: true
 
 Today we shrink the Gaussian surface to a point and read the charge from the field.
 
-ECE 343 · Lesson 21 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 21
 ::::
 
 ::::{frame} Learning Objectives

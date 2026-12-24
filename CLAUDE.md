@@ -69,6 +69,18 @@ the rules. The step and takeaway pieces of the shell (`book/_ext/frames.py`,
 Neil's direction ("343 first, as it's closest to the boat"), and still have
 to be copied to 444.
 
+**The title page** (Neil, 2026-12-24) is what cadets see as they walk in. It
+reads top to bottom: the title, one sentence on what today is for, then the
+locator `Module 1: Foundations · Lesson 2`, module first. It carries no course
+number and no instructor names. A lesson moved to the step format also gets a
+**hero figure** on the right half: add `title-art` to the title frame's class
+and a `<div class="title-hero"><img src="../../viz/img/LNN-hero.svg" alt=""></div>`
+as its last line. Heroes are purpose-made, one function a lesson in
+`scripts/graphics/hero_figures.py`: no labels, axes, or caption, mid-tone
+strokes on a transparent ground so they read on the light and the dark page,
+and plain paths (the first Lesson 2 hero was an 11 MB stream plot). **L2 and
+L3 have heroes**; the others get theirs with the step-frame rollout.
+
 Lessons move to the 444 format one at a time. **L3 and L6 are the worked
 examples** (pilot, 2026-10-18): L3 for a lesson built on figures and a
 derivation, L6 for one built on calculation and a widget. A converted lesson is
@@ -78,6 +90,7 @@ one bundle:
 | :-- | :-- |
 | the frame lesson | `book/moduleNN/LNN-<slug>/index.md` (replaces the generated page) |
 | its figures | `book/extras/viz/img/LNN-*.svg`, from `scripts/graphics/lNN_*.py` |
+| its title-page hero | `book/extras/viz/img/LNN-hero.svg`, from `scripts/graphics/hero_figures.py` |
 | a widget, where one earns its place | `book/extras/viz/<name>.html` |
 | its practice set (private repo) | `ece343-faculty/Practice/ECE343_Practice_LNN.tex` |
 | the blank PDF (committed here) | `book/extras/practice/ECE343_LNN_Practice_blank.pdf` |

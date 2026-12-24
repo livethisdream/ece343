@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Title-page hero figures: one picture per lesson, for the right half of the
+title frame.
+
+Neil, 2026-12-24, on what a title page is for: "should it have an image for
+eye candy? I think yes", and of the three ways to get one, "Purpose-made hero
+figure". A hero is drawn to be looked at while cadets walk in, so it carries
+no labels, no axes, and no caption. It shows the lesson's subject in the
+lesson's own drawing style and colors: blue for the thing itself, purple and
+teal where two things need telling apart.
+
+    python scripts/graphics/hero_figures.py          # all
+    python scripts/graphics/hero_figures.py L02      # one
+
+Output: book/extras/viz/img/LNN-hero.svg, transparent, so it sits on the
+light and the dark page alike. Use mid-tones; a near-black or near-white
+stroke disappears on one of the two.
+"""
+from __future__ import annotations
+import io
+import sys
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba
+from matplotlib.patches import Circle
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from svg_font_stack import apply_font_stack  # noqa: E402
+from l03_figures import resistor, inductor, capacitor  # noqa: E402
+
+BLUE = "#2f7fc4"      # mid blue: reads on white and on the dark page
+PURPLE = "#a04f93"
+TEAL = "#1f8a9c"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "book/extras/viz/img"
+
+plt.rcParams.update({"svg.fonttype": "none"})
+
+
+def save(fig, name):
+    buf = io.StringIO()
+    fig.savefig(buf, format="svg", bbox_inches="tight", pad_inches=0.02, transparent=True)
+    plt.close(fig)
+    (OUT / name).write_text(apply_font_stack(buf.getvalue()), encoding="utf-8")
+    print("wrote", OUT / name)
+
+
+def l02():
+    """Lesson 2, fields: the field lines of two opposite charges."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    d = 0.9
+    box = 2.6
+
+    def field(p):
+        e = np.zeros(2)
+        for q, cx in ((1, -d), (-1, d)):
+            r = p - np.array([cx, 0.0])
+            e += q * r / (np.hypot(*r) ** 3 + 1e-12)
+        return e / np.hypot(*e)
+
+    # One polyline per field line, traced from the positive charge. A stream
+    # plot colored by an array writes every segment as its own path (11 MB).
+    for th in np.linspace(0, 2 * np.pi, 28, endpoint=False) + np.pi / 28:
+        p = np.array([-d + 0.17 * np.cos(th), 0.17 * np.sin(th)])
+        pts = [p]
+        for _ in range(4000):
+            k1 = field(p); k2 = field(p + 0.01 * k1)
+            p = p + 0.02 * k2
+            pts.append(p)
+            if np.hypot(p[0] - d, p[1]) < 0.17 or max(abs(p)) > box:
+                break
+        pts = np.array(pts)[::4]
+        closed = max(abs(pts[-1])) < box
+        m = len(pts) // 2 if closed else int(len(pts) * 0.45)
+        # A line that leaves the picture has a mirror image that arrives at the
+        # negative charge from outside; draw it too, with its arrow reversed.
+        for sx in ((1,) if closed else (1, -1)):
+            ax.plot(sx * pts[:, 0], pts[:, 1], color=BLUE, lw=1.5, alpha=0.75,
+                    solid_capstyle="round")
+            head, tail = (pts[m + 1], pts[m]) if sx == 1 else (pts[m], pts[m + 1])
+            ax.annotate("", xy=(sx * head[0], head[1]), xytext=(sx * tail[0], tail[1]),
+                        arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=0, mutation_scale=15))
+    ax.add_patch(Circle((-d, 0), 0.16, fc=PURPLE, ec="none", zorder=5))
+    ax.add_patch(Circle((d, 0), 0.16, fc=TEAL, ec="none", zorder=5))
+    ax.set_xlim(-box, box); ax.set_ylim(-box, box)
+    save(fig, "L02-hero.svg")
+
+
+def l03():
+    """Lesson 3, the lumped-element model: a wave on a line that resolves,
+    section by section, into a ladder of small circuits."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    yt, yb, n, w = 2.1, 0.0, 3, 3.2
+    for k in range(n):
+        a = 0.5 + 0.5 * k / (n - 1)            # the ladder comes into focus
+        c = to_rgba(BLUE, a)
+        x0 = k * w
+        # series branch: resistance, then inductance
+        ax.plot([x0, x0 + 0.2], [yt, yt], color=c, lw=2.2)
+        resistor(ax, x0 + 0.2, yt, x0 + 0.85, yt, n=4, amp=0.17, lw=2.2, color=to_rgba(PURPLE, a))
+        ax.plot([x0 + 0.85, x0 + 1.0], [yt, yt], color=c, lw=2.2)
+        inductor(ax, x0 + 1.0, x0 + 1.7, yt, n=4, lw=2.2, color=to_rgba(TEAL, a))
+        ax.plot([x0 + 1.7, x0 + w], [yt, yt], color=c, lw=2.2)
+        ax.plot([x0, x0 + w], [yb, yb], color=c, lw=2.2)
+        # shunt branches: conductance, then capacitance
+        xg, xc = x0 + 2.1, x0 + 2.8
+        ax.plot([xg, xg], [yt, yt - 0.55], color=c, lw=2.2)
+        ax.plot([xg, xg], [yb, yb + 0.55], color=c, lw=2.2)
+        resistor(ax, xg, yb + 0.55, xg, yt - 0.55, n=4, amp=0.17, lw=2.2, color=to_rgba(PURPLE, a))
+        capacitor(ax, xc, yb, yt, gap=0.18, w=0.22, lw=2.2, color=to_rgba(TEAL, a))
+    # the traveling wave the ladder carries, fading the other way
+    xs = np.linspace(0, n * w, 601)
+    ys = yt + 2.3 + 1.2 * np.sin(2 * np.pi * xs / 4.8)
+    for i in range(0, 600, 15):                 # 40 short runs, each a shade fainter
+        a = 1.0 - 0.6 * xs[i] / (n * w)
+        ax.plot(xs[i:i + 16], ys[i:i + 16], color=to_rgba(BLUE, a), lw=3.6, solid_capstyle="butt")
+    ax.set_xlim(-0.15, n * w + 0.15); ax.set_ylim(-0.4, yt + 3.7)
+    save(fig, "L03-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03}
+
+if __name__ == "__main__":
+    for key in (sys.argv[1:] or FIGS):
+        FIGS[key.upper()]()

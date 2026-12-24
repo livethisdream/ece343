@@ -461,8 +461,9 @@ something true.
 
 Neil, 2026-10-31: "I NEVER speak or write in 3rd person." The pages are his
 voice, so the person who assigns kits, keeps fallback cards, tapes the firing
-line, and opens the boxes is "I", and a cadet tells "me". The byline on a title
-frame and the syllabus's Instructor heading are labels, not prose, and stay.
+line, and opens the boxes is "I", and a cadet tells "me". The syllabus's
+Instructor heading is a label, not prose, and stays. (444's title frames carry
+a byline; 343's do not: Neil, 2026-12-24, "drop the names".)
 
 In ECE 343, co-taught by Maj Ellis and Dr. Rogers, "your instructor" names
 either of two people, so it is not Neil writing about himself and stays.

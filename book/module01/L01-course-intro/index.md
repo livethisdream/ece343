@@ -13,7 +13,7 @@ frame_view: true
 
 Today we look at where electromagnetics shows up, and at how this course runs.
 
-ECE 343 · Lesson 1 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 1
 ::::
 
 ::::{frame} Learning Objectives

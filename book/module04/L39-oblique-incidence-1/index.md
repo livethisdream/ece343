@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find where a plane wave goes, and how much of it reflects, when it meets a boundary at an angle.
 
-ECE 343 · Lesson 39 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 39
 ::::
 
 ::::{frame} Learning Objectives

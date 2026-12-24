@@ -13,7 +13,7 @@ frame_view: true
 
 Today we trade the electric field, a vector, for the potential, a scalar, and learn to get the field back.
 
-ECE 343 · Lesson 22 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 22
 ::::
 
 ::::{frame} Learning Objectives

@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find what the magnetic field must do where one material meets another.
 
-ECE 343 · Lesson 31 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+Module 3: Magnetostatics · Lesson 31
 ::::
 
 ::::{frame} Learning Objectives

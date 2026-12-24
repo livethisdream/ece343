@@ -13,7 +13,7 @@ frame_view: true
 
 Today you identify a device you cannot see from what it reflects and what it passes.
 
-ECE 343 · Lesson 16 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 16
 ::::
 
 ::::{frame} Learning Objectives

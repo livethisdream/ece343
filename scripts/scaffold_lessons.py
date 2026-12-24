@@ -293,7 +293,7 @@ frame_view: true
 
 {synopsis}
 
-{COURSE} · Lesson {num} · Module {mnum}: {m['name']} · {INSTRUCTORS}
+Module {mnum}: {m['name']} · Lesson {num}
 ::::
 
 ::::{{frame}} Learning Objectives
@@ -374,7 +374,7 @@ nav: {m['name']}
 
 {m['tagline']}
 
-Module {mnum} · Lessons {first}–{last} · {COURSE} {COURSE_TITLE} · {INSTRUCTORS}
+Module {mnum} · Lessons {first}–{last}
 ::::
 
 ::::{{frame}} The Big Picture

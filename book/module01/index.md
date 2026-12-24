@@ -14,7 +14,7 @@ nav: Foundations
 
 Electrically long transmission lines: the bridge between circuits and wave theory.
 
-Module 1 · Lessons 1–16 · ECE 343 Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
+Module 1 · Lessons 1–16
 ::::
 
 ::::{frame} The Big Picture

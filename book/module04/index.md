@@ -14,7 +14,7 @@ nav: Dynamic Fields
 
 Time-varying fields: the wave of Module 1, now in open space.
 
-Module 4 · Lessons 33–41 · ECE 343 Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
+Module 4 · Lessons 33–41
 ::::
 
 ::::{frame} The Big Picture

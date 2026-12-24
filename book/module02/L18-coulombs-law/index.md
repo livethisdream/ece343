@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the force between charges, and the field that carries it.
 
-ECE 343 · Lesson 18 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 18
 ::::
 
 ::::{frame} Learning Objectives

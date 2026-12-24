@@ -13,7 +13,7 @@ frame_view: true
 
 Today we match a load with a parallel component, and then with a stub of line.
 
-ECE 343 · Lesson 9 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 9
 ::::
 
 ::::{frame} Learning Objectives

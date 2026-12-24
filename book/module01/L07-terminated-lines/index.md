@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the impedance a source sees through a length of line.
 
-ECE 343 · Lesson 7 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 7
 ::::
 
 ::::{frame} Learning Objectives

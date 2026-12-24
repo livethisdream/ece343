@@ -13,7 +13,7 @@ frame_view: true
 
 Today we read the impedance, speed, wavelength, and loss of a line out of the wave solution.
 
-ECE 343 · Lesson 5 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 5
 ::::
 
 ::::{frame} Learning Objectives

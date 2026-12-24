@@ -13,7 +13,7 @@ frame_view: true
 
 Today we close a switch and follow the voltage step as it bounces between the ends of the line.
 
-ECE 343 · Lesson 14 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 14
 ::::
 
 ::::{frame} Learning Objectives

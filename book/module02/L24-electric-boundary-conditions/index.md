@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find what the electric field must do where one material meets another.
 
-ECE 343 · Lesson 24 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 24
 ::::
 
 ::::{frame} Learning Objectives

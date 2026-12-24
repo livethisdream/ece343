@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the potential from the voltages on the conductors, without knowing where the charge sits.
 
-ECE 343 · Lesson 23 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 23
 ::::
 
 ::::{frame} Learning Objectives

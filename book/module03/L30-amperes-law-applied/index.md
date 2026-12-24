@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the field inside a coax, a solenoid, and a toroid, and derive the inductance per meter of a coaxial line.
 
-ECE 343 · Lesson 30 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+Module 3: Magnetostatics · Lesson 30
 ::::
 
 ::::{frame} Learning Objectives

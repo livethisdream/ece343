@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the fields of a uniform plane wave and the path its electric field traces.
 
-ECE 343 · Lesson 37 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 37
 ::::
 
 ::::{frame} Learning Objectives

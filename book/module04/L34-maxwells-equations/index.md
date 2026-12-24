@@ -13,7 +13,7 @@ frame_view: true
 
 Today we collect the four laws of electromagnetics for fields that change with time.
 
-ECE 343 · Lesson 34 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 34
 ::::
 
 ::::{frame} Learning Objectives

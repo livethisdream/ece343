@@ -14,6 +14,8 @@
  *   1 2 3 4  ink, blue, purple, teal Z   undo the last stroke
  *   B        board: hide the slide   C   clear this slide's ink
  *            and write on a blank page (its ink is kept apart)
+ *   X        export: the whole lesson, one slide a page, with the ink, to
+ *            the browser's print dialog ("Save as PDF")
  *
  * A stroke is stored as points relative to the frame's content column, so a
  * resize or fullscreen redraws it in register with the slide, and as a color
@@ -187,6 +189,7 @@
   var bErase = button('ink-btn', 'Eraser (E)', 'erase', function () { erasing = !erasing; sync(); });
   button('ink-btn', 'Undo the last stroke (Z)', 'undo', undo);
   button('ink-btn', 'Clear this slide\u2019s ink (C)', 'clear', clear);
+  button('ink-btn', 'Export the slides with their ink as a PDF (X)', 'export', exportSlides);
   var bBoard = button('ink-btn', 'Blank board: hide the slide and write on an empty page (B)', 'board',
                       function () { setBoard(!board); });
   /* A tablet has no arrow keys, and the ink layer takes the taps. */
@@ -241,10 +244,71 @@
     else if (k === 'z') { undo(); }
     else if (k === 'c') { clear(); }
     else if (k === 'b') { setBoard(!board); }
+    else if (k === 'x') { exportSlides(); }
     else if (k >= '1' && k <= '4') { pick(COLORS[+k - 1]); }
     else return;
     e.preventDefault();
   });
+
+  /* ---- export ----------------------------------------------------------- */
+  /* Neil, 2026-12-24: "I want to export the annotated slides." The export is
+     the browser's own print-to-PDF, set up so the sheet IS the screen: the
+     page size is this window's size in CSS pixels, so every slide lays out
+     on paper exactly as it does here and the ink needs no re-fitting. Each
+     frame is one page with all its steps shown, and a slide's blank-board
+     ink follows it on a page of its own. The export is drawn on the light
+     page whatever the screen is using, since a PDF is read on white. */
+  var exporting = null;
+  function exportSlides() {
+    if (exporting) return;
+    if (root.getAttribute('data-mode') !== 'present') {
+      var p = document.getElementById('btnPresent'); if (p) p.click();
+    }
+    var W = window.innerWidth, H = window.innerHeight;
+    var ex = exporting = { theme: root.getAttribute('data-theme'), board: board, extra: [] };
+    board = false;
+    root.setAttribute('data-theme', 'light');
+    ex.style = document.createElement('style');
+    ex.style.textContent = '@page { size: ' + W + 'px ' + H + 'px; margin: 0; }';
+    document.head.appendChild(ex.style);
+    root.style.setProperty('--export-h', H + 'px');
+    root.classList.add('slides-export');
+    frames.forEach(function (f) {
+      if ((store[f.id] || []).length) { canvasOf(f, true); }
+      render(f);
+      var bs = store[f.id + '|board'] || [];
+      if (!bs.length) return;
+      var page = document.createElement('section');
+      page.className = 'frame ink-export-board';
+      var c = document.createElement('canvas'), b = box(f);
+      c.width = W * 2; c.height = H * 2;
+      var g = c.getContext('2d');
+      g.setTransform(2, 0, 0, 2, 0, 0); g.lineCap = 'round'; g.lineJoin = 'round';
+      bs.forEach(function (s) { draw(g, b, s); });
+      page.appendChild(c);
+      f.parentNode.insertBefore(page, f.nextSibling);
+      ex.extra.push(page);
+    });
+    /* No page break after the last sheet, or the PDF ends on a blank one. */
+    var all = deck.querySelectorAll('.frame:not(.read-only)');
+    ex.last = all[all.length - 1]; ex.last.classList.add('ink-last');
+    sync();
+    /* Let the light theme and the new canvases paint before the dialog. */
+    setTimeout(function () { window.print(); }, 250);
+  }
+  function exportDone() {
+    var ex = exporting; if (!ex) return;
+    exporting = null;
+    ex.extra.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
+    ex.style.parentNode && ex.style.parentNode.removeChild(ex.style);
+    root.classList.remove('slides-export');
+    ex.last.classList.remove('ink-last');
+    root.style.removeProperty('--export-h');
+    if (ex.theme) root.setAttribute('data-theme', ex.theme); else root.removeAttribute('data-theme');
+    board = ex.board;
+    sync(); redraw();
+  }
+  window.addEventListener('afterprint', exportDone);
 
   /* ---- keep the ink in register ---------------------------------------- */
   var again = 0;

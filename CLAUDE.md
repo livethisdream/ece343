@@ -77,7 +77,9 @@ to be copied to 444.
 another layer"). `book/_static/ink.js` lays a transparent canvas over each
 frame in present mode: `W` or tools → pen turns it on, `1`–`4` pick a color,
 `E` erases, `Z` undoes, `C` clears the slide, and `B` swaps the slide for a
-blank board with its own ink. Ink is kept for the browser tab only
+blank board with its own ink. `X` exports the lesson as slides with the ink
+on top, through the browser's print dialog ("Save as PDF"): the page is the
+size of the window, one frame a sheet, every step shown. Ink is kept for the browser tab only
 (sessionStorage), is hidden in read mode and print, and is never uploaded.
 It was built here first and still has to be copied to 444.
 

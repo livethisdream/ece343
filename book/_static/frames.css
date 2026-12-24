@@ -180,7 +180,7 @@ body.pointing .deck { touch-action: none; }
 .title-frame.title-art .wrap > p:last-of-type { grid-row: 5; }
 .title-frame.title-art .wrap > .title-hero { grid-column: 2; grid-row: 1 / -1; align-self: center; }
 .title-hero img { display: block; width: 100%; height: auto; max-height: 64vh; object-fit: contain; }
-@media (max-width: 800px) {
+@media screen and (max-width: 800px) {
   .frame.title-frame.title-art .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .title-frame.title-art .wrap > * { grid-row: auto !important; }
   .title-frame.title-art .wrap > .title-hero { grid-column: 1; max-width: 22rem; }
@@ -482,7 +482,9 @@ iframe.viz {
 .takeaway p { margin: 0; max-width: none; color: inherit; }
 .takeaway a { color: inherit; }
 
-@media (min-width: 900px) {
+/* `print` too: the slide export prints the present layout, and a browser
+   reads `min-width` in print against the default paper, not the page. */
+@media (min-width: 900px), print {
   [data-mode="present"] .frame.step-frame .wrap { max-width: 76rem; }
   [data-mode="present"] .frame.cut .stage.with-steps {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -565,6 +567,29 @@ html[data-theme="dark"] .inkbar .ink-q1 { color: #dda0d4; }
 html[data-theme="dark"] .inkbar .ink-q2 { color: #62c6d8; }
 .inkbar .ink-nav { font-size: 1.1rem; line-height: 1; }
 @media print { canvas.ink, .inkbar { display: none !important; } }
+/* The export (ink.js, X): the browser prints the lesson as slides. The page
+   is the size of the window, so a frame fills one sheet and lays out as it
+   does on screen; every step is shown, the reading text is left out, and the
+   ink is on top. These outrank the plain print rules at the end of the file,
+   which turn a frame page into a reading handout. */
+.ink-export-board { display: none; }
+@media print {
+  html.slides-export, html.slides-export body { background: #fff !important; }
+  html.slides-export .frame {
+    height: var(--export-h, 100vh) !important; min-height: 0 !important;
+    overflow: hidden !important; break-after: page; break-inside: avoid;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  html.slides-export .frame.read-only { display: none !important; }
+  html.slides-export .frame.ink-last { break-after: auto; }
+  html.slides-export .frame .depth { display: none !important; }
+  /* "More detail +" keeps its room, unseen: without it the column is shorter,
+     sits lower on the sheet, and the ink drawn on screen lands above its mark. */
+  html.slides-export .frame .more { display: block !important; visibility: hidden !important; }
+  html.slides-export canvas.ink { display: block !important; }
+  html.slides-export .ink-export-board { display: block !important; padding: 0 !important; }
+  html.slides-export .ink-export-board canvas { width: 100%; height: 100%; display: block; }
+}
 
 /* ---- more than one way to lay out a build ------------------------------ */
 /* Neil, 2026-12-24, of three lessons that all came out "figure on the left,
@@ -581,7 +606,9 @@ html[data-theme="dark"] .inkbar .ink-q2 { color: #62c6d8; }
                  its own small figure and its result.
    figure-first  the picture is the point: the figure takes the full width
                  and the steps are a row of captions under it.            */
-@media (min-width: 900px) {
+/* `print` too: the slide export prints the present layout, and a browser
+   reads `min-width` in print against the default paper, not the page. */
+@media (min-width: 900px), print {
   [data-mode="present"] .frame.chain .wrap,
   [data-mode="present"] .frame.compare .wrap,
   [data-mode="present"] .frame.figure-first .wrap { max-width: 76rem; }

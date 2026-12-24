@@ -85,7 +85,7 @@ source. The two appear in the current with opposite signs: the reflected
 wave's current flows in the $-z$ direction, the direction it travels.
 ::::
 
-::::{frame} Voltage and Current in Each Wave Are in the Ratio Z0
+::::{frame} Voltage and Current in Each Wave Are in the Ratio Z₀
 :::{present}
 <img src="../../viz/img/L05-wave-currents.svg"
      alt="Two conductors carrying the incident wave, with a current of V zero plus over Z zero flowing in plus z on the top conductor and returning on the bottom one; and the same two conductors carrying the reflected wave, with a current of V zero minus over Z zero flowing in minus z on the top conductor"
@@ -118,7 +118,7 @@ shows what the minus sign means: on the top conductor, the incident wave's
 current flows in $+z$ and the reflected wave's current flows in $-z$.
 ::::
 
-::::{frame} What Z0 Means
+::::{frame} What Z₀ Means
 :::{present}
 <img src="../../viz/img/L05-infinite-line.svg"
      alt="A source connected to a line with no end, which carries only an incident wave; and the same source connected to an impedance Z zero, which it cannot tell apart from the endless line"
@@ -196,7 +196,7 @@ $\omega = 2\pi f$ recovers $\lambda = v_p/f$, the relation Lesson 3 used to
 decide when a line is electrically long.
 ::::
 
-::::{frame} A Lossless Line Has One Speed and a Real Z0
+::::{frame} A Lossless Line Has One Speed and a Real Z₀
 :::{present}
 <img src="../../viz/img/L03-cell-lossless.svg"
      alt="The section of a lossless line: series inductance L prime delta z and shunt capacitance C prime delta z, with no resistance and no conductance"

@@ -265,16 +265,16 @@ def gamma_plane():
     ax.text(0.36, 0.2, "|Γ|", fontsize=17, color=PURPLE, ha="left", va="center", fontstyle="italic")
     ax.add_patch(Arc((0, 0), 0.5, 0.5, theta1=0, theta2=52, color=TEAL, lw=2.2, zorder=4))
     lab(ax, 0.06, 0.34, "θ", "Γ", size=16, color=TEAL, ha="right")
-    ax.text(1.0, -0.06, "1", fontsize=13, color=GRAY, ha="left", va="top")
-    ax.text(0.4, -0.42, "passive loads", fontsize=12, color=GRAY, ha="center", va="center")
+    ax.text(1.03, -0.06, "1", fontsize=13, color=GRAY, ha="left", va="top")
+    ax.text(0.42, -0.45, "passive\nloads", fontsize=12, color=GRAY, ha="center", va="center")
     save(fig, "L06-gamma-plane.svg")
 
 
 def special_loads():
     fig, ax = plt.subplots(figsize=(5.4, 4.6))
-    _gplane(ax, r=1.3)
+    _gplane(ax, r=1.75)
     ax.add_patch(Circle((0, 0), 1.0, fc="none", ec=NAVY, lw=2.6, zorder=3))
-    for x, name, val, ha, dx in ((0, "matched", "0", "left", 0.09), (-1, "short", "−1", "right", -0.1),
+    for x, name, val, ha, dx in ((0, "matched", "0", "right", -0.09), (-1, "short", "−1", "right", -0.1),
                                  (1, "open", "+1", "left", 0.1)):
         ax.plot(x, 0, "o", color=NAVY, ms=10, zorder=6)
         ax.text(x + dx, 0.1, name, fontsize=14, color=INK, ha=ha, va="bottom")
@@ -282,7 +282,7 @@ def special_loads():
     ax.annotate("reactance", xy=(np.cos(np.radians(50)), np.sin(np.radians(50))),
                 xytext=(0.95, 1.12), fontsize=14, color=INK, ha="left", va="center",
                 arrowprops=dict(arrowstyle="-", color=GRAY, lw=1.0, shrinkA=2, shrinkB=3))
-    ax.set_xlim(-1.75, 1.95); ax.set_ylim(-1.4, 1.6)
+    ax.set_xlim(-1.85, 2.3); ax.set_ylim(-1.85, 2.0)
     save(fig, "L06-special-loads.svg")
 
 

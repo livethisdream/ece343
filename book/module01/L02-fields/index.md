@@ -5,7 +5,7 @@ frame_view: true
 # L2 - Fields, Parameters, and Field Quantities
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Fields, Parameters, and Field Quantities</h1>
 
@@ -13,7 +13,9 @@ frame_view: true
 
 Today we set up the language of fields and phasors that the rest of the course uses.
 
-ECE 343 · Lesson 2 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 2
+
+<div class="title-hero"><img src="../../viz/img/L02-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives

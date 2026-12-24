@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the capacitance of a structure from its shape and the material inside it.
 
-ECE 343 · Lesson 25 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 25
 ::::
 
 ::::{frame} Learning Objectives

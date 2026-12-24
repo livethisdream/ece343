@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the magnetic field of a symmetric current without integrating the Biot-Savart law.
 
-ECE 343 · Lesson 29 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+Module 3: Magnetostatics · Lesson 29
 ::::
 
 ::::{frame} Learning Objectives

@@ -13,7 +13,7 @@ frame_view: true
 
 Today we terminate the line and find out how much of the wave comes back.
 
-ECE 343 · Lesson 6 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 6
 ::::
 
 ::::{frame} Learning Objectives

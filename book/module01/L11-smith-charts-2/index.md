@@ -13,7 +13,7 @@ frame_view: true
 
 Today we move along the line by turning around the chart.
 
-ECE 343 · Lesson 11 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 11
 ::::
 
 ::::{frame} Learning Objectives

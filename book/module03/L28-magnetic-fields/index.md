@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the magnetic field of a current, and show that its field lines always close.
 
-ECE 343 · Lesson 28 · Module 3: Magnetostatics · Maj Ellis · Dr. Neil Rogers
+Module 3: Magnetostatics · Lesson 28
 ::::
 
 ::::{frame} Learning Objectives

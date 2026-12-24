@@ -99,6 +99,10 @@ Every frame:
   sentence carries the result. L2 and L3 are the worked examples.
   `check_density.py` budgets a step frame per card (24 words a step, 5 steps
   a frame, 30 words a takeaway), not against the 40-word limit.
+- The title frame holds the title, one sentence on what today is for, and the
+  locator `Module N: Name · Lesson N`, in that order, with a purpose-made hero
+  figure on the right (`title-art`; `scripts/graphics/hero_figures.py`). No
+  course number, no instructor names. `CLAUDE.md` has the markup.
 - No frame is a title, a sentence, and an equation alone. Pair the text with
   a figure, a widget, or a table (VOICE 28).
 - A figure beside a step column gets the narrow track: draw it on a canvas

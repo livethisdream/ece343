@@ -13,7 +13,7 @@ frame_view: true
 
 Today we write Maxwell's equations with phasors and turn them into one wave equation for each field.
 
-ECE 343 · Lesson 35 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 35
 ::::
 
 ::::{frame} Learning Objectives

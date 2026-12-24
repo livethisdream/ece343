@@ -14,7 +14,7 @@ nav: Electrostatics
 
 Charges at rest: the source of a line's voltage and capacitance.
 
-Module 2 · Lessons 17–26 · ECE 343 Intro to Electromagnetics · Maj Ellis · Dr. Neil Rogers
+Module 2 · Lessons 17–26
 ::::
 
 ::::{frame} The Big Picture

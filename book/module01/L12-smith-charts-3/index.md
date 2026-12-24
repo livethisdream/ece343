@@ -13,7 +13,7 @@ frame_view: true
 
 Today we match a load with a length of line and one capacitor or inductor.
 
-ECE 343 · Lesson 12 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 12
 ::::
 
 ::::{frame} Learning Objectives

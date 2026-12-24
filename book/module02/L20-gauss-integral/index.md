@@ -13,7 +13,7 @@ frame_view: true
 
 Today we find the field of a symmetric charge without integrating Coulomb's law.
 
-ECE 343 · Lesson 20 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 20
 ::::
 
 ::::{frame} Learning Objectives

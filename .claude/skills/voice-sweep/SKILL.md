@@ -35,7 +35,7 @@ Read the lesson page, deck, and practice source in full. Then run the
 mechanical pass:
 
 ```sh
-F="book/module*/L<NN>-*/index.md book/extras/slides/L<NN>-*.md latex/ECE343_Practice_L<NN>.tex"
+F="book/module*/L<NN>-*/index.md book/extras/slides/L<NN>-*.md ../ece343-faculty/Practice/ECE343_Practice_L<NN>.tex"
 grep -niE 'honest|genuinely|truly|rigorous|hand-wav|is the price|dear reader' $F
 grep -nE '\b(is|are|was|were|be|been) +\w+(ed|en)\b' $F        # passive tells
 grep -niE '\b(buy|buys|bought|pay|pays|price|cost|costs|spend|cheap|free lunch|for free)\b' $F

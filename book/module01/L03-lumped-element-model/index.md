@@ -5,7 +5,7 @@ frame_view: true
 # L3 - The Lumped-Element Model
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">The Lumped-Element Model</h1>
 
@@ -13,7 +13,9 @@ frame_view: true
 
 Today we model a pair of wires as a circuit in its own right.
 
-ECE 343 · Lesson 3 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 3
+
+<div class="title-hero"><img src="../../viz/img/L03-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives

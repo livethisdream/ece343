@@ -4,7 +4,7 @@
 # Two things get built here, and neither works out of the box:
 #
 #   1. the Jupyter Book        jupyter-book build book/ --all
-#   2. the practice PDFs       TEXINPUTS=... bash latex/build_practice.sh <NN>
+#   2. the practice PDFs       TEXINPUTS=... bash ../ece343-faculty/Practice/build_practice.sh <NN>
 #
 # CI only ever does (1), so requirements.txt alone is not enough for (2) — the
 # house LaTeX preamble (myPackages_gr) pulls ~60 packages. This installs both

@@ -13,7 +13,7 @@ frame_view: true
 
 Today we build the matching element out of the line itself.
 
-ECE 343 · Lesson 13 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 13
 ::::
 
 ::::{frame} Learning Objectives

@@ -13,7 +13,7 @@ frame_view: true
 
 Today you solve Maxwell's curl equations on a grid and measure reflection and refraction at a boundary.
 
-ECE 343 · Lesson 41 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 41
 ::::
 
 ::::{frame} Learning Objectives

@@ -13,7 +13,7 @@ frame_view: true
 
 Today you calibrate a network analyzer and measure loads whose reflection coefficients you can predict.
 
-ECE 343 · Lesson 15 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 15
 ::::
 
 ::::{frame} Learning Objectives

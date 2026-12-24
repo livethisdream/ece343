@@ -13,7 +13,7 @@ frame_view: true
 
 Today we map every passive impedance onto one chart of the reflection coefficient.
 
-ECE 343 · Lesson 10 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 10
 ::::
 
 ::::{frame} Learning Objectives

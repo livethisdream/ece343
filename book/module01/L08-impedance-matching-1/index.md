@@ -13,7 +13,7 @@ frame_view: true
 
 Today we match a complex load with a length of line and one series component.
 
-ECE 343 · Lesson 8 · Module 1: Foundations · Maj Ellis · Dr. Neil Rogers
+Module 1: Foundations · Lesson 8
 ::::
 
 ::::{frame} Learning Objectives

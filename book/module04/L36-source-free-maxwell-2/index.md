@@ -13,7 +13,7 @@ frame_view: true
 
 Today we solve the Helmholtz equation, then add conductivity and find how fast a wave decays.
 
-ECE 343 · Lesson 36 · Module 4: Dynamic Fields · Maj Ellis · Dr. Neil Rogers
+Module 4: Dynamic Fields · Lesson 36
 ::::
 
 ::::{frame} Learning Objectives

@@ -13,7 +13,7 @@ frame_view: true
 
 Today we sharpen the vector calculus that every lesson in Module 2 uses.
 
-ECE 343 · Lesson 17 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 17
 ::::
 
 ::::{frame} Learning Objectives

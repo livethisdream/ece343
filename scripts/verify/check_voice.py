@@ -42,6 +42,7 @@ branch that wants to see only its own lines.
 
 from __future__ import annotations
 
+import os
 import glob
 import json
 import re
@@ -50,6 +51,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# The practice-set sources are in the private ece343-faculty repo (the
+# solutions are held back). They are checked when that checkout sits beside
+# this one, or where ECE343_FACULTY points; CI has neither and skips them.
+PRACTICE = Path(os.environ.get("ECE343_FACULTY", ROOT.parent / "ece343-faculty")) / "Practice"
 
 FAIL = {
     "hedge": re.compile(r"\b(honest(ly)?|genuinely|truly|rigorous(ly)?|hand-?wav\w*|dear reader)\b"
@@ -113,14 +118,14 @@ def lo_block_lines(text: str) -> set[int]:
 def targets(args: list[str]) -> list[str]:
     if not args:
         md = [p for p in glob.glob(str(ROOT / "book/**/*.md"), recursive=True) if "/_build/" not in p]
-        return sorted(md) + sorted(glob.glob(str(ROOT / "latex/ECE*_Practice_L*.tex")))
+        return sorted(md) + sorted(glob.glob(str(PRACTICE / "ECE*_Practice_L*.tex")))
     out = []
     for a in args:
         m = re.fullmatch(r"L(\d+)", a)
         if m:
             nn = int(m.group(1))
             out += glob.glob(str(ROOT / f"book/module*/L{nn:02d}-*/index.md"))
-            out += glob.glob(str(ROOT / f"latex/ECE*_Practice_L{nn:02d}.tex"))
+            out += glob.glob(str(PRACTICE / f"ECE*_Practice_L{nn:02d}.tex"))
         else:
             out.append(str((ROOT / a) if not Path(a).is_absolute() else Path(a)))
     return sorted(set(out))
@@ -161,7 +166,7 @@ def main(argv: list[str]) -> int:
             continue
         text = p.read_text(encoding="utf-8")
         lo = lo_block_lines(text) if path.endswith(".md") else set()
-        rel = p.relative_to(ROOT)
+        rel = p.relative_to(ROOT) if p.is_relative_to(ROOT) else Path("..") / p.relative_to(ROOT.parent)
         for n, line in enumerate(text.splitlines(), 1):
             if only is not None and n not in only.get(path, ()):
                 continue

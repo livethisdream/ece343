@@ -154,6 +154,37 @@ body.pointing .deck { touch-action: none; }
   letter-spacing: .22em; text-transform: uppercase; color: var(--blue);
 }
 .title-rule { height: 3px; background: var(--blue-dark); width: 5.5rem; border-radius: 2px; }
+
+/* The title page is on screen while cadets walk in (Neil, 2026-12-24). It
+   reads top to bottom: the title, one sentence on what today is for, then
+   where the lesson sits, "Module 1: Foundations · Lesson 2". The purpose
+   sentence is the larger of the two; the locator is a quiet label. */
+.frame.title-frame .wrap > p:first-of-type { font-size: var(--step-1); line-height: 1.4; max-width: 34ch; }
+.frame.title-frame .wrap > p:last-of-type:not(:first-of-type) {
+  font-size: var(--step-0); font-weight: 600; color: var(--key-ink); max-width: none;
+}
+
+/* `title-art` adds a hero figure (scripts/graphics/hero_figures.py): the text
+   keeps the left half and the picture takes the right. The four text rows
+   sit between two flexible rows, so a tall picture centers the text block
+   on itself and never stretches the gaps inside it. */
+.frame.title-frame.title-art .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  column-gap: clamp(1.5rem, 4vw, 4rem); align-content: center;
+}
+.title-frame.title-art .wrap > * { grid-column: 1; }
+.title-frame.title-art .wrap > .frame-title { grid-row: 2; }
+.title-frame.title-art .wrap > .title-rule { grid-row: 3; }
+.title-frame.title-art .wrap > p:first-of-type { grid-row: 4; }
+.title-frame.title-art .wrap > p:last-of-type { grid-row: 5; }
+.title-frame.title-art .wrap > .title-hero { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+.title-hero img { display: block; width: 100%; height: auto; max-height: 64vh; object-fit: contain; }
+@media (max-width: 800px) {
+  .frame.title-frame.title-art .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .title-frame.title-art .wrap > * { grid-row: auto !important; }
+  .title-frame.title-art .wrap > .title-hero { grid-column: 1; max-width: 22rem; }
+}
 .meta { color: var(--muted); font-size: var(--step--1); }
 
 /* ---- notes frame ---------------------------------------------------- */

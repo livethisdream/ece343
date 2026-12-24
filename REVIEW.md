@@ -10,8 +10,9 @@ Per lesson NN/slug:
 
 1. Files exist: `book/module02/L<NN>-<slug>/index.md` (non-stub),
    `book/extras/slides/<slug>.md`, `<slug>.html`,
-   `latex/ECE343_Practice_L<NN>.tex`,
-   `book/extras/practice/ECE343_L<NN>_Practice_{blank,SOLUTIONS}.pdf`,
+   `../ece343-faculty/Practice/ECE343_Practice_L<NN>.tex`,
+   `book/extras/practice/ECE343_L<NN>_Practice_blank.pdf`,
+   `../ece343-faculty/Practice/solutions/ECE343_L<NN>_Practice_SOLUTIONS.pdf`,
    widget under `book/extras/viz/`.
 2. Practice compiles: `build_practice.sh <NN>` exit 0 both copies; no LaTeX
    errors; no `Overfull` > 10pt in logs; SOLUTIONS pagecount >= blank pagecount;

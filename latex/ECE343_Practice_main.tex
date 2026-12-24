@@ -89,6 +89,9 @@
 
 \begin{document}
 
-\input{./\thisclass_Practice_L\lessonNum}
+% The content file lives in the private ece343-faculty repo (Practice/), whose
+% build_practice.sh passes its folder in as \practiceDirIn.
+\ifdefined\practiceDirIn\else\def\practiceDirIn{./}\fi
+\input{\practiceDirIn\thisclass_Practice_L\lessonNum}
 
 \end{document}

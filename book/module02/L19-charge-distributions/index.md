@@ -13,7 +13,7 @@ frame_view: true
 
 Today we integrate Coulomb's law over a ring, a disk, a sheet, and a sphere.
 
-ECE 343 · Lesson 19 · Module 2: Electrostatics · Maj Ellis · Dr. Neil Rogers
+Module 2: Electrostatics · Lesson 19
 ::::
 
 ::::{frame} Learning Objectives

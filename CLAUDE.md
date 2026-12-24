@@ -73,6 +73,14 @@ the rules. The step and takeaway pieces of the shell (`book/_ext/frames.py`,
 Neil's direction ("343 first, as it's closest to the boat"), and still have
 to be copied to 444.
 
+**The pen** (Neil, 2026-12-24: "a way to annotate the slides by hand ...
+another layer"). `book/_static/ink.js` lays a transparent canvas over each
+frame in present mode: `W` or tools → pen turns it on, `1`–`4` pick a color,
+`E` erases, `Z` undoes, `C` clears the slide, and `B` swaps the slide for a
+blank board with its own ink. Ink is kept for the browser tab only
+(sessionStorage), is hidden in read mode and print, and is never uploaded.
+It was built here first and still has to be copied to 444.
+
 **The title page** (Neil, 2026-12-24) is what cadets see as they walk in. It
 reads top to bottom: the title, one sentence on what today is for, then the
 locator `Module 1: Foundations · Lesson 2`, module first. It carries no course

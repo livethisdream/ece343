@@ -517,6 +517,55 @@ html.builds[data-mode="present"] .frame .steps { cursor: pointer; }
   [data-mode="present"] .frame.cut .takeaway { font-size: .8rem; padding: .4em .65em; }
 }
 
+/* ---- the pen ------------------------------------------------------------ */
+/* ink.js lays one transparent canvas over each frame, so handwriting stays
+   on its slide and scrolls with it (Neil, 2026-12-24: "a way to annotate the
+   slides by hand ... another layer"). With the pen away the canvas takes no
+   pointer events. Ink belongs to the slide view, so read mode hides it. */
+.frame { position: relative; }
+canvas.ink {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 5; pointer-events: none;
+}
+[data-mode="read"] canvas.ink { display: none; }
+body.inking canvas.ink { pointer-events: auto; touch-action: none; cursor: crosshair; }
+body.inking.ink-erasing canvas.ink { cursor: cell; }
+/* The board: the slide steps aside and leaves a blank page to work on. */
+html[data-mode="present"] body.ink-board .frame > .wrap { visibility: hidden !important; }
+html[data-mode="present"] body.ink-board .frame > .wrap * { visibility: hidden !important; }
+.inkbar {
+  position: fixed; left: .7rem; top: 50%; transform: translateY(-50%); z-index: 70;
+  display: flex; flex-direction: column; align-items: stretch; gap: .3rem;
+  padding: .45rem .4rem; border: 1px solid var(--rule); border-radius: 12px;
+  background: var(--panel); box-shadow: var(--shadow);
+  font-family: var(--mono); font-size: .68rem;
+}
+.inkbar[hidden] { display: none; }
+[data-mode="read"] .inkbar { display: none; }
+.inkbar button {
+  font: inherit; color: var(--ink); background: none; cursor: pointer;
+  border: 1px solid transparent; border-radius: 7px; padding: .3rem .35rem;
+  min-width: 2.6rem; min-height: 1.9rem;
+}
+.inkbar button:hover { background: var(--soft); }
+.inkbar button[aria-pressed="true"] { border-color: var(--blue); background: var(--soft); font-weight: 700; }
+.inkbar .ink-dot { display: grid; place-items: center; }
+.inkbar .ink-dot::before {
+  content: ""; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: currentColor;
+}
+.inkbar .ink-ink  { color: var(--ink); }
+.inkbar .ink-blue { color: var(--blue); }
+.inkbar .ink-q1   { color: #8e3a80; }
+.inkbar .ink-q2   { color: #0b6b7d; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .inkbar .ink-q1 { color: #dda0d4; }
+  html:not([data-theme="light"]) .inkbar .ink-q2 { color: #62c6d8; }
+}
+html[data-theme="dark"] .inkbar .ink-q1 { color: #dda0d4; }
+html[data-theme="dark"] .inkbar .ink-q2 { color: #62c6d8; }
+.inkbar .ink-nav { font-size: 1.1rem; line-height: 1; }
+@media print { canvas.ink, .inkbar { display: none !important; } }
+
 /* ---- more than one way to lay out a build ------------------------------ */
 /* Neil, 2026-12-24, of three lessons that all came out "figure on the left,
    numbered steps on the right": "does every slide have to have that exact

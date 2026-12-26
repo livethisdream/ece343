@@ -338,7 +338,43 @@ def l11():
     save(fig, "L11-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11}
+
+def l12():
+    """Lesson 12, matching on the Smith chart: a length of line turns the
+    load around the center until it meets the circle through the center, and
+    one element slides it along that circle to the match."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 241)
+
+    def gam(z):
+        return (z - 1) / (z + 1)
+
+    ax.plot(np.cos(t), np.sin(t), color=to_rgba(BLUE, 0.9), lw=3.2)
+    ax.plot([-1, 1], [0, 0], color=to_rgba(BLUE, 0.4), lw=1.6)
+    for r in (0.2, 0.5, 2, 5):                      # circles of constant resistance
+        ax.plot(r / (1 + r) + np.cos(t) / (1 + r), np.sin(t) / (1 + r), color=to_rgba(BLUE, 0.3), lw=1.5)
+    rr = np.concatenate(([0], np.logspace(-2, 2.5, 120)))
+    for x in (0.2, 0.5, 1, 2, 5):                   # arcs of constant reactance
+        for s in (1, -1):
+            g = gam(rr + 1j * s * x)
+            ax.plot(g.real, g.imag, color=to_rgba(BLUE, 0.3), lw=1.5)
+    ax.plot(0.5 + 0.5 * np.cos(t), 0.5 * np.sin(t), color=to_rgba(BLUE, 0.85), lw=2.6)
+    m = 0.62
+    ax.plot(m * np.cos(t), m * np.sin(t), color=to_rgba(PURPLE, 0.4), lw=2.0)
+    a0, a1 = np.radians(100), -np.arccos(m)         # the load, and the lower crossing
+    arc = np.linspace(a0, a1, 120)                  # clockwise, toward the source
+    ax.plot(m * np.cos(arc), m * np.sin(arc), color=PURPLE, lw=5.0, solid_capstyle="round")
+    x1 = -2 * m / np.sqrt(1 - m * m)
+    g = gam(1 + 1j * np.linspace(x1, 0, 80))
+    ax.plot(g.real, g.imag, color=TEAL, lw=5.0, solid_capstyle="round")
+    ax.plot(m * np.cos(a0), m * np.sin(a0), "o", ms=13, color=PURPLE)
+    ax.plot(0, 0, "o", ms=13, color=TEAL)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L12-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

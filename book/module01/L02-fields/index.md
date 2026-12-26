@@ -55,6 +55,13 @@ carefully, starting with what it means for a quantity to be a field.
 ::::
 
 ::::{frame} Four Ideas Set Up the Course
+:class: figure-first
+
+:::{present}
+<img src="../../viz/img/L02-four-ideas.svg"
+     alt="Four small pictures in a row: arrows at a grid of points, for a field; a pulse and the same pulse moved to the right, for a wave; an arrow at an angle in the complex plane, for a phasor; and a block of material marked epsilon, mu, and sigma"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
 :::{step} A **field** gives the value of a quantity at every point in space.
 :::
 :::{step} A **wave** is a field that moves and carries energy.
@@ -68,40 +75,44 @@ The lesson develops these four ideas in order, and each one uses the one before
 it. A wave is a field that changes in time, the waves in this course are
 sinusoids, and a phasor is the compact way to write a sinusoid. The field
 quantities and material properties at the end are what the waves are made of.
+The figure draws one picture for each idea, in the order the lesson takes them.
 ::::
 
 ::::{frame} A Field Has a Value at Every Point
-:::{present}
-- A **field** is the value of a quantity at every point in space, and at every instant.
-- A **scalar field** has a magnitude: temperature, potential $V$.
-- A **vector field** has a magnitude and a direction: $\mathbf{E}$, wind velocity.
+:class: compare
+
+:::{step} A **scalar field** has a magnitude at every point, such as the potential $V$ around two charges.
+<img src="../../viz/img/L02-field-scalar.svg"
+     alt="The potential of two charges, positive at left and negative at right, as a map in shades of blue: darkest near the positive charge and lightest near the negative, with equipotential lines around each">
 :::
-:::{present}
-<img src="../../viz/img/L02-fields.svg"
-     alt="Two charges, positive at left and negative at right: at left the scalar potential as a colored map, red near the positive charge and blue near the negative; at right the electric field as arrows pointing from the positive charge to the negative"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+:::{step} A **vector field** has a magnitude and a direction at every point, such as the electric field $\mathbf{E}$ of the same charges.
+<img src="../../viz/img/L02-field-vector.svg"
+     alt="The electric field of the same two charges as an arrow at each point of a grid: the arrows point away from the positive charge and toward the negative one">
 :::
 :::{takeaway}
-Both panels show the same two charges: the potential $V$ is a scalar field, and $\mathbf{E}$ is a vector field.
+A **field** is the value of a quantity at every point in space, and at every instant. Both panels describe the same two charges.
 :::
 
 A **field** is the continuum of values of a quantity as a function of position
 and time. A **scalar field** assigns a single number to each point: the
 temperature in a room, the air pressure over a wing, or the electric potential
-$V$ near a pair of charges, shown at left as a colored map. A **vector field**
+$V$ near a pair of charges, shown in the first figure as a map that is darker
+where the potential is higher. A **vector field**
 assigns a magnitude and a direction to each point: the wind velocity over an
-airfield, or the electric field $\mathbf{E}$ of the same two charges, shown at
-right as arrows. The two fields in the figure describe the same physical
+airfield, or the electric field $\mathbf{E}$ of the same two charges, shown in
+the second figure as arrows. The two fields describe the same physical
 situation. Module 2 shows that the electric field points in the direction in
 which the potential decreases fastest, which you can see by comparing the two
-panels.
+figures.
 ::::
 
 ::::{frame} A Wave Keeps Its Shape and Moves
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L02-traveling-pulse.svg"
      alt="A pulse f of x, and the same pulse a time delta t later, shifted to the right by v delta t"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} A **wave** is a time-varying field that exists after its source stops, so it can carry energy.
 :::
@@ -183,22 +194,30 @@ by $j$ rotates it $90^\circ$ counterclockwise.
 ::::
 
 ::::{frame} Two More Forms of Euler's Identity
-:::{present}
-<img src="../../viz/img/L02-conjugates.svg"
-     alt="The complex numbers e to the j theta and e to the minus j theta as arrows to the unit circle, mirror images across the real axis, and their sum, a real number of length two cosine theta"
-     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
-:::
+:class: compare
+
 :::{step} The cosine is half the $\class{q1}{\text{sum}}$ of $e^{j\theta}$ and its mirror image, $e^{-j\theta}$.
+<img src="../../viz/img/L02-conjugates.svg"
+     alt="The complex numbers e to the j theta and e to the minus j theta as arrows to the unit circle, mirror images across the real axis, and their sum, an arrow of length two cosine theta along the real axis">
+
 $$\cos\theta = \frac{\class{q1}{e^{j\theta} + e^{-j\theta}}}{2}$$
 :::
-:::{step} The sine is their difference, divided by $2j$.
-$$\sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$$
+:::{step} The sine is their $\class{q2}{\text{difference}}$, divided by $2j$.
+<img src="../../viz/img/L02-conjugates-diff.svg"
+     alt="The complex number e to the j theta and the negative of e to the minus j theta as arrows to the unit circle, mirror images across the imaginary axis, and their sum, an arrow of length two sine theta along the imaginary axis">
+
+$$\sin\theta = \frac{\class{q2}{e^{j\theta} - e^{-j\theta}}}{2j}$$
+:::
+:::{takeaway}
+The cosine is the real part of a point on the unit circle, $\cos\theta = \text{Re}\left[e^{j\theta}\right]$, which is the idea behind phasors.
 :::
 
 We can turn Euler's identity around to write a cosine or a sine in terms of
-exponentials. The figure shows why the first form works: $e^{-j\theta}$ is
-the mirror image of $e^{j\theta}$ across the real axis, so their imaginary
+exponentials. The first figure shows why the first form works: $e^{-j\theta}$
+is the mirror image of $e^{j\theta}$ across the real axis, so their imaginary
 parts cancel when we add them, and the sum is the real number $2\cos\theta$.
+The second figure subtracts instead, by adding $-e^{-j\theta}$: the real parts
+cancel, and the difference is the imaginary number $j2\sin\theta$.
 You derive both forms in the first practice problem. The first one also says
 that $\cos\theta = \text{Re}\left[e^{j\theta}\right]$, the real part of a
 point on the unit circle, which is the idea behind phasors.
@@ -259,11 +278,8 @@ at $t = 0$, and that snapshot is enough to rebuild the whole signal.
 ::::
 
 ::::{frame} A Derivative in Time Becomes Multiplication by jω
-:::{present}
-<img src="../../viz/img/L02-phasor-derivative.svg"
-     alt="A phasor V in the complex plane and the phasor j omega V, drawn 90 degrees counterclockwise from it"
-     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
-:::
+:class: chain
+
 :::{step} The phasor does not depend on time, so the derivative acts only on $e^{j\omega t}$.
 $$\frac{dv}{dt} = \frac{d}{dt}\text{Re}\left[\widetilde{V} e^{j\omega t}\right] = \text{Re}\left[\widetilde{V} \frac{d}{dt} e^{j\omega t}\right]$$
 :::
@@ -272,7 +288,7 @@ $$\frac{dv}{dt} = \text{Re}\left[j\omega\widetilde{V} e^{j\omega t}\right]$$
 :::
 :::{step} The phasor of $dv/dt$ is $j\omega$ times the phasor of $v$.
 :class: result
-$$\frac{dv}{dt} \ \longrightarrow\ \class{q1}{j\omega\widetilde{V}}$$
+$$\frac{dv}{dt} \ \longrightarrow\ j\omega\widetilde{V}$$
 :::
 :::{takeaway}
 The same rule gives an inductor the impedance $j\omega L$ and a capacitor the impedance $1/j\omega C$.
@@ -425,22 +441,19 @@ here; Lesson 35 derives it from Maxwell's equations.
 ::::
 
 ::::{frame} In a Conductor, the Field Drives a Current
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L02-conductor.svg"
-     alt="A cylindrical conductor of conductivity sigma and cross-section area A, with the electric field E along its length and the current density J equal to sigma E flowing in the same direction"
-     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+     alt="At left, a cylindrical conductor of conductivity sigma, with the electric field E along its length and the current density J flowing in the same direction. At right, a logarithmic axis of conductivity with three materials marked: polyethylene at 10 to the minus 15 siemens per meter, seawater at 4, and copper at 5.8 times 10 to the 7."
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The **current density** $\mathbf{J}$ is the current through a unit area, in A/m².
 :::
 :::{step} In a conductor it is proportional to $\mathbf{E}$, and the **conductivity** $\sigma$, in S/m, is the constant.
 $$\class{q1}{\mathbf{J}} = \sigma\mathbf{E}$$
 :::
-:::{step} Conductivity spans more than twenty orders of magnitude.
-| Material | $\sigma$ (S/m) |
-| :-- | :-- |
-| copper | $5.8 \times 10^7$ |
-| seawater | about 4 |
-| polyethylene | about $10^{-15}$ |
+:::{step} From polyethylene to copper, conductivity spans more than twenty orders of magnitude.
 :::
 
 The **current density** $\mathbf{J}$ is the current per unit area flowing
@@ -449,7 +462,16 @@ proportional to the electric field, and the constant of proportionality is the
 **conductivity** $\sigma$, in siemens per meter. This is Ohm's law at a point,
 and Module 3 derives the circuit form $V = IR$ from it. Conductivity spans more
 than twenty orders of magnitude, from copper, which carries current easily, to
-polyethylene, which is an insulator. The three material properties $\epsilon$,
+polyethylene, which is an insulator. The axis in the figure is logarithmic, and
+it marks three materials:
+
+| Material | $\sigma$ (S/m) |
+| :-- | :-- |
+| copper | $5.8 \times 10^7$ |
+| seawater | about 4 |
+| polyethylene | about $10^{-15}$ |
+
+The three material properties $\epsilon$,
 $\mu$, and $\sigma$ describe everything a material does to an electromagnetic
 field in this course.
 ::::

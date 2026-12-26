@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """L02 figures: scalar and vector fields, and a traveling wave.
 
-    L02-fields.svg          a scalar field (the potential of two charges, as a
-                            colored map) beside a vector field (the electric
-                            field of the same charges, as arrows)
+    L02-four-ideas.svg      the lesson's four ideas as four small pictures in
+                            a row: a field, a wave, a phasor, a material
+    L02-field-scalar.svg    a scalar field: the potential of two charges
+    L02-field-vector.svg    a vector field: the electric field of the same
+                            charges, as arrows
     L02-traveling-pulse.svg a pulse f(x) and the same pulse a time later,
                             f(x - v dt): same shape, moved a distance v dt
     L02-sinusoid.svg        a sinusoidal wave against time (period T) and
@@ -11,16 +13,22 @@
     L02-unit-circle.svg     e^(j theta) on the unit circle, with its real and
                             imaginary parts
     L02-conjugates.svg      e^(j theta) and e^(-j theta), and their sum
+    L02-conjugates-diff.svg e^(j theta) and e^(-j theta), and their difference
     L02-phasor.svg          a phasor: length A, angle phi
     L02-phasor-derivative.svg  a phasor and j omega times it, 90 degrees ahead
+                            (Lesson 4 uses it)
     L02-phasor-sum.svg      3 and -j4 added head to tail: 5 at -53.1 degrees
     L02-e-force.svg         a test charge between two charged plates
     L02-b-force.svg         a moving charge in a magnetic field
-    L02-conductor.svg       the current density in a conductor
+    L02-conductor.svg       the current density in a conductor, beside the
+                            conductivity of three materials on a log scale
 
-The figures from L02-sinusoid.svg on sit beside a step column (frames.css
-gives them the narrower track), so they are drawn on a small canvas with
-large type.
+The layout of a frame sets the canvas. A figure beside a step column gets the
+narrow track, so it is drawn on a small canvas with large type. The panels of
+a compare frame (the two fields, the two conjugate figures) are smaller
+still, because a panel shows its figure about 250 px high. The figures that
+take the full width of a figure-first frame (the four ideas, the pulse, the
+conductor) are about six times as wide as they are high.
 
 Labels are plain Unicode (see CLAUDE.md).
 
@@ -47,9 +55,14 @@ OUT = ROOT / "book/extras/viz/img"
 plt.rcParams.update({"svg.fonttype": "none", "font.size": 13, "text.color": INK})
 
 
-def save(fig, name):
+def save(fig, name, tight=True):
+    """`tight=False` keeps the canvas as drawn, for a figure whose panels
+    have to line up with the captions under it."""
     buf = io.StringIO()
-    fig.savefig(buf, format="svg", bbox_inches="tight", pad_inches=0.08, transparent=True)
+    if tight:
+        fig.savefig(buf, format="svg", bbox_inches="tight", pad_inches=0.08, transparent=True)
+    else:
+        fig.savefig(buf, format="svg", transparent=True)
     plt.close(fig)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(apply_font_stack(buf.getvalue()), encoding="utf-8")
@@ -77,64 +90,116 @@ def efield(x, y):
     return ex, ey
 
 
-def fields():
-    fig, axs = plt.subplots(1, 2, figsize=(9.6, 3.9))
-    lim = 2.6
+def _charges(ax, lim, ylim):
+    """The two charges and the frame of a field panel. The positive charge
+    is red, which is the convention; the negative one is gray."""
+    for cx, cy, q in CHARGES:
+        ax.plot(cx, cy, "o", ms=15, color=RED if q > 0 else GRAY, mec="white", mew=1.4, zorder=4)
+        ax.text(cx, cy, "+" if q > 0 else "−", ha="center", va="center", color="white",
+                fontsize=15, fontweight="bold", zorder=5)
+    ax.set_aspect("equal")
+    ax.set_xlim(-lim, lim); ax.set_ylim(-ylim, ylim)
+    ax.set_xticks([]); ax.set_yticks([])
+    for s in ax.spines.values():
+        s.set_color("#c7d2e0")
 
-    ax = axs[0]
-    x, y = np.meshgrid(np.linspace(-lim, lim, 300), np.linspace(-1.9, 1.9, 220))
+
+def field_scalar():
+    """The potential of the two charges: one number at every point, drawn as
+    a shade of blue, darker where the potential is higher."""
+    fig, ax = plt.subplots(figsize=(4.9, 3.5))
+    lim, ylim = 2.6, 1.8
+    x, y = np.meshgrid(np.linspace(-lim, lim, 240), np.linspace(-ylim, ylim, 170))
     v = np.clip(potential(x, y), -3, 3)
-    ax.contourf(x, y, v, levels=24, cmap="RdBu_r", vmin=-3, vmax=3)
-    ax.contour(x, y, v, levels=np.linspace(-2.5, 2.5, 11), colors="white", linewidths=0.6)
-    ax.set_title("scalar field: potential V(x, y)", fontsize=13, color=INK, pad=8)
+    ax.contourf(x, y, v, levels=16, cmap="Blues", vmin=-4.2, vmax=3.6)
+    ax.contour(x, y, v, levels=np.linspace(-2.5, 2.5, 11), colors="white", linewidths=0.7, linestyles="solid")
+    _charges(ax, lim, ylim)
+    save(fig, "L02-field-scalar.svg")
 
-    ax = axs[1]
-    x, y = np.meshgrid(np.linspace(-lim, lim, 17), np.linspace(-1.8, 1.8, 13))
+
+def field_vector():
+    """The electric field of the same charges: an arrow at every point."""
+    fig, ax = plt.subplots(figsize=(4.9, 3.5))
+    lim, ylim = 2.6, 1.8
+    x, y = np.meshgrid(np.linspace(-lim + 0.2, lim - 0.2, 13), np.linspace(-ylim + 0.2, ylim - 0.2, 9))
     ex, ey = efield(x, y)
     mag = np.hypot(ex, ey)
     near = np.zeros_like(mag, dtype=bool)
     for cx, cy, _ in CHARGES:
-        near |= np.hypot(x - cx, y - cy) < 0.35
+        near |= np.hypot(x - cx, y - cy) < 0.3
     ux, uy = np.where(near, np.nan, ex / mag), np.where(near, np.nan, ey / mag)
-    ax.quiver(x, y, ux, uy, np.log(mag), cmap="Blues", clim=(-3.5, 2.5),
-              scale=26, width=0.0055, headwidth=3.6)
-    ax.set_title("vector field: E(x, y)", fontsize=13, color=INK, pad=8)
+    ax.quiver(x, y, ux, uy, color=NAVY, scale=19, width=0.0075, headwidth=3.8, pivot="mid")
+    _charges(ax, lim, ylim)
+    save(fig, "L02-field-vector.svg")
 
-    for ax in axs:
-        for cx, cy, q in CHARGES:
-            ax.plot(cx, cy, "o", ms=13, color=RED if q > 0 else BLUE, mec="white", mew=1.2, zorder=4)
-            ax.text(cx, cy, "+" if q > 0 else "−", ha="center", va="center", color="white",
-                    fontsize=13, fontweight="bold", zorder=5)
-        ax.set_aspect("equal")
-        ax.set_xlim(-lim, lim); ax.set_ylim(-1.9, 1.9)
-        ax.set_xticks([]); ax.set_yticks([])
-        for s in ax.spines.values():
-            s.set_color("#c7d2e0")
-    fig.subplots_adjust(wspace=0.08)
-    save(fig, "L02-fields.svg")
+
+def _pulse(u, a=2.5):
+    return np.exp(-((u - a) / 0.7) ** 2)
 
 
 def traveling_pulse():
-    fig, ax = plt.subplots(figsize=(6.2, 3.0))
-    x = np.linspace(0, 10, 800)
-    a, shift = 2.5, 4.0
-    f = lambda u: np.exp(-((u - a) / 0.7) ** 2)
-    ax.plot(x, f(x), color=GRAY, lw=2.2, ls="--")
-    ax.plot(x, f(x - shift), color=NAVY, lw=2.8)
-    ax.text(a, 1.08, "f(x) at t", ha="center", va="bottom", fontsize=14, color=GRAY, fontstyle="italic")
-    ax.text(a + shift + 0.4, 1.08, "f(x − vΔt) at t + Δt", ha="center", va="bottom", fontsize=14,
+    """Wide: it takes the full width of its frame, with room above the
+    pulses to write."""
+    fig, ax = plt.subplots(figsize=(12.0, 2.5))
+    a, shift = 3.6, 6.4
+    ax.plot([0, 15.6], [0, 0], color="#c7d2e0", lw=1.4)
+    u = np.linspace(-1.7, 1.7, 300)
+    ax.plot(a + u, _pulse(u, 0), color=GRAY, lw=2.4, ls="--")
+    ax.plot(a + shift + u, _pulse(u, 0), color=NAVY, lw=3.2)
+    ax.text(a, 1.1, "f(x) at t", ha="center", va="bottom", fontsize=19, color=GRAY, fontstyle="italic")
+    ax.text(a + shift, 1.1, "f(x − vΔt) at t + Δt", ha="center", va="bottom", fontsize=19,
             color=NAVY, fontstyle="italic")
-    ax.annotate("", xy=(a + shift, 0.55), xytext=(a, 0.55),
-                arrowprops=dict(arrowstyle="-|>", color=PURPLE, lw=1.8))
-    ax.text(a + shift / 2, 0.6, "vΔt", ha="center", va="bottom", fontsize=15, color=PURPLE, fontstyle="italic")
-    ax.axhline(0, color="#c7d2e0", lw=1.2)
-    ax.set_xlim(0, 10); ax.set_ylim(-0.08, 1.35)
-    ax.set_xticks([]); ax.set_yticks([])
-    for s in ("left", "right", "top"):
-        ax.spines[s].set_visible(False)
-    ax.spines["bottom"].set_visible(False)
-    ax.text(10, -0.04, "x", ha="right", va="top", fontsize=13, color=GRAY, fontstyle="italic")
+    arrow(ax, (a, 0.5), (a + shift, 0.5), color=PURPLE, lw=2.4, ms=22)
+    ax.text(a + shift / 2, 0.56, "vΔt", ha="center", va="bottom", fontsize=21, color=PURPLE,
+            fontstyle="italic")
+    ax.text(15.8, 0, "x", ha="left", va="center", fontsize=19, color=GRAY, fontstyle="italic")
+    ax.set_xlim(0, 16.2); ax.set_ylim(-0.1, 1.5)
+    bare(ax)
     save(fig, "L02-traveling-pulse.svg")
+
+
+def four_ideas():
+    """The outline of the lesson as four small pictures in a row: a field, a
+    wave, a phasor, a material. Each sits over its caption, so the canvas is
+    kept as drawn and the panels are equal quarters."""
+    from matplotlib.patches import FancyBboxPatch
+    fig, axs = plt.subplots(1, 4, figsize=(12.4, 2.0))
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.04, top=0.96, wspace=0.16)
+    for ax in axs:
+        bare(ax)
+
+    ax = axs[0]                                   # a field: an arrow at every point
+    x, y = np.meshgrid(np.linspace(-2.4, 2.4, 7), np.linspace(-0.7, 0.7, 3))
+    ex, ey = efield(0.5 * x, 0.5 * y + 1.0)       # a patch of the field above the two charges
+    mag = np.hypot(ex, ey)
+    ax.quiver(x, y, ex / mag, ey / mag, color=NAVY, scale=11, width=0.011, headwidth=3.6, pivot="mid")
+    ax.set_xlim(-3.4, 3.4); ax.set_ylim(-1.15, 1.15)
+
+    ax = axs[1]                                   # a wave: the same shape, moved
+    ax.plot([0.6, 9.4], [0, 0], color="#c7d2e0", lw=1.4)
+    u = np.linspace(-1.7, 1.7, 200)
+    ax.plot(2.7 + u, _pulse(u, 0), color=GRAY, lw=2.2, ls="--")
+    ax.plot(7.3 + u, _pulse(u, 0), color=NAVY, lw=3.0)
+    arrow(ax, (4.0, 0.5), (6.0, 0.5), color=GRAY, lw=2.0, ms=18)
+    ax.set_xlim(0, 10); ax.set_ylim(-0.25, 1.3)
+
+    ax = axs[2]                                   # a phasor: an arrow in the complex plane
+    # The panel is 1.6 times as wide as it is high, and so are the limits,
+    # so the angle is drawn true.
+    arrow(ax, (-0.5, 0), (2.3, 0), color=GRAY, lw=1.4, ms=13, z=1)
+    arrow(ax, (0, -0.3), (0, 1.3), color=GRAY, lw=1.4, ms=13, z=1)
+    ph = np.radians(32)
+    arrow(ax, (0, 0), (1.9 * np.cos(ph), 1.9 * np.sin(ph)), color=NAVY, lw=3.2, ms=20)
+    t = np.linspace(0, ph, 30)
+    ax.plot(0.7 * np.cos(t), 0.7 * np.sin(t), color=GRAY, lw=1.6)
+    ax.set_xlim(-0.95, 2.75); ax.set_ylim(-0.42, 1.42)
+
+    ax = axs[3]                                   # a material, with its three properties
+    ax.add_patch(FancyBboxPatch((2.4, 0.2), 5.2, 1.6, boxstyle="round,pad=0,rounding_size=0.18",
+                                fc="#e3edf6", ec=NAVY, lw=1.6))
+    ax.text(5.0, 1.0, "ε\u00a0\u00a0\u00a0μ\u00a0\u00a0\u00a0σ", ha="center", va="center", fontsize=23, color=NAVY, fontstyle="italic")
+    ax.set_xlim(0, 10); ax.set_ylim(0, 2)
+    save(fig, "L02-four-ideas.svg", tight=False)
 
 
 # ---------------------------------------------------------------------------
@@ -198,7 +263,7 @@ def _plane(ax, r=1.45, re="Re", im="Im"):
     ax.set_xlim(-r - 0.1, r + 0.1); ax.set_ylim(-r - 0.1, r + 0.1)
 
 
-def unit_circle(conj=False):
+def unit_circle():
     fig, ax = plt.subplots(figsize=(5.0, 5.0))
     _plane(ax)
     t = np.linspace(0, 2 * np.pi, 300)
@@ -210,17 +275,6 @@ def unit_circle(conj=False):
     a = np.linspace(0, th, 40)
     ax.plot(0.3 * np.cos(a), 0.3 * np.sin(a), color=GRAY, lw=1.5)
     ax.text(0.4, 0.17, "θ", fontsize=15, color=GRAY, fontstyle="italic", ha="center", va="center")
-    if conj:
-        arrow(ax, (0, 0), (c, -sn), color=BLUE, lw=2.6)
-        sup(ax, c + 0.06, -sn - 0.1, "e", "−jθ", color=BLUE, size=17)
-        ax.plot([c, 2 * c], [sn, 0], color=GRAY, lw=1.2, ls="--")
-        ax.plot([c, 2 * c], [-sn, 0], color=GRAY, lw=1.2, ls="--")
-        arrow(ax, (0, 0), (2 * c, 0), color=PURPLE, lw=2.8)
-        ax.text(2 * c + 0.08, 0.1, "2 cos θ", ha="left", va="bottom", fontsize=15, color=PURPLE,
-                fontstyle="italic")
-        ax.text(0, -1.62, "the sum is real", ha="center", va="top", fontsize=13, color=GRAY)
-        save(fig, "L02-conjugates.svg")
-        return
     # Tip to tail, in the colors the equation uses: cos θ along the real axis,
     # then j sin θ straight up to the point.
     ax.plot([0, c], [0, 0], color=PURPLE, lw=3.0, solid_capstyle="butt", zorder=2)
@@ -233,6 +287,47 @@ def unit_circle(conj=False):
     ax.text(-0.09, 1.07, "j", ha="right", va="bottom", fontsize=16, color=NAVY, fontstyle="italic")
     ax.text(-0.78, -0.92, "radius 1", ha="right", va="top", fontsize=12.5, color=GRAY)
     save(fig, "L02-unit-circle.svg")
+
+
+def conjugates(diff=False):
+    """A panel of the compare frame: e^(jθ) and its mirror image, with their
+    sum in purple (a real number), or with their difference in teal (an
+    imaginary one). Both panels use one angle and one scale."""
+    fig, ax = plt.subplots(figsize=(4.6, 3.9))
+    x0, x1, y0, y1 = -1.45, 2.3, -1.25, 1.95      # one box for both panels
+    ax.set_aspect("equal"); bare(ax)
+    arrow(ax, (x0, 0), (x1, 0), color=GRAY, lw=1.2, ms=12, z=1)
+    arrow(ax, (0, y0), (0, y1), color=GRAY, lw=1.2, ms=12, z=1)
+    ax.text(x1, -0.1, "Re", ha="right", va="top", fontsize=14, color=GRAY)
+    ax.text(-0.1, y1, "Im", ha="right", va="top", fontsize=14, color=GRAY)
+    ax.set_xlim(x0 - 0.05, x1 + 0.05); ax.set_ylim(y0 - 0.05, y1 + 0.05)
+    t = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(np.cos(t), np.sin(t), color="#c7d2e0", lw=1.6, zorder=1)
+    th = np.radians(55)
+    c, sn = np.cos(th), np.sin(th)
+    arrow(ax, (0, 0), (c, sn), color=NAVY, lw=2.6)
+    sup(ax, c + 0.08, sn + 0.12, "e", "jθ", color=NAVY, size=19)
+    if not diff:
+        arrow(ax, (0, 0), (c, -sn), color=BLUE, lw=2.6)
+        sup(ax, c + 0.08, -sn - 0.12, "e", "−jθ", color=BLUE, size=19)
+        for s in (1, -1):
+            ax.plot([c, 2 * c], [s * sn, 0], color=GRAY, lw=1.2, ls="--")
+        arrow(ax, (0, 0), (2 * c, 0), color=PURPLE, lw=3.0)
+        ax.text(2 * c + 0.08, 0.1, "2 cos θ", ha="left", va="bottom", fontsize=18, color=PURPLE,
+                fontstyle="italic")
+        save(fig, "L02-conjugates.svg")
+        return
+    # e^(jθ) − e^(−jθ): add the negative of the mirror image.
+    arrow(ax, (0, 0), (c, -sn), color=BLUE, lw=1.6, ls=(0, (4, 3)), ms=13)
+    sup(ax, c + 0.08, -sn - 0.12, "e", "−jθ", color=BLUE, size=19)
+    arrow(ax, (0, 0), (-c, sn), color=BLUE, lw=2.6)
+    sup(ax, -c - 0.34, sn + 0.04, "−e", "−jθ", color=BLUE, size=19, ha="right")
+    for s in (1, -1):
+        ax.plot([s * c, 0], [sn, 2 * sn], color=GRAY, lw=1.2, ls="--")
+    arrow(ax, (0, 0), (0, 2 * sn), color=TEAL, lw=3.0)
+    ax.text(0.16, 2 * sn - 0.1, "j2 sin θ", ha="left", va="bottom", fontsize=18, color=TEAL,
+            fontstyle="italic")
+    save(fig, "L02-conjugates-diff.svg")
 
 
 def phasor(mode="plain"):
@@ -301,7 +396,7 @@ def e_force():
     ax.add_patch(Rectangle((0, -0.22), 5, 0.22, fc="#9aa8b6", ec=INK, lw=1.0))
     for x in np.linspace(0.5, 4.5, 6):
         ax.text(x, 2.86, "+", ha="center", va="center", fontsize=15, color=RED)
-        ax.text(x, -0.48, "−", ha="center", va="center", fontsize=17, color=BLUE)
+        ax.text(x, -0.48, "−", ha="center", va="center", fontsize=17, color=GRAY)
     for x in (0.6, 1.5, 3.9, 4.6):
         arrow(ax, (x, 2.2), (x, 0.2), color=NAVY, lw=1.8, ms=14)
     ax.text(0.78, 1.2, "E", ha="left", va="center", fontsize=17, color=NAVY, fontweight="bold")
@@ -342,31 +437,62 @@ def b_force():
 
 
 def conductor():
-    fig, ax = plt.subplots(figsize=(5.6, 3.4))
-    ax.set_aspect("equal"); bare(ax)
+    """Wide, for a figure-first frame: the conductor at left, and at right
+    the conductivity of three materials on a logarithmic axis."""
     from matplotlib.patches import Polygon, Ellipse
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(12.4, 2.6), gridspec_kw=dict(width_ratios=[5, 7]))
+    fig.subplots_adjust(wspace=0.06)
+    ax.set_aspect("equal"); bare(ax)
     ax.add_patch(Polygon([(0.4, 0.5), (5.0, 0.5), (5.0, 1.9), (0.4, 1.9)], fc="#e9c9a3", ec=INK, lw=1.2))
     ax.add_patch(Ellipse((5.0, 1.2), 0.5, 1.4, fc="#d8ad7c", ec=INK, lw=1.2, zorder=3))
     ax.add_patch(Ellipse((0.4, 1.2), 0.5, 1.4, fc="#e9c9a3", ec=INK, lw=1.2, zorder=1))
     for y in (0.85, 1.2, 1.55):
-        arrow(ax, (1.0, y), (4.2, y), color=PURPLE, lw=2.0, ms=14, z=4)
-    ax.text(2.6, 2.02, "J", ha="center", va="bottom", fontsize=17, color=PURPLE, fontstyle="italic")
-    arrow(ax, (1.0, 0.02), (4.2, 0.02), color=NAVY, lw=2.4, ms=16)
-    ax.text(4.3, 0.02, "E", ha="left", va="center", fontsize=17, color=NAVY, fontweight="bold")
-    ax.annotate("area A", xy=(5.05, 1.5), xytext=(5.5, 2.45), fontsize=13.5, color=GRAY,
-                ha="center", arrowprops=dict(arrowstyle="-", color=GRAY, lw=1.0))
-    ax.text(2.6, 1.2 - 0.02, "", ha="center")
-    ax.text(0.1, 2.5, "conductivity σ", ha="left", va="center", fontsize=13.5, color=GRAY)
-    ax.set_xlim(0, 6.2); ax.set_ylim(-0.35, 2.8)
+        arrow(ax, (1.0, y), (4.2, y), color=PURPLE, lw=2.2, ms=16, z=4)
+    ax.text(2.6, 2.02, "J", ha="center", va="bottom", fontsize=21, color=PURPLE, fontstyle="italic")
+    arrow(ax, (1.0, 0.05), (4.2, 0.05), color=NAVY, lw=2.6, ms=18)
+    ax.text(4.32, 0.05, "E", ha="left", va="center", fontsize=21, color=NAVY, fontweight="bold")
+    ax.text(5.42, 1.2, "σ", ha="left", va="center", fontsize=22, color=GRAY, fontstyle="italic")
+    ax.set_xlim(-0.1, 6.1); ax.set_ylim(-0.3, 2.65)
+
+    # σ in S/m, by its exponent
+    bare(bx)
+    lo, hi = -17, 9.5
+    arrow(bx, (lo, 0), (hi, 0), color=GRAY, lw=1.4, ms=14, z=1)
+    for e in range(-16, 9, 4):
+        bx.plot([e, e], [-0.07, 0.07], color=GRAY, lw=1.2)
+    bx.text(hi + 0.2, 0, "σ", ha="left", va="center", fontsize=20, color=GRAY, fontstyle="italic")
+    for e, name, base, power in ((-15, "polyethylene", "10", "−15"),
+                                 (np.log10(4), "seawater", "4", ""),
+                                 (np.log10(5.8e7), "copper", "5.8 × 10", "7")):
+        bx.plot(e, 0, "o", ms=12, color=NAVY, zorder=4)
+        bx.text(e, 0.3, name, ha="center", va="bottom", fontsize=18, color=INK)
+        # base, raised exponent, unit: three pieces set left to right and
+        # centered on the dot as one label
+        parts = [(base, 17, 0)] + ([(power, 12.5, 6)] if power else []) + [(" S/m", 17, 0)]
+        widths = []
+        for txt, size, _ in parts:
+            t = bx.text(0, 0, txt.replace(" ", "\u00a0"), fontsize=size)
+            fig.canvas.draw()
+            widths.append(t.get_window_extent(renderer=fig.canvas.get_renderer()).width / fig.dpi * 72)
+            t.remove()
+        x0 = -sum(widths) / 2
+        for (txt, size, rise), w in zip(parts, widths):
+            bx.annotate(txt.replace(" ", "\u00a0"), (e, -0.3), xytext=(x0, -17 + rise),
+                        textcoords="offset points", fontsize=size, color=GRAY, ha="left", va="baseline")
+            x0 += w
+    bx.set_xlim(lo - 0.5, hi + 1.6); bx.set_ylim(-1.0, 1.0)
     save(fig, "L02-conductor.svg")
 
 
 if __name__ == "__main__":
-    fields()
+    four_ideas()
+    field_scalar()
+    field_vector()
     traveling_pulse()
     sinusoid()
     unit_circle()
-    unit_circle(conj=True)
+    conjugates()
+    conjugates(diff=True)
     phasor("plain")
     phasor("derivative")
     phasor("sum")

@@ -275,7 +275,41 @@ def l08():
     save(fig, "L08-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09}
+def l10():
+    """Lesson 10, the Smith chart: the grid of resistance circles and
+    reactance arcs, with one circle and one arc picked out where they cross
+    at a load."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 181)
+    u = np.linspace(0, 1, 90) ** 2 * 400          # resistance along an arc, 0 to 400
+
+    def g(z):
+        return (z - 1) / (z + 1)
+
+    def r_circle(r, color, lw):
+        ax.plot(r / (1 + r) + np.cos(t) / (1 + r), np.sin(t) / (1 + r), color=color, lw=lw)
+
+    def x_arc(x, color, lw):
+        p = g(u + 1j * x)
+        ax.plot(p.real, p.imag, color=color, lw=lw, solid_capstyle="round")
+
+    for r in (0.2, 0.5, 1, 2, 5):
+        r_circle(r, to_rgba(BLUE, 0.42), 1.6)
+    for x in (0.2, 0.5, 1, 2, 5):
+        for s in (1, -1):
+            x_arc(s * x, to_rgba(BLUE, 0.42), 1.6)
+    ax.plot([-1, 1], [0, 0], color=to_rgba(BLUE, 0.6), lw=1.6)
+    r_circle(0, to_rgba(BLUE, 0.9), 3.2)
+    r_circle(0.5, PURPLE, 4.2)
+    x_arc(1, TEAL, 4.2)
+    p = g(0.5 + 1j)
+    ax.plot(p.real, p.imag, "o", ms=15, color=BLUE)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L10-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

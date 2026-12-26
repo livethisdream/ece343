@@ -60,6 +60,8 @@ together.
 ::::
 
 ::::{frame} Moving Toward the Source Turns Γ Clockwise
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L11-turn.svg"
      alt="Smith chart with the load's reflection coefficient in the upper half, on a circle of constant magnitude centered on the chart. An arc labeled 2 beta d runs clockwise along the circle from the load to the point Gamma of d in the lower half"
@@ -120,6 +122,8 @@ the rotation are the same calculation; the chart does it with a compass.
 ::::
 
 ::::{frame} The Rim Scale Counts the Turn in Wavelengths
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L11-wtg.svg"
      alt="Smith chart with a scale around the rim that reads 0 at the left edge, 0.125 wavelength at the top, 0.25 at the right edge, and 0.375 at the bottom, counting clockwise. A ray from the center through the load, at the angle theta Gamma above the real axis, meets the rim at 0.192 wavelength"
@@ -155,6 +159,8 @@ load.
 ::::
 
 ::::{frame} Worked Example: Input Impedance
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L11-zin.svg"
      alt="Smith chart with the load z L = 1.5 + j1.2 on its dashed VSWR circle. A ray through the load reads 0.192 wavelength on the rim. An arc of 0.1 wavelength runs clockwise along the circle to the input point z in, in the lower half, where a second ray reads 0.292 wavelength"
@@ -218,6 +224,8 @@ Lesson 7.
 ::::
 
 ::::{frame} Admittance Is the Point Opposite
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L11-admittance.svg"
      alt="Smith chart with the load impedance z L at Gamma L in the upper half and the load admittance y L at minus Gamma L, the point opposite through the center, in the lower half. A dotted line through the center joins them, and both lie on the dashed VSWR circle"
@@ -297,6 +305,8 @@ stubs this way.
 ::::
 
 ::::{frame} The Voltage Maximum and Minimum Are on the Real Axis
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L11-extremes.svg"
      alt="Smith chart with the load z L on its dashed VSWR circle, at 0.192 wavelength on the rim scale. An arc runs clockwise from the load to the voltage maximum, where the circle crosses the right half of the real axis at r = 2.77, and continues half a turn to the voltage minimum on the left half of the real axis, at r = 0.362"

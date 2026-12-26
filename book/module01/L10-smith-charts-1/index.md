@@ -121,6 +121,8 @@ Each part divided by the real denominator gives $r$ and $x$.
 ::::
 
 ::::{frame} Constant Resistance Is a Circle
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L10-r-circle.svg"
      alt="The unit circle of the reflection coefficient plane with one circle of constant resistance inside it. The circle's center lies on the real axis a distance r over 1 plus r from the origin, its radius is 1 over 1 plus r, and it touches the unit circle at Gamma = 1"
@@ -210,6 +212,8 @@ point.
 ::::
 
 ::::{frame} Match at the Center, Short at the Left, Open at the Right
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L10-landmarks.svg"
      alt="Smith chart with the short circuit marked at the left edge, the matched load at the center, and the open circuit at the right edge. The upper half holds inductive loads and the lower half capacitive loads, and a heavy line marks the rim"
@@ -247,6 +251,8 @@ from one of these two edges.
 ::::
 
 ::::{frame} Worked Example: Plotting a Load
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L10-plot-load.svg"
      alt="Smith chart with the r = 1.5 circle and the x = 1.2 arc drawn heavy. The load sits where they cross, in the upper half, and an arrow from the center to the load has length 0.469 at an angle of 41.7 degrees from the right half of the real axis"
@@ -304,6 +310,8 @@ toward the open, and confirm that $R_L = 50\ \Omega$ lands on the center. Lesson
 ::::
 
 ::::{frame} The Load's Circle Crosses the Real Axis at the VSWR
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L10-vswr.svg"
      alt="Smith chart with the load z = 1.5 + j1.2 and the circle through it centered on the chart. The circle crosses the right half of the real axis at r = 2.77 and the left half at r = 0.36"
@@ -337,6 +345,8 @@ our load that crossing reads $r = 0.36$.
 ::::
 
 ::::{frame} Three Scales Ring the Printed Chart
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L10-rim-scales.svg"
      alt="A Smith chart drawn with the scales of the printed chart. Resistance values are printed along the real axis and reactance values where each arc meets the rim. Three scales ring the chart: the angle of the reflection coefficient in degrees innermost, wavelengths toward load in the middle, and wavelengths toward generator outermost. A ray from the center through the load z = 1.5 + j1.2 reaches the angle scale just below the 45 degree mark"

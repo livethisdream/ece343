@@ -64,6 +64,8 @@ chart draws the first move and the right chart the second.
 ::::
 
 ::::{frame} A Series Reactance Slides z Along Its Constant-r Circle
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L12-series-moves.svg"
      alt="Smith chart with the r = 0.5 circle highlighted and a point z on it. A purple arrow labeled series L runs up the circle from z, clockwise, and a teal arrow labeled series C runs down it, counterclockwise."
@@ -94,6 +96,8 @@ draws both moves from one point on the $r = 0.5$ circle.
 ::::
 
 ::::{frame} A Shunt Susceptance Slides y Along Its Constant-g Circle
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L12-shunt-moves.svg"
      alt="Smith chart read as admittance. The point y sits opposite the impedance z, through the center, on the highlighted g = 0.5 circle. A purple arrow labeled shunt C runs up the circle from y and a teal arrow labeled shunt L runs down it."
@@ -156,6 +160,8 @@ comes from the geometry of two circles.
 ::::
 
 ::::{frame} The VSWR Circle Crosses r = 1 at ±φ
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L12-crossings.svg"
      alt="Smith chart with a dashed VSWR circle and the highlighted r = 1 circle. They cross at two points, 1 + jx above the real axis and 1 - jx below it. A ray of length magnitude of Gamma runs from the center to the upper crossing at the angle phi, and its projection on the real axis has length magnitude of Gamma squared."
@@ -223,6 +229,8 @@ capacitor.
 ::::
 
 ::::{frame} Worked Example: The Load and Its Two Crossings
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L12-example-load.svg"
      alt="Smith chart with the load 0.678 + j0.358 in the upper left on a small dashed VSWR circle, and the highlighted r = 1 circle. The VSWR circle crosses it at 1 + j0.585 and 1 - j0.585. Rays from the three points reach the rim at 0.0834, 0.1476, and 0.3524 wavelengths on the wavelengths toward generator scale, which reads 0 at the left end and 0.25 wavelength at the right end."
@@ -256,6 +264,8 @@ give the figures quoted here.
 ::::
 
 ::::{frame} Worked Example: Each Crossing Gives a Match
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L12-series-both.svg"
      alt="The right two thirds of the Smith chart, enlarged. A purple arc turns clockwise from the load, 0.0642 wavelength, to 1 + j0.585 on the r = 1 circle, and continues, 0.2689 wavelength in all, to 1 - j0.585. A teal path labeled C runs down the r = 1 circle from the upper crossing to the center, and a teal path labeled L runs up it from the lower crossing to the center."
@@ -340,6 +350,8 @@ scale.
 ::::
 
 ::::{frame} A Shunt Match Starts from the Load Admittance
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L12-shunt-match.svg"
      alt="The right two thirds of the Smith chart, enlarged and read as admittance. The load admittance y L sits opposite the load impedance z L, through the center. A short purple arc, d, turns clockwise from y L to 1 - j0.585 on the g = 1 circle, and a teal path, C, runs up that circle to the center. An open dot marks the other crossing, 1 + j0.585."
@@ -382,6 +394,8 @@ algebra.
 ::::
 
 ::::{frame} Where Shorted and Open Stubs Start on the Chart
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L12-stub-starts.svg"
      alt="Smith chart read as admittance, with the rim highlighted. The open, y = 0, is at the left end of the real axis, where the wavelengths toward generator scale reads 0. The short, y infinite, is at the right end, where the scale reads 0.25 wavelength. A teal arc turns clockwise around the rim from the open, 0.084 wavelength, to the point +j0.585, and a purple arc turns clockwise from the short, 0.334 wavelength, to the same point."

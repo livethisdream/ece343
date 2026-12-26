@@ -112,7 +112,8 @@ Every frame:
 - Pick the layout for each build (`VOICE.md`, "The layout follows what the
   frame is doing"): steps beside a figure, `chain` for algebra with no
   figure, `compare` for two or three cases in panels, `figure-first` for a
-  wide figure with captions under it. No more than two frames in a row share
+  wide figure with captions under it, `big-figure` for a chart the instructor
+  traces on. No more than two frames in a row share
   a layout, and a figure the steps never point at does not get half a slide.
 - Color and every other form of emphasis mean something (Neil, 2026-12-23;
   VOICE 28). Each color, fill, bold, or box draws a distinction the cadet

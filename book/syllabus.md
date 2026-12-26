@@ -242,8 +242,11 @@ ways:
 
 - **Labs.** Each module has a lab. You earn credit for taking the measurements
   and turning in the completed lab packet.
-- **Practice problems.** Graded for a genuine, documented attempt, not for
-  correctness.
+- **Practice problems.** Each lesson has a practice set. Upload your work to
+  Gradescope before the class two lessons later meets: the Lesson 5 set is due
+  before Lesson 7. We grade it for a genuine, documented attempt, not for
+  correctness. The solutions post when that class meets, so a set turned in
+  after that earns no credit.
 - **Attending Extra Instruction (EI).** Book time with an instructor and come
   with specific questions.
 

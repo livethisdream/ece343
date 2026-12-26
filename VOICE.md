@@ -557,6 +557,10 @@ frame's `:class:` picks how they sit in present mode:
   own small figure (an `<img>` in the step body) and its result.
 - `figure-first`: the picture is the point. A wide figure takes the full
   width and the steps are a row of short captions under it.
+- `big-figure`: steps beside a figure, with the figure on half the slide and
+  as tall as the slide can spare. Use it for a figure the room reads closely
+  and the instructor traces on with the pen, such as a Smith chart. It counts
+  as the same layout as no class when counting frames in a row.
 
 No more than two frames in a row use the same layout. A figure that sits
 beside a build without changing or being pointed at by the steps is not

@@ -673,12 +673,12 @@ html[data-theme="dark"] .inkbar .ink-q2 { color: #62c6d8; }
      with the pen (a Smith chart). The figure fills its column up to the
      height the slide can spare, whatever width the page markup gave it. */
   [data-mode="present"] .frame.cut.big-figure .stage.with-steps {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
   }
   [data-mode="present"] .frame.cut.big-figure .present:not(.steps) p { max-width: none; }
   [data-mode="present"] .frame.cut.big-figure .present:not(.steps) img {
     width: 100% !important; max-width: 100% !important; height: auto;
-    max-height: 62vh; object-fit: contain;
+    max-height: 54vh; object-fit: contain;
   }
 }
 /* A panel's figure inside a card: keep it small where the cards stack. */

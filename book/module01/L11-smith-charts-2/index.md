@@ -122,8 +122,6 @@ the rotation are the same calculation; the chart does it with a compass.
 ::::
 
 ::::{frame} The Rim Scale Counts the Turn in Wavelengths
-:class: big-figure
-
 :::{present}
 <img src="../../viz/img/L11-wtg.svg"
      alt="Smith chart with a scale around the rim that reads 0 at the left edge, 0.125 wavelength at the top, 0.25 at the right edge, and 0.375 at the bottom, counting clockwise. A ray from the center through the load, at the angle theta Gamma above the real axis, meets the rim at 0.192 wavelength"
@@ -305,8 +303,6 @@ stubs this way.
 ::::
 
 ::::{frame} The Voltage Maximum and Minimum Are on the Real Axis
-:class: big-figure
-
 :::{present}
 <img src="../../viz/img/L11-extremes.svg"
      alt="Smith chart with the load z L on its dashed VSWR circle, at 0.192 wavelength on the rim scale. An arc runs clockwise from the load to the voltage maximum, where the circle crosses the right half of the real axis at r = 2.77, and continues half a turn to the voltage minimum on the left half of the real axis, at r = 0.362"

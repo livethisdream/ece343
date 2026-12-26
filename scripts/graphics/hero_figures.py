@@ -195,7 +195,30 @@ def l06():
     save(fig, "L06-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06}
+def l07():
+    """Lesson 7, terminated lines: the input impedance along a line. The
+    resistance and the reactance a source would see swing as the input moves
+    away from the load, and repeat every half wavelength."""
+    fig, ax = plt.subplots(figsize=(7.0, 5.6))
+    ax.axis("off")
+    d = np.linspace(0, 1.25, 900)                 # wavelengths back from the load
+    t = np.tan(2 * np.pi * d)
+    z = (3 + 1j * t) / (1 + 3j * t)               # a 150 ohm load on a 50 ohm line
+    x = -d
+    ax.plot([x[-1], 0], [0, 0], color=to_rgba(BLUE, 0.35), lw=1.4)
+    ax.plot(x, z.real, color=PURPLE, lw=3.6, solid_capstyle="round")
+    ax.plot(x, z.imag, color=TEAL, lw=3.6, solid_capstyle="round")
+    # the line itself, and its load
+    for y in (-2.2, -2.75):
+        ax.plot([x[-1], 0], [y, y], color=BLUE, lw=4.2, solid_capstyle="butt")
+    ax.plot([0.012, 0.012], [-2.95, -2.0], color=BLUE, lw=9, solid_capstyle="round")
+    for k in range(6):                            # every quarter wavelength
+        ax.plot([-0.25 * k] * 2, [-1.85, 3.15], color=to_rgba(BLUE, 0.28), lw=1.2)
+    ax.set_xlim(-1.27, 0.05); ax.set_ylim(-3.05, 3.25)
+    save(fig, "L07-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

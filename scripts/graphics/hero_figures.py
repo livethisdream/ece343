@@ -218,7 +218,39 @@ def l07():
     save(fig, "L07-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07}
+
+def l09():
+    """Lesson 9, stub matching: a stub across the line cancels the reflection.
+    Between the stub and the load the voltage is a standing wave; on the
+    source side of the stub it is one traveling wave of constant amplitude."""
+    fig, ax = plt.subplots(figsize=(7.0, 5.6))
+    ax.set_aspect("equal"); ax.axis("off")
+    lam, g = 2.0, 0.5                         # wavelength; |Γ| of a real load above Z0
+    xe = 8.0                                  # the load
+    xs = xe - lam * (1 / 6 + 1.5)             # a point where y = 1 + jb
+    beta = 2 * np.pi / lam
+    x = np.linspace(0, xe, 500)
+    right = np.exp(-1j * beta * (x - xe)) + g * np.exp(1j * beta * (x - xe))
+    vj = np.exp(-1j * beta * (xs - xe)) + g * np.exp(1j * beta * (xs - xe))
+    v = np.where(x < xs, vj * np.exp(-1j * beta * (x - xs)), right) / abs(vj)
+    y0, a = 3.1, 0.95
+    for k, wt in enumerate(np.linspace(0, 2 * np.pi, 12, endpoint=False)):
+        ax.plot(x, y0 + a * (v * np.exp(1j * wt)).real, color=to_rgba(BLUE, 0.3 + 0.04 * k), lw=1.5)
+    for s in (1, -1):
+        ax.plot(x, y0 + s * a * np.abs(v), color=PURPLE, lw=3.2, solid_capstyle="round")
+    # the line, the load, and the shorted stub
+    for y in (0.0, 0.7):
+        ax.plot([0, xe], [y, y], color=BLUE, lw=4.5, solid_capstyle="butt")
+    ax.plot([xe, xe], [-0.15, 0.85], color=BLUE, lw=9, solid_capstyle="round")
+    for dx in (-0.35, 0.35):
+        ax.plot([xs + dx, xs + dx], [0.0 if dx > 0 else -0.0, -2.6], color=TEAL, lw=4.5,
+                solid_capstyle="butt")
+    ax.plot([xs - 0.41, xs + 0.41], [-2.6, -2.6], color=TEAL, lw=4.5, solid_capstyle="butt")
+    ax.set_xlim(-0.1, xe + 0.3); ax.set_ylim(-2.9, y0 + 1.9)
+    save(fig, "L09-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

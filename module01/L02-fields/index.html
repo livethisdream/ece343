@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2 - Fields, Parameters, and Field Quantities &mdash; ECE 343 — Intro to Electromagnetics</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=62e5f5ef55">
+<link rel="stylesheet" href="../../_static/shell.css?v=705499959a">
+<link rel="stylesheet" href="../../_static/frames.css?v=70eff4000c">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">L2 — Fields, Parameters, and Field Quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L03-lumped-element-model/index.html">L3 — The Lumped-Element Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L04-wave-equation/index.html">L4 — The Wave Equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L05-characteristic-impedance/index.html">L5 — Characteristic Impedance and Wave Propagation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L06-reflection-vswr/index.html">L6 — Coaxial Lines, Reflection Coefficient, and VSWR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L07-terminated-lines/index.html">L7 — Terminated Transmission Lines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L08-impedance-matching-1/index.html">L8 — Impedance Matching I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L09-impedance-matching-2/index.html">L9 — Impedance Matching II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L10-smith-charts-1/index.html">L10 — Smith Charts I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L11-smith-charts-2/index.html">L11 — Smith Charts II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-smith-charts-3/index.html">L12 — Smith Charts III</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-smith-charts-4/index.html">L13 — Smith Charts IV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-transients/index.html">L14 — Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-reflection-1/index.html">L15 — Reflection and Transmission Coefficient Lab I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-lab-reflection-2/index.html">L16 — Reflection and Transmission Coefficient Lab II</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — Electrostatics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L17-vector-analysis/index.html">L17 — Vector and Coordinate System Review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L18-coulombs-law/index.html">L18 — Coulomb's Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L19-charge-distributions/index.html">L19 — Surface and Volume Charge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L20-gauss-integral/index.html">L20 — Gauss's Law (Integral Form)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L21-gauss-differential/index.html">L21 — Gauss's Law (Differential Form)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L22-electric-potential/index.html">L22 — Electric Potential</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L23-boundary-value-problems/index.html">L23 — Boundary Value Problems and Electric Potential</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L24-electric-boundary-conditions/index.html">L24 — Electric Boundary Conditions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L25-capacitance/index.html">L25 — Boundary Conditions and Capacitance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L26-lab-electrostatics/index.html">L26 — Electrostatics Lab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Magnetostatics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L27-current-density/index.html">L27 — Current Density, Conductivity, and Resistance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L28-magnetic-fields/index.html">L28 — Magnetic Fields and Gauss's Law for Magnetism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L29-amperes-law/index.html">L29 — Ampere's Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L30-amperes-law-applied/index.html">L30 — Ampere's Law Applied</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L31-magnetic-boundary-conditions/index.html">L31 — Magnetic Boundary Conditions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L32-lab-magnetostatics/index.html">L32 — Magnetostatics Lab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Dynamic Fields</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L33-displacement-current/index.html">L33 — Faraday's Law and Displacement Current</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L34-maxwells-equations/index.html">L34 — Maxwell's Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L35-source-free-maxwell-1/index.html">L35 — Maxwell's Equations in a Lossless, Source-Free Region I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L36-source-free-maxwell-2/index.html">L36 — Plane-Wave Solutions and Lossy Media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L37-plane-waves-polarization/index.html">L37 — Uniform Plane Waves and Polarization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L38-normal-incidence/index.html">L38 — Normal Incidence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L39-oblique-incidence-1/index.html">L39 — Oblique Incidence I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L40-oblique-incidence-2/index.html">L40 — Oblique Incidence II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L41-lab-incidence/index.html">L41 — Incidence Lab</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 343</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="../../intro.html" aria-current="page">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="https://livethisdream.github.io/ece448/intro.html">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 343</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 343 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="l2-fields-parameters-and-field-quantities">
+<h1>L2 - Fields, Parameters, and Field Quantities<a class="headerlink" href="#l2-fields-parameters-and-field-quantities" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame title-art docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">Fields, Parameters, and Field Quantities</h1>
+<div class="title-rule"></div>
+<p>Today we set up the language of fields and phasors that the rest of the course uses.</p>
+<p>Module 1: Foundations · Lesson 2</p>
+<div class="title-hero"><img src="../../viz/img/L02-hero.svg" alt=""></div>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '2'">
+  <li>I can recall the definition of scalar fields, vector fields, phasors, and Euler's identity.</li>
+  <li>I can explain the basic terms and quantities used to describe electromagnetic fields.</li>
+</ol>
+<div class="depth docutils container">
+<p>Lesson 1 wrote down Maxwell’s equations in terms of four fields and said that
+circuit theory is their small-circuit limit. Before we can use either, we need a
+common language. Today we define what a field is, describe a traveling wave
+mathematically, and develop <strong>phasors</strong>, which represent a sinusoid of known
+frequency with a single complex number and turn derivatives in time into
+multiplication. Then we define the four field quantities in Maxwell’s equations,
+their units, and the three material properties that connect them. Every later
+lesson uses these definitions.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-where-we-were">
+<div class="wrap docutils container">
+<p class="rubric">Where We Were</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><strong>Lesson 1: Maxwell’s equations</strong>, in four fields:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \nabla \times \mathbf{E} &amp;= -\frac{\partial \mathbf{B}}{\partial t} \\ \nabla \times \mathbf{H} &amp;= \mathbf{J} + \frac{\partial \mathbf{D}}{\partial t} \end{aligned}\end{split}\]</div>
+<p><strong>The wavelength</strong>: <span class="math notranslate nohighlight">\(\lambda = c/f\)</span> in free space.</p>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Lesson 1 introduced Maxwell’s equations, which relate the electric field
+<span class="math notranslate nohighlight">\(\mathbf{E}\)</span>, the electric flux density <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>, the magnetic field
+<span class="math notranslate nohighlight">\(\mathbf{H}\)</span>, the magnetic flux density <span class="math notranslate nohighlight">\(\mathbf{B}\)</span>, and the current density
+<span class="math notranslate nohighlight">\(\mathbf{J}\)</span>. It also showed that the wavelength sets the scale at which
+electromagnetic effects appear. Today we define each of those quantities
+carefully, starting with what it means for a quantity to be a field.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-four-ideas-set-up-the-course">
+<div class="wrap docutils container">
+<p class="rubric">Four Ideas Set Up the Course</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-four-ideas.svg"
+     alt="Four small pictures in a row: arrows at a grid of points, for a field; a pulse and the same pulse moved to the right, for a wave; an arrow at an angle in the complex plane, for a phasor; and a block of material marked epsilon, mu, and sigma"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">A <strong>field</strong> gives the value of a quantity at every point in space.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A <strong>wave</strong> is a field that moves and carries energy.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A <strong>phasor</strong> represents a sinusoid with one complex number.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Three <strong>material properties</strong> connect the four field quantities in Maxwell’s equations.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The lesson develops these four ideas in order, and each one uses the one before
+it. A wave is a field that changes in time, the waves in this course are
+sinusoids, and a phasor is the compact way to write a sinusoid. The field
+quantities and material properties at the end are what the waves are made of.
+The figure draws one picture for each idea, in the order the lesson takes them.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-a-field-has-a-value-at-every-point">
+<div class="wrap docutils container">
+<p class="rubric">A Field Has a Value at Every Point</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">A <strong>scalar field</strong> has a magnitude at every point, such as the potential <span class="math notranslate nohighlight">\(V\)</span> around two charges.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-field-scalar.svg"
+     alt="The potential of two charges, positive at left and negative at right, as a map in shades of blue: darkest near the positive charge and lightest near the negative, with equipotential lines around each"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A <strong>vector field</strong> has a magnitude and a direction at every point, such as the electric field <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> of the same charges.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-field-vector.svg"
+     alt="The electric field of the same two charges as an arrow at each point of a grid: the arrows point away from the positive charge and toward the negative one"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>A <strong>field</strong> is the value of a quantity at every point in space, and at every instant. Both panels describe the same two charges.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A <strong>field</strong> is the continuum of values of a quantity as a function of position
+and time. A <strong>scalar field</strong> assigns a single number to each point: the
+temperature in a room, the air pressure over a wing, or the electric potential
+<span class="math notranslate nohighlight">\(V\)</span> near a pair of charges, shown in the first figure as a map that is darker
+where the potential is higher. A <strong>vector field</strong>
+assigns a magnitude and a direction to each point: the wind velocity over an
+airfield, or the electric field <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> of the same two charges, shown in
+the second figure as arrows. The two fields describe the same physical
+situation. Module 2 shows that the electric field points in the direction in
+which the potential decreases fastest, which you can see by comparing the two
+figures.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-a-wave-keeps-its-shape-and-moves">
+<div class="wrap docutils container">
+<p class="rubric">A Wave Keeps Its Shape and Moves</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-traveling-pulse.svg"
+     alt="A pulse f of x, and the same pulse a time delta t later, shifted to the right by v delta t"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">A <strong>wave</strong> is a time-varying field that exists after its source stops, so it can carry energy.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">A shape <span class="math notranslate nohighlight">\(f(x)\)</span> that moves at speed <span class="math notranslate nohighlight">\(v\)</span> has shifted by <span class="math notranslate nohighlight">\(\class{q1}{v\Delta t}\)</span> after a time <span class="math notranslate nohighlight">\(\Delta t\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[f(x) \to f(x - \class{q1}{v\Delta t})\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">Any function of <span class="math notranslate nohighlight">\(x - vt\)</span> moves in <span class="math notranslate nohighlight">\(+x\)</span> at speed <span class="math notranslate nohighlight">\(v\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[f(x - vt)\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A <strong>wave</strong> is a time-varying field that continues to exist in the absence of the
+source that created it, and is therefore able to transport energy. To describe
+one, start with any shape <span class="math notranslate nohighlight">\(f(x)\)</span> at time <span class="math notranslate nohighlight">\(t\)</span>. A time <span class="math notranslate nohighlight">\(\Delta t\)</span> later, the same
+shape has moved a distance <span class="math notranslate nohighlight">\(v\Delta t\)</span> in the <span class="math notranslate nohighlight">\(+x\)</span> direction, so
+<span class="math notranslate nohighlight">\(f(x - v\Delta t)\)</span> describes it: the value that was at <span class="math notranslate nohighlight">\(x\)</span> is now at <span class="math notranslate nohighlight">\(x + v\Delta t\)</span>. A
+feature that sat at <span class="math notranslate nohighlight">\(x = a\)</span> now sits where <span class="math notranslate nohighlight">\(x - v\Delta t = a\)</span>, which is
+<span class="math notranslate nohighlight">\(x = a + v\Delta t\)</span>. In general, any function of <span class="math notranslate nohighlight">\(x - vt\)</span> is a wave moving in
+<span class="math notranslate nohighlight">\(+x\)</span> at speed <span class="math notranslate nohighlight">\(v\)</span>, and any function of <span class="math notranslate nohighlight">\(x + vt\)</span> moves in <span class="math notranslate nohighlight">\(-x\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-a-sinusoidal-wave-repeats-in-time-and-in-space">
+<div class="wrap docutils container">
+<p class="rubric">A Sinusoidal Wave Repeats in Time and in Space</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-sinusoid.svg"
+     alt="A sinusoidal wave plotted against time at one position, with one period T marked between two crests, and against position at one instant, with one wavelength lambda marked between two crests"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The wave is a cosine in both time and position.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[y(x,t) = A\cos\left(\omega t - \beta x + \phi\right)\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The argument changes by <span class="math notranslate nohighlight">\(2\pi\)</span> in one period <span class="math notranslate nohighlight">\(\class{q1}{T}\)</span>, which sets the <strong>angular frequency</strong>, in rad/s.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\omega = \frac{2\pi}{\class{q1}{T}} = 2\pi f\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">It changes by <span class="math notranslate nohighlight">\(2\pi\)</span> in one wavelength <span class="math notranslate nohighlight">\(\class{q2}{\lambda}\)</span>, which sets the <strong>phase constant</strong>, in rad/m.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\beta = \frac{2\pi}{\class{q2}{\lambda}}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">We factor out <span class="math notranslate nohighlight">\(\omega\)</span>, and the wave is a function of <span class="math notranslate nohighlight">\(t - x/v_p\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[y(x,t) = A\cos\left[\omega\left(t - \frac{x}{v_p}\right) + \phi\right], \qquad v_p = \frac{\omega}{\beta} = f\lambda\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The waves in this course are sinusoids. The argument of the cosine changes by
+<span class="math notranslate nohighlight">\(2\pi\)</span> over one period in time, so <span class="math notranslate nohighlight">\(\omega = 2\pi f\)</span>, and by <span class="math notranslate nohighlight">\(2\pi\)</span> over one
+wavelength in space, so <span class="math notranslate nohighlight">\(\beta = 2\pi/\lambda\)</span>. Factoring <span class="math notranslate nohighlight">\(\omega\)</span> out of the
+argument writes it as a function of <span class="math notranslate nohighlight">\(t - x/v_p\)</span>, with <span class="math notranslate nohighlight">\(v_p = \omega/\beta\)</span>, and
+<span class="math notranslate nohighlight">\(\omega(t - x/v_p) = -\beta(x - v_p t)\)</span> is a function of <span class="math notranslate nohighlight">\(x - v_p t\)</span>. So by the
+previous frame, it is a wave moving in <span class="math notranslate nohighlight">\(+x\)</span> at the <strong>phase velocity</strong> <span class="math notranslate nohighlight">\(v_p\)</span>. Substituting the two
+definitions gives <span class="math notranslate nohighlight">\(v_p = (2\pi f)(\lambda/2\pi) = f\lambda\)</span>, which is the
+relation <span class="math notranslate nohighlight">\(\lambda = v_p/f\)</span>. Lesson 5 derives the same result for a transmission
+line by following a crest.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-euler-s-identity-links-exponentials-to-sinusoids">
+<div class="wrap docutils container">
+<p class="rubric">Euler’s Identity Links Exponentials to Sinusoids</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-unit-circle.svg"
+     alt="The complex number e to the j theta as an arrow from the origin to the unit circle at angle theta. A horizontal leg of length cosine theta along the real axis and a vertical leg j sine theta reach the same point. The top of the circle is the point j."
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The complex number <span class="math notranslate nohighlight">\(e^{j\theta}\)</span> is a point on the unit circle at angle <span class="math notranslate nohighlight">\(\theta\)</span> from the real axis.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\left\vert e^{j\theta} \right\vert = 1\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">We reach the point by going <span class="math notranslate nohighlight">\(\class{q1}{\cos\theta}\)</span> along the real axis, then <span class="math notranslate nohighlight">\(\class{q2}{\sin\theta}\)</span> in the <span class="math notranslate nohighlight">\(\class{q2}{j}\)</span> direction.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[e^{j\theta} = \class{q1}{\cos\theta} + \class{q2}{j\sin\theta}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">At <span class="math notranslate nohighlight">\(\theta = 90^\circ\)</span> the point is <span class="math notranslate nohighlight">\(j\)</span>, so multiplying by <span class="math notranslate nohighlight">\(j\)</span> turns a complex number <span class="math notranslate nohighlight">\(90^\circ\)</span> counterclockwise.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[e^{j90^\circ} = j\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p><strong>Euler’s identity</strong> connects the complex exponential to the sinusoids. It is a
+result from calculus, and we use it here without proof. The complex number
+<span class="math notranslate nohighlight">\(e^{j\theta}\)</span> has magnitude 1, so it is a point on the unit circle in the
+complex plane, at angle <span class="math notranslate nohighlight">\(\theta\)</span> from the real axis. In the figure, the purple leg
+is the real part, <span class="math notranslate nohighlight">\(\cos\theta\)</span>, and the teal leg is the imaginary part,
+<span class="math notranslate nohighlight">\(j\sin\theta\)</span>; together they reach the same point as the arrow.
+As <span class="math notranslate nohighlight">\(\theta\)</span> increases, the point moves counterclockwise around the circle. At
+<span class="math notranslate nohighlight">\(\theta = 90^\circ\)</span> it reaches <span class="math notranslate nohighlight">\(j\)</span>, which is why multiplying a complex number
+by <span class="math notranslate nohighlight">\(j\)</span> rotates it <span class="math notranslate nohighlight">\(90^\circ\)</span> counterclockwise.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-two-more-forms-of-euler-s-identity">
+<div class="wrap docutils container">
+<p class="rubric">Two More Forms of Euler’s Identity</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The cosine is half the <span class="math notranslate nohighlight">\(\class{q1}{\text{sum}}\)</span> of <span class="math notranslate nohighlight">\(e^{j\theta}\)</span> and its mirror image, <span class="math notranslate nohighlight">\(e^{-j\theta}\)</span>.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-conjugates.svg"
+     alt="The complex numbers e to the j theta and e to the minus j theta as arrows to the unit circle, mirror images across the real axis, and their sum, an arrow of length two cosine theta along the real axis"></p>
+<div class="math notranslate nohighlight">
+\[\cos\theta = \frac{\class{q1}{e^{j\theta} + e^{-j\theta}}}{2}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The sine is their <span class="math notranslate nohighlight">\(\class{q2}{\text{difference}}\)</span>, divided by <span class="math notranslate nohighlight">\(2j\)</span>.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-conjugates-diff.svg"
+     alt="The complex number e to the j theta and the negative of e to the minus j theta as arrows to the unit circle, mirror images across the imaginary axis, and their sum, an arrow of length two sine theta along the imaginary axis"></p>
+<div class="math notranslate nohighlight">
+\[\sin\theta = \frac{\class{q2}{e^{j\theta} - e^{-j\theta}}}{2j}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The cosine is the real part of a point on the unit circle, <span class="math notranslate nohighlight">\(\cos\theta = \text{Re}\left[e^{j\theta}\right]\)</span>, which is the idea behind phasors.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>We can turn Euler’s identity around to write a cosine or a sine in terms of
+exponentials. The first figure shows why the first form works: <span class="math notranslate nohighlight">\(e^{-j\theta}\)</span>
+is the mirror image of <span class="math notranslate nohighlight">\(e^{j\theta}\)</span> across the real axis, so their imaginary
+parts cancel when we add them, and the sum is the real number <span class="math notranslate nohighlight">\(2\cos\theta\)</span>.
+The second figure subtracts instead, by adding <span class="math notranslate nohighlight">\(-e^{-j\theta}\)</span>: the real parts
+cancel, and the difference is the imaginary number <span class="math notranslate nohighlight">\(j2\sin\theta\)</span>.
+You derive both forms in the first practice problem. The first one also says
+that <span class="math notranslate nohighlight">\(\cos\theta = \text{Re}\left[e^{j\theta}\right]\)</span>, the real part of a
+point on the unit circle, which is the idea behind phasors.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-a-phasor-is-the-amplitude-and-phase-in-one-number">
+<div class="wrap docutils container">
+<p class="rubric">A Phasor Is the Amplitude and Phase in One Number</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-phasor.svg"
+     alt="A phasor drawn in the complex plane as an arrow of length A at angle phi from the real axis; its projection on the real axis is A cosine phi, the value of the sinusoid at time zero"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">A sinusoid at a known frequency has an amplitude <span class="math notranslate nohighlight">\(\class{q1}{A}\)</span> and a phase <span class="math notranslate nohighlight">\(\class{q2}{\phi}\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[v(t) = \class{q1}{A}\cos\left(\omega t + \class{q2}{\phi}\right)\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">By Euler’s identity, the cosine is the real part of an exponential.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[v(t) = \text{Re}\left[A e^{j(\omega t + \phi)}\right]\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We separate the factor that does not depend on time.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[v(t) = \text{Re}\left[\left(A e^{j\phi}\right) e^{j\omega t}\right]\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">That factor is the <strong>phasor</strong> <span class="math notranslate nohighlight">\(\widetilde{V}\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\widetilde{V} = \class{q1}{A} e^{j\class{q2}{\phi}} = \class{q1}{A}\angle\class{q2}{\phi}, \qquad v(t) = \text{Re}\left[\widetilde{V} e^{j\omega t}\right]\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A sinusoid at a known frequency has only two things to specify: its amplitude
+<span class="math notranslate nohighlight">\(A\)</span> and its phase <span class="math notranslate nohighlight">\(\phi\)</span>. By Euler’s identity, the cosine is the real part of a
+complex exponential. The exponent splits into a part that does not depend on
+time, <span class="math notranslate nohighlight">\(j\phi\)</span>, and a part that does, <span class="math notranslate nohighlight">\(j\omega t\)</span>. The time-independent factor
+<span class="math notranslate nohighlight">\(A e^{j\phi}\)</span> is the <strong>phasor</strong> <span class="math notranslate nohighlight">\(\widetilde{V}\)</span>: a single complex number whose
+magnitude is the amplitude and whose angle is the phase. Every voltage and
+current in a circuit driven at one frequency shares the same factor
+<span class="math notranslate nohighlight">\(e^{j\omega t}\)</span>, so we can work with the phasors alone and restore the time
+dependence at the end.</p>
+</div>
+</div>
+</div>
+<div class="frame viz-frame cut docutils container" id="frame-a-phasor-is-the-rotating-arrow-at-t-0">
+<div class="wrap docutils container">
+<p class="rubric">A Phasor Is the Rotating Arrow at t = 0</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<iframe src="../../viz/phasor-rotation.html"
+        width="100%" height="430"
+        style="border: 1px solid #cddce9; border-radius: 6px;"
+        loading="lazy"
+        title="A rotating phasor in the complex plane and the sinusoid traced by its real part"
+        data-autosize>
+</iframe>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The left panel shows the complex number <span class="math notranslate nohighlight">\(\widetilde{V} e^{j\omega t}\)</span>. Its
+length is the amplitude <span class="math notranslate nohighlight">\(A\)</span>, and it rotates counterclockwise at <span class="math notranslate nohighlight">\(\omega\)</span>
+radians per second; the faint arrow is the phasor <span class="math notranslate nohighlight">\(\widetilde{V}\)</span> itself, its
+position at <span class="math notranslate nohighlight">\(t = 0\)</span>. The purple dot on the real axis is its real part, which is
+the voltage <span class="math notranslate nohighlight">\(v(t)\)</span> at this instant, and the same value appears as the purple dot
+on the sinusoid at right. Change <span class="math notranslate nohighlight">\(\phi\)</span> and the whole sinusoid shifts in time;
+change <span class="math notranslate nohighlight">\(A\)</span> and it grows or shrinks. A phasor is a snapshot of the rotating arrow
+at <span class="math notranslate nohighlight">\(t = 0\)</span>, and that snapshot is enough to rebuild the whole signal.</p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-a-derivative-in-time-becomes-multiplication-by-j">
+<div class="wrap docutils container">
+<p class="rubric">A Derivative in Time Becomes Multiplication by jω</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The phasor does not depend on time, so the derivative acts only on <span class="math notranslate nohighlight">\(e^{j\omega t}\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{dv}{dt} = \frac{d}{dt}\text{Re}\left[\widetilde{V} e^{j\omega t}\right] = \text{Re}\left[\widetilde{V} \frac{d}{dt} e^{j\omega t}\right]\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Differentiating the exponential brings down a factor of <span class="math notranslate nohighlight">\(j\omega\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{dv}{dt} = \text{Re}\left[j\omega\widetilde{V} e^{j\omega t}\right]\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">The phasor of <span class="math notranslate nohighlight">\(dv/dt\)</span> is <span class="math notranslate nohighlight">\(j\omega\)</span> times the phasor of <span class="math notranslate nohighlight">\(v\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{dv}{dt} \ \longrightarrow\ j\omega\widetilde{V}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The same rule gives an inductor the impedance <span class="math notranslate nohighlight">\(j\omega L\)</span> and a capacitor the impedance <span class="math notranslate nohighlight">\(1/j\omega C\)</span>.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Because <span class="math notranslate nohighlight">\(\widetilde{V}\)</span> does not depend on time, differentiating the signal
+differentiates only <span class="math notranslate nohighlight">\(e^{j\omega t}\)</span>, which brings down a factor of <span class="math notranslate nohighlight">\(j\omega\)</span>.
+So the phasor of the derivative is <span class="math notranslate nohighlight">\(j\omega\)</span> times the phasor. This is the same
+rule that gives a capacitor the impedance <span class="math notranslate nohighlight">\(1/j\omega C\)</span> and an inductor
+<span class="math notranslate nohighlight">\(j\omega L\)</span> in circuit analysis. Lesson 4 uses it to turn the time derivatives
+in the transmission line equations into multiplications, which reduces partial
+differential equations to ordinary ones.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-worked-example-adding-two-sinusoids">
+<div class="wrap docutils container">
+<p class="rubric">Worked Example: Adding Two Sinusoids</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-phasor-sum.svg"
+     alt="The phasors 3 and minus j 4 added head to tail in the complex plane; their sum has length 5 at an angle of minus 53.1 degrees"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We write the sine as a cosine, so both terms have the same form.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[v(t) = 3\cos\omega t + 4\sin\omega t = 3\cos\omega t + 4\cos\left(\omega t - 90^\circ\right)\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We add the two phasors as complex numbers.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\widetilde{V} = 3 + 4\angle{-90^\circ} = 3 - j4\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We convert the sum to polar form.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\widetilde{V} = \sqrt{3^2 + 4^2}\ \angle \tan^{-1}\left(\frac{-4}{3}\right) = \class{q1}{5\angle{-53.1^\circ}}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">The sum is one cosine at the same frequency.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[v(t) = 5\cos\left(\omega t - 53.1^\circ\right)\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<div class="tip admonition">
+<p class="admonition-title">Worked example — the sum of a cosine and a sine</p>
+<p>Two signals at the same frequency add to a third at that frequency, and phasors
+find it without trigonometric identities. First we write the sine as a cosine,
+using <span class="math notranslate nohighlight">\(\sin\omega t = \cos(\omega t - 90^\circ)\)</span>, so both terms have the form
+<span class="math notranslate nohighlight">\(A\cos(\omega t + \phi)\)</span>. Their phasors are <span class="math notranslate nohighlight">\(3\angle 0^\circ = 3\)</span> and
+<span class="math notranslate nohighlight">\(4\angle{-90^\circ} = -j4\)</span>. Adding complex numbers adds their real and imaginary
+parts, so <span class="math notranslate nohighlight">\(\widetilde{V} = 3 - j4\)</span>. In polar form, the magnitude is
+<span class="math notranslate nohighlight">\(\sqrt{3^2 + 4^2} = 5\)</span> and the angle is <span class="math notranslate nohighlight">\(\tan^{-1}(-4/3) = -53.1^\circ\)</span>, so the
+sum is a cosine of amplitude 5 that lags <span class="math notranslate nohighlight">\(\cos\omega t\)</span> by <span class="math notranslate nohighlight">\(53.1^\circ\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-example-problem-a-wave-on-a-cable">
+<div class="wrap docutils container">
+<p class="rubric">Example Problem: A Wave on a Cable</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>A <span class="math notranslate nohighlight">\(150\)</span> MHz wave of amplitude <span class="math notranslate nohighlight">\(2\)</span> V travels in <span class="math notranslate nohighlight">\(+x\)</span> at <span class="math notranslate nohighlight">\(2 \times 10^8\)</span> m/s. Its phase at <span class="math notranslate nohighlight">\(x = 0\)</span>, <span class="math notranslate nohighlight">\(t = 0\)</span> is <span class="math notranslate nohighlight">\(60^\circ\)</span>.</p>
+<ul class="simple">
+<li><p>Write <span class="math notranslate nohighlight">\(v(x,t)\)</span>.</p></li>
+<li><p>Find its phasor at <span class="math notranslate nohighlight">\(x = 0\)</span> and at <span class="math notranslate nohighlight">\(x = 0.5\)</span> m.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<div class="tip admonition">
+<p class="admonition-title">Example problem — solution</p>
+<p>A wave that travels in <span class="math notranslate nohighlight">\(+x\)</span> has the form <span class="math notranslate nohighlight">\(A\cos(\omega t - \beta x + \phi)\)</span>, so
+we need <span class="math notranslate nohighlight">\(\omega\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span>. The angular frequency is</p>
+<div class="math notranslate nohighlight">
+\[\omega = 2\pi f = 2\pi \times 150 \times 10^6 = 9.42 \times 10^8\ \text{rad/s}\]</div>
+<p>We find the wavelength from <span class="math notranslate nohighlight">\(v_p = f\lambda\)</span>, and the phase constant from the
+wavelength:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \lambda &amp;= \frac{v_p}{f} = \frac{2 \times 10^8}{150 \times 10^6} = 1.33\ \text{m} \\ \beta &amp;= \frac{2\pi}{\lambda} = \frac{2\pi}{1.33} = 4.71\ \text{rad/m} \end{aligned}\end{split}\]</div>
+<p>With <span class="math notranslate nohighlight">\(A = 2\)</span> V and <span class="math notranslate nohighlight">\(\phi = 60^\circ\)</span>, the wave is</p>
+<div class="math notranslate nohighlight">
+\[v(x,t) = 2\cos\left(9.42 \times 10^8\ t - 4.71\ x + 60^\circ\right)\ \text{V}\]</div>
+<p>At a fixed position the wave is a sinusoid in time. Its phase is every term in
+the argument that does not depend on <span class="math notranslate nohighlight">\(t\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\phi_x = 60^\circ - \beta x\]</div>
+<p>At <span class="math notranslate nohighlight">\(x = 0\)</span> the phase is <span class="math notranslate nohighlight">\(60^\circ\)</span>, so the phasor is</p>
+<div class="math notranslate nohighlight">
+\[\widetilde{V} = 2\angle 60^\circ = 2\cos 60^\circ + j2\sin 60^\circ = 1.00 + j1.73\ \text{V}\]</div>
+<p>At <span class="math notranslate nohighlight">\(x = 0.5\)</span> m, <span class="math notranslate nohighlight">\(\beta x = 4.71 \times 0.5 = 2.36\)</span> rad, which is <span class="math notranslate nohighlight">\(135^\circ\)</span>.
+The phase is <span class="math notranslate nohighlight">\(60^\circ - 135^\circ = -75^\circ\)</span>, so the phasor is</p>
+<div class="math notranslate nohighlight">
+\[\widetilde{V} = 2\angle{-75^\circ} = 2\cos 75^\circ - j2\sin 75^\circ = 0.52 - j1.93\ \text{V}\]</div>
+<p>The amplitude is the same at both points. The phase lags by <span class="math notranslate nohighlight">\(135^\circ\)</span> at
+<span class="math notranslate nohighlight">\(x = 0.5\)</span> m because that point is <span class="math notranslate nohighlight">\(3/8\)</span> of a wavelength farther along the
+cable:</p>
+<div class="math notranslate nohighlight">
+\[\frac{0.5}{1.33} \times 360^\circ = 135^\circ\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-e-is-the-force-on-a-unit-charge">
+<div class="wrap docutils container">
+<p class="rubric">E Is the Force on a Unit Charge</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-e-force.svg"
+     alt="Two charged plates, positive above and negative below, with the electric field E pointing down between them through a dielectric of permittivity epsilon; a positive test charge q between the plates feels a downward force F equal to q E"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The <strong>electric field intensity</strong> <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> is the force on a unit charge, in V/m.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{\mathbf{F}} = q\mathbf{E}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <strong>electric flux density</strong> <span class="math notranslate nohighlight">\(\mathbf{D}\)</span> describes the same field by the charge that produces it, in C/m².</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{D} = \epsilon\mathbf{E}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <strong>permittivity</strong> <span class="math notranslate nohighlight">\(\epsilon\)</span> is the response of the material to an electric field.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\epsilon = \epsilon_r\epsilon_0, \qquad \epsilon_0 = 8.854 \times 10^{-12}\ \text{F/m}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The <strong>electric field intensity</strong> <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> is the force per unit charge that
+a small test charge feels, so a charge <span class="math notranslate nohighlight">\(q\)</span> in the field feels the force
+<span class="math notranslate nohighlight">\(q\mathbf{E}\)</span>. Its units are newtons per coulomb, which equal volts per meter.
+The <strong>electric flux density</strong> <span class="math notranslate nohighlight">\(\mathbf{D}\)</span> describes the same field in terms of
+the charge that produces it, in coulombs per square meter. The <strong>permittivity</strong>
+<span class="math notranslate nohighlight">\(\epsilon\)</span> of the material relates the two, and it describes how the
+material responds to an electric field. In free space <span class="math notranslate nohighlight">\(\epsilon = \epsilon_0\)</span>;
+a material has a <strong>relative permittivity</strong> <span class="math notranslate nohighlight">\(\epsilon_r\)</span>, for example 2.25 for
+the polyethylene in RG-58 cable. For a given charge, a larger <span class="math notranslate nohighlight">\(\epsilon\)</span> means a
+smaller <span class="math notranslate nohighlight">\(\mathbf{E}\)</span>, which is why a dielectric increases a capacitor’s
+capacitance.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-b-sets-the-force-on-a-moving-charge">
+<div class="wrap docutils container">
+<p class="rubric">B Sets the Force on a Moving Charge</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-b-force.svg"
+     alt="A positive charge q moving to the right with velocity v through a magnetic flux density B that points into the page; the force F equal to q v cross B points up, and the path of the charge curves upward"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The <strong>magnetic flux density</strong> <span class="math notranslate nohighlight">\(\mathbf{B}\)</span> sets the force on a moving charge, in T.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{\mathbf{F}} = q\mathbf{v} \times \mathbf{B}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <strong>magnetic field intensity</strong> <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> describes the same field by the current that produces it, in A/m.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{B} = \mu\mathbf{H}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <strong>permeability</strong> <span class="math notranslate nohighlight">\(\mu\)</span> is the response of the material to a magnetic field.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\mu = \mu_r\mu_0, \qquad \mu_0 = 4\pi \times 10^{-7}\ \text{H/m}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A moving charge feels a magnetic force perpendicular to both its velocity and
+the <strong>magnetic flux density</strong> <span class="math notranslate nohighlight">\(\mathbf{B}\)</span>, measured in teslas. The
+<strong>magnetic field intensity</strong> <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> describes the same field in terms of
+the current that produces it, in amperes per meter. The <strong>permeability</strong> <span class="math notranslate nohighlight">\(\mu\)</span>
+relates the two, and it describes how the material responds to a magnetic
+field. Most materials, including copper, air, and the dielectrics in cables,
+have <span class="math notranslate nohighlight">\(\mu_r \approx 1\)</span>; ferromagnetic materials such as iron have <span class="math notranslate nohighlight">\(\mu_r\)</span> in the
+thousands, which is why transformer cores are made of them. The two free-space
+constants together set the speed of light:
+<span class="math notranslate nohighlight">\(c = 1/\sqrt{\mu_0\epsilon_0} = 3.00 \times 10^8\)</span> m/s. We quote this result
+here; Lesson 35 derives it from Maxwell’s equations.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-in-a-conductor-the-field-drives-a-current">
+<div class="wrap docutils container">
+<p class="rubric">In a Conductor, the Field Drives a Current</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-conductor.svg"
+     alt="At left, a cylindrical conductor of conductivity sigma, with the electric field E along its length and the current density J flowing in the same direction. At right, a logarithmic axis of conductivity with three materials marked: polyethylene at 10 to the minus 15 siemens per meter, seawater at 4, and copper at 5.8 times 10 to the 7."
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The <strong>current density</strong> <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> is the current through a unit area, in A/m².</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">In a conductor it is proportional to <span class="math notranslate nohighlight">\(\mathbf{E}\)</span>, and the <strong>conductivity</strong> <span class="math notranslate nohighlight">\(\sigma\)</span>, in S/m, is the constant.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{\mathbf{J}} = \sigma\mathbf{E}\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">From polyethylene to copper, conductivity spans more than twenty orders of magnitude.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The <strong>current density</strong> <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> is the current per unit area flowing
+through a surface, in amperes per square meter. In a conductor it is
+proportional to the electric field, and the constant of proportionality is the
+<strong>conductivity</strong> <span class="math notranslate nohighlight">\(\sigma\)</span>, in siemens per meter. This is Ohm’s law at a point,
+and Module 3 derives the circuit form <span class="math notranslate nohighlight">\(V = IR\)</span> from it. Conductivity spans more
+than twenty orders of magnitude, from copper, which carries current easily, to
+polyethylene, which is an insulator. The axis in the figure is logarithmic, and
+it marks three materials:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Material</p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(\sigma\)</span> (S/m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>copper</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(5.8 \times 10^7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>seawater</p></td>
+<td class="text-left"><p>about 4</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>polyethylene</p></td>
+<td class="text-left"><p>about <span class="math notranslate nohighlight">\(10^{-15}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The three material properties <span class="math notranslate nohighlight">\(\epsilon\)</span>,
+<span class="math notranslate nohighlight">\(\mu\)</span>, and <span class="math notranslate nohighlight">\(\sigma\)</span> describe everything a material does to an electromagnetic
+field in this course.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-a-simple-material-has-constant-and">
+<div class="wrap docutils container">
+<p class="rubric">A Simple Material Has Constant ε, μ, and σ</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Property</p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(\epsilon\)</span>, <span class="math notranslate nohighlight">\(\mu\)</span>, <span class="math notranslate nohighlight">\(\sigma\)</span> do not depend on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>homogeneous</p></td>
+<td class="text-left"><p>position</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>isotropic</p></td>
+<td class="text-left"><p>the direction of the field</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>linear</p></td>
+<td class="text-left"><p>the strength of the field</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>nondispersive</p></td>
+<td class="text-left"><p>frequency</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>This course assumes all four, which is accurate for air, copper, and the dielectrics in common cables.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The relations <span class="math notranslate nohighlight">\(\mathbf{D} = \epsilon\mathbf{E}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B} = \mu\mathbf{H}\)</span>,
+and <span class="math notranslate nohighlight">\(\mathbf{J} = \sigma\mathbf{E}\)</span> are simple only when the material is simple.
+A <strong>homogeneous</strong> material has the same properties everywhere. An <strong>isotropic</strong>
+material responds the same way to a field in any direction, so <span class="math notranslate nohighlight">\(\epsilon\)</span> is a
+number rather than a matrix. A <strong>linear</strong> material responds in proportion to the
+field, so doubling <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> doubles <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>. A <strong>nondispersive</strong>
+material has the same properties at every frequency. This course assumes all
+four unless a problem says otherwise, which is accurate for air, copper, and the
+dielectrics in common cables.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-summary">
+<div class="wrap docutils container">
+<p class="rubric">Summary</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Symbol / idea</p></th>
+<th class="head text-left"><p>What it is</p></th>
+<th class="head text-left"><p>Number to remember</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Scalar, vector field</p></td>
+<td class="text-left"><p>A magnitude, or a magnitude and direction, at every point</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(V\)</span>; <span class="math notranslate nohighlight">\(\mathbf{E}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{H}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Wave</p></td>
+<td class="text-left"><p>A function of <span class="math notranslate nohighlight">\(x - vt\)</span></p></td>
+<td class="text-left"><p>moves in <span class="math notranslate nohighlight">\(+x\)</span> at speed <span class="math notranslate nohighlight">\(v\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Sinusoidal wave</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(A\cos(\omega t - \beta x + \phi)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\omega = 2\pi f\)</span>, <span class="math notranslate nohighlight">\(\beta = 2\pi/\lambda\)</span>, <span class="math notranslate nohighlight">\(v_p = f\lambda\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Euler’s identity</p></td>
+<td class="text-left"><p>A point on the unit circle at angle <span class="math notranslate nohighlight">\(\theta\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(e^{j\theta} = \cos\theta + j\sin\theta\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Phasor</p></td>
+<td class="text-left"><p>Amplitude and phase as one complex number</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(v(t) = \text{Re}[\widetilde{V} e^{j\omega t}]\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Time derivative</p></td>
+<td class="text-left"><p>Multiplies the phasor by <span class="math notranslate nohighlight">\(j\omega\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{dv}{dt} \to j\omega\widetilde{V}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\mathbf{E}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{D}\)</span></p></td>
+<td class="text-left"><p>Electric field, flux density</p></td>
+<td class="text-left"><p>V/m, C/m²; <span class="math notranslate nohighlight">\(\epsilon_0 = 8.854 \times 10^{-12}\)</span> F/m</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\mathbf{H}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B}\)</span></p></td>
+<td class="text-left"><p>Magnetic field, flux density</p></td>
+<td class="text-left"><p>A/m, T; <span class="math notranslate nohighlight">\(\mu_0 = 4\pi \times 10^{-7}\)</span> H/m</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\mathbf{J} = \sigma\mathbf{E}\)</span></p></td>
+<td class="text-left"><p>Ohm’s law at a point</p></td>
+<td class="text-left"><p>copper: <span class="math notranslate nohighlight">\(5.8 \times 10^7\)</span> S/m</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-practice">
+<div class="wrap docutils container">
+<p class="rubric">Practice</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../practice/ECE343_L02_Practice_blank.pdf" target="_blank" rel="noopener">Problem set (PDF)</a></p></li>
+<li><p><span class="doc-pending">Solutions post when Lesson 4 meets</span></p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p><strong>Lesson 3</strong>: when the wavelength is short compared to a circuit, a pair of wires becomes a transmission line.</p></li>
+<li><p><strong>Lesson 4</strong>: phasors turn the transmission line equations into a wave equation.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Today we set up the vocabulary: fields, waves, phasors, and the four field
+quantities with the three material properties that connect them. Lesson 3 uses
+the wavelength to decide when a pair of wires stops behaving like an ideal
+connection, and models it instead as a chain of small circuits with inductance
+and capacitance per meter, which come from <span class="math notranslate nohighlight">\(\mu\)</span> and <span class="math notranslate nohighlight">\(\epsilon\)</span>. Lesson 4 then
+uses the phasor rule <span class="math notranslate nohighlight">\(d/dt \to j\omega\)</span> to solve that model, and the solution is
+a sinusoidal wave of exactly the form we wrote today.</p>
+<p>Before Lesson 3, read sections 3.1 through 3.4 of Ellingson, <em>Electromagnetics</em>,
+Vol. 1.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module01/L02-fields"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=e7edef7cf2"></script>
+<script src="../../_static/frames.js?v=144bc1dc95"></script>
+<script src="../../_static/ink.js?v=a1dc03db72"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

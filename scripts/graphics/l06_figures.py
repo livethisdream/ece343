@@ -6,10 +6,12 @@
     L06-load.svg           the end of the line: the load, its voltage and
                            current, and the two waves that meet there
     L06-coax.svg           coaxial cross section: radial E, circling H
-    L06-rg58.svg           the RG-58 cross section with its dimensions
+    L06-rg58.svg           the RG-58 cross section with its dimensions (reading
+                           text only)
     L06-gamma-plane.svg    Γ in the complex plane: magnitude and phase
     L06-special-loads.svg  the matched load, short, open, and reactances
-    L06-two-loads.svg      Γ for 125 Ω and for 50 + j50 Ω on a 50 Ω line
+    L06-load-125.svg       Γ for 125 Ω on a 50 Ω line
+    L06-load-50j50.svg     Γ for 50 + j50 Ω on a 50 Ω line
     L06-tau.svg            incident plus reflected voltage at the load
     L06-crank.svg          1 + Γe^(j2βz) as two arrows head to tail
     L06-envelope.svg       |V| along the line: maxima, minima, their spacing
@@ -17,10 +19,12 @@
     L06-dmax.svg           the first maximum and minimum for 50 + j50 Ω
     L06-power.svg          reflected power against VSWR
 
-Every figure sits beside a step column, so each is drawn on a small canvas
-with large type. On every frame purple marks the first colored term of the
-steps and teal the second; where the two are the waves, purple is the
-incident wave and teal the reflected one.
+Most figures sit beside a step column, so each is drawn on a small canvas
+with large type. Three are wide, because each takes the full width of a
+figure-first frame (the two waves, the envelope, and the power curve), and
+the two load figures are panels of a compare frame. On every frame purple
+marks the first colored term of the steps and teal the second; where the two
+are the waves, purple is the incident wave and teal the reflected one.
 
 Labels are plain Unicode (see CLAUDE.md).
 
@@ -111,9 +115,10 @@ def arrow(ax, p0, p1, color=INK, lw=2.2, ms=16, z=3, style="-|>"):
 # ---------------------------------------------------------------------------
 # The line and its two waves
 def two_waves():
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    """Source, line, and load, drawn wide: the figure of a figure-first frame."""
+    fig, ax = plt.subplots(figsize=(10.4, 2.75))
     ax.set_aspect("equal"); ax.axis("off")
-    yt, yb = 2.0, 0.0
+    yt, yb, x1 = 2.0, 0.0, 12.4
     # source
     ax.plot([0, 0], [yb, 0.55], color=INK, lw=1.6)
     ax.plot([0, 0], [1.45, yt], color=INK, lw=1.6)
@@ -123,28 +128,28 @@ def two_waves():
     ax.plot([0, 1.0], [yt, yt], color=INK, lw=1.6)
     ax.plot([0, 1.0], [yb, yb], color=INK, lw=1.6)
     # line
-    ax.plot([1.0, 7.0], [yt, yt], color=NAVY, lw=5.0, solid_capstyle="butt")
-    ax.plot([1.0, 7.0], [yb, yb], color=NAVY, lw=5.0, solid_capstyle="butt")
-    lab(ax, 4.2, 2.42, "Z", "0", size=16, color=NAVY)
+    ax.plot([1.0, x1], [yt, yt], color=NAVY, lw=5.0, solid_capstyle="butt")
+    ax.plot([1.0, x1], [yb, yb], color=NAVY, lw=5.0, solid_capstyle="butt")
+    lab(ax, 6.7, 2.5, "Z", "0", size=19, color=NAVY)
     # load
-    ax.plot([7.0, 7.8], [yt, yt], color=INK, lw=1.6)
-    ax.plot([7.0, 7.8], [yb, yb], color=INK, lw=1.6)
-    ax.plot([7.8, 7.8], [yt, 1.5], color=INK, lw=1.6)
-    ax.plot([7.8, 7.8], [0.5, yb], color=INK, lw=1.6)
-    ax.add_patch(Rectangle((7.58, 0.5), 0.44, 1.0, fc="none", ec=INK, lw=1.6))
-    ax.text(8.3, 1.0, "load", fontsize=13, color=GRAY, ha="left", va="center")
+    ax.plot([x1, x1 + 0.8], [yt, yt], color=INK, lw=1.6)
+    ax.plot([x1, x1 + 0.8], [yb, yb], color=INK, lw=1.6)
+    ax.plot([x1 + 0.8, x1 + 0.8], [yt, 1.5], color=INK, lw=1.6)
+    ax.plot([x1 + 0.8, x1 + 0.8], [0.5, yb], color=INK, lw=1.6)
+    ax.add_patch(Rectangle((x1 + 0.58, 0.5), 0.44, 1.0, fc="none", ec=INK, lw=1.6))
+    ax.text(x1 + 1.3, 1.0, "load", fontsize=16, color=GRAY, ha="left", va="center")
     # the two waves
-    arrow(ax, (2.7, 1.38), (5.9, 1.38), PURPLE, lw=2.6, ms=20)
-    vamp(ax, 2.35, 1.38, "V", "+", color=PURPLE)
-    arrow(ax, (5.9, 0.62), (2.7, 0.62), TEAL, lw=2.6, ms=20)
-    vamp(ax, 6.3, 0.62, "V", "−", color=TEAL)
+    arrow(ax, (3.2, 1.38), (10.6, 1.38), PURPLE, lw=3.0, ms=24)
+    vamp(ax, 2.7, 1.38, "V", "+", size=20, color=PURPLE)
+    arrow(ax, (10.2, 0.62), (2.8, 0.62), TEAL, lw=3.0, ms=24)
+    vamp(ax, 10.85, 0.62, "V", "−", size=20, color=TEAL)
     # z axis
-    ax.plot([7.0, 7.0], [-0.35, -0.6], color=GRAY, lw=1.2)
-    ax.text(7.0, -0.72, "z = 0", fontsize=14, color=GRAY, ha="center", va="top", fontstyle="italic")
-    ax.annotate("", xy=(8.6, -0.48), xytext=(0.6, -0.48),
+    ax.plot([x1, x1], [-0.3, -0.56], color=GRAY, lw=1.2)
+    ax.text(x1, -0.66, "z = 0", fontsize=16, color=GRAY, ha="center", va="top", fontstyle="italic")
+    ax.annotate("", xy=(x1 + 1.6, -0.43), xytext=(0.6, -0.43),
                 arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.2))
-    ax.text(8.7, -0.48, "z", fontsize=15, color=GRAY, ha="left", va="center", fontstyle="italic")
-    ax.set_xlim(-0.7, 9.5); ax.set_ylim(-1.35, 2.95)
+    ax.text(x1 + 1.72, -0.43, "z", fontsize=18, color=GRAY, ha="left", va="center", fontstyle="italic")
+    ax.set_xlim(-0.7, x1 + 2.8); ax.set_ylim(-1.3, 3.0)
     save(fig, "L06-two-waves.svg")
 
 
@@ -221,18 +226,19 @@ def coax():
 
 
 def rg58():
-    """RG-58 to scale, with the two radii the example uses."""
+    """RG-58 to scale, with the two radii the example uses. It sits in the
+    reading text, beside no colored equation, so both radii are navy."""
     fig, ax = plt.subplots(figsize=(5.0, 4.6))
     ax.set_aspect("equal"); ax.axis("off")
     a, b, t = 0.405, 1.475, 0.2                              # mm
     ax.add_patch(Circle((0, 0), b + t, fc=METAL, ec=INK, lw=1.2))
     ax.add_patch(Circle((0, 0), b, fc=FILL, ec=INK, lw=1.0))
     ax.add_patch(Circle((0, 0), a, fc=METAL, ec=INK, lw=1.2))
-    arrow(ax, (0, 0), (a * np.cos(0.5), a * np.sin(0.5)), PURPLE, lw=1.8, ms=12, z=5)
-    ax.plot([a * np.cos(0.5), 1.95], [a * np.sin(0.5), 1.25], color=PURPLE, lw=0.9, ls=":")
-    ax.text(2.0, 1.25, "a = 0.405 mm", fontsize=14, color=PURPLE, ha="left", va="center")
-    arrow(ax, (0, 0), (b * np.cos(-0.45), b * np.sin(-0.45)), TEAL, lw=1.8, ms=14, z=5)
-    ax.text(2.0, -0.64, "b = 1.475 mm", fontsize=14, color=TEAL, ha="left", va="center")
+    arrow(ax, (0, 0), (a * np.cos(0.5), a * np.sin(0.5)), NAVY, lw=1.8, ms=12, z=5)
+    ax.plot([a * np.cos(0.5), 1.95], [a * np.sin(0.5), 1.25], color=NAVY, lw=0.9, ls=":")
+    ax.text(2.0, 1.25, "a = 0.405 mm", fontsize=14, color=NAVY, ha="left", va="center")
+    arrow(ax, (0, 0), (b * np.cos(-0.45), b * np.sin(-0.45)), NAVY, lw=1.8, ms=14, z=5)
+    ax.text(2.0, -0.64, "b = 1.475 mm", fontsize=14, color=NAVY, ha="left", va="center")
     ax.text(0, 0.88, "polyethylene", fontsize=11.5, color=GRAY, ha="center", va="center")
     lab(ax, -0.5, -0.9, "ε", "r", size=14, ha="left")
     ax.text(-0.12, -0.9, "= 2.25", fontsize=14, color=INK, ha="left", va="center")
@@ -271,8 +277,10 @@ def gamma_plane():
 
 
 def special_loads():
-    fig, ax = plt.subplots(figsize=(5.4, 4.6))
-    _gplane(ax, r=1.75)
+    """The four special loads in the Γ plane. The limits are tight around the
+    circle so that "matched" fits between the origin and the circle."""
+    fig, ax = plt.subplots(figsize=(5.4, 4.7))
+    _gplane(ax, r=1.36)
     ax.add_patch(Circle((0, 0), 1.0, fc="none", ec=NAVY, lw=2.6, zorder=3))
     for x, name, val, ha, dx in ((0, "matched", "0", "right", -0.09), (-1, "short", "−1", "right", -0.1),
                                  (1, "open", "+1", "left", 0.1)):
@@ -280,36 +288,36 @@ def special_loads():
         ax.text(x + dx, 0.1, name, fontsize=14, color=INK, ha=ha, va="bottom")
         ax.text(x + dx, -0.1, val, fontsize=14, color=GRAY, ha=ha, va="top")
     ax.annotate("reactance", xy=(np.cos(np.radians(50)), np.sin(np.radians(50))),
-                xytext=(0.95, 1.12), fontsize=14, color=INK, ha="left", va="center",
+                xytext=(0.9, 1.08), fontsize=14, color=INK, ha="left", va="center",
                 arrowprops=dict(arrowstyle="-", color=GRAY, lw=1.0, shrinkA=2, shrinkB=3))
-    ax.set_xlim(-1.85, 2.3); ax.set_ylim(-1.85, 2.0)
+    ax.set_xlim(-1.72, 1.92); ax.set_ylim(-1.45, 1.62)
     save(fig, "L06-special-loads.svg")
 
 
-def two_loads():
-    """The right half of the Γ plane, where both loads fall."""
-    fig, ax = plt.subplots(figsize=(5.2, 4.4))
+def load_panel(k):
+    """One panel of the compare frame: Γ for 125 Ω (k = 0) or for 50 + j50 Ω
+    (k = 1), in the right half of the Γ plane. The two share a scale."""
+    fig, ax = plt.subplots(figsize=(4.7, 2.65))
     ax.set_aspect("equal"); ax.axis("off")
     arrow(ax, (-0.12, 0), (1.14, 0), RULE, lw=1.2, ms=11, z=1)
-    arrow(ax, (0, -0.3), (0, 0.72), RULE, lw=1.2, ms=11, z=1)
-    ax.text(1.16, 0, "Re Γ", fontsize=13, color=GRAY, ha="left", va="center")
-    ax.text(0, 0.74, "Im Γ", fontsize=13, color=GRAY, ha="center", va="bottom")
-    t = np.radians(np.linspace(-17, 44, 80))
+    arrow(ax, (0, -0.2), (0, 0.56), RULE, lw=1.2, ms=11, z=1)
+    ax.text(1.16, 0, "Re Γ", fontsize=14, color=GRAY, ha="left", va="center")
+    ax.text(-0.03, 0.56, "Im Γ", fontsize=14, color=GRAY, ha="right", va="top")
+    t = np.radians(np.linspace(-11, 17, 80))   # short, so it clears the label
     ax.plot(np.cos(t), np.sin(t), color=GRAY, lw=1.3)             # the unit circle
-    ax.text(1.03, -0.05, "1", fontsize=13, color=GRAY, ha="left", va="top")
-    # 125 ohms: on the real axis
-    arrow(ax, (0, 0), (G_R, 0), PURPLE, lw=3.0, ms=20, z=5)
-    ax.text(G_R, -0.06, "0.429", fontsize=16, color=PURPLE, ha="center", va="top")
-    ax.text(G_R, -0.19, "125 Ω", fontsize=13, color=PURPLE, ha="center", va="top")
-    # 50 + j50 ohms
-    p = (G_X.real, G_X.imag)
-    arrow(ax, (0, 0), p, TEAL, lw=3.0, ms=20, z=5)
-    ax.text(p[0] + 0.04, p[1] + 0.02, "0.2 + j0.4", fontsize=16, color=TEAL, ha="left", va="bottom")
-    ax.text(p[0] + 0.04, p[1] + 0.14, "50 + j50 Ω", fontsize=13, color=TEAL, ha="left", va="bottom")
-    ax.add_patch(Arc((0, 0), 0.26, 0.26, theta1=0, theta2=np.degrees(np.angle(G_X)), color=TEAL, lw=1.8, zorder=4))
-    ax.text(0.15, 0.1, "63.4°", fontsize=14, color=TEAL, ha="left", va="center")
-    ax.set_xlim(-0.15, 1.4); ax.set_ylim(-0.34, 0.84)
-    save(fig, "L06-two-loads.svg")
+    ax.text(1.03, -0.05, "1", fontsize=14, color=GRAY, ha="left", va="top")
+    if k == 0:                                                    # on the real axis
+        arrow(ax, (0, 0), (G_R, 0), PURPLE, lw=3.4, ms=22, z=5)
+        ax.text(G_R, -0.07, "0.429", fontsize=20, color=PURPLE, ha="center", va="top")
+    else:
+        p = (G_X.real, G_X.imag)
+        arrow(ax, (0, 0), p, TEAL, lw=3.4, ms=22, z=5)
+        ax.text(p[0] + 0.05, p[1] + 0.01, "0.2 + j0.4", fontsize=20, color=TEAL, ha="left", va="bottom")
+        ax.add_patch(Arc((0, 0), 0.3, 0.3, theta1=0, theta2=np.degrees(np.angle(G_X)), color=TEAL,
+                         lw=2.0, zorder=4))
+        ax.text(0.18, 0.1, "63.4°", fontsize=17, color=TEAL, ha="left", va="center")
+    ax.set_xlim(-0.36, 1.42); ax.set_ylim(-0.26, 0.62)
+    save(fig, ("L06-load-125.svg", "L06-load-50j50.svg")[k])
 
 
 # ---------------------------------------------------------------------------
@@ -378,24 +386,28 @@ def _env_axes(ax, zmin, ymax=1.75):
 
 
 def envelope():
-    fig, ax = plt.subplots(figsize=(5.8, 3.9))
-    z = np.linspace(-1.2, 0, 700)
+    """|V| along the line for the 125 ohm load, drawn wide: the figure of a
+    figure-first frame, with room above and below the curve to write on."""
+    fig, ax = plt.subplots(figsize=(10.4, 2.9))
+    zmin = -1.7
+    z = np.linspace(zmin, 0, 900)
     v = _env(G_R, z)
-    _env_axes(ax, -1.2, 1.95)
-    ax.axhline(1 + G_R, color=PURPLE, lw=1.6, ls=(0, (5, 3)))
-    ax.axhline(1 - G_R, color=TEAL, lw=1.6, ls=(0, (5, 3)))
-    ax.plot(z, v, color=NAVY, lw=2.8)
-    lab(ax, -1.18, 1 + G_R + 0.12, "V", "max", size=16, color=PURPLE, ha="left")
-    lab(ax, -1.18, 1 - G_R - 0.13, "V", "min", size=16, color=TEAL, ha="left")
+    _env_axes(ax, zmin, 2.05)
+    ax.axhline(1 + G_R, color=PURPLE, lw=1.8, ls=(0, (5, 3)))
+    ax.axhline(1 - G_R, color=TEAL, lw=1.8, ls=(0, (5, 3)))
+    ax.plot(z, v, color=NAVY, lw=3.0)
+    lab(ax, zmin + 0.02, 1 + G_R + 0.2, "V", "max", size=19, color=PURPLE, ha="left")
+    lab(ax, zmin + 0.02, 1 - G_R - 0.2, "V", "min", size=19, color=TEAL, ha="left")
     # spacing
-    ax.annotate("", xy=(0, 1.72), xytext=(-0.5, 1.72), arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.2))
-    ax.text(-0.25, 1.76, "λ/2", fontsize=15, color=GRAY, ha="center", va="bottom", fontstyle="italic")
-    ax.annotate("", xy=(-0.5, 0.28), xytext=(-0.75, 0.28), arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.2))
-    ax.text(-0.625, 0.22, "λ/4", fontsize=15, color=GRAY, ha="center", va="top", fontstyle="italic")
-    ax.plot([-0.5, -0.5], [0.28, 1 + G_R], color=RULE, lw=1.0, ls=":")
-    ax.plot([-0.75, -0.75], [0.28, 1 - G_R], color=RULE, lw=1.0, ls=":")
-    ax.set_xticks([-1.0, -0.5, 0]); ax.set_xticklabels(["−λ", "−λ/2", "load"])
-    ax.set_ylabel("voltage magnitude", fontsize=13, color=GRAY)
+    ax.annotate("", xy=(0, 1.72), xytext=(-0.5, 1.72), arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.3))
+    ax.text(-0.25, 1.77, "λ/2", fontsize=18, color=GRAY, ha="center", va="bottom", fontstyle="italic")
+    ax.annotate("", xy=(-0.5, 0.3), xytext=(-0.75, 0.3), arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.3))
+    ax.text(-0.625, 0.24, "λ/4", fontsize=18, color=GRAY, ha="center", va="top", fontstyle="italic")
+    ax.plot([-0.5, -0.5], [0.3, 1 + G_R], color=RULE, lw=1.0, ls=":")
+    ax.plot([-0.75, -0.75], [0.3, 1 - G_R], color=RULE, lw=1.0, ls=":")
+    ax.set_xticks([-1.5, -1.0, -0.5, 0]); ax.set_xticklabels(["−3λ/2", "−λ", "−λ/2", "load"])
+    ax.tick_params(labelsize=16)
+    ax.set_ylabel("voltage\nmagnitude", fontsize=15, color=GRAY)
     save(fig, "L06-envelope.svg")
 
 
@@ -441,26 +453,27 @@ def dmax():
 
 
 def power():
-    fig, ax = plt.subplots(figsize=(5.6, 4.0))
+    """Reflected power against VSWR, drawn wide for a figure-first frame."""
+    fig, ax = plt.subplots(figsize=(10.4, 3.0))
     s = np.linspace(1, 3.4, 300)
     refl = 100 * ((s - 1) / (s + 1)) ** 2
     ax.axvspan(1, 2, color=FILL, lw=0, zorder=0)
-    ax.text(1.5, 27.5, "VSWR below 2", fontsize=13, color=GRAY, ha="center", va="center")
-    ax.plot(s, refl, color=NAVY, lw=2.8)
+    ax.text(1.5, 25.5, "VSWR below 2", fontsize=16, color=GRAY, ha="center", va="center")
+    ax.plot(s, refl, color=NAVY, lw=3.0)
     for v in (1.5, 2.0, 2.5, 3.0):
         r = 100 * ((v - 1) / (v + 1)) ** 2
-        ax.plot(v, r, "o", color=NAVY, ms=8, zorder=5)
-        ax.text(v - 0.06, r + 1.1, f"{r:.1f}%", fontsize=14, color=INK, ha="right", va="bottom")
-    ax.set_xlim(1, 3.4); ax.set_ylim(0, 31)
+        ax.plot(v, r, "o", color=NAVY, ms=9, zorder=5)
+        ax.text(v - 0.03, r + 1.6, f"{r:.1f}%", fontsize=18, color=INK, ha="right", va="bottom")
+    ax.set_xlim(1, 3.4); ax.set_ylim(0, 33)
     ax.set_xticks([1, 1.5, 2, 2.5, 3]); ax.set_xticklabels(["1", "1.5", "2", "2.5", "3"])
     ax.set_yticks([0, 10, 20, 30]); ax.set_yticklabels(["0", "10%", "20%", "30%"])
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     for sp in ("left", "bottom"):
         ax.spines[sp].set_color(RULE)
-    ax.tick_params(colors=GRAY, length=0, labelsize=13)
-    ax.set_xlabel("VSWR", fontsize=14, color=GRAY)
-    ax.set_ylabel("reflected power", fontsize=14, color=GRAY)
+    ax.tick_params(colors=GRAY, length=0, labelsize=16)
+    ax.set_xlabel("VSWR", fontsize=16, color=GRAY)
+    ax.set_ylabel("reflected\npower", fontsize=15, color=GRAY)
     save(fig, "L06-power.svg")
 
 
@@ -471,7 +484,8 @@ if __name__ == "__main__":
     rg58()
     gamma_plane()
     special_loads()
-    two_loads()
+    load_panel(0)
+    load_panel(1)
     tau()
     crank()
     envelope()

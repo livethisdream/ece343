@@ -39,10 +39,12 @@ datasheet and every network analyzer quotes for a match.
 ::::
 
 ::::{frame} Where We Were
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L06-two-waves.svg"
      alt="A source, a transmission line of characteristic impedance Z0, and a load at z equals zero; an arrow labeled V0 plus points along the line toward the load and an arrow labeled V0 minus points back toward the source"
-     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 1000px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} **Lessons 4 and 5:** on a lossless line, $\gamma = j\beta$, the voltage is a wave toward the load plus a wave toward the source.
 $$\widetilde{V}(z) = \class{q1}{V_0^+ e^{-j\beta z}} + \class{q2}{V_0^- e^{+j\beta z}}$$
@@ -108,13 +110,10 @@ dimensions: doubling $b/a$ adds only $41.6\ \Omega/\sqrt{\epsilon_r}$.
 ::::
 
 ::::{frame} Worked Example: RG-58
-:::{present}
-<img src="../../viz/img/L06-rg58.svg"
-     alt="Cross section of RG-58 coaxial cable drawn to scale: inner conductor radius a equals 0.405 millimeters, dielectric outer radius b equals 1.475 millimeters, polyethylene dielectric with relative permittivity 2.25"
-     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
-:::
-:::{step} We take the ratio of the radii $\class{q2}{b}$ and $\class{q1}{a}$, and its logarithm.
-$$\ln\frac{b}{a} = \ln\frac{\class{q2}{1.475}}{\class{q1}{0.405}} = \ln 3.64 = 1.293$$
+:class: chain
+
+:::{step} RG-58 has an inner radius $a = 0.405$ mm and a dielectric radius $b = 1.475$ mm, and we take the logarithm of their ratio.
+$$\ln\frac{b}{a} = \ln\frac{1.475}{0.405} = \ln 3.64 = 1.293$$
 :::
 :::{step} With polyethylene, $\epsilon_r = 2.25$, the characteristic impedance is close to the cable's nominal $50\ \Omega$.
 :class: result
@@ -131,7 +130,13 @@ $$v_p = \frac{1}{\sqrt{L'C'}} = \frac{c}{\sqrt{\epsilon_r}} = 2.0 \times 10^8\ \
 :class: tip
 RG-58 has an inner conductor of radius $a = 0.405\ \text{mm}$ and a solid
 polyethylene dielectric, $\epsilon_r = 2.25$, out to $b = 1.475\ \text{mm}$.
-The ratio and its logarithm are
+The figure draws the cross section to scale.
+
+<img src="../../viz/img/L06-rg58.svg"
+     alt="Cross section of RG-58 coaxial cable drawn to scale: inner conductor radius a equals 0.405 millimeters, dielectric outer radius b equals 1.475 millimeters, polyethylene dielectric with relative permittivity 2.25"
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+
+The ratio of the radii and its logarithm are
 
 $$\ln\frac{b}{a} = \ln\frac{1.475}{0.405} = \ln 3.64 = 1.293$$
 
@@ -183,11 +188,8 @@ must appear to make the ratio come out right.
 ::::
 
 ::::{frame} The Reflection Coefficient Is the Ratio of the Two Waves
-:::{present}
-<img src="../../viz/img/L06-gamma-plane.svg"
-     alt="The reflection coefficient Gamma drawn as an arrow from the origin of the complex plane, with length magnitude of Gamma and angle theta Gamma from the real axis; it lies inside the unit circle, the region of passive loads"
-     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
-:::
+:class: chain
+
 :::{step} We multiply the boundary condition at the load by $V_0^+ - V_0^-$.
 $$Z_L \left(V_0^+ - V_0^-\right) = Z_0 \left(V_0^+ + V_0^-\right)$$
 :::
@@ -198,8 +200,8 @@ $$V_0^+ \left(Z_L - Z_0\right) = V_0^- \left(Z_L + Z_0\right)$$
 :class: result
 $$\Gamma = \frac{V_0^-}{V_0^+} = \frac{Z_L - Z_0}{Z_L + Z_0}$$
 :::
-:::{step} $\Gamma$ is complex, with a magnitude and a phase. A passive load keeps it inside the unit circle.
-$$\Gamma = \class{q1}{\vert\Gamma\vert} e^{j\class{q2}{\theta_\Gamma}}, \qquad \vert\Gamma\vert \le 1$$
+:::{takeaway}
+$\Gamma$ depends only on the load and the line. The source and the length of the line do not change it.
 :::
 
 To solve the boundary condition for the ratio of the amplitudes, we multiply
@@ -207,7 +209,31 @@ both sides by $V_0^+ - V_0^-$, collect the $V_0^+$ terms on the left and the
 $V_0^-$ terms on the right, and divide. The result is the **reflection
 coefficient** $\Gamma$, the ratio of the reflected voltage wave to the incident
 one at the load. It depends only on the load and the line, not on the source or
-the length of the line. Because $Z_L$ can be complex, so can $\Gamma$. We write
+the length of the line.
+::::
+
+::::{frame} Γ Has a Magnitude and a Phase
+:::{present}
+<img src="../../viz/img/L06-gamma-plane.svg"
+     alt="The reflection coefficient Gamma drawn as an arrow from the origin of the complex plane, with length magnitude of Gamma and angle theta Gamma from the real axis; it lies inside the unit circle, the region of passive loads"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} $Z_L$ can be complex, so $\Gamma$ can be complex, and we write it as a magnitude and a phase.
+$$\Gamma = \class{q1}{\vert\Gamma\vert} e^{j\class{q2}{\theta_\Gamma}}$$
+:::
+:::{step} The magnitude $\class{q1}{\vert\Gamma\vert}$ is the amplitude of the reflected wave divided by the amplitude of the incident wave.
+:::
+:::{step} The phase $\class{q2}{\theta_\Gamma}$ is the phase shift of the reflected wave relative to the incident wave at the load.
+:::
+:::{step} A passive load has no source of its own, so it cannot return a larger wave than the one that arrives.
+:class: result
+$$\vert\Gamma\vert \le 1$$
+:::
+:::{takeaway}
+Every passive load falls inside the unit circle of the complex plane of $\Gamma$.
+:::
+
+Because $Z_L$ can be complex, so can $\Gamma$. We write
 it as a magnitude and a phase, $\Gamma = \vert\Gamma\vert e^{j\theta_\Gamma}$,
 where $\vert\Gamma\vert$ says how much of the wave comes back and
 $\theta_\Gamma$ says how far the reflected wave is shifted in phase. A passive
@@ -256,23 +282,26 @@ ends of the real axis, and the reactances around the unit circle.
 ::::
 
 ::::{frame} Worked Example: Two Loads on a 50 Ω Line
-:::{present}
-<img src="../../viz/img/L06-two-loads.svg"
-     alt="The right half of the complex plane of Gamma with two arrows from the origin: 0.429 along the real axis for the 125 ohm load, and 0.2 plus j 0.4, at an angle of 63.4 degrees, for the 50 plus j 50 ohm load"
-     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
-:::
-:::{step} The $125\ \Omega$ load is a larger resistance than $Z_0$, so $\Gamma$ is real and positive.
+:class: compare
+
+:::{step} $125\ \Omega$ is a larger resistance than $Z_0$, so $\Gamma$ is real and positive.
+<img src="../../viz/img/L06-load-125.svg"
+     alt="The right half of the complex plane of Gamma with one arrow from the origin along the real axis to 0.429, for the 125 ohm load">
+
 $$\Gamma = \frac{125 - 50}{125 + 50} = \frac{75}{175} = \class{q1}{0.429}$$
 :::
-:::{step} For $Z_L = 50 + j50\ \Omega$, the numerator is $j50$, and we multiply through by the conjugate of the denominator.
-$$\Gamma = \frac{j50}{100 + j50} = \frac{j50\ (100 - j50)}{100^2 + 50^2} = \class{q2}{0.2 + j0.4}$$
+:::{step} For $50 + j50\ \Omega$ we multiply through by the conjugate of the denominator.
+<img src="../../viz/img/L06-load-50j50.svg"
+     alt="The right half of the complex plane of Gamma with one arrow from the origin to 0.2 plus j 0.4, at an angle of 63.4 degrees, for the 50 plus j 50 ohm load">
+
+$$\begin{aligned} \Gamma &= \frac{j50}{100 + j50} \\ &= \frac{j50\ (100 - j50)}{100^2 + 50^2} \\ &= \class{q2}{0.2 + j0.4} \end{aligned}$$
 :::
-:::{step} We convert the result to polar form.
+:::{step} In polar form the second result is $\class{q2}{0.447\angle 63.4^\circ}$.
 :class: result
-$$\Gamma = \sqrt{0.2^2 + 0.4^2}\ \angle \tan^{-1}\left(\frac{0.4}{0.2}\right) = \class{q2}{0.447\angle 63.4^\circ}$$
+$$\begin{aligned} \vert\Gamma\vert &= \sqrt{0.2^2 + 0.4^2} = 0.447 \\ \theta_\Gamma &= \tan^{-1}\left(\frac{0.4}{0.2}\right) = 63.4^\circ \end{aligned}$$
 :::
 :::{takeaway}
-A resistive load gives a real $\Gamma$. A reactance in the load gives $\Gamma$ a phase, even when the resistance matches the line.
+A reactance in the load gives $\Gamma$ a phase, even when the resistance matches the line.
 :::
 
 :::{admonition} Worked example — a resistive load and a complex load
@@ -292,6 +321,9 @@ $$\Gamma = \frac{j50}{100 + j50} = \frac{j50\ (100 - j50)}{100^2 + 50^2} = \frac
 In polar form, $\vert\Gamma\vert = \sqrt{0.2^2 + 0.4^2} = 0.447$ and
 $\theta_\Gamma = \tan^{-1}(0.4/0.2) = 63.4^\circ$. The resistive part of this
 load matches the line, but the reactance alone reflects 20% of the power.
+The two figures draw each $\Gamma$ in the right half of the complex plane, on
+the same scale: the first lies along the real axis, and the second sits at
+$63.4^\circ$ from it.
 :::
 ::::
 
@@ -362,26 +394,21 @@ term points in the same direction as one, the two waves add; where it points
 opposite, they subtract.
 ::::
 
-::::{frame} The Two Waves Add to a Standing Wave
-:::{present}
-<img src="../../viz/img/L06-envelope.svg"
-     alt="The voltage magnitude along a line with a 125 ohm load: it rises to V max and falls to V min, with maxima half a wavelength apart and each minimum a quarter wavelength from a maximum; a maximum sits at the load"
-     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
-:::
+::::{frame} The Voltage Magnitude Varies as a Cosine Along the Line
+:class: chain
+
 :::{step} The squared magnitude is the term times its complex conjugate.
 $$\left\vert 1 + \Gamma e^{j2\beta z} \right\vert^2 = \left(1 + \Gamma e^{j2\beta z}\right)\left(1 + \Gamma^* e^{-j2\beta z}\right)$$
 :::
-:::{step} We multiply out. The two cross terms are complex conjugates, and with $\Gamma = \vert\Gamma\vert e^{j\theta_\Gamma}$ their sum is a cosine.
-$$\begin{aligned} &= 1 + \vert\Gamma\vert^2 + \Gamma e^{j2\beta z} + \Gamma^* e^{-j2\beta z} \\ &= 1 + \vert\Gamma\vert^2 + 2\vert\Gamma\vert\cos\left(\theta_\Gamma + 2\beta z\right) \end{aligned}$$
+:::{step} We multiply out, and the two cross terms are complex conjugates of each other.
+$$= 1 + \vert\Gamma\vert^2 + \Gamma e^{j2\beta z} + \Gamma^* e^{-j2\beta z}$$
 :::
-:::{step} The cosine swings between $+1$ and $-1$, which sets two limits.
+:::{step} A number plus its conjugate is twice its real part, and with $\Gamma = \vert\Gamma\vert e^{j\theta_\Gamma}$ that real part is a cosine.
+$$= 1 + \vert\Gamma\vert^2 + 2\vert\Gamma\vert\cos\left(\theta_\Gamma + 2\beta z\right)$$
+:::
+:::{step} The cosine swings between $-1$ and $+1$, and each limit is a perfect square.
 :class: result
-$$\class{q1}{V_\text{max}} = \left\vert V_0^+\right\vert (1 + \vert\Gamma\vert), \qquad \class{q2}{V_\text{min}} = \left\vert V_0^+\right\vert (1 - \vert\Gamma\vert)$$
-:::
-:::{step} The phase $2\beta z$ changes by $2\pi$ over half a wavelength, so maxima are $\lambda/2$ apart, with a minimum halfway between.
-:::
-:::{takeaway}
-The pattern does not move along the line, which is why we call it a **standing wave**.
+$$\left(1 - \vert\Gamma\vert\right)^2 \le \left\vert 1 + \Gamma e^{j2\beta z} \right\vert^2 \le \left(1 + \vert\Gamma\vert\right)^2$$
 :::
 
 To find how the magnitude varies, we square it, which turns it into the
@@ -393,8 +420,33 @@ $\vert\Gamma\vert\cos(\theta_\Gamma + 2\beta z)$, which gives the cosine. The co
 $-1$, so the squared magnitude swings between
 $1 + \vert\Gamma\vert^2 + 2\vert\Gamma\vert = (1 + \vert\Gamma\vert)^2$, where the
 two waves are in phase, and $(1 - \vert\Gamma\vert)^2$, where they are out of
-phase. Taking square roots gives $V_\text{max}$ and $V_\text{min}$. The
-pattern does not move along the line, which is why it is called a **standing wave**. The phase
+phase.
+::::
+
+::::{frame} The Two Waves Add to a Standing Wave
+:class: figure-first
+
+:::{present}
+<img src="../../viz/img/L06-envelope.svg"
+     alt="The voltage magnitude along a line with a 125 ohm load: it rises to V max and falls to V min, with maxima half a wavelength apart and each minimum a quarter wavelength from a maximum; a maximum sits at the load"
+     style="max-width: 1000px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We take the square root of the upper limit. Where the two waves are in phase, the voltage reaches its maximum.
+$$\class{q1}{V_\text{max}} = \left\vert V_0^+\right\vert (1 + \vert\Gamma\vert)$$
+:::
+:::{step} Where the two waves are out of phase, the voltage falls to its minimum.
+$$\class{q2}{V_\text{min}} = \left\vert V_0^+\right\vert (1 - \vert\Gamma\vert)$$
+:::
+:::{step} The phase $2\beta z$ changes by $2\pi$ over half a wavelength, so maxima are $\lambda/2$ apart, with a minimum halfway between.
+:::
+:::{takeaway}
+The pattern does not move along the line, which is why we call it a **standing wave**.
+:::
+
+Taking square roots of the two limits, and restoring the factor
+$\left\vert V_0^+\right\vert$, gives $V_\text{max}$ and $V_\text{min}$. The
+figure plots the voltage magnitude along a line with the $125\ \Omega$ load. The
+pattern does not move along the line, which is why we call it a **standing wave**. The phase
 $2\beta z$ changes by $2\pi$ over half a wavelength, so the maxima repeat every
 $\lambda/2$, and each minimum sits halfway between two maxima, a quarter
 wavelength from each. On a matched line, $\Gamma = 0$, and the voltage
@@ -502,10 +554,12 @@ load impedance before network analyzers.
 ::::
 
 ::::{frame} A VSWR of 2 Reflects 11% of the Power
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L06-power.svg"
      alt="Reflected power as a percentage of incident power against VSWR: 4.0 percent at a VSWR of 1.5, 11.1 percent at 2, 18.4 percent at 2.5, and 25.0 percent at 3, with a shaded band below a VSWR of 2"
-     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 1000px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} Each wave carries power in proportion to the square of its voltage amplitude, which sets the fraction of the incident power that reflects.
 $$\text{reflected fraction} = \vert\Gamma\vert^2$$

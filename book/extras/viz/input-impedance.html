@@ -8,9 +8,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --red:#b01e24; --grn:#3f7d34;
-          --res:#8e3a80;   /* resistance: purple, the first quantity on the lesson's slides */
-          --rea:#0b6b7d; } /* reactance: teal, the second */
+          --purple:#8e3a80; --teal:#0b6b7d; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -183,17 +181,17 @@ function draw(){
   ctx.clearRect(0,0,w,h);
   const mL=34, mR=14, mT=22, mB=32, pW=w-mL-mR, pH=h-mT-mB;
   const xFor=d=>mL+d/0.5*pW, yFor=v=>mT+pH/2 - v/YMAX*(pH/2);
-  const res=cssVar('--res'), rea=cssVar('--rea'), ink3=cssVar('--ink3'), grn=cssVar('--grn');
+  const navy=cssVar('--navy'), purple=cssVar('--purple'), teal=cssVar('--teal'), ink3=cssVar('--ink3');
 
   ctx.strokeStyle='#eef3f8'; ctx.lineWidth=1;
   for (let d=0; d<=0.5+1e-9; d+=0.0625){ ctx.beginPath(); ctx.moveTo(xFor(d),mT); ctx.lineTo(xFor(d),mT+pH); ctx.stroke(); }
   for (let v=-YMAX; v<=YMAX; v+=1){ ctx.beginPath(); ctx.moveTo(mL,yFor(v)); ctx.lineTo(mL+pW,yFor(v)); ctx.stroke(); }
   ctx.strokeStyle='#9fb6cc'; ctx.beginPath(); ctx.moveTo(mL,yFor(0)); ctx.lineTo(mL+pW,yFor(0)); ctx.stroke();
-  ctx.strokeStyle=grn; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(mL,yFor(1)); ctx.lineTo(mL+pW,yFor(1)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle=navy; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(mL,yFor(1)); ctx.lineTo(mL+pW,yFor(1)); ctx.stroke(); ctx.setLineDash([]);
 
   // the two curves, broken where they run far off the plot, clipped to the box
   ctx.save(); ctx.beginPath(); ctx.rect(mL,mT,pW,pH); ctx.clip();
-  for (const [k,col,wd] of [[0,res,2.6],[1,rea,2.2]]){
+  for (const [k,col,wd] of [[0,purple,2.6],[1,teal,2.6]]){
     ctx.strokeStyle=col; ctx.lineWidth=wd; ctx.beginPath(); let pen=false;
     for (let px=0; px<=pW; px++){
       const d=px/pW*0.5, v=valAt(d)[k];
@@ -206,7 +204,7 @@ function draw(){
   ctx.restore();
 
   // match points
-  ctx.fillStyle=grn;
+  ctx.fillStyle=navy;
   for (const p of matchPoints()){
     ctx.beginPath(); ctx.arc(xFor(p), yFor(1), 4.2, 0, 2*Math.PI); ctx.fill();
   }
@@ -216,8 +214,8 @@ function draw(){
 
   // labels
   const rn = state.adm ? 'g' : 'r', xn = state.adm ? 'b' : 'x';
-  stext(ctx, (state.adm ? 'conductance ' : 'resistance ') + rn, mL+4, 11, 11.5, res, 'left', true);
-  stext(ctx, (state.adm ? 'susceptance ' : 'reactance ') + xn, mL+pW/2, 11, 11.5, rea, 'left', true);
+  stext(ctx, (state.adm ? 'conductance ' : 'resistance ') + rn, mL+4, 11, 11.5, purple, 'left', true);
+  stext(ctx, (state.adm ? 'susceptance ' : 'reactance ') + xn, mL+pW/2, 11, 11.5, teal, 'left', true);
   ctx.fillStyle=ink3; ctx.font='10.5px '+SANS; ctx.textAlign='right'; ctx.textBaseline='middle';
   for (let v=-YMAX; v<=YMAX; v+=1) ctx.fillText(String(v), mL-5, yFor(v));
   ctx.textAlign='center'; ctx.textBaseline='top';

@@ -250,7 +250,32 @@ def l09():
     save(fig, "L09-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09}
+
+def l08():
+    """Lesson 8, impedance matching: the reflection coefficient of a load
+    turns around the origin as we move down the line, until it meets the
+    curve on which the resistance equals that of the line."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 241)
+    for r, a in ((0.2, 0.28), (0.4, 0.34), (0.8, 0.46), (1.0, 0.9)):
+        ax.plot(r * np.cos(t), r * np.sin(t), color=to_rgba(BLUE, a), lw=3.2 if r == 1.0 else 1.6)
+    ax.plot([-1, 1], [0, 0], color=to_rgba(BLUE, 0.4), lw=1.6)
+    g = 0.6
+    ax.plot(g * np.cos(t), g * np.sin(t), color=to_rgba(PURPLE, 0.45), lw=2.2)
+    ax.plot(0.5 + 0.5 * np.cos(t), 0.5 * np.sin(t), color=TEAL, lw=3.4)
+    # from the load, clockwise, to the first point with a resistance of 1
+    a0, a1 = np.radians(152), np.arccos(g)
+    arc = np.linspace(a0, a1, 80)
+    ax.plot(g * np.cos(arc), g * np.sin(arc), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.plot(g * np.cos(a0), g * np.sin(a0), "o", ms=13, color=PURPLE)
+    for a in (a1, -a1):
+        ax.plot(g * np.cos(a), g * np.sin(a), "o", ms=13, color=BLUE)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L08-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

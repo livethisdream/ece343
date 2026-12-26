@@ -360,7 +360,7 @@ inductor cancels. Try a load with a larger mismatch and watch the reactance at
 the matching points grow.
 ::::
 
-::::{frame} The Shorter Line Usually Holds the Match over a Wider Band
+::::{frame} The Design Constraint Picks the Solution
 :::{present}
 <img src="../../viz/img/L08-bandwidth.svg"
      alt="VSWR against frequency from 0.6 to 1.4 gigahertz for the two designs. Both reach 1 at 1 gigahertz. Solution 1 stays below a VSWR of 1.5 from 0.75 to 1.34 gigahertz, and solution 2 from 0.82 to 1.14 gigahertz."
@@ -384,7 +384,8 @@ At 1 GHz both designs work equally well. Away from 1 GHz, neither does: the line
 length is a different fraction of a wavelength, and the component's reactance
 changes. A shorter line spans fewer degrees of phase, so its input impedance
 moves less as the frequency changes, and the match usually degrades more slowly.
-That makes solution 1 the usual choice.
+When bandwidth is the constraint we are designing to, that makes solution 1 the
+choice.
 
 The figure plots the VSWR on the source side of each design against frequency.
 To draw it we have to say how the load changes with frequency, so the figure

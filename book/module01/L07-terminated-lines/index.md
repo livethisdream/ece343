@@ -208,7 +208,7 @@ repeats every $\lambda/2$, so the plot covers half a wavelength. Start with the
 $150\ \Omega$ load and move the cursor to $\lambda/8$: the readout shows
 $30 - j40\ \Omega$. Then try the short and open presets, and notice where the
 reactance passes through zero and where it runs off to infinity. The purple
-curve is the resistance and the teal curve is the reactance. The green dots
+curve is the resistance and the teal curve is the reactance. The dots
 mark where the input resistance equals $Z_0$; Lesson 8 uses them.
 ::::
 

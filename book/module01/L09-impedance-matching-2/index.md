@@ -354,7 +354,7 @@ per wavelength, not $720^\circ$.
 </iframe>
 :::
 
-Select the $33.9 + j17.9\ \Omega$ preset and turn on Admittance. The green dots
+Select the $33.9 + j17.9\ \Omega$ preset and turn on Admittance. The dots
 now mark where the input conductance equals $1/Z_0 = 20$ mS, at $0.019\lambda$
 and $0.314\lambda$. Move the cursor to $0.019\lambda$: the input admittance reads
 $20.0 - j11.7$ mS, which the $1.86$ pF capacitor or the open stub cancels. Then

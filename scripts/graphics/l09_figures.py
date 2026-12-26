@@ -232,10 +232,10 @@ def solution(k):
     if k == 1:
         _radius(ax, TH_D)
         _arc(ax, TH_L, TH_D, 1.0, PURPLE, lw=4.0, head=False)
-        ax.text(p[0] - 0.1, p[1] - 0.04, "119.9°", fontsize=15, color=NAVY, ha="right", va="center")
+        ax.text(p[0] - 0.14, p[1] - 0.02, "119.9°", fontsize=15, color=NAVY, ha="right", va="center")
         q = _pt(TH_D)
-        ax.text(q[0] + 0.1, q[1] + 0.02, "106.3°", fontsize=15, color=NAVY, ha="left", va="center")
-        ax.text(-0.5, 1.12, "13.6°", fontsize=16, color=PURPLE, ha="center", va="bottom")
+        ax.text(0.1, q[1] + 0.12, "106.3°", fontsize=15, color=NAVY, ha="left", va="center")
+        ax.text(-0.42, 1.22, "13.6°", fontsize=16, color=PURPLE, ha="center", va="bottom")
     else:
         _radius(ax, -TH_D)
         _arc(ax, TH_L, -TH_D, 1.0, PURPLE, lw=4.0)
@@ -323,8 +323,8 @@ def stub_b():
         ell = STUB[key]
         ax.plot(ell, sgn * B, "o", ms=10, color=col, mec="white", mew=1.2, zorder=5)
         ax.text(ell + dx, sgn * (B + 0.62), f"{ell:.3f}λ", fontsize=15, color=col, ha=ha, va="center")
-    ax.text(0.185, 2.45, "open", fontsize=15, color=TEAL, ha="right", va="center")
-    ax.text(0.435, 2.45, "shorted", fontsize=15, color=PURPLE, ha="right", va="center")
+    ax.text(0.165, 2.45, "open", fontsize=15, color=TEAL, ha="right", va="center")
+    ax.text(0.415, 2.45, "shorted", fontsize=15, color=PURPLE, ha="right", va="center")
     for xt, t in ((0, "0"), (0.25, "λ/4"), (0.5, "λ/2")):
         ax.text(xt, -ylim - 0.18, t, fontsize=14, color=GRAY, ha="center", va="top")
     lab(ax, 0.375, -ylim - 0.62, "stub length ℓ", "s", size=15, color=GRAY, va="top", italic=False)

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-23T17:19:21.301192</dc:date>
+    <dc:date>2026-12-26T01:00:58.461502</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -45,7 +45,7 @@ L 275.908966 169.407931
 L 275.908966 44.723793 
 L 16.150345 44.723793 
 z
-" clip-path="url(#pcdf748d442)" style="fill: #e3edf6"/>
+" clip-path="url(#p95dd01e57f)" style="fill: #e3edf6"/>
    </g>
    <g id="patch_4">
     <path d="M 16.150345 44.723793 
@@ -53,7 +53,7 @@ L 275.908966 44.723793
 L 275.908966 33.294414 
 L 16.150345 33.294414 
 z
-" clip-path="url(#pcdf748d442)" style="fill: #9aa8b6; stroke: #15202b; stroke-linejoin: miter"/>
+" clip-path="url(#p95dd01e57f)" style="fill: #9aa8b6; stroke: #15202b; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 16.150345 180.83731 
@@ -61,7 +61,7 @@ L 275.908966 180.83731
 L 275.908966 169.407931 
 L 16.150345 169.407931 
 z
-" clip-path="url(#pcdf748d442)" style="fill: #9aa8b6; stroke: #15202b; stroke-linejoin: miter"/>
+" clip-path="url(#p95dd01e57f)" style="fill: #9aa8b6; stroke: #15202b; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2"/>
@@ -69,37 +69,37 @@ z
     <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b01e24" x="42.126207" y="26.282543" transform="rotate(-0 42.126207 26.282543)">+</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0067b9" x="42.126207" y="200.528841" transform="rotate(-0 42.126207 200.528841)">−</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="42.126207" y="200.528841" transform="rotate(-0 42.126207 200.528841)">−</text>
    </g>
    <g id="text_3">
     <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b01e24" x="83.687586" y="26.282543" transform="rotate(-0 83.687586 26.282543)">+</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0067b9" x="83.687586" y="200.528841" transform="rotate(-0 83.687586 200.528841)">−</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="83.687586" y="200.528841" transform="rotate(-0 83.687586 200.528841)">−</text>
    </g>
    <g id="text_5">
     <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b01e24" x="125.248966" y="26.282543" transform="rotate(-0 125.248966 26.282543)">+</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0067b9" x="125.248966" y="200.528841" transform="rotate(-0 125.248966 200.528841)">−</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="125.248966" y="200.528841" transform="rotate(-0 125.248966 200.528841)">−</text>
    </g>
    <g id="text_7">
     <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b01e24" x="166.810345" y="26.282543" transform="rotate(-0 166.810345 26.282543)">+</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0067b9" x="166.810345" y="200.528841" transform="rotate(-0 166.810345 200.528841)">−</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="166.810345" y="200.528841" transform="rotate(-0 166.810345 200.528841)">−</text>
    </g>
    <g id="text_9">
     <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b01e24" x="208.371724" y="26.282543" transform="rotate(-0 208.371724 26.282543)">+</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0067b9" x="208.371724" y="200.528841" transform="rotate(-0 208.371724 200.528841)">−</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="208.371724" y="200.528841" transform="rotate(-0 208.371724 200.528841)">−</text>
    </g>
    <g id="text_11">
     <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #b01e24" x="249.933103" y="26.282543" transform="rotate(-0 249.933103 26.282543)">+</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0067b9" x="249.933103" y="200.528841" transform="rotate(-0 249.933103 200.528841)">−</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="249.933103" y="200.528841" transform="rotate(-0 249.933103 200.528841)">−</text>
    </g>
    <g id="patch_6">
     <path d="M 47.321379 55.114138 
@@ -174,7 +174,7 @@ C 147.124447 83.484145 146.029655 86.127207 146.029655 88.882759
 C 146.029655 91.63831 147.124447 94.281373 149.072917 96.229842 
 C 151.021386 98.178311 153.664448 99.273103 156.42 99.273103 
 z
-" clip-path="url(#pcdf748d442)" style="fill: #b01e24; stroke: #15202b; stroke-linejoin: miter"/>
+" clip-path="url(#p95dd01e57f)" style="fill: #b01e24; stroke: #15202b; stroke-linejoin: miter"/>
    </g>
    <g id="text_17">
     <text style="font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="156.42" y="93.611763" transform="rotate(-0 156.42 93.611763)">+</text>
@@ -182,7 +182,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pcdf748d442">
+  <clipPath id="p95dd01e57f">
    <rect x="5.76" y="5.76" width="301.32" height="205.20931"/>
   </clipPath>
  </defs>

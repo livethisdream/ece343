@@ -195,7 +195,87 @@ def l06():
     save(fig, "L06-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06}
+def l07():
+    """Lesson 7, terminated lines: the input impedance along a line. The
+    resistance and the reactance a source would see swing as the input moves
+    away from the load, and repeat every half wavelength."""
+    fig, ax = plt.subplots(figsize=(7.0, 5.6))
+    ax.axis("off")
+    d = np.linspace(0, 1.25, 900)                 # wavelengths back from the load
+    t = np.tan(2 * np.pi * d)
+    z = (3 + 1j * t) / (1 + 3j * t)               # a 150 ohm load on a 50 ohm line
+    x = -d
+    ax.plot([x[-1], 0], [0, 0], color=to_rgba(BLUE, 0.35), lw=1.4)
+    ax.plot(x, z.real, color=PURPLE, lw=3.6, solid_capstyle="round")
+    ax.plot(x, z.imag, color=TEAL, lw=3.6, solid_capstyle="round")
+    # the line itself, and its load
+    for y in (-2.2, -2.75):
+        ax.plot([x[-1], 0], [y, y], color=BLUE, lw=4.2, solid_capstyle="butt")
+    ax.plot([0.012, 0.012], [-2.95, -2.0], color=BLUE, lw=9, solid_capstyle="round")
+    for k in range(6):                            # every quarter wavelength
+        ax.plot([-0.25 * k] * 2, [-1.85, 3.15], color=to_rgba(BLUE, 0.28), lw=1.2)
+    ax.set_xlim(-1.27, 0.05); ax.set_ylim(-3.05, 3.25)
+    save(fig, "L07-hero.svg")
+
+
+
+def l09():
+    """Lesson 9, stub matching: a stub across the line cancels the reflection.
+    Between the stub and the load the voltage is a standing wave; on the
+    source side of the stub it is one traveling wave of constant amplitude."""
+    fig, ax = plt.subplots(figsize=(7.0, 5.6))
+    ax.set_aspect("equal"); ax.axis("off")
+    lam, g = 2.0, 0.5                         # wavelength; |Γ| of a real load above Z0
+    xe = 8.0                                  # the load
+    xs = xe - lam * (1 / 6 + 1.5)             # a point where y = 1 + jb
+    beta = 2 * np.pi / lam
+    x = np.linspace(0, xe, 500)
+    right = np.exp(-1j * beta * (x - xe)) + g * np.exp(1j * beta * (x - xe))
+    vj = np.exp(-1j * beta * (xs - xe)) + g * np.exp(1j * beta * (xs - xe))
+    v = np.where(x < xs, vj * np.exp(-1j * beta * (x - xs)), right) / abs(vj)
+    y0, a = 3.1, 0.95
+    for k, wt in enumerate(np.linspace(0, 2 * np.pi, 12, endpoint=False)):
+        ax.plot(x, y0 + a * (v * np.exp(1j * wt)).real, color=to_rgba(BLUE, 0.3 + 0.04 * k), lw=1.5)
+    for s in (1, -1):
+        ax.plot(x, y0 + s * a * np.abs(v), color=PURPLE, lw=3.2, solid_capstyle="round")
+    # the line, the load, and the shorted stub
+    for y in (0.0, 0.7):
+        ax.plot([0, xe], [y, y], color=BLUE, lw=4.5, solid_capstyle="butt")
+    ax.plot([xe, xe], [-0.15, 0.85], color=BLUE, lw=9, solid_capstyle="round")
+    for dx in (-0.35, 0.35):
+        ax.plot([xs + dx, xs + dx], [0.0 if dx > 0 else -0.0, -2.6], color=TEAL, lw=4.5,
+                solid_capstyle="butt")
+    ax.plot([xs - 0.41, xs + 0.41], [-2.6, -2.6], color=TEAL, lw=4.5, solid_capstyle="butt")
+    ax.set_xlim(-0.1, xe + 0.3); ax.set_ylim(-2.9, y0 + 1.9)
+    save(fig, "L09-hero.svg")
+
+
+
+def l08():
+    """Lesson 8, impedance matching: the reflection coefficient of a load
+    turns around the origin as we move down the line, until it meets the
+    curve on which the resistance equals that of the line."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 241)
+    for r, a in ((0.2, 0.28), (0.4, 0.34), (0.8, 0.46), (1.0, 0.9)):
+        ax.plot(r * np.cos(t), r * np.sin(t), color=to_rgba(BLUE, a), lw=3.2 if r == 1.0 else 1.6)
+    ax.plot([-1, 1], [0, 0], color=to_rgba(BLUE, 0.4), lw=1.6)
+    g = 0.6
+    ax.plot(g * np.cos(t), g * np.sin(t), color=to_rgba(PURPLE, 0.45), lw=2.2)
+    ax.plot(0.5 + 0.5 * np.cos(t), 0.5 * np.sin(t), color=TEAL, lw=3.4)
+    # from the load, clockwise, to the first point with a resistance of 1
+    a0, a1 = np.radians(152), np.arccos(g)
+    arc = np.linspace(a0, a1, 80)
+    ax.plot(g * np.cos(arc), g * np.sin(arc), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.plot(g * np.cos(a0), g * np.sin(a0), "o", ms=13, color=PURPLE)
+    for a in (a1, -a1):
+        ax.plot(g * np.cos(a), g * np.sin(a), "o", ms=13, color=BLUE)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L08-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

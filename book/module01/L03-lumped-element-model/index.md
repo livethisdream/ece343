@@ -60,6 +60,13 @@ $2 \times 10^8$ m/s. We use that number throughout this lesson.
 ::::
 
 ::::{frame} From a Wire to the Telegrapher's Equations
+:class: figure-first
+
+:::{present}
+<img src="../../viz/img/L03-roadmap.svg"
+     alt="Three pictures in a row: the voltage along a pair of wires at one instant, the same wires as a chain of identical sections, and one section drawn as a circuit of four elements"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
 :::{step} **Electrical length** tells us when a connection stops behaving as an ideal wire.
 :::
 :::{step} The **lumped-element model** replaces the line with a chain of small circuits.
@@ -71,22 +78,28 @@ The lesson has three parts, and each one answers a question that the part
 before it raises. We first find when a wire stops behaving as an ideal
 connection, which depends on its length in wavelengths. We then build the model
 that replaces the wire. Last, we write Kirchhoff's laws for that model and
-derive the two equations that the rest of Module 1 solves.
+derive the two equations that the rest of Module 1 solves. The three pictures
+show the voltage along a pair of wires at one instant, the same wires as a
+chain of sections, and the circuit inside one section.
 ::::
 
 ::::{frame} A Transmission Line Is Two Conductors That Guide a Signal
-:::{present}
-<img src="../../viz/img/L03-line-types.svg"
-     alt="Cross sections of a coaxial cable, a two-wire line, and a microstrip line"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:class: compare
+
+:::{step} **Coaxial cable** puts a center conductor inside a cylindrical shield.
+<img src="../../viz/img/L03-line-coax.svg"
+     alt="Cross section of a coaxial cable: a center conductor of radius a inside a shield of radius b, with dielectric between them">
 :::
-:::{present}
-- A **transmission line** guides an electromagnetic signal or power from one place to another.
-- One conductor carries the current out and the other returns it.
-- A dielectric separates the two.
+:::{step} A **two-wire line** holds two parallel wires a fixed distance apart.
+<img src="../../viz/img/L03-line-two-wire.svg"
+     alt="Cross section of a two-wire line: two round conductors a distance D apart in a dielectric">
+:::
+:::{step} **Microstrip** puts a metal strip above a ground plane on a circuit board.
+<img src="../../viz/img/L03-line-microstrip.svg"
+     alt="Cross section of a microstrip line: a strip of width W on a substrate of thickness h above a ground plane">
 :::
 :::{takeaway}
-Coaxial cable, two-wire line, and microstrip differ in geometry, and one model describes all three.
+Each line has one conductor that carries the current out, one that returns it, and a dielectric between them, so one model describes all three.
 :::
 
 A **transmission line** is a structure intended to transport electromagnetic
@@ -107,20 +120,22 @@ apply it everywhere.
 ::::
 
 ::::{frame} Length Is Measured in Wavelengths, Not Meters
-:::{present}
-<img src="../../viz/img/L03-electrical-length.svg"
-     alt="Voltage along a line at one instant: nearly constant on a line one-twentieth of a wavelength long, and a cosine with one and a half cycles on a line 1.5 wavelengths long"
-     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:class: compare
+
+:::{step} On a line $\lambda/20$ long the delay is $18^\circ$, and the load voltage is within 5% of the source voltage.
+<img src="../../viz/img/L03-length-short.svg"
+     alt="Voltage along a line one-twentieth of a wavelength long at one instant: nearly constant from the source to the load">
 :::
-:::{step} The **electrical length** of a line is its length as a fraction of a wavelength.
-$$\frac{\ell}{\lambda}$$
+:::{step} On a line $1.5\lambda$ long the delay is $540^\circ$, and the two ends are $180^\circ$ out of phase.
+<img src="../../viz/img/L03-length-long.svg"
+     alt="Voltage along a line 1.5 wavelengths long at one instant: a cosine with one and a half cycles between the source and the load">
 :::
-:::{step} The phase delay from one end to the other is $360^\circ$ for every wavelength.
+:::{step} The **electrical length** $\ell/\lambda$ sets the phase delay, which is $360^\circ$ for every wavelength.
+:class: result
 $$\Delta\phi = 2\pi \frac{\ell}{\lambda}$$
 :::
-:::{step} As a rule of thumb, a connection is an ideal wire only when the delay is under $36^\circ$.
-:class: result
-$$\ell < \frac{\lambda}{10}$$
+:::{takeaway}
+As a rule of thumb, a connection is an ideal wire only when the delay is under $36^\circ$, which means $\ell < \lambda/10$.
 :::
 
 A signal launched at the source takes time to reach the load. In that time the
@@ -130,15 +145,16 @@ length**, the length measured in wavelengths. A line of length $\ell$ delays
 the signal by a phase of $\Delta\phi = 2\pi\ell/\lambda$, or $360^\circ$ for
 every wavelength.
 
-The figure shows the voltage along two lines at the same instant. On a line
+The two figures show the voltage along two lines at the same instant. On a line
 $\lambda/20$ long, the phase delay is $18^\circ$. At the instant shown, with the
 source at its peak, the voltage at the load is within 5% of the voltage at the
 source, because $\cos 18^\circ = 0.95$. On a line $1.5\lambda$ long, the
-voltage completes one and a half cycles between the two ends, and the source
-and load are $180^\circ$ out of phase.
+voltage completes one and a half cycles between the two ends. The phase delay
+is $540^\circ$, which is one full cycle plus $180^\circ$, so the source and
+load are $180^\circ$ out of phase.
 
 Kirchhoff's voltage law assumes that a wire has the same voltage everywhere
-along it at a given instant. The figure shows when that assumption is
+along it at a given instant. The two figures show when that assumption is
 safe. As a **rule of thumb**, a connection shorter than
 $\lambda/10$ behaves as an ideal wire, because the phase changes by less than
 $36^\circ$ from one end to the other. Some designers use the stricter
@@ -251,11 +267,13 @@ that the rest of this lesson builds.
 :::{present}
 <img src="../../viz/img/L03-two-port.svg"
      alt="A source with internal impedance connected through a transmission line of characteristic impedance Z0 to a load impedance ZL; the z axis runs from z equals minus ell at the source to z equals zero at the load"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- The load sits at $z = 0$; the source at $z = -\ell$.
-- The line connects two ports, and $Z_0$ describes it.
+:::{step} We place the load at $z = 0$.
+:::
+:::{step} The source is at $z = -\ell$, so positive $z$ points from the source toward the load.
+:::
+:::{step} The line between them is a **two-port**, and its characteristic impedance $Z_0$ describes it.
 :::
 
 Every problem in this chapter has the same three parts: a source with voltage
@@ -270,10 +288,12 @@ today.
 ::::
 
 ::::{frame} Kirchhoff's Laws Still Hold on a Short Section
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L03-chain.svg"
      alt="A transmission line many wavelengths long, cut into identical sections of length delta z, each much shorter than a wavelength and each containing R prime, L prime, G prime, and C prime"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} We cut the line into sections, each much shorter than a wavelength.
 $$\class{q1}{\Delta z \ll \lambda}$$
@@ -372,24 +392,23 @@ one capacitor, though; it spreads them evenly along the length, and that
 distribution produces a traveling wave instead of a resonant circuit.
 ::::
 
-::::{frame} Kirchhoff's Voltage Law Gives the First Equation
+::::{frame} Kirchhoff's Voltage Law Around One Section
 :::{present}
 <img src="../../viz/img/L03-cell-kvl.svg"
-     alt="The lumped-element section with the series elements R prime delta z and L prime delta z highlighted and a loop drawn from the input terminals to the output terminals"
+     alt="The lumped-element section with the series elements R prime delta z and L prime delta z highlighted and a clockwise arrow marking the loop from the input terminals to the output terminals"
      style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
 :::
+:::{step} The current $i(z,t)$ flows through both series elements, and each one lowers the voltage.
+:::
+:::{step} The voltage across the resistance is the resistance times the current.
+$$\class{q1}{R'\Delta z\ i(z,t)}$$
+:::
+:::{step} The voltage across the inductance is the inductance times the rate of change of the current.
+$$\class{q2}{L'\Delta z \frac{\partial i(z,t)}{\partial t}}$$
+:::
 :::{step} We sum the voltages around the loop, from the input terminals to the output terminals.
-$$v(z,t) - \class{q1}{R'\Delta z\ i(z,t)} - \class{q2}{L'\Delta z \frac{\partial i(z,t)}{\partial t}} - v(z+\Delta z,t) = 0$$
-:::
-:::{step} We move both voltages to the left and divide by $\Delta z$.
-$$\frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = -\class{q1}{R'\ i(z,t)} - \class{q2}{L' \frac{\partial i(z,t)}{\partial t}}$$
-:::
-:::{step} We let $\Delta z \to 0$, and the left side becomes a derivative.
-$$\lim_{\Delta z \to 0} \frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = \frac{\partial v(z,t)}{\partial z}$$
-:::
-:::{step} The voltage falls along the line at a rate that the current sets.
 :class: result
-$$-\frac{\partial v(z,t)}{\partial z} = \class{q1}{R'\ i(z,t)} + \class{q2}{L' \frac{\partial i(z,t)}{\partial t}}$$
+$$\begin{aligned} v(z,t) &- \class{q1}{R'\Delta z\ i(z,t)} - \class{q2}{L'\Delta z \frac{\partial i(z,t)}{\partial t}} \\ &- v(z+\Delta z,t) = 0 \end{aligned}$$
 :::
 
 Now we apply Kirchhoff's voltage law to the section in the figure, keeping all
@@ -399,6 +418,24 @@ and across the series inductance by $L'\Delta z\ \partial i/\partial t$. What
 remains appears across the output terminals as $v(z+\Delta z,t)$. The partial
 derivative appears because the current now depends on both position and time,
 and the inductor responds only to its change in time.
+::::
+
+::::{frame} The Limit Δz → 0 Gives the First Equation
+:class: chain
+
+:::{step} We move both voltages to the left side, which is now the change in voltage across the section.
+$$\begin{aligned} v(z+\Delta z,t) - v(z,t) = &-R'\Delta z\ i(z,t) \\ &- L'\Delta z \frac{\partial i(z,t)}{\partial t} \end{aligned}$$
+:::
+:::{step} Every term on the right is proportional to $\Delta z$, so we divide both sides by $\Delta z$.
+$$\frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = -R'\ i(z,t) - L' \frac{\partial i(z,t)}{\partial t}$$
+:::
+:::{step} We let $\Delta z \to 0$, and the left side becomes a derivative.
+$$\lim_{\Delta z \to 0} \frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} = \frac{\partial v(z,t)}{\partial z}$$
+:::
+:::{step} We move the minus sign to the left: the voltage falls along the line at a rate that the current sets.
+:class: result
+$$-\frac{\partial v(z,t)}{\partial z} = R'\ i(z,t) + L' \frac{\partial i(z,t)}{\partial t}$$
+:::
 
 The equation for one section still depends on the arbitrary length
 $\Delta z$. To remove it, we move the two voltages to the left side, so the
@@ -417,24 +454,23 @@ resistance and the rate of change of that current through the series
 inductance.
 ::::
 
-::::{frame} Kirchhoff's Current Law Gives the Second Equation
+::::{frame} Kirchhoff's Current Law at the Shunt Node
 :::{present}
 <img src="../../viz/img/L03-cell-kcl.svg"
      alt="The lumped-element section with the shunt elements G prime delta z and C prime delta z highlighted and a circle around the node on the top conductor where they connect"
      style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
 :::
+:::{step} Both shunt elements see the voltage at the output terminals, $v(z+\Delta z,t)$, and each one draws current from the node.
+:::
+:::{step} The current through the conductance is the conductance times the voltage.
+$$\class{q1}{G'\Delta z\ v(z+\Delta z,t)}$$
+:::
+:::{step} The current into the capacitance is the capacitance times the rate of change of the voltage.
+$$\class{q2}{C'\Delta z \frac{\partial v(z+\Delta z,t)}{\partial t}}$$
+:::
 :::{step} We sum the currents at the node where the shunt elements connect.
-$$\begin{aligned} i(z,t) &- \class{q1}{G'\Delta z\ v(z+\Delta z,t)} - \class{q2}{C'\Delta z \frac{\partial v(z+\Delta z,t)}{\partial t}} \\ &- i(z+\Delta z,t) = 0 \end{aligned}$$
-:::
-:::{step} We move both currents to the left and divide by $\Delta z$.
-$$\frac{i(z+\Delta z,t) - i(z,t)}{\Delta z} = -\class{q1}{G'\ v(z+\Delta z,t)} - \class{q2}{C' \frac{\partial v(z+\Delta z,t)}{\partial t}}$$
-:::
-:::{step} We let $\Delta z \to 0$. The left side becomes a derivative, and the two ends of the section merge.
-$$v(z+\Delta z,t) \to v(z,t)$$
-:::
-:::{step} The current falls along the line at a rate that the voltage sets.
 :class: result
-$$-\frac{\partial i(z,t)}{\partial z} = \class{q1}{G'\ v(z,t)} + \class{q2}{C' \frac{\partial v(z,t)}{\partial t}}$$
+$$\begin{aligned} i(z,t) &- \class{q1}{G'\Delta z\ v(z+\Delta z,t)} - \class{q2}{C'\Delta z \frac{\partial v(z+\Delta z,t)}{\partial t}} \\ &- i(z+\Delta z,t) = 0 \end{aligned}$$
 :::
 
 Kirchhoff's current law applies at the node on the top conductor where the
@@ -444,6 +480,24 @@ capacitance, $C'\Delta z\ \partial v/\partial t$, and the rest continues down
 the line as $i(z+\Delta z,t)$. The shunt elements see the voltage at the
 output terminals, $v(z+\Delta z,t)$, because the figure places them after the
 series elements.
+::::
+
+::::{frame} The Same Limit Gives the Second Equation
+:class: chain
+
+:::{step} We move both currents to the left side and divide both sides by $\Delta z$.
+$$\begin{aligned} \frac{i(z+\Delta z,t) - i(z,t)}{\Delta z} = &-G'\ v(z+\Delta z,t) \\ &- C' \frac{\partial v(z+\Delta z,t)}{\partial t} \end{aligned}$$
+:::
+:::{step} We let $\Delta z \to 0$, and the left side becomes a derivative.
+$$\lim_{\Delta z \to 0} \frac{i(z+\Delta z,t) - i(z,t)}{\Delta z} = \frac{\partial i(z,t)}{\partial z}$$
+:::
+:::{step} On the right, the two ends of the section merge as it shrinks.
+$$v(z+\Delta z,t) \to v(z,t)$$
+:::
+:::{step} We move the minus sign to the left: the current falls along the line at a rate that the voltage sets.
+:class: result
+$$-\frac{\partial i(z,t)}{\partial z} = G'\ v(z,t) + C' \frac{\partial v(z,t)}{\partial t}$$
+:::
 
 The current law follows the same three steps. We move the two currents to the
 left side, divide by $\Delta z$, and let $\Delta z \to 0$. The left side
@@ -458,11 +512,16 @@ the capacitance between the conductors.
 ::::
 
 ::::{frame} The Telegrapher's Equations Couple Voltage and Current
-:::{step} The voltage law gives the change in voltage along the line.
-$$-\frac{\partial v(z,t)}{\partial z} = R'\ i(z,t) + L' \frac{\partial i(z,t)}{\partial t}$$
+:::{present}
+<img src="../../viz/img/L03-cell-pairs.svg"
+     alt="The lumped-element section with the series elements R prime delta z and L prime delta z in one color and the shunt elements G prime delta z and C prime delta z in another"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} The current law gives the change in current along the line.
-$$-\frac{\partial i(z,t)}{\partial z} = G'\ v(z,t) + C' \frac{\partial v(z,t)}{\partial t}$$
+:::{step} The current through the series elements sets how the voltage changes along the line.
+$$-\frac{\partial v(z,t)}{\partial z} = \class{q1}{R'\ i(z,t) + L' \frac{\partial i(z,t)}{\partial t}}$$
+:::
+:::{step} The voltage across the shunt elements sets how the current changes along the line.
+$$-\frac{\partial i(z,t)}{\partial z} = \class{q2}{G'\ v(z,t) + C' \frac{\partial v(z,t)}{\partial t}}$$
 :::
 :::{takeaway}
 Each equation contains both $v$ and $i$, so we cannot solve either one alone. Lesson 4 uncouples them.
@@ -471,7 +530,10 @@ Each equation contains both $v$ and $i$, so we cannot solve either one alone. Le
 Together, the two results are the **telegrapher's equations**, worked out by
 Oliver Heaviside in the late nineteenth century to explain why signals smeared out on long
 telegraph cables. They hold everywhere on any two-conductor line, lossy or
-not, and they replace Kirchhoff's laws for the line as a whole. They are
+not, and they replace Kirchhoff's laws for the line as a whole. The figure
+marks where each right side comes from: the series elements produce the terms
+of the first equation, and the shunt elements produce the terms of the second.
+They are
 **coupled**: the change in voltage along the line depends on the current, and
 the change in current depends on the voltage, so we cannot solve either one by
 itself. Lesson 4 uncouples them.

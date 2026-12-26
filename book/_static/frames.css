@@ -638,12 +638,19 @@ html[data-theme="dark"] .inkbar .ink-q2 { color: #62c6d8; }
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
     max-width: none; align-items: stretch; gap: clamp(.6rem, 1.4vw, 1.1rem);
   }
-  [data-mode="present"] .frame.compare .step { align-content: start; row-gap: .5em; }
+  /* The panels share their rows, so a caption that wraps to three lines in
+     one panel does not push that panel's figure below its neighbors'. */
+  [data-mode="present"] .frame.compare .present.steps { grid-template-rows: auto 1fr; }
+  [data-mode="present"] .frame.compare .step {
+    grid-row: span 2; grid-template-rows: subgrid; align-content: start; row-gap: .5em;
+  }
   [data-mode="present"] .frame.compare .step::before { grid-row: 1; }
   [data-mode="present"] .frame.compare .step > .step-body { grid-column: 1 / -1; }
   [data-mode="present"] .frame.compare .step img {
     display: block; margin: 0 auto; max-height: 34vh; width: auto; max-width: 100%;
   }
+  /* Two panels are each half the slide wide, so their figures can stand taller. */
+  [data-mode="present"] .frame.compare .present.steps:not(:has(.step:nth-child(3))) .step img { max-height: 42vh; }
   [data-mode="present"] .frame.compare .step div.math { font-size: 1.05em; }
 
   /* figure-first */

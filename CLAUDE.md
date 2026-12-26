@@ -61,11 +61,12 @@ and "no slide should be a wall of text. Text and images/widgets working
 together to tell a story is the way"). A derivation, a method, or a worked
 example is written as `:::{step} <sentence>` blocks beside a figure, with a
 `:::{takeaway}` bar where one sentence carries the result; present mode shows
-one step per advance. A frame's `:class:` picks one of four layouts for the
-build (beside a figure, `chain`, `compare`, `figure-first`), and no more than
+one step per advance. A frame's `:class:` picks one of five layouts for the
+build (beside a figure, `chain`, `compare`, `figure-first`, and `big-figure`
+for a chart the instructor traces on), and no more than
 two frames in a row share one (Neil, 2026-12-24: "does every slide have to
 have that exact same format?"). Frame titles may state the point in plain English.
-**L2 through L9 are in this format**, all with mixed layouts (L2 and L3 were
+**L2 through L12 are in this format**, all with mixed layouts (L2 and L3 were
 the pilot, L4 the sample for mixed layouts); the rest move a few lessons at a
 time, in lesson order (Neil, 2026-12-24). An example-problem frame is the
 statement alone with open space, because the instructor works it by hand with
@@ -95,7 +96,7 @@ as its last line. Heroes are purpose-made, one function a lesson in
 `scripts/graphics/hero_figures.py`: no labels, axes, or caption, mid-tone
 strokes on a transparent ground so they read on the light and the dark page,
 and plain paths (the first Lesson 2 hero was an 11 MB stream plot). **L2
-through L9 have heroes**; the others get theirs with the step-frame rollout.
+through L12 have heroes**; the others get theirs with the step-frame rollout.
 
 Lessons move to the 444 format one at a time. **L3 and L6 are the worked
 examples** (pilot, 2026-10-18): L3 for a lesson built on figures and a

@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#1d7a4d; }
+          --purple:#8e3a80; --teal:#0b6b7d; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   .top { display:grid; grid-template-columns:minmax(0,1fr) 190px; gap:10px; align-items:start; }
@@ -27,7 +27,7 @@
              background:#dfe8f1; border:1px solid var(--edge2); transition:background .15s, border-color .15s; }
   .tgl .sw::after { content:''; position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%;
                     background:#fff; box-shadow:0 1px 2px rgba(0,0,0,0.22); transition:transform .15s; }
-  .tgl input:checked + .sw { background:var(--amber); border-color:var(--amber); }
+  .tgl input:checked + .sw { background:var(--teal); border-color:var(--teal); }
   .tgl input:checked + .sw::after { transform:translateX(15px); }
   .tgl input:focus-visible + .sw { outline:2px solid var(--navy); outline-offset:2px; }
   .tgl .t { font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink3); font-weight:700; white-space:nowrap; }
@@ -40,8 +40,8 @@
   .ro .k mjx-container { font-size:inherit !important; }
   .ro .v { height:19px; line-height:19px; font-size:14px; font-weight:700; white-space:nowrap;
            font-variant-numeric:tabular-nums; text-align:center; color:var(--navy); }
-  .ro.in .v { color:var(--grn); }
-  .ro.adm .v { color:var(--amber); }
+  .ro.in .v { color:var(--purple); }
+  .ro.adm .v { color:var(--teal); }
 </style>
 </head>
 <body>
@@ -147,7 +147,7 @@ function draw(){
   const R0 = Math.min(W, H)/2 - 16;
   const cx = W/2, cy = H/2;
   const P = g => [cx + g.re*R0, cy - g.im*R0];
-  const navy = cssVar('--navy'), amber = cssVar('--amber'), grn = cssVar('--grn');
+  const navy = cssVar('--navy'), teal = cssVar('--teal'), purple = cssVar('--purple');
 
   // grid, clipped to the unit circle
   ctx.save();
@@ -186,19 +186,19 @@ function draw(){
 
   if (state.d > 0 && mag > 1e-3) {
     const a0 = -C.arg(gL);                       // canvas angles run clockwise
-    ctx.strokeStyle = grn; ctx.lineWidth = 3;
+    ctx.strokeStyle = purple; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(cx, cy, mag*R0, a0, a0 + 4*Math.PI*state.d, false); ctx.stroke();
   }
   const dot = (g, color, r) => { const [x,y] = P(g); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 2*Math.PI); ctx.fill(); };
   if (state.adm) {
     const yIn = {re: -gIn.re, im: -gIn.im};
     const [x1,y1] = P(gIn), [x2,y2] = P(yIn);
-    ctx.setLineDash([2,3]); ctx.strokeStyle = amber; ctx.lineWidth = 1.2;
+    ctx.setLineDash([2,3]); ctx.strokeStyle = teal; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]);
-    dot(yIn, amber, 5);
+    dot(yIn, teal, 5);
   }
   dot(gL, navy, 5.5);
-  if (state.d > 0) dot(gIn, grn, 5.5);
+  if (state.d > 0) dot(gIn, purple, 5.5);
   ctx.fillStyle = navy; ctx.beginPath(); ctx.arc(cx, cy, 2, 0, 2*Math.PI); ctx.fill();
 }
 

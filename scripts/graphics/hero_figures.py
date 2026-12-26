@@ -275,7 +275,106 @@ def l08():
     save(fig, "L08-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09}
+def l10():
+    """Lesson 10, the Smith chart: the grid of resistance circles and
+    reactance arcs, with one circle and one arc picked out where they cross
+    at a load."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 181)
+    u = np.linspace(0, 1, 90) ** 2 * 400          # resistance along an arc, 0 to 400
+
+    def g(z):
+        return (z - 1) / (z + 1)
+
+    def r_circle(r, color, lw):
+        ax.plot(r / (1 + r) + np.cos(t) / (1 + r), np.sin(t) / (1 + r), color=color, lw=lw)
+
+    def x_arc(x, color, lw):
+        p = g(u + 1j * x)
+        ax.plot(p.real, p.imag, color=color, lw=lw, solid_capstyle="round")
+
+    for r in (0.2, 0.5, 1, 2, 5):
+        r_circle(r, to_rgba(BLUE, 0.42), 1.6)
+    for x in (0.2, 0.5, 1, 2, 5):
+        for s in (1, -1):
+            x_arc(s * x, to_rgba(BLUE, 0.42), 1.6)
+    ax.plot([-1, 1], [0, 0], color=to_rgba(BLUE, 0.6), lw=1.6)
+    r_circle(0, to_rgba(BLUE, 0.9), 3.2)
+    r_circle(0.5, PURPLE, 4.2)
+    x_arc(1, TEAL, 4.2)
+    p = g(0.5 + 1j)
+    ax.plot(p.real, p.imag, "o", ms=15, color=BLUE)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L10-hero.svg")
+
+
+
+def l11():
+    """Lesson 11, moving along the line: on the Smith chart a length of line
+    is a clockwise turn around the center, and half a turn lands on the
+    point opposite."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 241)
+    ax.plot(np.cos(t), np.sin(t), color=to_rgba(BLUE, 0.9), lw=3.2)
+    ax.plot([-1, 1], [0, 0], color=to_rgba(BLUE, 0.4), lw=1.6)
+    for r in (0.3, 1.0, 3.0):                       # circles of constant resistance
+        c, rad = r / (1 + r), 1 / (1 + r)
+        ax.plot(c + rad * np.cos(t), rad * np.sin(t), color=to_rgba(BLUE, 0.34), lw=1.6)
+    for x in (1.0, -1.0):                           # arcs of constant reactance
+        z = np.concatenate([np.linspace(0, 12, 200), np.logspace(1.1, 4, 60)]) + 1j * x
+        g = (z - 1) / (z + 1)
+        ax.plot(g.real, g.imag, color=to_rgba(BLUE, 0.34), lw=1.6)
+    m, a0 = 0.62, np.radians(128)
+    ax.plot(m * np.cos(t), m * np.sin(t), color=to_rgba(PURPLE, 0.4), lw=2.2)
+    arc = np.linspace(a0, a0 - np.pi, 120)          # half a turn, clockwise
+    ax.plot(m * np.cos(arc), m * np.sin(arc), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.plot([m * np.cos(a0), -m * np.cos(a0)], [m * np.sin(a0), -m * np.sin(a0)],
+            color=to_rgba(TEAL, 0.55), lw=2.0, dashes=(2, 3))
+    ax.plot(m * np.cos(a0), m * np.sin(a0), "o", ms=13, color=PURPLE)
+    ax.plot(-m * np.cos(a0), -m * np.sin(a0), "o", ms=13, color=TEAL)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L11-hero.svg")
+
+
+
+def l12():
+    """Lesson 12, matching on the Smith chart: a length of line turns the
+    load around the center until it meets the circle through the center, and
+    one element slides it along that circle to the match."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 241)
+
+    def gam(z):
+        return (z - 1) / (z + 1)
+
+    ax.plot(np.cos(t), np.sin(t), color=to_rgba(BLUE, 0.9), lw=3.2)
+    ax.plot([-1, 1], [0, 0], color=to_rgba(BLUE, 0.4), lw=1.6)
+    for r in (0.2, 0.5, 2, 5):                      # circles of constant resistance
+        ax.plot(r / (1 + r) + np.cos(t) / (1 + r), np.sin(t) / (1 + r), color=to_rgba(BLUE, 0.3), lw=1.5)
+    rr = np.concatenate(([0], np.logspace(-2, 2.5, 120)))
+    for x in (0.2, 0.5, 1, 2, 5):                   # arcs of constant reactance
+        for s in (1, -1):
+            g = gam(rr + 1j * s * x)
+            ax.plot(g.real, g.imag, color=to_rgba(BLUE, 0.3), lw=1.5)
+    ax.plot(0.5 + 0.5 * np.cos(t), 0.5 * np.sin(t), color=to_rgba(BLUE, 0.85), lw=2.6)
+    m = 0.62
+    ax.plot(m * np.cos(t), m * np.sin(t), color=to_rgba(PURPLE, 0.4), lw=2.0)
+    a0, a1 = np.radians(100), -np.arccos(m)         # the load, and the lower crossing
+    arc = np.linspace(a0, a1, 120)                  # clockwise, toward the source
+    ax.plot(m * np.cos(arc), m * np.sin(arc), color=PURPLE, lw=5.0, solid_capstyle="round")
+    x1 = -2 * m / np.sqrt(1 - m * m)
+    g = gam(1 + 1j * np.linspace(x1, 0, 80))
+    ax.plot(g.real, g.imag, color=TEAL, lw=5.0, solid_capstyle="round")
+    ax.plot(m * np.cos(a0), m * np.sin(a0), "o", ms=13, color=PURPLE)
+    ax.plot(0, 0, "o", ms=13, color=TEAL)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L12-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

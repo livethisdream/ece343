@@ -26,6 +26,12 @@ from svg_font_stack import apply_font_stack  # noqa: E402
 
 NAVY, BLUE, AMBER, GREEN, RED, GRAY, INK = "#004a85", "#0067b9", "#8a5a00", "#1d7a4d", "#b01e24", "#5b6573", "#15202b"
 GRID = "#cfdbe7"
+# The step-frame colors (VOICE.md rule 28): the quantity a frame reads or moves
+# is PURPLE and a second one is TEAL, matching \class{q1} and \class{q2} in the
+# steps beside the chart. The grid stays GRID and the rim RIM, so the
+# construction stands out. AMBER, GREEN, and RED remain for the older figures.
+PURPLE, TEAL = "#8e3a80", "#0b6b7d"
+RIM = "#8fa5bb"
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "book/extras/viz/img"
 plt.rcParams.update({"svg.fonttype": "none", "font.size": 13, "text.color": INK})
@@ -51,8 +57,11 @@ def save(fig, name):
     print("wrote", OUT / name)
 
 
-def chart(ax, labels=True, r_color=GRID, x_color=GRID, lw=0.9):
-    """Unit circle, constant-r circles, constant-x arcs, the real axis."""
+def chart(ax, labels=True, r_color=GRID, x_color=GRID, lw=0.9, label_fs=9, x_labels=False):
+    """Unit circle, constant-r circles, constant-x arcs, the real axis.
+
+    labels prints the r values on the real axis at label_fs points; x_labels
+    also prints the x values just inside the rim, where each arc meets it."""
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(-1.12, 1.12); ax.set_ylim(-1.12, 1.12)
     clip = Circle((0, 0), 1, transform=ax.transData)
@@ -63,11 +72,17 @@ def chart(ax, labels=True, r_color=GRID, x_color=GRID, lw=0.9):
         for s in (1, -1):
             c = Circle((1, s / x), 1 / x, fill=False, ec=x_color, lw=lw)
             ax.add_patch(c); c.set_clip_path(clip)
-    ax.add_patch(Circle((0, 0), 1, fill=False, ec="#8fa5bb", lw=1.3))
-    ax.plot([-1, 1], [0, 0], color="#8fa5bb", lw=1.1)
+    ax.add_patch(Circle((0, 0), 1, fill=False, ec=RIM, lw=1.3))
+    ax.plot([-1, 1], [0, 0], color=RIM, lw=1.1)
     if labels:
         for r in R_VALUES:
-            ax.text((r - 1) / (r + 1), 0.025, f"{r:g}", fontsize=9, color=GRAY, ha="center", va="bottom")
+            ax.text((r - 1) / (r + 1), 0.025, f"{r:g}", fontsize=label_fs, color=GRAY, ha="center", va="bottom")
+    if x_labels:
+        for x in X_VALUES:
+            for s in (1, -1):
+                g = gamma(1j * s * x)
+                ax.text(0.9 * g.real, 0.9 * g.imag, f"{s * x:+g}".replace("-", "\u2212"),
+                        fontsize=label_fs, color=GRAY, ha="center", va="center")
     return ax
 
 
@@ -83,6 +98,18 @@ def x_arc(ax, x, color, lw=2.2, ls="-"):
 
 def gamma_circle(ax, mag, color=NAVY, lw=1.4, ls="--"):
     ax.add_patch(Circle((0, 0), mag, fill=False, ec=color, lw=lw, ls=ls))
+
+
+def gamma_vector(ax, g, color=NAVY, lw=2.0):
+    """An arrow from the center of the chart to the point g."""
+    ax.add_patch(FancyArrowPatch((0, 0), (g.real, g.imag), arrowstyle="-|>", mutation_scale=15,
+                                 color=color, lw=lw, shrinkA=0, shrinkB=0, zorder=4))
+
+
+def angle_arc(ax, deg0, deg1, rad, color=NAVY, lw=1.6):
+    """An arc about the center from deg0 to deg1 (degrees), at radius rad."""
+    th = np.radians(np.linspace(deg0, deg1, 80))
+    ax.plot(rad * np.cos(th), rad * np.sin(th), color=color, lw=lw)
 
 
 def dot(ax, g, color, label=None, dx=0.05, dy=0.05, ha="left", size=7, fs=12):

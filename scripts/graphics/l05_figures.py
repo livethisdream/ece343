@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
 """L05 figures: characteristic impedance, phase velocity, wavelength, and loss.
 
-    L05-two-waves.svg        the incident and reflected voltage waves
     L05-wave-currents.svg    the current each wave carries, V0+/Z0 and V0-/Z0
-    L05-infinite-line.svg    a source on an endless line sees Z0
+    L05-z0-one-wave.svg      three panels for what Z0 means: one traveling
+    L05-z0-endless.svg       wave, a source on an endless line, and the same
+    L05-z0-load.svg          source on a load of Z0
     L05-phase-velocity.svg   a crest at t and at t + Δt
     L05-wavelength.svg       one wavelength is 2π of phase
-    L05-sqrt-approx.svg      √(1 + x) against 1 + x/2
-    L05-decay.svg            a wave under its envelope e^(−αz)
+    L05-lossless-beta.svg    three panels for the lossless line against
+    L05-lossless-vp.svg      frequency: β rises in proportion, and vp and Z0
+    L05-lossless-z0.svg      stay constant
+    L05-sqrt-approx.svg      √(1 + x) against 1 + x/2 (in the reading text)
+    L05-decay.svg            a wave under its envelope e^(−αz), drawn wide
     L05-coax-loss.svg        where R′ and G′ are in a coaxial cable
     L05-attenuation.svg      conductor loss, dielectric loss, and their sum, in
                              dB per 100 m, from the low-loss formula
                              alpha = R'/(2 Z0) + G' Z0 / 2
-    L05-power-remaining.svg  the fraction of the power left along the cable
+    L05-power-100mhz.svg     two panels: the fraction of the power left along
+    L05-power-1ghz.svg       the cable at 100 MHz and at 1 GHz
 
-The figures sit beside step columns, so they are about 6 in wide with 13 to
-17 pt type. Purple and teal mark the quantities the steps color (VOICE 28).
+A figure beside a step column is about 6 in wide with 13 to 17 pt type; a
+panel of a `compare` frame is 4.6 in wide, and the one `figure-first` figure
+is 12 in wide. Purple and teal mark the quantities the steps color (VOICE 28).
 
 RG-58 as the course models it (project/ROADMAP.md): copper conductors,
 a = 0.405 mm, b = 1.475 mm, polyethylene with eps_r = 2.25 and a loss tangent
@@ -55,9 +61,14 @@ Z0 = np.sqrt(L_P / C_P)
 NP_TO_DB_PER_100M = 100 * 20 / np.log(10)          # 8.686 dB/Np, times 100 m
 
 
-def save(fig, name):
+def save(fig, name, tight=True):
+    """`tight=False` keeps the canvas as drawn, so the panels of one `compare`
+    frame come out the same size and line up."""
     buf = io.StringIO()
-    fig.savefig(buf, format="svg", bbox_inches="tight", pad_inches=0.08, transparent=True)
+    if tight:
+        fig.savefig(buf, format="svg", bbox_inches="tight", pad_inches=0.08, transparent=True)
+    else:
+        fig.savefig(buf, format="svg", transparent=True)
     plt.close(fig)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(apply_font_stack(buf.getvalue()), encoding="utf-8")
@@ -98,79 +109,116 @@ def sup(ax, x, y, base, power, size=15, color=INK, ha="left", va="center"):
 
 
 # ---------------------------------------------------------------------------
-def waves(mode="voltage"):
-    """The two traveling waves, incident in purple and reflected in teal, as
-    the steps color them. "voltage" draws each voltage wave along the line;
-    "current" draws the line each wave is on and the current it carries."""
+def wave_currents():
+    """The line each traveling wave is on and the current it carries: the
+    incident wave in purple and the reflected wave in teal, as the steps
+    color them."""
     fig, axs = plt.subplots(2, 1, figsize=(6.0, 4.6))
-    z = np.linspace(0, 1, 500)
-    rows = ((PURPLE, +1, "incident", "V₀⁺", "−γz"), (TEAL, -1, "reflected", "V₀⁻", "+γz"))
-    for ax, (col, d, name, v0, ex) in zip(axs, rows):
+    rows = ((PURPLE, +1, "incident", "V₀⁺"), (TEAL, -1, "reflected", "V₀⁻"))
+    for ax, (col, d, name, v0) in zip(axs, rows):
         bare(ax)
         ax.set_xlim(-0.08, 1.08)
         x0, x1 = (0.36, 0.64) if d > 0 else (0.64, 0.36)
-        if mode == "voltage":
-            # each wave decays in the direction it travels
-            env = np.exp(-0.55 * z) if d > 0 else np.exp(-0.55 * (1 - z))
-            ax.plot([0, 1], [0, 0], color=RULE, lw=1.2)
-            ax.plot(z, env * np.cos(2 * np.pi * 2.5 * z - 0.6), color=col, lw=2.6)
-            arrow(ax, (x0, 1.42), (x1, 1.42), color=col, lw=2.0)
-            sup(ax, 0.0, 1.45, v0 + "e", ex, size=17, color=col)
-            ax.text(1.0, 1.45, name, ha="right", va="center", fontsize=13, color=GRAY)
-            ax.set_ylim(-1.25, 1.85)
-        else:
-            for y in (0.0, 1.0):
-                ax.plot([0, 1], [y, y], color=INK, lw=1.8)
-            ax.text(0.06, 0.78, "+", ha="center", va="center", fontsize=14, color=INK)
-            ax.text(0.06, 0.2, "−", ha="center", va="center", fontsize=16, color=INK)
-            ax.text(0.11, 0.5, v0, ha="left", va="center", fontsize=16, color=INK, fontstyle="italic")
-            arrow(ax, (x0, 1.0), (x1, 1.0), color=col, lw=3.0, ms=20, z=4)
-            arrow(ax, (x1, 0.0), (x0, 0.0), color=col, lw=3.0, ms=20, z=4)
-            ax.text(0.5, 1.2, v0 + "/Z₀", ha="center", va="bottom", fontsize=17, color=col,
-                    fontstyle="italic")
-            ax.text(1.0, 0.5, name + ",\ntravels in " + ("+z" if d > 0 else "−z"), ha="right",
-                    va="center", fontsize=13, color=GRAY)
-            ax.set_ylim(-0.4, 1.75)
-    ax = axs[1]
-    if mode == "voltage":
-        arrow(ax, (0.0, -1.1), (1.0, -1.1), color=GRAY, lw=1.2, ms=12)
-        ax.text(0.0, -1.22, "source", ha="left", va="top", fontsize=13, color=GRAY)
-        ax.text(1.0, -1.22, "load", ha="right", va="top", fontsize=13, color=GRAY)
-        ax.text(0.5, -1.22, "z", ha="center", va="top", fontsize=15, color=GRAY, fontstyle="italic")
-        ax.set_ylim(-1.75, 1.85)
+        for y in (0.0, 1.0):
+            ax.plot([0, 1], [y, y], color=INK, lw=1.8)
+        ax.text(0.06, 0.78, "+", ha="center", va="center", fontsize=14, color=INK)
+        ax.text(0.06, 0.2, "−", ha="center", va="center", fontsize=16, color=INK)
+        ax.text(0.11, 0.5, v0, ha="left", va="center", fontsize=16, color=INK, fontstyle="italic")
+        arrow(ax, (x0, 1.0), (x1, 1.0), color=col, lw=3.0, ms=20, z=4)
+        arrow(ax, (x1, 0.0), (x0, 0.0), color=col, lw=3.0, ms=20, z=4)
+        ax.text(0.5, 1.2, v0 + "/Z₀", ha="center", va="bottom", fontsize=17, color=col,
+                fontstyle="italic")
+        ax.text(1.0, 0.5, name + ",\ntravels in " + ("+z" if d > 0 else "−z"), ha="right",
+                va="center", fontsize=13, color=GRAY)
+        ax.set_ylim(-0.4, 1.75)
     fig.subplots_adjust(hspace=0.18)
-    save(fig, "L05-two-waves.svg" if mode == "voltage" else "L05-wave-currents.svg")
+    save(fig, "L05-wave-currents.svg")
 
 
-def infinite_line():
-    """A source on a line with no end, and the impedance it sees."""
-    fig, axs = plt.subplots(2, 1, figsize=(6.0, 4.4))
-    for ax in axs:
-        ax.set_aspect("equal"); bare(ax)
-        ax.set_xlim(-0.6, 8.2); ax.set_ylim(-0.75, 2.15)
-        ax.add_patch(Circle((0, 0.7), 0.42, fc="white", ec=INK, lw=1.6, zorder=3))
-        ax.plot(np.linspace(-0.22, 0.22, 40), 0.7 + 0.16 * np.sin(np.linspace(0, 2 * np.pi, 40)),
-                color=INK, lw=1.4, zorder=4)
-        ax.plot([0, 0, 1.4], [1.12, 1.4, 1.4], color=INK, lw=1.8)
-        ax.plot([0, 0, 1.4], [0.28, 0.0, 0.0], color=INK, lw=1.8)
-    ax = axs[0]
-    for y in (0.0, 1.4):
-        ax.plot([1.4, 5.8], [y, y], color=INK, lw=1.8)
-        ax.plot([5.8, 7.4], [y, y], color=INK, lw=1.8, ls=(0, (2.5, 2.5)))
-    xs = np.linspace(1.7, 5.4, 200)
-    ax.plot(xs, 0.7 + 0.36 * np.cos(2 * np.pi * (xs - 1.7) / 1.5), color=PURPLE, lw=2.4)
-    arrow(ax, (5.55, 0.7), (6.55, 0.7), color=PURPLE, lw=2.4, ms=18)
-    ax.text(7.55, 0.7, "∞", ha="left", va="center", fontsize=22, color=GRAY)
-    ax.text(3.6, 1.62, "no reflected wave", ha="center", va="bottom", fontsize=13, color=GRAY)
-    ax = axs[1]
-    ax.plot([1.4, 3.6, 3.6], [1.4, 1.4, 1.15], color=INK, lw=1.8)
-    ax.plot([1.4, 3.6, 3.6], [0.0, 0.0, 0.25], color=INK, lw=1.8)
-    ax.add_patch(Rectangle((3.3, 0.25), 0.6, 0.9, fc="white", ec=PURPLE, lw=2.2))
-    ax.text(4.15, 0.7, "Z₀", ha="left", va="center", fontsize=18, color=PURPLE, fontstyle="italic")
-    ax.text(5.1, 0.7, "the source sees\nthe same impedance", ha="left", va="center", fontsize=13,
-            color=GRAY)
-    fig.subplots_adjust(hspace=0.05)
-    save(fig, "L05-infinite-line.svg")
+def _source(ax):
+    """A sinusoidal source and the two leads to the line's input at x = 1.4."""
+    ax.add_patch(Circle((0, 0.7), 0.42, fc="none", ec=INK, lw=1.6, zorder=3))
+    ax.plot(np.linspace(-0.22, 0.22, 40), 0.7 + 0.16 * np.sin(np.linspace(0, 2 * np.pi, 40)),
+            color=INK, lw=1.4, zorder=4)
+    ax.plot([0, 0, 1.4], [1.12, 1.4, 1.4], color=INK, lw=1.8)
+    ax.plot([0, 0, 1.4], [0.28, 0.0, 0.0], color=INK, lw=1.8)
+
+
+def z0_panel(k):
+    """One panel of "What Z0 Means". 0: one traveling wave, with its voltage
+    and its current. 1: a source on a line with no end. 2: the same source on
+    a load of Z0. The three share a scale; purple marks Z0."""
+    fig, ax = plt.subplots(figsize=(4.6, 1.75))
+    ax.set_aspect("equal"); bare(ax)
+    ax.set_xlim(-0.6, 7.4); ax.set_ylim(-0.8, 2.25)
+    if k == 0:
+        for y in (0.0, 1.4):
+            ax.plot([-0.3, 7.1], [y, y], color=INK, lw=1.8)
+        xs = np.linspace(1.5, 5.3, 200)
+        ax.plot(xs, 0.7 + 0.36 * np.cos(2 * np.pi * (xs - 1.5) / 1.5), color=NAVY, lw=2.4)
+        arrow(ax, (5.45, 0.7), (6.45, 0.7), color=NAVY, lw=2.4, ms=18)
+        ax.text(0.15, 1.08, "+", ha="center", va="center", fontsize=14, color=INK)
+        ax.text(0.15, 0.3, "−", ha="center", va="center", fontsize=16, color=INK)
+        ax.text(0.45, 0.7, "V₀⁺", ha="left", va="center", fontsize=17, color=INK, fontstyle="italic")
+        arrow(ax, (2.6, 1.4), (4.2, 1.4), color=NAVY, lw=3.0, ms=20, z=4)
+        ax.text(3.4, 1.62, "I₀⁺", ha="center", va="bottom", fontsize=17, color=NAVY,
+                fontstyle="italic")
+        name = "L05-z0-one-wave.svg"
+    elif k == 1:
+        _source(ax)
+        for y in (0.0, 1.4):
+            ax.plot([1.4, 5.2], [y, y], color=INK, lw=1.8)
+            ax.plot([5.2, 6.6], [y, y], color=INK, lw=1.8, ls=(0, (2.5, 2.5)))
+        xs = np.linspace(2.3, 4.9, 200)
+        ax.plot(xs, 0.7 + 0.36 * np.cos(2 * np.pi * (xs - 2.3) / 1.3), color=NAVY, lw=2.4)
+        arrow(ax, (5.05, 0.7), (5.95, 0.7), color=NAVY, lw=2.4, ms=18)
+        ax.text(6.75, 0.7, "∞", ha="left", va="center", fontsize=22, color=GRAY)
+        # what the source sees, looking into the line
+        ax.plot([1.4, 1.4], [-0.45, 1.85], color=PURPLE, lw=1.2, ls=":")
+        arrow(ax, (1.4, -0.45), (2.3, -0.45), color=PURPLE, lw=2.0, ms=15)
+        ax.text(2.45, -0.45, "Z₀", ha="left", va="center", fontsize=18, color=PURPLE,
+                fontstyle="italic")
+        name = "L05-z0-endless.svg"
+    else:
+        _source(ax)
+        ax.plot([1.4, 4.4, 4.4], [1.4, 1.4, 1.15], color=INK, lw=1.8)
+        ax.plot([1.4, 4.4, 4.4], [0.0, 0.0, 0.25], color=INK, lw=1.8)
+        ax.add_patch(Rectangle((4.1, 0.25), 0.6, 0.9, fc="none", ec=PURPLE, lw=2.4))
+        ax.text(4.95, 0.7, "Z₀", ha="left", va="center", fontsize=18, color=PURPLE,
+                fontstyle="italic")
+        name = "L05-z0-load.svg"
+    fig.subplots_adjust(left=0.01, right=0.99, bottom=0.01, top=0.99)
+    save(fig, name, tight=False)
+
+
+def lossless_panel(k):
+    """One panel of the lossless line against frequency. 0: β rises in
+    proportion to f. 1: vp is the same at every frequency. 2: so is Z0."""
+    fig, ax = plt.subplots(figsize=(4.6, 2.7))
+    f = np.linspace(0, 1, 50)
+    lab, y, tag, name = (
+        ("β", f * 0.86, "ω√(L′C′)", "L05-lossless-beta.svg"),
+        ("vₚ", 0 * f + 0.6, "1/√(L′C′)", "L05-lossless-vp.svg"),
+        ("Z₀", 0 * f + 0.6, "√(L′/C′)", "L05-lossless-z0.svg"),
+    )[k]
+    ax.plot(f, y, color=NAVY, lw=3.2)
+    if k == 0:
+        ax.text(0.50, 0.56, tag, ha="right", va="bottom", fontsize=18, color=NAVY,
+                fontstyle="italic")
+    else:
+        ax.text(0.5, 0.68, tag, ha="center", va="bottom", fontsize=18, color=NAVY,
+                fontstyle="italic")
+    ax.set_xlim(0, 1.04); ax.set_ylim(0, 1.0)
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.set_xlabel("f", color=GRAY, fontsize=16, fontstyle="italic", loc="right")
+    ax.set_ylabel(lab, color=GRAY, fontsize=17, fontstyle="italic", rotation=0, loc="top",
+                  labelpad=10)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(GRAY); ax.spines[sp].set_linewidth(1.2)
+    fig.subplots_adjust(left=0.13, right=0.97, bottom=0.14, top=0.86)
+    save(fig, name, tight=False)
 
 
 def crest(mode="velocity"):
@@ -237,24 +285,27 @@ def sqrt_approx():
 
 
 def decay():
-    """A wave on a lossy line at one instant, under its envelope."""
-    fig, ax = plt.subplots(figsize=(6.0, 4.0))
+    """A wave on a lossy line at one instant, under its envelope. Drawn wide,
+    for a `figure-first` frame: the amplitude at z = 0 and at z = ℓ are the
+    two the loss compares."""
+    fig, ax = plt.subplots(figsize=(12.0, 3.3))
     bare(ax)
-    z = np.linspace(0, 1, 600)
+    z = np.linspace(0, 1, 900)
     al, ell = 1.5, 0.8
     env = np.exp(-al * z)
     ax.plot([0, 1], [0, 0], color=RULE, lw=1.2)
-    ax.plot(z, env * np.cos(2 * np.pi * 6 * z), color=NAVY, lw=2.2)
+    ax.plot(z, env * np.cos(2 * np.pi * 10 * z), color=NAVY, lw=2.2)
     for sgn in (1, -1):
-        ax.plot(z, sgn * env, color=PURPLE, lw=2.2, ls=(0, (5, 3)))
-    sup(ax, 0.30, np.exp(-al * 0.30) + 0.17, "e", "−αz", size=18, color=PURPLE)
-    ax.text(1.03, 0, "z", ha="left", va="center", fontsize=15, color=GRAY, fontstyle="italic")
+        ax.plot(z, sgn * env, color=PURPLE, lw=2.4, ls=(0, (5, 3)))
+    sup(ax, 0.215, np.exp(-al * 0.215) + 0.2, "e", "−αz", size=20, color=PURPLE)
+    ax.text(1.015, 0, "z", ha="left", va="center", fontsize=16, color=GRAY, fontstyle="italic")
     for zz in (0, ell):
-        ax.plot([zz, zz], [-1.28, -1.08], color=GRAY, lw=1.2)
-    arrow(ax, (0, -1.18), (ell, -1.18), color=GRAY, lw=1.2, ms=12, style="<|-|>")
-    ax.text(ell / 2, -1.26, "ℓ", ha="center", va="top", fontsize=17, color=GRAY, fontstyle="italic")
-    ax.plot([ell, ell], [-np.exp(-al * ell), np.exp(-al * ell)], color=GRAY, lw=1.0, ls=":")
-    ax.set_xlim(-0.03, 1.09); ax.set_ylim(-1.6, 1.2)
+        ax.plot([zz, zz], [-1.36, -1.12], color=GRAY, lw=1.2)
+        ax.plot([zz, zz], [-1.12, np.exp(-al * zz)], color=GRAY, lw=1.0, ls=":")
+        ax.plot(zz, np.exp(-al * zz), "o", ms=8, color=PURPLE, zorder=5)
+    arrow(ax, (0, -1.24), (ell, -1.24), color=GRAY, lw=1.2, ms=12, style="<|-|>")
+    ax.text(ell / 2, -1.3, "ℓ", ha="center", va="top", fontsize=18, color=GRAY, fontstyle="italic")
+    ax.set_xlim(-0.02, 1.05); ax.set_ylim(-1.75, 1.25)
     save(fig, "L05-decay.svg")
 
 
@@ -313,44 +364,52 @@ def attenuation():
     save(fig, "L05-attenuation.svg")
 
 
-def power_remaining():
-    """The fraction of the input power left after a length of RG-58, at the
-    two frequencies of the lesson, with its two cases marked."""
-    fig, ax = plt.subplots(figsize=(6.0, 4.2))
+def power_remaining(k):
+    """One panel: the fraction of the input power left after a length of
+    RG-58 at 100 MHz (k = 0) or 1 GHz (k = 1), with the lesson's case marked.
+    The two share their axes so the panels compare."""
+    fm, title, ell_c, col, name = (
+        (1e8, "100 MHz", 2.0, PURPLE, "L05-power-100mhz.svg"),
+        (1e9, "1 GHz", 30.0, TEAL, "L05-power-1ghz.svg"),
+    )[k]
+    fig, ax = plt.subplots(figsize=(4.6, 3.1))
     ell = np.linspace(0, 40, 300)
-    cases = []
-    for fm, name, ell_c in ((1e8, "100 MHz", 2.0), (1e9, "1 GHz", 30.0)):
-        db_per_m = sum(alphas(fm)) / 100
-        ax.plot(ell, 100 * 10 ** (-db_per_m * ell / 10), color=NAVY, lw=2.6)
-        cases.append((ell_c, 100 * 10 ** (-db_per_m * ell_c / 10), db_per_m, name))
-    (l1, p1, d1, n1), (l2, p2, d2, n2) = cases
-    ax.text(26, 100 * 10 ** (-d1 * 26 / 10) + 4, n1, ha="center", va="bottom", fontsize=14, color=NAVY)
-    ax.text(8.5, 100 * 10 ** (-d2 * 8.5 / 10) + 2, n2, ha="left", va="bottom", fontsize=14, color=NAVY)
-    ax.plot(l1, p1, "o", ms=10, color=PURPLE, zorder=4)
-    ax.text(l1 + 1.2, p1 + 2, f"2 m: {p1:.0f}%", ha="left", va="bottom", fontsize=15, color=PURPLE)
-    ax.plot(l2, p2, "o", ms=10, color=TEAL, zorder=4)
-    ax.text(l2, p2 + 6, f"30 m: {p2:.1f}%", ha="center", va="bottom", fontsize=15, color=TEAL)
-    ax.set_xlim(0, 40); ax.set_ylim(0, 112)
+    db_per_m = sum(alphas(fm)) / 100
+    left = lambda x: 100 * 10 ** (-db_per_m * x / 10)       # noqa: E731
+    ax.plot(ell, left(ell), color=NAVY, lw=2.8)
+    pc = left(ell_c)
+    ax.plot([ell_c, ell_c], [0, pc], color=col, lw=1.2, ls=":")
+    ax.plot(ell_c, pc, "o", ms=11, color=col, zorder=4)
+    if k == 0:
+        ax.text(ell_c + 1.6, 44, f"{pc:.0f}% at 2 m", ha="left", va="top", fontsize=17, color=col)
+    else:
+        ax.text(ell_c, pc + 8, f"{pc:.1f}% at 30 m", ha="center", va="bottom", fontsize=17,
+                color=col)
+    ax.text(39.5, 108, title, ha="right", va="center", fontsize=16, color=NAVY)
+    ax.set_xlim(0, 40); ax.set_ylim(0, 116)
     ax.set_xticks([0, 10, 20, 30, 40]); ax.set_yticks([0, 50, 100])
     ax.set_yticklabels(["0", "50%", "100%"])
-    ax.set_xlabel("length of RG-58 (m)", color=GRAY, fontsize=13)
-    ax.set_ylabel("power remaining", color=GRAY, fontsize=13)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    for s in ("left", "bottom"):
-        ax.spines[s].set_color(RULE)
-    ax.tick_params(colors=GRAY, labelsize=13)
-    save(fig, "L05-power-remaining.svg")
+    ax.set_xlabel("length of RG-58 (m)", color=GRAY, fontsize=14)
+    ax.set_ylabel("power remaining", color=GRAY, fontsize=14)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(RULE)
+    ax.tick_params(colors=GRAY, labelsize=14)
+    save(fig, name)
 
 
 if __name__ == "__main__":
-    waves("voltage")
-    waves("current")
-    infinite_line()
+    wave_currents()
+    for k in range(3):
+        z0_panel(k)
     crest("velocity")
     crest("wavelength")
+    for k in range(3):
+        lossless_panel(k)
     sqrt_approx()
     decay()
     coax_loss()
     attenuation()
-    power_remaining()
+    for k in range(2):
+        power_remaining(k)

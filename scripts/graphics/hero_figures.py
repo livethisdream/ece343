@@ -309,7 +309,36 @@ def l10():
     save(fig, "L10-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10}
+
+def l11():
+    """Lesson 11, moving along the line: on the Smith chart a length of line
+    is a clockwise turn around the center, and half a turn lands on the
+    point opposite."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 241)
+    ax.plot(np.cos(t), np.sin(t), color=to_rgba(BLUE, 0.9), lw=3.2)
+    ax.plot([-1, 1], [0, 0], color=to_rgba(BLUE, 0.4), lw=1.6)
+    for r in (0.3, 1.0, 3.0):                       # circles of constant resistance
+        c, rad = r / (1 + r), 1 / (1 + r)
+        ax.plot(c + rad * np.cos(t), rad * np.sin(t), color=to_rgba(BLUE, 0.34), lw=1.6)
+    for x in (1.0, -1.0):                           # arcs of constant reactance
+        z = np.concatenate([np.linspace(0, 12, 200), np.logspace(1.1, 4, 60)]) + 1j * x
+        g = (z - 1) / (z + 1)
+        ax.plot(g.real, g.imag, color=to_rgba(BLUE, 0.34), lw=1.6)
+    m, a0 = 0.62, np.radians(128)
+    ax.plot(m * np.cos(t), m * np.sin(t), color=to_rgba(PURPLE, 0.4), lw=2.2)
+    arc = np.linspace(a0, a0 - np.pi, 120)          # half a turn, clockwise
+    ax.plot(m * np.cos(arc), m * np.sin(arc), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.plot([m * np.cos(a0), -m * np.cos(a0)], [m * np.sin(a0), -m * np.sin(a0)],
+            color=to_rgba(TEAL, 0.55), lw=2.0, dashes=(2, 3))
+    ax.plot(m * np.cos(a0), m * np.sin(a0), "o", ms=13, color=PURPLE)
+    ax.plot(-m * np.cos(a0), -m * np.sin(a0), "o", ms=13, color=TEAL)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L11-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

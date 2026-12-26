@@ -244,9 +244,9 @@ ways:
   and turning in the completed lab packet.
 - **Practice problems.** Each lesson has a practice set. Upload your work to
   Gradescope before the class two lessons later meets: the Lesson 5 set is due
-  before Lesson 7. We grade it for a genuine, documented attempt, not for
-  correctness. The solutions post when that class meets, so a set turned in
-  after that earns no credit.
+  before Lesson 7. We grade it for a genuine, documented attempt, and we will
+  provide feedback based on that attempt. We post the solutions on the due
+  date, so you will receive no credit for submissions after that point.
 - **Attending Extra Instruction (EI).** Book time with an instructor and come
   with specific questions.
 

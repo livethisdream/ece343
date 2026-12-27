@@ -182,12 +182,33 @@ the rest. The [syllabus](../../syllabus.md)
 has the details, the policies, and the full schedule.
 ::::
 
+::::{frame} How You May Use Generative AI
+:::{present}
+| Work | USAFA level | What you may do |
+| :-- | :-: | :-- |
+| Studying | no limit | Ask AI to explain any topic |
+| Practice sets and labs | 3 | Do the work yourself, then ask AI for feedback |
+| GRs, quizzes, final exam | 0 | Use no AI |
+:::
+
+We are pro-AI. We highly encourage you to use generative AI to learn the
+material outside your graded work, for example to explain a topic or concept
+that is unclear. Check what it tells you against the lesson and the textbook,
+because these tools often get field and transmission-line problems wrong. On
+graded work, USAFA defines seven levels of use, from Level 0, no AI in any
+manner, to Level 6, unrestricted. Each assignment states its level in its
+instructions. Level 3 means you do the work yourself, then may ask AI for
+feedback on it and make your own corrections. Name any AI tool you used, and
+how you used it, in your Documentation statement. The
+[syllabus](../../syllabus.md) lists all seven levels.
+::::
+
 ::::{frame} How Each Lesson Works
 :::{present}
-- **Before class**: read the assigned sections of Ellingson, *Electromagnetics*.
+- **Before class**: read the assigned sections of Ellingson.
 - **In class**: this page, in present mode.
-- **After class**: the practice set, then the page in read mode.
-- **Submit** on Gradescope; ask in EI.
+- **After class**: the page in read mode, then the practice set.
+- **Two lessons later**: the practice set is due on Gradescope and its solutions post.
 :::
 
 Each lesson page is both the slides and the notes. In present mode it shows the
@@ -195,7 +216,9 @@ key points and equations we work through in class; in read mode, the default, it
 adds the full explanation and every step of each derivation. The course text is
 Ellingson, *Electromagnetics*, Vol. 1, which is free online, and each lesson ends
 with the sections to read before the next one. Each lesson also has a practice
-set, with a blank copy to work and a solutions copy to check against. The
+set. Upload your work to Gradescope before the class two lessons later meets:
+the Lesson 5 set is due before Lesson 7. We post the solutions on the due
+date, so a set turned in after that earns no credit. Bring questions to EI. The
 [materials page](../../materials.md) collects the text, the equation sheet, the
 Smith charts, and every handout in one place.
 ::::

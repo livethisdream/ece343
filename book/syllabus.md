@@ -221,7 +221,8 @@ for each module, and each GR assesses that module's learning objectives:
 | GR 3 | 3: Magnetostatics | 6.1 to 7.4 | L33 |
 | GR 4 | 4: Dynamic Fields | 8.1 to 9.5 | Before the final exam; the date will be announced |
 
-Each GR is an **individual effort**, taken out of class. Each learning
+Each GR is an **individual effort**, taken out of class, with **no generative
+AI (Level 0)**. Each learning
 objective on it is graded on a binary scale. A **1** means you have mastered
 the objective; a **0** means you have not mastered it yet. A 0 comes with
 detailed feedback, and you may **revise your work** based on that feedback,
@@ -232,7 +233,7 @@ giving a five-minute technical presentation in class on a relevant topic.
 ### The final exam
 
 The final exam is an **individual effort**, taken during the assigned period in
-finals week. It is graded on a specification scale of 0, 0.5, or 1 for each
+finals week, with **no generative AI (Level 0)**. It is graded on a specification scale of 0, 0.5, or 1 for each
 problem.
 
 ### Engagement credits (EC)
@@ -242,14 +243,18 @@ ways:
 
 - **Labs.** Each module has a lab. You earn credit for taking the measurements
   and turning in the completed lab packet.
-- **Practice problems.** Graded for a genuine, documented attempt, not for
-  correctness.
+- **Practice problems.** Each lesson has a practice set. Upload your work to
+  Gradescope before the class two lessons later meets: the Lesson 5 set is due
+  before Lesson 7. We grade it for a genuine, documented attempt, and we will
+  provide feedback based on that attempt. We post the solutions on the due
+  date, so you will receive no credit for submissions after that point.
 - **Attending Extra Instruction (EI).** Book time with an instructor and come
   with specific questions.
 
 ### Quizzes
 
-Quizzes are short and are an **individual effort**. We give them in class,
+Quizzes are short and are an **individual effort**, with **no generative AI
+(Level 0)**. We give them in class,
 without notice, and you take them on Gradescope, so come to each lesson
 prepared.
 
@@ -329,8 +334,8 @@ with or get help from anyone else, and use only the authorized resources.
 
 In accordance with the Dean's policy for documentation, all ECE assignments
 must have a documentation statement, clearly identified with the word
-**"Documentation."** If you did not collaborate, write **"Documentation:
-None."** Assignments without a documentation statement are incomplete and may
+**"Documentation."** If you had no help, from a person or an AI tool, write
+**"Documentation: None."** Assignments without a documentation statement are incomplete and may
 be returned for completion; a 1-day-late penalty (up to 25%) may be assessed
 in lieu of returning the assignment.
 
@@ -342,13 +347,41 @@ instructor directly.
 
 ### 8. Generative AI
 
-We are **pro-AI**; however, we expect you to use generative AI platforms
-(ChatGPT, Copilot, Claude, etc.) as a **tool**, not as a replacement for your
-own learning. These tools frequently produce incorrect solutions to the
-field and transmission-line problems in this course, and often suggest
-approaches that don't match our objectives. **If you use generative AI on any
-assignment, include a documentation statement** as outlined in the
-Documentation policy.
+We are **pro-AI**. We highly encourage you to use generative AI (ChatGPT,
+Copilot, Claude, and others) to learn the material outside your graded work,
+for example to explain a topic or concept that is unclear. Check what it tells
+you against the lesson and the textbook: these tools frequently produce
+incorrect solutions to the field and transmission-line problems in this
+course, and often suggest approaches that don't match our objectives.
+
+On graded work, USAFA defines seven levels of generative AI use (Dean of
+Faculty guidance, July 2025). A higher level permits everything the levels
+below it permit. Spellcheck and grammar check do not count as generative AI.
+
+| Level | Use | What you may do |
+| :-: | :- | :- |
+| 0 | None | You create your own work without generative AI in any manner. |
+| 1 | Organize and explain | AI may summarize notes or readings and clarify content. It takes no part in the work you submit. |
+| 2 | Brainstorm | AI may help generate first ideas. The work you submit is your own. |
+| 3 | Feedback | You do the work yourself, then may ask AI for feedback on it. You make the revisions, and the work you submit contains nothing AI wrote. |
+| 4 | Co-create and revise | AI may draft or revise with you. You evaluate, revise, and own the content. |
+| 5 | Unrestricted, attributed | You may submit AI-generated content, with full attribution. |
+| 6 | Unrestricted, unattributed | You may use AI freely without attribution. |
+
+**Each assignment states its level in its instructions.** In this course:
+
+| Assignment | Level | What that means here |
+| :- | :-: | :- |
+| Practice problems | 3 | Attempt each problem yourself. You may then ask AI to check your work or explain where it went wrong, and you make the corrections. |
+| Labs | 3 | Your team takes the measurements and writes the code and the report. You may then ask AI for feedback, such as help finding a bug, and you make the fixes. |
+| Graded reviews | 0 | No generative AI from the time you open the GR until you submit it. |
+| Quizzes | 0 | No generative AI. |
+| Final exam | 0 | No generative AI. |
+
+**Document every use of AI on an assignment** in your Documentation statement
+(section 6). Name the tool, say what you gave it, what it gave back, and how
+you used the result. Keep the transcript until final grades are in. You are
+responsible for the accuracy of anything you submit.
 
 ## Course schedule
 

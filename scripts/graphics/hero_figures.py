@@ -413,6 +413,25 @@ def l13():
 
 
 FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13}
+def l14():
+    """Lesson 14, transients: a step bouncing between the two ends of a line,
+    each wave smaller than the one before it."""
+    fig, ax = plt.subplots(figsize=(6.0, 6.4))
+    ax.axis("off")
+    n = 7
+    for x in (0, 1):
+        ax.plot([x, x], [-0.15, n + 0.15], color=to_rgba(BLUE, 0.9), lw=3.2, solid_capstyle="round")
+    for k in range(n):
+        x0, x1 = (0, 1) if k % 2 == 0 else (1, 0)
+        ax.plot([x0, x1], [k, k + 1], color=PURPLE if k % 2 == 0 else TEAL,
+                lw=9.0 * 0.72 ** k + 1.2, solid_capstyle="round")
+    for k in range(1, n + 1):
+        ax.plot(1 if k % 2 else 0, k, "o", ms=11 * 0.85 ** k + 3, color=to_rgba(BLUE, 0.9))
+    ax.set_xlim(-0.08, 1.08); ax.set_ylim(n + 0.3, -0.3)
+    save(fig, "L14-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L14": l14}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

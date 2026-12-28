@@ -8,7 +8,8 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --load:#8e3a80;   /* voltage at the load: purple, as on the lesson's slides */
+          --src:#0b6b7d; }  /* voltage at the source: teal */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -195,7 +196,7 @@ function draw(){
   ctx.setLineDash([5,4]); ctx.strokeStyle = cssVar('--ink3'); ctx.lineWidth = 1.1;
   ctx.beginPath(); ctx.moveTo(mL, yv(p.dc, y2, h2)); ctx.lineTo(mL+pW, yv(p.dc, y2, h2)); ctx.stroke();
   ctx.setLineDash([]);
-  for (const [x, col, lw] of [[0, cssVar('--amber'), 1.8], [1, cssVar('--navy'), 2.6]]){
+  for (const [x, col, lw] of [[0, cssVar('--src'), 1.8], [1, cssVar('--load'), 2.6]]){
     ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
     const M = 1200;
     for (let i=0; i<=M; i++){
@@ -208,8 +209,8 @@ function draw(){
   ctx.beginPath(); ctx.moveTo(tx(t), y2); ctx.lineTo(tx(t), y2 + h2); ctx.stroke();
   ctx.fillStyle = cssVar('--ink3'); ctx.font = '10.5px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   for (let k=0; k<=TMAX; k+=2) ctx.fillText(k === 0 ? '0' : k + 'T', tx(k), y2 + h2 + 4);
-  stext(ctx, 'at the load', mL + 4, y2 - 9, 11, cssVar('--navy'), 'left', true);
-  stext(ctx, 'at the source', mL + 90, y2 - 9, 11, cssVar('--amber'), 'left', true);
+  stext(ctx, 'at the load', mL + 4, y2 - 9, 11, cssVar('--load'), 'left', true);
+  stext(ctx, 'at the source', mL + 90, y2 - 9, 11, cssVar('--src'), 'left', true);
 
   // voltage ticks on both panels
   const step = span > 20 ? 10 : (span > 8 ? 5 : 2);

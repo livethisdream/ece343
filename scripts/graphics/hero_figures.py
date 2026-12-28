@@ -412,7 +412,7 @@ def l13():
     save(fig, "L13-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13}
+
 def l14():
     """Lesson 14, transients: a step bouncing between the two ends of a line,
     each wave smaller than the one before it."""
@@ -431,7 +431,7 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L14": l14}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

@@ -178,6 +178,11 @@ through").
   N+2 meets", so a local build without the private repo has no dead links.
   To preview with every solution:
   `scripts/release_solutions.py --src ../ece343-faculty/Practice/solutions --all`.
+- **No hanging indents, anywhere** (Neil, 2026-12-29: "never ever ever use
+  hanging indents. I hate them"). In a practice set a question or part is a
+  block paragraph: the label starts at the left margin and wrapped lines
+  return to it (`latex/ECE343_Practice_main.tex`, `\flushitems`). The
+  instruction lines under the objective carry no bold.
 - After editing a set, rebuild it and commit in **both** repos: the blank here,
   the source and the SOLUTIONS PDF there.
 

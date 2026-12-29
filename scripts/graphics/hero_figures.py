@@ -431,7 +431,56 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14}
+def l18():
+    """Lesson 18, Coulomb's law: the field lines of three unequal point
+    charges, the arrangement of the lesson's worked example."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    charges = ((-3.0, (-1.9, 2.2)), (1.0, (-1.9, -2.6)), (2.0, (2.0, -0.4)))
+    box, r0 = 4.6, 0.2
+
+    def field(p):
+        e = np.zeros(2)
+        for q, c in charges:
+            r = p - np.array(c)
+            e += q * r / (np.hypot(*r) ** 3 + 1e-12)
+        return e / np.hypot(*e)
+
+    # One polyline per field line: forward from each positive charge, and
+    # backward from the negative one, keeping only the lines that arrive
+    # from outside the picture. Each charge gets lines in proportion to it.
+    for q, c in charges:
+        n = int(round(6 * abs(q)))
+        sgn = 1.0 if q > 0 else -1.0
+        for th in np.linspace(0, 2 * np.pi, n, endpoint=False) + np.pi / n:
+            p = np.array(c) + r0 * np.array([np.cos(th), np.sin(th)])
+            pts, hit = [p], False
+            for _ in range(3000):
+                k1 = field(p); k2 = field(p + sgn * 0.015 * k1)
+                p = p + sgn * 0.03 * k2
+                pts.append(p)
+                if max(abs(p)) > box:
+                    break
+                if any(q2 * q < 0 and np.hypot(*(p - np.array(c2))) < r0 for q2, c2 in charges):
+                    hit = True
+                    break
+            if sgn < 0 and hit:
+                continue                # already drawn from the positive end
+            pts = np.array(pts)[::3]
+            if len(pts) < 4:
+                continue
+            ax.plot(pts[:, 0], pts[:, 1], color=BLUE, lw=1.5, alpha=0.75, solid_capstyle="round")
+            m = min(len(pts) - 2, max(1, int(len(pts) * 0.4)))
+            a, b = (pts[m], pts[m + 1]) if sgn > 0 else (pts[m + 1], pts[m])
+            ax.annotate("", xy=b, xytext=a,
+                        arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=0, mutation_scale=15))
+    for q, c in charges:
+        ax.add_patch(Circle(c, 0.13 + 0.05 * abs(q), fc=PURPLE if q > 0 else TEAL, ec="none", zorder=5))
+    ax.set_xlim(-box, box); ax.set_ylim(-box, box)
+    save(fig, "L18-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L18": l18}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --red:#b01e24; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px;
@@ -193,7 +193,7 @@ function trace(x, y, dir){
 function draw(){
   if (!W) return;
   ctx.clearRect(0,0,W,H);
-  const navy = cssVar('--navy'), mid = cssVar('--mid'), amber = cssVar('--amber'), red = cssVar('--red'), ink3 = cssVar('--ink3');
+  const navy = cssVar('--navy'), mid = cssVar('--mid'), purple = cssVar('--purple'), red = cssVar('--red'), ink3 = cssVar('--ink3');
 
   // grid, 1 m
   ctx.strokeStyle = '#eef3f8'; ctx.lineWidth = 1;
@@ -257,12 +257,12 @@ function draw(){
       stext(ctx, 'E' + '₁₂₃'[n], ppx + e[0]*s*1.12, ppy - e[1]*s*1.12, 11, state.q[n] > 0 ? red : mid, 'center', true);
     }
   }
-  if (em > 0) arrow(ppx, ppy, ppx + ex*LEN/big, ppy - ey*LEN/big, amber, 2.6, 9);
-  ctx.fillStyle = '#fff'; ctx.strokeStyle = amber; ctx.lineWidth = 2;
+  if (em > 0) arrow(ppx, ppy, ppx + ex*LEN/big, ppy - ey*LEN/big, purple, 2.6, 9);
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = purple; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(ppx, ppy, 6, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
   // the label sits on the side of the probe away from the total field
   const ux = em > 0 ? ex/em : 0, uy = em > 0 ? ey/em : 1;
-  stext(ctx, 'probe', ppx - ux*26, ppy + uy*20, 11, amber, 'center', true);
+  stext(ctx, 'probe', ppx - ux*26, ppy + uy*20, 11, purple, 'center', true);
 
   // the charges
   for (let n = 0; n < 3; n++){

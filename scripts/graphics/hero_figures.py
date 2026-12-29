@@ -549,8 +549,30 @@ def l19():
 
 
 
+def l20():
+    """Lesson 20, Gauss's law: the field lines of a point charge crossing a
+    closed surface drawn around it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    R = 1.25
+    t = np.linspace(0, 2 * np.pi, 181)
+    for th in np.linspace(0, 2 * np.pi, 16, endpoint=False):
+        u = np.array([np.cos(th), np.sin(th)])
+        nrm = np.array([-u[1], u[0]])
+        ax.plot(*zip(0.2 * u, 1.95 * u), color=to_rgba(BLUE, 0.6), lw=2.4, solid_capstyle="butt")
+        tip, base = 2.15 * u, 1.93 * u
+        ax.fill(*zip(tip, base + 0.075 * nrm, base - 0.075 * nrm), color=BLUE, lw=0)
+        ax.plot(*(R * u), "o", ms=8, color=TEAL)
+    ax.plot(R * np.cos(t), R * np.sin(t), color=TEAL, lw=5.0)
+    half = t[t >= np.pi]
+    ax.plot(R * np.cos(half), 0.3 * R * np.sin(half), color=to_rgba(TEAL, 0.6), lw=2.0)
+    ax.plot(0, 0, "o", ms=20, color=PURPLE)
+    ax.set_xlim(-2.25, 2.25); ax.set_ylim(-2.25, 2.25)
+    save(fig, "L20-hero.svg")
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19}
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

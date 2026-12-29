@@ -363,18 +363,20 @@ def gradient():
             arrow(ax, (x, y), (x + 0.16 * x, y + 0.16 * y), color=BLUE, lw=1.5, ms=10)
     # the point the text evaluates: its gradient 2x + 2y, and a step dl at an
     # angle α from it
+    # dl is purple and the gradient teal, as in Lessons 18 and 22, where the
+    # step dl is purple and the field E = -grad V is teal (Neil, 2026-12-29)
     al = np.radians(70)
     d = 1.0 * np.array([np.cos(np.pi / 4 + al), np.sin(np.pi / 4 + al)])
-    arrow(ax, (1, 1), (1.72, 1.72), color=PURPLE, lw=3.0, ms=18)
-    arrow(ax, (1, 1), (1 + d[0], 1 + d[1]), color=TEAL, lw=2.6, ms=16)
+    arrow(ax, (1, 1), (1.72, 1.72), color=TEAL, lw=3.0, ms=18)
+    arrow(ax, (1, 1), (1 + d[0], 1 + d[1]), color=PURPLE, lw=2.6, ms=16)
     a = np.linspace(np.pi / 4, np.pi / 4 + al, 20)
     ax.plot(1 + 0.5 * np.cos(a), 1 + 0.5 * np.sin(a), color=GRAY, lw=1.2)
     ax.plot([1], [1], "o", color=NAVY, ms=8, zorder=5)
     m = np.pi / 4 + al / 2
     txt(ax, (1 + 0.72 * np.cos(m), 1 + 0.72 * np.sin(m)), "α", color=GRAY, size=15)
-    txt(ax, (2.0, 2.0), "∇f", color=PURPLE)
-    ax.text(0.5, 2.22, "d", color=TEAL, fontsize=17, ha="right", va="center", fontstyle="italic")
-    ax.text(0.5, 2.22, "l", color=TEAL, fontsize=17, ha="left", va="center", fontweight="bold")
+    txt(ax, (2.0, 2.0), "∇f", color=TEAL)
+    ax.text(0.5, 2.22, "d", color=PURPLE, fontsize=17, ha="right", va="center", fontstyle="italic")
+    ax.text(0.5, 2.22, "l", color=PURPLE, fontsize=17, ha="left", va="center", fontweight="bold")
     save(fig, "L17-gradient.svg")
 
 

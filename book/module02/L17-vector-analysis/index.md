@@ -381,7 +381,7 @@ coordinates; each one has its own derivation below.
      style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The change in $f$ depends on the angle $\alpha$ between the step and the gradient.
-$$df = \class{q1}{\nabla f} \cdot \class{q2}{d\mathbf{l}} = \vert\nabla f\vert\ \vert d\mathbf{l}\vert\cos\alpha$$
+$$df = \class{q2}{\nabla f} \cdot \class{q1}{d\mathbf{l}} = \vert\nabla f\vert\ \vert d\mathbf{l}\vert\cos\alpha$$
 :::
 :::{step} A step along the gradient has $\alpha = 0$ and the largest $df$, so $\nabla f$ points the way $f$ increases fastest, at the rate $\vert\nabla f\vert$.
 :::
@@ -389,7 +389,7 @@ $$df = \class{q1}{\nabla f} \cdot \class{q2}{d\mathbf{l}} = \vert\nabla f\vert\ 
 :::
 :::{step} The figure shows $f = x^2 + y^2$, whose level curves are circles.
 :class: result
-$$\nabla f = \hat{\mathbf{x}}\  2x + \hat{\mathbf{y}}\  2y, \qquad \class{q1}{\nabla f(1, 1)} = 2\hat{\mathbf{x}} + 2\hat{\mathbf{y}}$$
+$$\nabla f = \hat{\mathbf{x}}\  2x + \hat{\mathbf{y}}\  2y, \qquad \class{q2}{\nabla f(1, 1)} = 2\hat{\mathbf{x}} + 2\hat{\mathbf{y}}$$
 :::
 :::{takeaway}
 In Lesson 22 the electric field is $\mathbf{E} = -\nabla V$, so it points downhill in potential, across the equipotentials.

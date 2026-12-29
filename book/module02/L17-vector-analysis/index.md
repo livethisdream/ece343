@@ -377,18 +377,17 @@ coordinates; each one has its own derivation below.
 ::::{frame} The Gradient Points Uphill
 :::{present}
 <img src="../../viz/img/L17-gradient.svg"
-     alt="Circular level curves of f equals x squared plus y squared, with gradient arrows pointing straight outward, perpendicular to the curves, and longer farther from the origin. Three points on one level curve each carry the gradient and a step d l of the same length: at the first the step runs along the gradient and d f is largest, at the point (1, 1) the step is at the angle alpha from the gradient, and at the third the step runs along the level curve and d f is zero"
+     alt="Circular level curves of f equals x squared plus y squared, labeled f equals 1, 2, 3, and 4, which crowd closer together away from the origin. Gradient arrows point straight outward across the curves and grow longer where the curves crowd; a heavier arrow shows the gradient at the point (1, 1)"
      style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} The figure shows $f = x^2 + y^2$. Its level curves are circles, and three steps $\class{q1}{d\mathbf{l}}$ of equal length start on one of them.
-$$\class{q2}{\nabla f} = \hat{\mathbf{x}}\  2x + \hat{\mathbf{y}}\  2y$$
+:::{step} The curves are **level surfaces** of $f = x^2 + y^2$. Along each one $f$ does not change.
 :::
-:::{step} Each step changes $f$ by the gradient dotted with the step, so $df$ depends on the angle $\alpha$ between them.
-$$df = \class{q2}{\nabla f} \cdot \class{q1}{d\mathbf{l}} = \vert\nabla f\vert\ \vert d\mathbf{l}\vert\cos\alpha$$
+:::{step} The gradient points the way $f$ increases fastest, which is straight uphill.
+$$\nabla f = \hat{\mathbf{x}}\  2x + \hat{\mathbf{y}}\  2y$$
 :::
-:::{step} The step along the gradient has $\alpha = 0$ and the largest $df$, so $\nabla f$ points the way $f$ increases fastest.
+:::{step} It crosses every level surface at a right angle.
 :::
-:::{step} The step along the level curve stays on a **level surface**, where $df = 0$. Then $\cos\alpha = 0$, so the gradient is perpendicular to it.
+:::{step} Its magnitude is the slope, so the arrows grow where the level curves crowd together.
 :class: result
 :::
 
@@ -396,27 +395,25 @@ $$df = \class{q2}{\nabla f} \cdot \class{q1}{d\mathbf{l}} = \vert\nabla f\vert\ 
 In Lesson 22 the electric field is $\mathbf{E} = -\nabla V$, so it points downhill in potential, across the equipotentials.
 :::
 
-All three facts come from $df = \nabla f \cdot d\mathbf{l} = |\nabla f|\ |d\mathbf{l}|\cos\alpha$,
-where $\alpha$ is the angle between the step and the gradient. For a step of
-fixed length, $df$ is largest when $\alpha = 0$, so the gradient points in the
+All three facts come from the result of the last frame,
+$df = \nabla f \cdot d\mathbf{l} = |\nabla f|\ |d\mathbf{l}|\cos\alpha$, where
+$\alpha$ is the angle between the step and the gradient. For a step of fixed
+length, $df$ is largest when $\alpha = 0$, so the gradient points in the
 direction of fastest increase, and the rate of increase in that direction is
 $|\nabla f|$. Along a **level surface**, where $f$ is constant, $df = 0$ for
 every step, so $\cos\alpha = 0$: the gradient is perpendicular to the level
 surface.
 
-The figure shows $f = x^2 + y^2$, whose level curves are circles. Three points
-on the curve $f = 2$ each carry the gradient, in teal, and a step
-$d\mathbf{l}$, in purple. The three steps have the same length and the three
-gradients have the same magnitude, so only the angle $\alpha$ differs. The
-step along the gradient gives the largest $df$. The step at the point $(1, 1)$
-is at an angle $\alpha$ from the gradient, and its $df$ is smaller by
-$\cos\alpha$. The step along the level curve gives $df = 0$. In Cartesian
-form, $\nabla f = \hat{\mathbf{x}}\  2x + \hat{\mathbf{y}}\  2y$. At the point
+The figure shows $f = x^2 + y^2$, whose level curves are circles, drawn in equal
+steps of $f$. In Cartesian
+form, $\nabla f = \hat{\mathbf{x}}\  2x + \hat{\mathbf{y}}\  2y$. At the marked point
 $(1, 1)$ that is $2\hat{\mathbf{x}} + 2\hat{\mathbf{y}}$, with magnitude
 $2\sqrt{2} = 2.83$. The same function in cylindrical coordinates is
 $f = \rho^2$, and $\nabla f = \hat{\boldsymbol{\rho}}\  2\rho$: at $(1, 1)$,
 $\rho = \sqrt{2}$, and the magnitude is again $2\sqrt{2}$, pointing straight
-outward. The gradient does not depend on the coordinate system, only its
+outward. The magnitude $2\rho$ grows with distance, which is why the level
+curves crowd together away from the origin. The gradient does not depend on the
+coordinate system, only its
 components do. In Lesson 22 the electric field is the negative gradient of the
 potential, $\mathbf{E} = -\nabla V$, so the field points downhill in potential
 and crosses every equipotential surface at a right angle.

@@ -351,52 +351,30 @@ def gradient():
         ax.plot([-0.06, 0.06], [k, k], color=GRAY, lw=1.0)
         txt(ax, (k, -0.24), str(k), color=GRAY, size=12, italic=False)
         txt(ax, (-0.2, k), str(k), color=GRAY, size=12, italic=False)
+    # The gradient and nothing else (Neil, 2026-12-29: "that slide is over
+    # complicating the gradient"): level curves of f = x^2 + y^2 in equal
+    # steps of f, and the gradient at a grid of points. The arrows point
+    # straight across the curves and grow where the curves crowd. No step dl,
+    # no angle: "Gradient Means Change" derives df = grad f . dl.
     t = np.linspace(0, 2 * np.pi, 200)
+    ray = np.radians(250)
     for c in (1, 2, 3, 4):                      # f = x^2 + y^2 in equal steps
         r = np.sqrt(c)
         ax.plot(r * np.cos(t), r * np.sin(t), color=GRAY, lw=1.0)
+        ax.text(r * np.cos(ray), r * np.sin(ray), f"f = {c}", color=GRAY, fontsize=11.5,
+                ha="center", va="center", fontstyle="italic",
+                bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.9))
     g = np.linspace(-1.6, 1.6, 5)
     for x in g:
         for y in g:
-            # the small arrows fill in the gradient field away from the three
-            # marked points, which sit in three of the quadrants
-            if (abs(x) < 1e-9 and abs(y) < 1e-9) or not (x < -0.5 and y < -0.5 or abs(x) < 1e-9 or abs(y) < 1e-9):
+            if abs(x) < 1e-9 and abs(y) < 1e-9:
                 continue
+            if (x > 0.5 and y > 0.5) or (-1.0 < x < -0.5 and y < -1.5):
+                continue                        # room for the marked arrow and the labels
             arrow(ax, (x, y), (x + 0.16 * x, y + 0.16 * y), color=BLUE, lw=1.5, ms=10)
-
-    # Three steps dl of equal length, each from a point on the level curve
-    # f = 2, where the gradient has the same size (Neil, 2026-12-29: "why does
-    # dl point in the direction it does?"). One step for each claim on the
-    # slide: along the gradient (largest df), at an angle α (df falls by
-    # cos α), and along the level curve (df = 0). dl is purple and the
-    # gradient teal, as in Lessons 18 and 22.
-    def dl_label(p, ha_split=0.0):
-        ax.text(p[0], p[1], "d", color=PURPLE, fontsize=17, ha="right", va="center", fontstyle="italic")
-        ax.text(p[0], p[1], "l", color=PURPLE, fontsize=17, ha="left", va="center", fontweight="bold")
-
-    L, G = 0.85, 1.0                      # lengths of dl and of the drawn gradient
-    for ang, al, note, npos in ((135, 0, "α = 0\ndf largest", (-1.2, 2.33)),
-                                (45, 50, None, None),
-                                (-45, 90, "α = 90°\ndf = 0", (1.6, -2.2))):
-        th = np.radians(ang)
-        p = np.array([np.sqrt(2) * np.cos(th), np.sqrt(2) * np.sin(th)])
-        u = np.array([np.cos(th), np.sin(th)])                      # along the gradient
-        d = np.array([np.cos(th + np.radians(al)), np.sin(th + np.radians(al))])
-        arrow(ax, p, p + G * u, color=TEAL, lw=3.0, ms=18)
-        # a step along the gradient is drawn beside it, not on top of it
-        off = 0.13 * np.array([-u[1], u[0]]) if al == 0 else np.zeros(2)
-        arrow(ax, p + off, p + off + L * d, color=PURPLE, lw=2.6, ms=16)
-        ax.plot([p[0]], [p[1]], "o", color=NAVY, ms=8, zorder=5)
-        if note:
-            ax.text(npos[0], npos[1], note, color=GRAY, fontsize=12.5, ha="center", va="center",
-                    linespacing=1.25)
-        if al == 50:
-            a = np.linspace(th, th + np.radians(al), 20)
-            ax.plot(p[0] + 0.5 * np.cos(a), p[1] + 0.5 * np.sin(a), color=GRAY, lw=1.2)
-            m = th + np.radians(al) / 2
-            txt(ax, p + 0.7 * np.array([np.cos(m), np.sin(m)]), "α", color=GRAY, size=15)
-            txt(ax, p + (G + 0.28) * u + (0.05, 0), "∇f", color=TEAL)
-            dl_label(p + (L + 0.24) * d)
+    arrow(ax, (1, 1), (1.64, 1.64), color=NAVY, lw=3.0, ms=18)
+    ax.plot([1], [1], "o", color=NAVY, ms=8, zorder=5)
+    txt(ax, (1.95, 1.9), "∇f", color=NAVY)
     save(fig, "L17-gradient.svg")
 
 

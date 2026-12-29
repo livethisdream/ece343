@@ -548,6 +548,31 @@ def l19():
     save(fig, "L19-hero.svg")
 
 
+def l21():
+    """Lesson 21, Gauss's law at a point: a closed surface shrinking onto one
+    point, and the flux that leaves the smallest one."""
+    fig, ax = plt.subplots(figsize=(6.0, 6.0))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 181)
+
+    def blob(s):
+        r = s * (1 + 0.13 * np.cos(3 * t + 0.6) + 0.08 * np.sin(2 * t))
+        return r * np.cos(t), r * np.sin(t)
+
+    for s, a in ((2.3, 0.3), (1.75, 0.45), (1.25, 0.65)):
+        ax.plot(*blob(s), color=to_rgba(BLUE, a), lw=2.4)
+    x, y = blob(0.72)
+    ax.fill(x, y, color=to_rgba(TEAL, 0.25), lw=0)
+    ax.plot(x, y, color=PURPLE, lw=5.0)
+    for i in range(8, 180, 22):
+        u = np.array([x[i], y[i]]); n = u / np.hypot(*u)
+        p, q = u + 0.1 * n, u + 0.52 * n
+        ax.plot([p[0], q[0]], [p[1], q[1]], color=BLUE, lw=4.0, solid_capstyle="butt")
+        w = 0.11 * np.array([-n[1], n[0]])
+        ax.fill(*zip(q + w, q - w, q + 0.26 * n), color=BLUE, lw=0)
+    ax.plot(0, 0, "o", ms=12, color=TEAL)
+    ax.set_xlim(-2.75, 2.75); ax.set_ylim(-2.75, 2.75)
+    save(fig, "L21-hero.svg")
 
 def l20():
     """Lesson 20, Gauss's law: the field lines of a point charge crossing a
@@ -573,6 +598,30 @@ def l20():
 
 
 FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L21": l21}
+
+
+FIGS = {
+    "L02": l02,
+    "L03": l03,
+    "L04": l04,
+    "L05": l05,
+    "L06": l06,
+    "L07": l07,
+    "L08": l08,
+    "L09": l09,
+    "L10": l10,
+    "L11": l11,
+    "L12": l12,
+    "L13": l13,
+    "L14": l14,
+    "L17": l17,
+    "L18": l18,
+    "L19": l19,
+    "L20": l20,
+    "L21": l21,
+}
+
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

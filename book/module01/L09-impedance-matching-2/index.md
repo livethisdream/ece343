@@ -86,7 +86,7 @@ result has the same form as before with the sign of the numerator flipped. A
 match is still $y = 1$.
 ::::
 
-::::{frame} A Parallel Element Cancels the Leftover Susceptance
+::::{frame} A Parallel Element Cancels Susceptance
 :class: figure-first
 
 :::{present}
@@ -114,7 +114,7 @@ susceptance of $-jb$ leaves $y = 1$, and the source sees $Z_0$. The next two
 frames find the two unknowns, $b$ and $d$.
 ::::
 
-::::{frame} The Magnitude of Γ Sets the Susceptance
+::::{frame} |Γ| Sets the Susceptance
 :class: chain
 
 :::{step} At the matching point we substitute $y = 1 + jb$ into the admittance form of $\Gamma$.
@@ -144,7 +144,7 @@ matching points has the same size as the reactance at the series matching
 points.
 ::::
 
-::::{frame} The Phase of Γ Sets the Distance
+::::{frame} The Phase Sets the Distance
 :::{present}
 <img src="../../viz/img/L09-rotation.svg"
      alt="The complex plane of Gamma with a circle of constant magnitude. The load sits on the circle at the angle theta Gamma, in the second quadrant. An arc labeled 2 beta d runs clockwise along the circle from the load to the matching point, where y is 1 plus jb, at the angle theta d below the real axis."
@@ -276,7 +276,7 @@ a third of a wavelength away.
 | 2 | $+j11.7$ mS | inductor, $13.6$ nH |
 ::::
 
-::::{frame} A Stub Is a Susceptance Made of Line
+::::{frame} A Stub Is a Susceptance
 :class: compare
 
 :::{step} Lesson 7 gave the input impedance of a shorted stub. Its admittance is $y = Z_0/Z_\text{in}$, with $1/j = -j$.

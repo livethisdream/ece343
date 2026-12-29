@@ -78,7 +78,7 @@ quantities and material properties at the end are what the waves are made of.
 The figure draws one picture for each idea, in the order the lesson takes them.
 ::::
 
-::::{frame} A Field Has a Value at Every Point
+::::{frame} A Field Has a Value Everywhere
 :class: compare
 
 :::{step} A **scalar field** has a magnitude at every point, such as the potential $V$ around two charges.
@@ -106,7 +106,7 @@ which the potential decreases fastest, which you can see by comparing the two
 figures.
 ::::
 
-::::{frame} A Wave Keeps Its Shape and Moves
+::::{frame} A Wave Is a Moving Shape
 :class: figure-first
 
 :::{present}
@@ -134,7 +134,7 @@ $x = a + v\Delta t$. In general, any function of $x - vt$ is a wave moving in
 $+x$ at speed $v$, and any function of $x + vt$ moves in $-x$.
 ::::
 
-::::{frame} A Sinusoidal Wave Repeats in Time and in Space
+::::{frame} Period in Time, Wavelength in Space
 :::{present}
 <img src="../../viz/img/L02-sinusoid.svg"
      alt="A sinusoidal wave plotted against time at one position, with one period T marked between two crests, and against position at one instant, with one wavelength lambda marked between two crests"
@@ -223,7 +223,7 @@ that $\cos\theta = \text{Re}\left[e^{j\theta}\right]$, the real part of a
 point on the unit circle, which is the idea behind phasors.
 ::::
 
-::::{frame} A Phasor Is the Amplitude and Phase in One Number
+::::{frame} A Phasor Holds Amplitude and Phase
 :::{present}
 <img src="../../viz/img/L02-phasor.svg"
      alt="A phasor drawn in the complex plane as an arrow of length A at angle phi from the real axis; its projection on the real axis is A cosine phi, the value of the sinusoid at time zero"
@@ -254,7 +254,7 @@ $e^{j\omega t}$, so we can work with the phasors alone and restore the time
 dependence at the end.
 ::::
 
-::::{frame} A Phasor Is the Rotating Arrow at t = 0
+::::{frame} Phasor: The Arrow at t = 0
 :class: viz-frame
 
 :::{present}
@@ -277,7 +277,7 @@ change $A$ and it grows or shrinks. A phasor is a snapshot of the rotating arrow
 at $t = 0$, and that snapshot is enough to rebuild the whole signal.
 ::::
 
-::::{frame} A Derivative in Time Becomes Multiplication by jω
+::::{frame} A Time Derivative Becomes jω
 :class: chain
 
 :::{step} The phasor does not depend on time, so the derivative acts only on $e^{j\omega t}$.
@@ -382,7 +382,7 @@ $$\frac{0.5}{1.33} \times 360^\circ = 135^\circ$$
 :::
 ::::
 
-::::{frame} E Is the Force on a Unit Charge
+::::{frame} E Is Force per Unit Charge
 :::{present}
 <img src="../../viz/img/L02-e-force.svg"
      alt="Two charged plates, positive above and negative below, with the electric field E pointing down between them through a dielectric of permittivity epsilon; a positive test charge q between the plates feels a downward force F equal to q E"
@@ -411,7 +411,7 @@ smaller $\mathbf{E}$, which is why a dielectric increases a capacitor's
 capacitance.
 ::::
 
-::::{frame} B Sets the Force on a Moving Charge
+::::{frame} B Acts on Moving Charge
 :::{present}
 <img src="../../viz/img/L02-b-force.svg"
      alt="A positive charge q moving to the right with velocity v through a magnetic flux density B that points into the page; the force F equal to q v cross B points up, and the path of the charge curves upward"
@@ -440,7 +440,7 @@ $c = 1/\sqrt{\mu_0\epsilon_0} = 3.00 \times 10^8$ m/s. We quote this result
 here; Lesson 35 derives it from Maxwell's equations.
 ::::
 
-::::{frame} In a Conductor, the Field Drives a Current
+::::{frame} The Field Drives a Current
 :class: figure-first
 
 :::{present}
@@ -476,7 +476,7 @@ $\mu$, and $\sigma$ describe everything a material does to an electromagnetic
 field in this course.
 ::::
 
-::::{frame} A Simple Material Has Constant ε, μ, and σ
+::::{frame} Simple Materials: Constant ε, μ, σ
 :::{present}
 | Property | $\epsilon$, $\mu$, $\sigma$ do not depend on |
 | :-- | :-- |

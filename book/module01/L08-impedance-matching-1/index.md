@@ -53,7 +53,7 @@ Lesson 7 also showed that the load absorbs only $1 - \vert\Gamma\vert^2$ of the
 incident power.
 ::::
 
-::::{frame} A Matching Network Removes the Reflected Wave
+::::{frame} Matching Removes the Reflected Wave
 :class: compare
 
 :::{step} Without a match, the load reflects part of the incident wave, and the two waves form a standing wave on the whole line.
@@ -90,7 +90,7 @@ network and the load both waves are still present. Matching does not change
 the load; it changes what the line and the source see.
 ::::
 
-::::{frame} In Normalized Impedance, a Match Is z = 1
+::::{frame} A Match Is z = 1
 :class: chain
 
 :::{step} We divide every impedance by $Z_0$, which defines the **normalized impedance** $z = r + jx$.
@@ -122,7 +122,7 @@ relations let us move freely between impedance and reflection coefficient at
 any point on the line, which is the move the rest of this lesson depends on.
 ::::
 
-::::{frame} A Length of Line and One Series Component Make the Match
+::::{frame} A Line and One Series Component
 :class: figure-first
 
 :::{present}
@@ -155,7 +155,7 @@ has two unknowns, the distance $d$ and the reactance $x$, and the next two
 frames find them.
 ::::
 
-::::{frame} The Magnitude of Γ Sets the Reactance
+::::{frame} |Γ| Sets the Reactance
 :::{present}
 <img src="../../viz/img/L08-reactance.svg"
      alt="The complex plane of the reflection coefficient. A circle about the origin holds every point with the load's magnitude of gamma. A second curve holds every point where z = 1 plus jx. The two cross twice, once above the real axis where x is positive and once below it where x is negative."
@@ -197,7 +197,7 @@ positive, and once below it, where $x$ is negative. Lesson 10 builds the Smith
 chart from curves like the teal one.
 ::::
 
-::::{frame} The Phase of Γ Sets the Distance
+::::{frame} The Phase Sets the Distance
 :::{present}
 <img src="../../viz/img/L08-distance.svg"
      alt="The complex plane of the reflection coefficient. The load sits on a circle about the origin at the angle theta gamma. An arrow along the circle, labeled 2 beta d, turns clockwise from the load to the matching point, which sits at the angle theta d."
@@ -233,7 +233,7 @@ range of the angles. Each sign of $x$ has its own phase $\theta_d$, so each
 matching point has its own distance.
 ::::
 
-::::{frame} Worked Example: The Load, the Reactance, and the Phase
+::::{frame} Worked Example: Reactance and Phase
 :class: chain
 
 :::{step} The load is $Z_L = 33.9 + j17.9\ \Omega$ on a $50\ \Omega$ line at 1 GHz. We divide it by $50\ \Omega$.
@@ -400,7 +400,7 @@ is too small to build accurately at the design frequency, the inductor and the
 longer line may be the practical design.
 ::::
 
-::::{frame} Five Steps Match a Load with One Series Component
+::::{frame} Five Steps to a Series Match
 :class: chain
 
 :::{step} We normalize the load.

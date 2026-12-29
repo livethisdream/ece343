@@ -58,7 +58,7 @@ source is a step, so the first task is to confirm that the same two results
 hold for a step, and then we apply them at both ends of the line.
 ::::
 
-::::{frame} A Step Travels Down a Lossless Line Unchanged
+::::{frame} A Step Travels Unchanged
 :::{present}
 <img src="../../viz/img/L14-step-travel.svg"
      alt="Two plots along the line from z = minus l to z = 0. In the upper plot the voltage is a step of height f whose front has moved toward the load at the speed v p. In the lower plot the current is a step of height f over Z0 whose front has moved the same distance."
@@ -96,7 +96,7 @@ equations are also linear, so the responses to several steps add, and we can
 follow each wave separately and sum them.
 ::::
 
-::::{frame} At Turn-On the Source Sees Only Z₀
+::::{frame} At Turn-On the Source Sees Z₀
 :::{present}
 <img src="../../viz/img/L14-turn-on.svg"
      alt="A source V s with series resistance Z s connects through a switch, closed at t = 0, to a line of characteristic impedance Z0 that runs from z = minus l to z = 0. The voltage V1 plus appears across the input of the line and the current I1 plus flows into it. The load Z L at the far end appears in a faded gray."
@@ -127,7 +127,7 @@ law around the source and the line's input gives a voltage divider between
 $Z_s$ and $Z_0$. The load does not appear in the result.
 ::::
 
-::::{frame} The Load Reflects the Step at t = T
+::::{frame} The Load Reflects the Step
 :class: figure-first
 
 :::{present}
@@ -161,7 +161,7 @@ arrives, and afterward, when the reflected wave is on its way back and the
 part of the line it has passed holds the sum of the two waves.
 ::::
 
-::::{frame} The Source Resistance Reflects the Returning Wave
+::::{frame} The Source End Reflects Too
 :class: chain
 
 :::{step} At $t = 2T$ the reflected wave reaches the source, and a new forward wave $V_2^+$ appears. Kirchhoff's voltage law now holds three waves.
@@ -262,7 +262,7 @@ the product is negative the jumps alternate in sign, as they do in the worked
 example below.
 ::::
 
-::::{frame} The Jumps Add Up to a Geometric Series
+::::{frame} The Jumps Form a Geometric Series
 :class: chain
 
 :::{step} After many round trips the load voltage is a **geometric series** with ratio $\Gamma_L\Gamma_s$. It converges when $\vert\Gamma_L\Gamma_s\vert < 1$.
@@ -286,7 +286,7 @@ product of the two sums and expand the numerator: the $Z_L Z_s$ and $Z_0^2$
 terms cancel, and the four cross terms leave $2Z_0Z_L + 2Z_0Z_s$.
 ::::
 
-::::{frame} The Steady State Is the DC Voltage Divider
+::::{frame} Steady State Is the DC Divider
 :class: chain
 
 :::{step} We write the other factor, $1 + \Gamma_L$, in terms of the impedances as well.
@@ -391,7 +391,7 @@ each interval beside the load line.
 :::
 ::::
 
-::::{frame} The Load Voltage Settles to the DC Value in Shrinking Steps
+::::{frame} The Load Voltage Settles
 :class: figure-first
 
 :::{present}

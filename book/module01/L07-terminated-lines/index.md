@@ -69,7 +69,7 @@ $z = -\ell$, so the line is $\ell$ long. Today we evaluate the voltage and the
 current at the source end.
 ::::
 
-::::{frame} The Source Sees the Input Impedance of the Line
+::::{frame} The Source Sees the Input Impedance
 :::{present}
 <img src="../../viz/img/L07-input-impedance.svg"
      alt="Above: a load ZL at z = 0 terminates a line of characteristic impedance Z0, and Zin is the impedance looking into the line at z = minus ell. Below: the same pair of terminals with the single impedance Zin across them"
@@ -97,7 +97,7 @@ equivalence is what makes $Z_\text{in}$ useful. It reduces any line and load to
 one impedance in the source's circuit.
 ::::
 
-::::{frame} The Amplitude Cancels at the Source End
+::::{frame} The Amplitude Cancels
 :class: chain
 
 :::{step} We substitute $z = -\ell$ into the voltage and the current, which exchanges the signs of the two exponents.
@@ -212,7 +212,7 @@ curve is the resistance and the teal curve is the reactance. The dots
 mark where the input resistance equals $Z_0$; Lesson 8 uses them.
 ::::
 
-::::{frame} The Line and Its Load Form a Voltage Divider with the Source
+::::{frame} A Voltage Divider at the Source
 :class: figure-first
 
 :::{present}
@@ -241,7 +241,7 @@ voltage is the sum of the incident and reflected waves at $z = -\ell$, not the
 incident wave alone.
 ::::
 
-::::{frame} The Divider Sets the Amplitude of the Incident Wave
+::::{frame} The Divider Sets the Incident Wave
 :class: chain
 
 :::{step} The wave solution and the voltage divider describe the same voltage at $z = -\ell$, so we set them equal.
@@ -316,7 +316,7 @@ $90^\circ$ apart and add to $5 - j2.5\ \text{V}$.
 :::
 ::::
 
-::::{frame} A Shorted or an Open Line Is a Pure Reactance
+::::{frame} Shorted and Open Lines Are Reactive
 :class: compare
 
 :::{step} A short circuit has $Z_L = 0$, which we substitute directly.
@@ -350,7 +350,7 @@ is inductive. The two figures plot each reactance against the length of the
 line, from zero to $\lambda/2$.
 ::::
 
-::::{frame} A Stub Stands In for an Inductor or a Capacitor
+::::{frame} A Stub Replaces L or C
 :::{present}
 <img src="../../viz/img/L07-stubs.svg"
      alt="A shorted stub shorter than a quarter wavelength acts as an inductor, and an open stub shorter than a quarter wavelength acts as a capacitor"
@@ -497,7 +497,7 @@ are a number and minus its own conjugate, which is purely imaginary, so the real
 part removes them. What remains does not depend on $z$.
 ::::
 
-::::{frame} The Load Absorbs the Incident Power Minus the Reflected Power
+::::{frame} Incident Minus Reflected Power
 :::{present}
 <img src="../../viz/img/L07-power.svg"
      alt="The end of a line and its load. A wide arrow labeled P inc points toward the load, a thinner arrow labeled magnitude of Gamma squared times P inc points back toward the source, and an arrow labeled P enters the load"

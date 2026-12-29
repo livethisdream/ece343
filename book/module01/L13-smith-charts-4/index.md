@@ -40,7 +40,7 @@ from the load, then a stub of length $\ell$ in shunt. Work along on a
 :::
 ::::
 
-::::{frame} A Single-Stub Tuner Is a Line and a Shunt Stub
+::::{frame} The Single-Stub Tuner
 :::{present}
 <img src="../../viz/img/L13-stub-tuner.svg"
      alt="A transmission line of characteristic impedance Z0 runs from the source on the left to the load Z L on the right. A distance d from the load, a second length of line, the stub, hangs below the main line and connects across it; its length is l and its far end is a short or an open. Looking toward the load from the junction, the normalized admittance is 1 plus or minus jb."
@@ -67,7 +67,7 @@ admittance adds to the admittance of the line and load. The next frame finds
 the stub's susceptance from its length.
 ::::
 
-::::{frame} A Shorted or an Open Stub Is a Pure Susceptance
+::::{frame} A Stub Is a Pure Susceptance
 :class: chain
 
 :::{step} A stub is a line with a known load, so Lesson 11's input impedance applies, with $\ell$ for the length. A short is $z_L = 0$.
@@ -103,7 +103,7 @@ reached the same two admittances, $-j\cot\beta\ell_s$ and $j\tan\beta\ell_s$,
 from Lesson 7's impedances.
 ::::
 
-::::{frame} A Stub Starts at the Open or the Short and Stays on the Rim
+::::{frame} A Stub Stays on the Rim
 :class: big-figure
 
 :::{present}
@@ -149,7 +149,7 @@ $y = -j\cot\beta\ell$, a large negative susceptance, and its point leaves the
 right end clockwise into the lower half.
 ::::
 
-::::{frame} A Stub's Length Is Its Turn Around the Rim
+::::{frame} A Stub's Length Is Its Turn
 :class: big-figure
 
 :::{present}
@@ -192,7 +192,7 @@ and $-\cot\beta\ell = 1$ at $\beta\ell = 135^\circ$, which is $0.375$ of a
 wavelength.
 ::::
 
-::::{frame} Three Steps Design the Tuner on the Chart
+::::{frame} Three Steps Design the Tuner
 :class: compare
 
 :::{step} We plot $y_L$ opposite $z_L$ and draw its VSWR circle.
@@ -226,7 +226,7 @@ crossing, and a shorted stub. The stub equations check each chart reading.
    open to $\mp jb$ and read $\ell$.
 ::::
 
-::::{frame} Worked Example: The Line Turns the Load to g = 1
+::::{frame} Worked Example: The Line to g = 1
 :class: big-figure
 
 :::{present}
@@ -257,7 +257,7 @@ add $+j0.585$. Up to here the design is Lesson 12's shunt match, which
 canceled the same susceptance with a $1.86$ pF capacitor.
 ::::
 
-::::{frame} Worked Example: The Stub Turns Around the Rim to +j0.585
+::::{frame} Worked Example: The Stub
 :class: big-figure
 
 :::{present}
@@ -318,7 +318,7 @@ every susceptance. Then set $33.9 + j17.9\ \Omega$ and $d = 0.0189\lambda$ to
 see the point the stub cancels.
 ::::
 
-::::{frame} The Second Crossing Needs More Line and a Stub of −j0.585
+::::{frame} The Second Crossing
 :class: big-figure
 
 :::{present}

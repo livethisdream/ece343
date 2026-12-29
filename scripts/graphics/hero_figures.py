@@ -431,7 +431,44 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14}
+def l17():
+    """Lesson 17, vector analysis: a sphere drawn by its coordinate curves,
+    with one patch of its surface and the radius that reaches it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    tilt = np.radians(24)
+
+    def proj(th, ph):
+        x, y, z = np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)
+        return y, z * np.cos(tilt) - x * np.sin(tilt), x * np.cos(tilt) + z * np.sin(tilt)
+
+    def line(th, ph, **kw):
+        u, v, d = proj(th, ph)
+        u = np.where(d >= 0, u, np.nan); v = np.where(d >= 0, v, np.nan)   # the near side only
+        ax.plot(u, v, **kw)
+
+    t = np.linspace(0, 2 * np.pi, 361)
+    for th in np.radians(np.arange(15, 180, 15)):          # circles of constant theta
+        line(np.full_like(t, th), t, color=to_rgba(BLUE, 0.32), lw=1.5)
+    for ph in np.radians(np.arange(0, 360, 15)):           # half circles of constant phi
+        line(np.linspace(0, np.pi, 181), np.full(181, ph), color=to_rgba(BLUE, 0.32), lw=1.5)
+    ax.plot(np.cos(t), np.sin(t), color=to_rgba(BLUE, 0.9), lw=3.2)
+    t0, t1, p0, p1 = np.radians(45), np.radians(75), np.radians(15), np.radians(45)
+    a = np.linspace(0, 1, 40)
+    th = np.concatenate([t0 + (t1 - t0) * a, np.full(40, t1), t1 + (t0 - t1) * a, np.full(40, t0)])
+    ph = np.concatenate([np.full(40, p0), p0 + (p1 - p0) * a, np.full(40, p1), p1 + (p0 - p1) * a])
+    u, v, _ = proj(th, ph)
+    ax.fill(u, v, color=to_rgba(PURPLE, 0.3), lw=0)
+    ax.plot(np.r_[u, u[0]], np.r_[v, v[0]], color=PURPLE, lw=4.0, solid_joinstyle="round")
+    u, v, _ = proj((t0 + t1) / 2, (p0 + p1) / 2)
+    ax.plot([0, u], [0, v], color=TEAL, lw=4.5, solid_capstyle="round")
+    ax.plot(0, 0, "o", ms=12, color=TEAL)
+    ax.plot(u, v, "o", ms=12, color=TEAL)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L17-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

@@ -358,25 +358,45 @@ def gradient():
     g = np.linspace(-1.6, 1.6, 5)
     for x in g:
         for y in g:
-            if (abs(x) < 1e-9 and abs(y) < 1e-9) or (x > 0.5 and y > 0.5):
+            # the small arrows fill in the gradient field away from the three
+            # marked points, which sit in three of the quadrants
+            if (abs(x) < 1e-9 and abs(y) < 1e-9) or not (x < -0.5 and y < -0.5 or abs(x) < 1e-9 or abs(y) < 1e-9):
                 continue
             arrow(ax, (x, y), (x + 0.16 * x, y + 0.16 * y), color=BLUE, lw=1.5, ms=10)
-    # the point the text evaluates: its gradient 2x + 2y, and a step dl at an
-    # angle α from it
-    # dl is purple and the gradient teal, as in Lessons 18 and 22, where the
-    # step dl is purple and the field E = -grad V is teal (Neil, 2026-12-29)
-    al = np.radians(70)
-    d = 1.0 * np.array([np.cos(np.pi / 4 + al), np.sin(np.pi / 4 + al)])
-    arrow(ax, (1, 1), (1.72, 1.72), color=TEAL, lw=3.0, ms=18)
-    arrow(ax, (1, 1), (1 + d[0], 1 + d[1]), color=PURPLE, lw=2.6, ms=16)
-    a = np.linspace(np.pi / 4, np.pi / 4 + al, 20)
-    ax.plot(1 + 0.5 * np.cos(a), 1 + 0.5 * np.sin(a), color=GRAY, lw=1.2)
-    ax.plot([1], [1], "o", color=NAVY, ms=8, zorder=5)
-    m = np.pi / 4 + al / 2
-    txt(ax, (1 + 0.72 * np.cos(m), 1 + 0.72 * np.sin(m)), "α", color=GRAY, size=15)
-    txt(ax, (2.0, 2.0), "∇f", color=TEAL)
-    ax.text(0.5, 2.22, "d", color=PURPLE, fontsize=17, ha="right", va="center", fontstyle="italic")
-    ax.text(0.5, 2.22, "l", color=PURPLE, fontsize=17, ha="left", va="center", fontweight="bold")
+
+    # Three steps dl of equal length, each from a point on the level curve
+    # f = 2, where the gradient has the same size (Neil, 2026-12-29: "why does
+    # dl point in the direction it does?"). One step for each claim on the
+    # slide: along the gradient (largest df), at an angle α (df falls by
+    # cos α), and along the level curve (df = 0). dl is purple and the
+    # gradient teal, as in Lessons 18 and 22.
+    def dl_label(p, ha_split=0.0):
+        ax.text(p[0], p[1], "d", color=PURPLE, fontsize=17, ha="right", va="center", fontstyle="italic")
+        ax.text(p[0], p[1], "l", color=PURPLE, fontsize=17, ha="left", va="center", fontweight="bold")
+
+    L, G = 0.85, 1.0                      # lengths of dl and of the drawn gradient
+    for ang, al, note, npos in ((135, 0, "α = 0\ndf largest", (-1.2, 2.33)),
+                                (45, 50, None, None),
+                                (-45, 90, "α = 90°\ndf = 0", (1.6, -2.2))):
+        th = np.radians(ang)
+        p = np.array([np.sqrt(2) * np.cos(th), np.sqrt(2) * np.sin(th)])
+        u = np.array([np.cos(th), np.sin(th)])                      # along the gradient
+        d = np.array([np.cos(th + np.radians(al)), np.sin(th + np.radians(al))])
+        arrow(ax, p, p + G * u, color=TEAL, lw=3.0, ms=18)
+        # a step along the gradient is drawn beside it, not on top of it
+        off = 0.13 * np.array([-u[1], u[0]]) if al == 0 else np.zeros(2)
+        arrow(ax, p + off, p + off + L * d, color=PURPLE, lw=2.6, ms=16)
+        ax.plot([p[0]], [p[1]], "o", color=NAVY, ms=8, zorder=5)
+        if note:
+            ax.text(npos[0], npos[1], note, color=GRAY, fontsize=12.5, ha="center", va="center",
+                    linespacing=1.25)
+        if al == 50:
+            a = np.linspace(th, th + np.radians(al), 20)
+            ax.plot(p[0] + 0.5 * np.cos(a), p[1] + 0.5 * np.sin(a), color=GRAY, lw=1.2)
+            m = th + np.radians(al) / 2
+            txt(ax, p + 0.7 * np.array([np.cos(m), np.sin(m)]), "α", color=GRAY, size=15)
+            txt(ax, p + (G + 0.28) * u + (0.05, 0), "∇f", color=TEAL)
+            dl_label(p + (L + 0.24) * d)
     save(fig, "L17-gradient.svg")
 
 

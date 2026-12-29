@@ -93,7 +93,7 @@ with the load $z = 1.5 + j1.2$ that we plot later in the lesson. The next three
 frames derive those circles.
 ::::
 
-::::{frame} Each Point of the Γ Plane Has One r and One x
+::::{frame} r and x from Γ
 :class: chain
 
 :::{step} We write $\Gamma = \Gamma_r + j\Gamma_i$ in rectangular form and substitute it into the inverse mapping.
@@ -183,7 +183,7 @@ an arc that starts at $\Gamma = 1$. Positive $x$ puts the center above the real
 axis and the arc in the upper half of the chart; negative $x$ puts it below.
 ::::
 
-::::{frame} Two Families of Curves Make the Grid
+::::{frame} Two Families Make the Grid
 :class: compare
 
 :::{step} The **resistance circles** all touch the right edge. The rim is $\class{q1}{r = 0}$, and the $\class{q1}{r = 1}$ circle passes through the center.
@@ -211,7 +211,7 @@ every point inside the rim, and their two values are the $r$ and $x$ of that
 point.
 ::::
 
-::::{frame} Match at the Center, Short at the Left, Open at the Right
+::::{frame} Match, Short, and Open
 :class: big-figure
 
 :::{present}
@@ -309,7 +309,7 @@ toward the open, and confirm that $R_L = 50\ \Omega$ lands on the center. Lesson
 11 uses the $d$ slider, the $y_{in}$ readout, and the Admittance switch.
 ::::
 
-::::{frame} The Load's Circle Crosses the Real Axis at the VSWR
+::::{frame} Reading VSWR off the Real Axis
 :class: big-figure
 
 :::{present}
@@ -378,7 +378,7 @@ count **wavelengths toward the generator** and **wavelengths toward the load**
 from the left edge, and Lesson 11 uses them to move along the line.
 ::::
 
-::::{frame} The Ruler Under the Chart Reads |Γ| and the VSWR
+::::{frame} The Ruler Reads |Γ| and VSWR
 :class: figure-first
 
 :::{present}
@@ -403,7 +403,7 @@ reflection coefficient scale and the VSWR on the standing wave ratio scale. For
 our load they read 0.47 and 2.77.
 ::::
 
-::::{frame} Example Problem: A Load on a 75 Ω Line
+::::{frame} Example Problem: A 75 Ω Line
 :::{present}
 A load $Z_L = 45 - j90\ \Omega$ terminates a $75\ \Omega$ line. On the paper chart:
 

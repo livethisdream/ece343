@@ -58,7 +58,7 @@ on position, so we write it $\widetilde{V}(z)$: its magnitude is the amplitude
 of the sinusoid at $z$, and its angle is the phase there.
 ::::
 
-::::{frame} Phasors Turn a Derivative in Time into jω
+::::{frame} Phasors Turn d/dt into jω
 :::{present}
 <img src="../../viz/img/L02-phasor-derivative.svg"
      alt="A phasor V in the complex plane and the phasor j omega V, drawn 90 degrees counterclockwise from it"
@@ -252,7 +252,7 @@ two roots are $s = +\gamma$ and $s = -\gamma$. In the complex plane the two
 roots are mirror images through the origin, as the figure shows.
 ::::
 
-::::{frame} The General Solution Is a Sum of Two Exponentials
+::::{frame} The Solution Is Two Exponentials
 :class: compare
 
 :::{step} The root $-\gamma$ gives a solution whose magnitude falls as $z$ increases.
@@ -287,7 +287,7 @@ Lesson 5 uses that to find $I_0^\pm$ from $V_0^\pm$. The source and load set
 the rest, which is the subject of Lesson 6.
 ::::
 
-::::{frame} In Time, Each Term Is a Sinusoid Inside an Exponential Envelope
+::::{frame} A Decaying Sinusoid in Time
 :::{present}
 <img src="../../viz/img/L04-snapshot.svg"
      alt="The two terms of the voltage along the line at one instant. The first is a sinusoid whose envelope, e to the minus alpha z, shrinks toward the load. The second is a sinusoid whose envelope, e to the alpha z, shrinks toward the source."
@@ -317,7 +317,7 @@ is the **envelope** of the sinusoid, drawn dashed: the crests of the first term
 touch $e^{-\alpha z}$, and the crests of the second touch $e^{\alpha z}$.
 ::::
 
-::::{frame} One Wave Travels Toward the Load and One Toward the Source
+::::{frame} Two Waves, Two Directions
 :class: figure-first
 
 :::{present}
@@ -379,7 +379,7 @@ traveling wave. Lesson 6 shows that the sum forms a standing wave, and that the
 load sets the size of the backward wave.
 ::::
 
-::::{frame} On a Lossless Line the Waves Do Not Decay
+::::{frame} Lossless Waves Do Not Decay
 :::{present}
 <img src="../../viz/img/L04-cell-lossless.svg"
      alt="One section of a lossless line in phasor form: the series impedance j omega L prime delta z and the shunt admittance j omega C prime delta z, with no resistance and no conductance"
@@ -412,7 +412,7 @@ $2\pi/3.15 = 2.0$ m. That is the 2 m wavelength Lesson 3 found for this cable
 at 100 MHz, now derived from $L'$ and $C'$.
 ::::
 
-::::{frame} Example Problem: An Incident Wave on a Lossy Line
+::::{frame} Example Problem: A Lossy Line
 :::{present}
 At $100$ MHz a line has $\gamma = 0.04 + j\pi$ per meter and carries only an incident wave, $V_0^+ = 8\angle 30^\circ$ V.
 

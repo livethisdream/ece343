@@ -59,7 +59,7 @@ $\Gamma$ plane carries one normalized impedance. We now put the two results
 together.
 ::::
 
-::::{frame} Moving Toward the Source Turns Γ Clockwise
+::::{frame} Toward the Source Is Clockwise
 :class: big-figure
 
 :::{present}
@@ -93,7 +93,7 @@ wavelength. Moving toward the source, or **generator**, is clockwise; moving
 toward the load is counterclockwise.
 ::::
 
-::::{frame} The Rotation Gives the Input Impedance of Lesson 7
+::::{frame} Rotation Gives the Input Impedance
 :class: chain
 
 :::{step} We substitute $\Gamma(d)$ into the mapping of Lesson 10.
@@ -121,7 +121,7 @@ $2\cos\beta d$ gives the normalized form of Lesson 7's result. The algebra and
 the rotation are the same calculation; the chart does it with a compass.
 ::::
 
-::::{frame} The Rim Scale Counts the Turn in Wavelengths
+::::{frame} The Rim Counts Wavelengths
 :::{present}
 <img src="../../viz/img/L11-wtg.svg"
      alt="Smith chart with a scale around the rim that reads 0 at the left edge, 0.125 wavelength at the top, 0.25 at the right edge, and 0.375 at the bottom, counting clockwise. A ray from the center through the load, at the angle theta Gamma above the real axis, meets the rim at 0.192 wavelength"
@@ -255,7 +255,7 @@ inductive. Some charts print a second, mirrored grid for admittance, as the
 in the handouts does; this course uses one grid and the reflection.
 ::::
 
-::::{frame} Where a Shorted Stub and an Open Stub Start
+::::{frame} Where Shorted and Open Stubs Start
 :class: compare
 
 :::{step} Read as impedance, the short is $z = 0$ at the left edge, and the open is $z = \infty$ at the right edge.
@@ -302,7 +302,7 @@ reads $b = -0.585$, the susceptance that design needed. Lesson 13 designs
 stubs this way.
 ::::
 
-::::{frame} The Voltage Maximum and Minimum Are on the Real Axis
+::::{frame} Voltage Extremes on the Real Axis
 :::{present}
 <img src="../../viz/img/L11-extremes.svg"
      alt="Smith chart with the load z L on its dashed VSWR circle, at 0.192 wavelength on the rim scale. An arc runs clockwise from the load to the voltage maximum, where the circle crosses the right half of the real axis at r = 2.77, and continues half a turn to the voltage minimum on the left half of the real axis, at r = 0.362"

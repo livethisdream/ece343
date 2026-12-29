@@ -53,7 +53,7 @@ because the voltage and current must still satisfy the first-order phasor
 equation shown here. That equation is where we start.
 ::::
 
-::::{frame} The Voltage Solution Gives the Current and Defines Z₀
+::::{frame} The Current Solution Defines Z₀
 :class: chain
 
 :::{step} We differentiate the voltage solution, and each exponential brings down its exponent.
@@ -86,7 +86,7 @@ factor of the series impedance cancels, which leaves the square root of the
 series impedance over the shunt admittance.
 ::::
 
-::::{frame} Voltage and Current in Each Wave Are in the Ratio Z₀
+::::{frame} Z₀ Is Voltage over Current
 :::{present}
 <img src="../../viz/img/L05-wave-currents.svg"
      alt="Two conductors carrying the incident wave, with a current of V zero plus over Z zero flowing in plus z on the top conductor and returning on the bottom one; and the same two conductors carrying the reflected wave, with a current of V zero minus over Z zero flowing in minus z on the top conductor"
@@ -144,7 +144,7 @@ tell the two apart. Once a reflected wave is present, the ratio of total voltage
 current changes along the line, and Lesson 7 computes it.
 ::::
 
-::::{frame} A Crest Moves at the Phase Velocity
+::::{frame} The Phase Velocity
 :::{present}
 <img src="../../viz/img/L05-phase-velocity.svg"
      alt="The incident wave along z at a time t and at a later time t plus delta t; the same crest has moved a distance delta z in the plus z direction"
@@ -195,7 +195,7 @@ $\omega = 2\pi f$ recovers $\lambda = v_p/f$, the relation Lesson 3 used to
 decide when a line is electrically long.
 ::::
 
-::::{frame} A Lossless Line Has One Speed and a Real Z₀
+::::{frame} Lossless Line: One Speed, Real Z₀
 :class: compare
 
 :::{step} With $R' = G' = 0$, Lesson 4 found $\alpha = 0$ and $\beta$ proportional to $\omega$.
@@ -276,7 +276,7 @@ and the smaller product $L'C'$ raises $v_p$.
 :::
 ::::
 
-::::{frame} Small Losses Add a Real Part to γ
+::::{frame} The Low-Loss Line
 :class: chain
 
 :::{step} We start from the propagation constant of Lesson 4.
@@ -313,7 +313,7 @@ come out real. The imaginary part is the same as on the lossless line, so to
 first order the losses do not change the wave's speed or wavelength.
 ::::
 
-::::{frame} The Real Part of γ Is the Attenuation
+::::{frame} α Is the Attenuation
 :class: figure-first
 
 :::{present}

@@ -83,7 +83,7 @@ show the voltage along a pair of wires at one instant, the same wires as a
 chain of sections, and the circuit inside one section.
 ::::
 
-::::{frame} A Transmission Line Is Two Conductors That Guide a Signal
+::::{frame} Two Conductors Guide a Signal
 :class: compare
 
 :::{step} **Coaxial cable** puts a center conductor inside a cylindrical shield.
@@ -119,7 +119,7 @@ but the same model describes all three, which is why we can develop it once and
 apply it everywhere.
 ::::
 
-::::{frame} Length Is Measured in Wavelengths, Not Meters
+::::{frame} Length Is Measured in Wavelengths
 :class: compare
 
 :::{step} On a line $\lambda/20$ long the delay is $18^\circ$, and the load voltage is within 5% of the source voltage.
@@ -166,7 +166,7 @@ The same cable can be either. Whether a connection is "just a wire" depends on
 the frequency of the signal it carries, not on the connection itself.
 ::::
 
-::::{frame} A Power Line and a Cable Obey the Same Rule
+::::{frame} One Rule for Every Line
 :class: viz-frame
 
 :::{present}
@@ -263,7 +263,7 @@ that the rest of this lesson builds.
 :::
 ::::
 
-::::{frame} Every Problem Has a Source, a Line, and a Load
+::::{frame} Source, Line, and Load
 :::{present}
 <img src="../../viz/img/L03-two-port.svg"
      alt="A source with internal impedance connected through a transmission line of characteristic impedance Z0 to a load impedance ZL; the z axis runs from z equals minus ell at the source to z equals zero at the load"
@@ -287,7 +287,7 @@ textbook and every lesson that follows. The quantity $Z_0$ on the line is its
 today.
 ::::
 
-::::{frame} Kirchhoff's Laws Still Hold on a Short Section
+::::{frame} A Short Section Obeys Kirchhoff
 :class: figure-first
 
 :::{present}
@@ -366,7 +366,7 @@ $G'$ is not $1/R'$. The two describe different materials, in different
 places, and they are independent.
 ::::
 
-::::{frame} RG-58 Has 259 nH and 96.8 pF per Meter
+::::{frame} The Parameters of RG-58
 :::{present}
 | Parameter | Value |
 | :-- | :-- |
@@ -420,7 +420,7 @@ derivative appears because the current now depends on both position and time,
 and the inductor responds only to its change in time.
 ::::
 
-::::{frame} The Limit Δz → 0 Gives the First Equation
+::::{frame} The Limit Gives the First Equation
 :class: chain
 
 :::{step} We move both voltages to the left side, which is now the change in voltage across the section.
@@ -454,7 +454,7 @@ resistance and the rate of change of that current through the series
 inductance.
 ::::
 
-::::{frame} Kirchhoff's Current Law at the Shunt Node
+::::{frame} Kirchhoff's Current Law at the Node
 :::{present}
 <img src="../../viz/img/L03-cell-kcl.svg"
      alt="The lumped-element section with the shunt elements G prime delta z and C prime delta z highlighted and a circle around the node on the top conductor where they connect"
@@ -482,7 +482,7 @@ output terminals, $v(z+\Delta z,t)$, because the figure places them after the
 series elements.
 ::::
 
-::::{frame} The Same Limit Gives the Second Equation
+::::{frame} The Limit Gives the Second Equation
 :class: chain
 
 :::{step} We move both currents to the left side and divide both sides by $\Delta z$.
@@ -511,7 +511,7 @@ line at a rate set by the leakage through the dielectric and the charging of
 the capacitance between the conductors.
 ::::
 
-::::{frame} The Telegrapher's Equations Couple Voltage and Current
+::::{frame} The Telegrapher's Equations
 :::{present}
 <img src="../../viz/img/L03-cell-pairs.svg"
      alt="The lumped-element section with the series elements R prime delta z and L prime delta z in one color and the shunt elements G prime delta z and C prime delta z in another"
@@ -539,7 +539,7 @@ the change in current depends on the voltage, so we cannot solve either one by
 itself. Lesson 4 uncouples them.
 ::::
 
-::::{frame} A Lossless Line Keeps Only L′ and C′
+::::{frame} The Lossless Line
 :::{present}
 <img src="../../viz/img/L03-cell-lossless.svg"
      alt="The section of a lossless line: series inductance L prime delta z and shunt capacitance C prime delta z, with no resistance and no conductance"

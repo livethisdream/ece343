@@ -64,7 +64,7 @@ The figure draws the two waves as arrows on the line. Until today, nothing
 set the size of $V_0^-$. The load does.
 ::::
 
-::::{frame} The Ratio b/a Sets the Impedance of a Coaxial Line
+::::{frame} b/a Sets a Coax Line's Z₀
 :::{present}
 <img src="../../viz/img/L06-coax.svg"
      alt="Cross section of a coaxial line with inner radius a and outer radius b: the magnetic field H circles the inner conductor and the electric field E points radially from the inner conductor to the shield"
@@ -187,7 +187,7 @@ satisfy the load only when $Z_L = Z_0$. For any other load, a reflected wave
 must appear to make the ratio come out right.
 ::::
 
-::::{frame} The Reflection Coefficient Is the Ratio of the Two Waves
+::::{frame} The Reflection Coefficient Γ
 :class: chain
 
 :::{step} We multiply the boundary condition at the load by $V_0^+ - V_0^-$.
@@ -212,7 +212,7 @@ one at the load. It depends only on the load and the line, not on the source or
 the length of the line.
 ::::
 
-::::{frame} Γ Has a Magnitude and a Phase
+::::{frame} Γ Has Magnitude and Phase
 :::{present}
 <img src="../../viz/img/L06-gamma-plane.svg"
      alt="The reflection coefficient Gamma drawn as an arrow from the origin of the complex plane, with length magnitude of Gamma and angle theta Gamma from the real axis; it lies inside the unit circle, the region of passive loads"
@@ -281,7 +281,7 @@ ends of the real axis, and the reactances around the unit circle.
 | Pure reactance, $Z_L = jX$ | $\vert\Gamma\vert = 1$ | full reflection, phase shifted |
 ::::
 
-::::{frame} Worked Example: Two Loads on a 50 Ω Line
+::::{frame} Worked Example: Two Loads
 :class: compare
 
 :::{step} $125\ \Omega$ is a larger resistance than $Z_0$, so $\Gamma$ is real and positive.
@@ -327,7 +327,7 @@ $63.4^\circ$ from it.
 :::
 ::::
 
-::::{frame} The Load Voltage Is the Sum of Both Waves
+::::{frame} Both Waves Add at the Load
 :::{present}
 <img src="../../viz/img/L06-tau.svg"
      alt="For the 125 ohm load, the incident voltage V0 plus, of length 1, and the reflected voltage Gamma V0 plus, of length 0.429, drawn head to tail; together they equal the load voltage, tau V0 plus, of length 1.429"
@@ -394,7 +394,7 @@ term points in the same direction as one, the two waves add; where it points
 opposite, they subtract.
 ::::
 
-::::{frame} The Voltage Magnitude Varies as a Cosine Along the Line
+::::{frame} The Voltage Magnitude Along the Line
 :class: chain
 
 :::{step} The squared magnitude is the term times its complex conjugate.
@@ -423,7 +423,7 @@ two waves are in phase, and $(1 - \vert\Gamma\vert)^2$, where they are out of
 phase.
 ::::
 
-::::{frame} The Two Waves Add to a Standing Wave
+::::{frame} Two Waves Make a Standing Wave
 :class: figure-first
 
 :::{present}
@@ -454,7 +454,7 @@ magnitude is the same everywhere. On a short or an open, $\vert\Gamma\vert = 1$,
 and the minima fall all the way to zero.
 ::::
 
-::::{frame} The Standing Wave on a Loaded Line
+::::{frame} Standing Wave on a Loaded Line
 :class: viz-frame
 
 :::{present}
@@ -480,7 +480,7 @@ $R_L = 0$ and $X_L = 0$ for a short circuit, and the minima drop to zero, with
 one at the load.
 ::::
 
-::::{frame} VSWR Is the Largest Voltage over the Smallest
+::::{frame} VSWR Is Vmax over Vmin
 :::{present}
 <img src="../../viz/img/L06-vswr.svg"
      alt="The voltage magnitude along three lines: constant for a matched load, VSWR 1; varying between V max and V min for the 125 ohm load, VSWR 2.5; and falling to zero every half wavelength for a short circuit, VSWR infinite"
@@ -518,7 +518,7 @@ voltage magnitude is constant, on the $125\ \Omega$ line it varies by a factor
 of 2.5, and on the shorted line it falls to zero.
 ::::
 
-::::{frame} The Phase of Γ Sets Where the Maximum Falls
+::::{frame} Where the Maximum Falls
 :::{present}
 <img src="../../viz/img/L06-dmax.svg"
      alt="The voltage magnitude near a 50 plus j 50 ohm load: the first maximum is 0.088 wavelengths from the load and the first minimum is 0.338 wavelengths from the load"
@@ -553,7 +553,7 @@ the VSWR and the position of the minimum was the classic way to find an unknown
 load impedance before network analyzers.
 ::::
 
-::::{frame} A VSWR of 2 Reflects 11% of the Power
+::::{frame} VSWR 2 Reflects 11% of Power
 :class: figure-first
 
 :::{present}

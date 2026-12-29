@@ -38,7 +38,7 @@ a stub starts, which Lesson 13 needs. Work along on a
 :::
 ::::
 
-::::{frame} Two Moves Reach the Center of the Chart
+::::{frame} Two Moves Reach the Center
 :class: compare
 
 :::{step} A length of line turns the load around its VSWR circle, where $\vert\Gamma\vert$ stays fixed.
@@ -63,7 +63,7 @@ we choose an element that slides it along that circle to the center. The left
 chart draws the first move and the right chart the second.
 ::::
 
-::::{frame} A Series Reactance Slides z Along Its Constant-r Circle
+::::{frame} A Series Reactance Follows Constant r
 :class: big-figure
 
 :::{present}
@@ -95,7 +95,7 @@ amount from the reactance arcs where the move starts and ends. The figure
 draws both moves from one point on the $r = 0.5$ circle.
 ::::
 
-::::{frame} A Shunt Susceptance Slides y Along Its Constant-g Circle
+::::{frame} A Shunt Susceptance Follows Constant g
 :class: big-figure
 
 :::{present}
@@ -128,7 +128,7 @@ positive. Mixing the two readings is the most common Smith chart error, so we
 always state whether a point is $z$ or $y$.
 ::::
 
-::::{frame} Only the r = 1 Circle Passes Through the Center
+::::{frame} The r = 1 Circle Reaches the Center
 :class: chain
 
 :::{step} Lesson 10's circle for $r = 1$ has its center at $(1/2, 0)$ and a radius of $1/2$. On it, the real part of $\Gamma$ equals $\vert\Gamma\vert^2$.
@@ -159,7 +159,7 @@ same expression by taking the magnitude of $\Gamma$ at $z = 1 + jx$; here it
 comes from the geometry of two circles.
 ::::
 
-::::{frame} The VSWR Circle Crosses r = 1 at ±φ
+::::{frame} Two Crossings of r = 1
 :class: big-figure
 
 :::{present}
@@ -200,7 +200,7 @@ the upper one is $0.162 - 0.213 + 0.5 = 0.449\lambda$ away, so for this load
 the shortest line ends at $1 - jx$.
 ::::
 
-::::{frame} Four Steps Match a Load with a Series Element
+::::{frame} Four Steps to a Series Match
 :class: figure-first
 
 :::{present}
@@ -349,7 +349,7 @@ designs in RG-58 at 1 GHz, where $\lambda = 20$ cm, with their lines to one
 scale.
 ::::
 
-::::{frame} A Shunt Match Starts from the Load Admittance
+::::{frame} Shunt Matching Uses Admittance
 :class: big-figure
 
 :::{present}
@@ -393,7 +393,7 @@ designing to decides between them. Lesson 9 found the same two designs with
 algebra.
 ::::
 
-::::{frame} Where Shorted and Open Stubs Start on the Chart
+::::{frame} Where Shorted and Open Stubs Start
 :class: big-figure
 
 :::{present}

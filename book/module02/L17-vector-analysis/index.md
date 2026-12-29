@@ -97,7 +97,7 @@ $\phi = \tan^{-1}(y/x)$ in the correct quadrant, $r = \sqrt{x^2 + y^2 + z^2}$,
 and $\theta = \cos^{-1}(z/r)$.
 ::::
 
-::::{frame} The Cylindrical Unit Vectors Turn with φ
+::::{frame} Cylindrical Unit Vectors Turn
 :::{present}
 <img src="../../viz/img/L17-unit-vectors.svg"
      alt="The unit vectors rho-hat and phi-hat drawn at two points at different angles phi; rho-hat points away from the origin and phi-hat points counterclockwise, so both change direction from one point to the other"
@@ -155,7 +155,7 @@ The $z$ component of $\hat{\mathbf{r}}$ is $\cos\theta$, which Lesson 19 needs
 for the field of a charged sphere.
 ::::
 
-::::{frame} The Separation Vector Runs from the Source Point to the Field Point
+::::{frame} The Separation Vector
 :class: big-figure
 
 :::{present}
@@ -203,7 +203,7 @@ convert each to Cartesian form before taking the difference. Lesson 18 writes
 Coulomb's law in terms of $\mathbf{R}$.
 ::::
 
-::::{frame} A Metric Factor Turns a Change in a Coordinate into a Distance
+::::{frame} Metric Factors Give Distance
 :class: compare
 
 :::{step} In cylindrical coordinates a change $d\phi$ moves the point along an arc of radius $\rho$.
@@ -255,7 +255,7 @@ changes is purple, and the arc it travels when $\theta$ changes is teal. The
 figures of the next frame keep the same two colors.
 ::::
 
-::::{frame} Volume and Area Elements Are Products of Edges
+::::{frame} Volume and Area Elements
 :class: compare
 
 :::{step} The volume of each element is the product of its three edges.
@@ -293,7 +293,7 @@ Forgetting the $\rho$ or the $r^2\sin\theta$ is the most common mistake in this
 module; it gives an area or a volume with the wrong units.
 ::::
 
-::::{frame} Worked Example: A Sphere's Area and a Cylinder's Volume
+::::{frame} Worked Example: Area and Volume
 :class: chain
 
 :::{step} On a sphere of radius $a$ the area element is $a^2\sin\theta\  d\theta\  d\phi$, and the sphere covers every $\theta$ and $\phi$.
@@ -334,7 +334,7 @@ leaving out the $\rho$ would give $2\pi a h$, which is not even a volume.
 :::
 ::::
 
-::::{frame} The Gradient Turns a Step into a Change in f
+::::{frame} Gradient Means Change
 :class: chain
 
 :::{step} By the chain rule, the change in a scalar field $f$ is the sum of the change from each coordinate.
@@ -374,7 +374,7 @@ not simply $\nabla$ dotted or crossed into a field outside Cartesian
 coordinates; each one has its own derivation below.
 ::::
 
-::::{frame} The Gradient Points Uphill and Crosses Level Curves
+::::{frame} The Gradient Points Uphill
 :::{present}
 <img src="../../viz/img/L17-gradient.svg"
      alt="Circular level curves of f equals x squared plus y squared, with gradient arrows pointing straight outward, perpendicular to the curves, and longer farther from the origin. At the point (1, 1) the gradient and a step d l are drawn with the angle alpha between them"
@@ -417,7 +417,7 @@ potential, $\mathbf{E} = -\nabla V$, so the field points downhill in potential
 and crosses every equipotential surface at a right angle.
 ::::
 
-::::{frame} Divergence Is the Net Outward Flux per Unit Volume
+::::{frame} Divergence Is Outward Flux
 :::{present}
 <img src="../../viz/img/L17-flux-box.svg"
      alt="A small box with edges delta x, delta y, and delta z; the x component of a field enters the face at x and leaves the face at x plus delta x"
@@ -458,7 +458,7 @@ $\Delta v = \Delta x\ \Delta y\ \Delta z$ gives the divergence in Cartesian
 coordinates.
 ::::
 
-::::{frame} The Face Area Changes Across a Curvilinear Box
+::::{frame} Divergence in Curvilinear Coordinates
 :class: chain
 
 :::{step} The face normal to $\hat{\mathbf{u}}_1$ has edges $h_2\ \Delta u_2$ and $h_3\ \Delta u_3$, so the flux through it is $F_1$ times their product.
@@ -538,7 +538,7 @@ uses exactly this theorem to turn the integral form of Gauss's law into its
 point form.
 ::::
 
-::::{frame} Curl Is the Circulation Around a Small Loop, per Unit Area
+::::{frame} Curl Is Circulation
 :class: big-figure
 
 :::{present}
@@ -581,7 +581,7 @@ $\Delta s = \Delta x\ \Delta y$ gives the $z$ component of the curl. Loops in
 the other two planes give the other two components.
 ::::
 
-::::{frame} Divergence Detects Sources, and Curl Detects Circulation
+::::{frame} Divergence Finds Sources, Curl Finds Circulation
 :class: figure-first
 
 :::{present}
@@ -690,7 +690,7 @@ around its edge, and uses the curl. The direction of $d\mathbf{s}$ in Stokes'
 theorem is tied to the direction of travel around $C$ by the right-hand rule.
 ::::
 
-::::{frame} Worked Example: Both Sides of Stokes' Theorem
+::::{frame} Worked Example: Stokes' Theorem
 :class: big-figure
 
 :::{present}
@@ -735,7 +735,7 @@ law in Module 3, the theorem is used in the other direction.
 :::
 ::::
 
-::::{frame} The Laplacian Is the Divergence of the Gradient
+::::{frame} Laplacian: Divergence of the Gradient
 :class: chain
 
 :::{step} The **Laplacian** of a scalar field is the divergence of its gradient.
@@ -775,7 +775,7 @@ potential in any region without charge obeys **Laplace's equation**,
 $\nabla^2 V = 0$.
 ::::
 
-::::{frame} Example Problem: The Divergence Theorem on a Hemisphere
+::::{frame} Example Problem: A Hemisphere
 :::{present}
 The field $\mathbf{F} = \hat{\mathbf{r}}\  r^2$ fills the solid hemisphere $r \le 2$, $0 \le \theta \le \pi/2$.
 

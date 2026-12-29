@@ -58,7 +58,7 @@ field pointing straight out from the line; as the line grew long, it became
 $\rho_\ell/2\pi\epsilon\rho$.
 ::::
 
-::::{frame} On the Axis of a Ring, Every Element Is the Same Distance Away
+::::{frame} A Ring of Charge
 :class: big-figure
 
 :::{present}
@@ -95,7 +95,7 @@ opposite it faded. The fields of the two elements have opposite radial parts,
 which cancel, and equal $z$ parts, which add.
 ::::
 
-::::{frame} The Radial Terms Integrate to Zero Around the Ring
+::::{frame} The Radial Terms Cancel
 :class: chain
 
 :::{step} We start from the integral of Lesson 18 and substitute $dQ$ and $\mathbf{R}$. $R$ is constant, so it comes outside the integral.
@@ -131,7 +131,7 @@ $Q = 2\pi a\rho_\ell$, so this is $Q/4\pi\epsilon h^2$, the field of a point
 charge.
 ::::
 
-::::{frame} Worked Example: A Quarter of the Ring
+::::{frame} Worked Example: A Quarter Ring
 :::{present}
 <img src="../../viz/img/L19-quarter-ring.svg"
      alt="The ring with only the quarter in the first quadrant charged. The field at height h on the z axis has a part in the xy plane, pointing away from the charged quarter, and a part along z."
@@ -173,7 +173,7 @@ the radial term gives the part of the field that symmetry no longer removes.
 :::
 ::::
 
-::::{frame} A Disk Is a Stack of Rings
+::::{frame} A Disk Is Nested Rings
 :class: big-figure
 
 :::{present}
@@ -279,7 +279,7 @@ $h = 2a$, 8% below at $h = 3a$, and 4.5% below at $h = 4a$. One result covers
 the whole range, and its two limits are the two simplest fields we know.
 ::::
 
-::::{frame} A Strip Has Straight Edges, So We Use Rectangular Coordinates
+::::{frame} A Strip of Charge
 :class: big-figure
 
 :::{present}
@@ -313,7 +313,7 @@ converting. For every element at $(x', y')$ there is one at $(-x', -y')$, and
 the $x$ and $y$ components of their fields cancel. Only $E_z$ remains.
 ::::
 
-::::{frame} We Integrate Along the Strip, Then Across It
+::::{frame} Along the Strip, Then Across
 :class: chain
 
 :::{step} Only $E_z$ survives, and the $z$ component of $\mathbf{R}$ is $h$.
@@ -353,7 +353,7 @@ $w = 2h$, has $\tan^{-1}1 = \pi/4$ and gives $\rho_s/4\epsilon$, half the
 sheet field.
 ::::
 
-::::{frame} For a Spherical Shell, the Law of Cosines Gives R
+::::{frame} A Spherical Shell of Charge
 :::{present}
 <img src="../../viz/img/L19-shell.svg"
      alt="A sphere of radius a carrying surface charge, in cross section. The vector R runs from an element dQ at polar angle theta prime to a field point on the z axis at distance r from the center."
@@ -429,7 +429,7 @@ $\rho_s a/8\epsilon r^2$. Dividing the numerator by $u^{3/2}$ splits the
 integrand into two powers of $u$.
 ::::
 
-::::{frame} The Lower Limit Depends on the Side of the Shell
+::::{frame} Inside or Outside Sets the Limit
 :class: chain
 
 :::{step} Both terms are powers of $u$, so we can write the antiderivative directly.
@@ -500,7 +500,7 @@ charge on a conductor moves until the field inside is zero, as Lesson 24
 shows.
 ::::
 
-::::{frame} A Solid Sphere Is a Nest of Shells
+::::{frame} A Solid Sphere Is Nested Shells
 :class: figure-first
 
 :::{present}
@@ -545,7 +545,7 @@ surface, because a surface charge is an infinitely thin layer. Lesson 24
 explains that jump.
 ::::
 
-::::{frame} Example Problem: The Field at the End of a Charged Tube
+::::{frame} Example Problem: A Charged Tube
 :::{present}
 A tube of radius $a = 3$ cm, centered on the $z$ axis, runs from $z = 0$ to $z = L = 4$ cm in free space. Its wall carries $\rho_s = 10\ \text{nC/m}^2$.
 

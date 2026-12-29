@@ -63,7 +63,7 @@ the course a prime marks the source, and an unprimed coordinate marks the
 field point.
 ::::
 
-::::{frame} The Force Between Two Charges Falls as the Square of the Distance
+::::{frame} The Force Falls as 1/R²
 :::{present}
 <img src="../../viz/img/L18-force-pair.svg"
      alt="Two pairs of point charges a distance R apart. The two positive charges push each other apart along the line between them. The positive and the negative charge pull each other together along the same line."
@@ -97,7 +97,7 @@ is an experimental fact: nothing in this course derives it. Everything in
 electrostatics derives from it.
 ::::
 
-::::{frame} The Vector Form Needs Only the Two Position Vectors
+::::{frame} Coulomb's Law in Vector Form
 :class: chain
 
 :::{step} The force on $Q_2$ at $\mathbf{r}$ from $Q_1$ at $\mathbf{r}'$ acts along $\hat{\mathbf{R}}$, so we multiply the magnitude by that unit vector.
@@ -126,7 +126,7 @@ form is the one to compute with. It needs only the two position vectors, and
 it gives every component of the force at once, with no angles to find.
 ::::
 
-::::{frame} Forces From Many Charges Add as Vectors
+::::{frame} Forces Add as Vectors
 :::{present}
 <img src="../../viz/img/L18-superposition.svg"
      alt="Two source charges, Q1 and Q2, act on a third charge Q. The force F1 points away from Q1 and the force F2 points away from Q2. The total force F is the diagonal of the parallelogram the two forces make."
@@ -208,7 +208,7 @@ from $q_2$ alone, and the two together with their sum, all to one scale.
 :::
 ::::
 
-::::{frame} The Electric Field Is the Force on Each Coulomb
+::::{frame} Electric Field Is Force per Coulomb
 :::{present}
 <img src="../../viz/img/L18-field.svg"
      alt="A positive point charge Q with field arrows pointing away from it at three distances, shorter at each larger distance. At one field point, where a small test charge q sits, the separation vector R runs from Q to the point and the field E continues along it."
@@ -275,7 +275,7 @@ move the probe along the $x$ axis and watch the field stay parallel to the
 line joining the charges, which the next frame derives.
 ::::
 
-::::{frame} The Field of a Dipole Falls as the Cube of the Distance
+::::{frame} A Dipole's Field Falls as 1/x³
 :class: big-figure
 
 :::{present}
@@ -382,7 +382,7 @@ coordinate of a source point. A product such as $\rho_\ell\ \rho$ is a line
 density times a distance.
 ::::
 
-::::{frame} A Continuous Distribution Turns the Sum into an Integral
+::::{frame} The Sum Becomes an Integral
 :class: figure-first
 
 :::{present}
@@ -564,7 +564,7 @@ far from it. The coaxial cable of Module 1 is the practical case, and Lesson 20
 finds this same field in one line, with Gauss's law.
 ::::
 
-::::{frame} Example Problem: The Field on the Axis of a Line Charge
+::::{frame} Example Problem: On the Line's Axis
 :::{present}
 A uniform line charge $\rho_\ell = 5\ \text{nC/m}$ lies on the $z$ axis from $z = 0$ to $z = 2\ \text{m}$ in free space.
 

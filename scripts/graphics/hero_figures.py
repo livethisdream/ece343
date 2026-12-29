@@ -431,7 +431,34 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14}
+def l19():
+    """Lesson 19, charge distributions: a disk of charge as a stack of
+    rings, one of them picked out, and the field it sets up on the axis."""
+    fig, ax = plt.subplots(figsize=(6.0, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 181)
+    k = 0.34                                         # the disk seen from above its edge
+
+    def ell(r):
+        return r * np.cos(t), k * r * np.sin(t)
+
+    h = 1.75
+    ax.plot([0, 0], [-0.75, h + 0.75], color=to_rgba(BLUE, 0.4), lw=1.6)
+    for r in (0.25, 0.5, 0.75, 1.25, 1.5):
+        ax.plot(*ell(r), color=to_rgba(BLUE, 0.35 + 0.35 * r / 1.5), lw=2.4)
+    ax.plot(*ell(1.0), color=PURPLE, lw=5.0)
+    for ang in np.radians([200, 250, 290, 340]):     # elements of the ring, and their R
+        x, y = np.cos(ang), k * np.sin(ang)
+        ax.plot([x, 0], [y, h], color=to_rgba(PURPLE, 0.45), lw=1.6)
+        ax.plot(x, y, "o", ms=10, color=PURPLE)
+    ax.plot([0, 0], [h, h + 0.5], color=TEAL, lw=6.0, solid_capstyle="butt")
+    ax.fill([-0.13, 0.13, 0], [h + 0.48, h + 0.48, h + 0.8], color=TEAL, lw=0)
+    ax.plot(0, h, "o", ms=13, color=TEAL)
+    ax.set_xlim(-1.6, 1.6); ax.set_ylim(-0.85, h + 0.9)
+    save(fig, "L19-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L19": l19}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

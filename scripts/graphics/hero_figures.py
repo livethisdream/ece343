@@ -550,7 +550,29 @@ def l19():
 
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19}
+def l22():
+    """Lesson 22, electric potential: the equipotentials of two unequal
+    opposite charges, purple where the potential is positive and teal where
+    it is negative, with the zero equipotential in blue."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    box = 3.2
+    cp, cm, qp, qm = np.array([-0.9, -0.5]), np.array([1.1, 0.7]), 2.0, -1.0
+    g = np.linspace(-box - 0.7, box + 0.7, 281)
+    X, Y = np.meshgrid(g, g)
+    V = qp / np.hypot(X - cp[0], Y - cp[1]).clip(1e-3) + qm / np.hypot(X - cm[0], Y - cm[1]).clip(1e-3)
+    pos = [0.28, 0.42, 0.6, 0.85, 1.25, 1.9, 3.0, 5.0]
+    neg = [-3.0, -1.7, -1.0, -0.55, -0.28, -0.12]
+    ax.contour(X, Y, V, levels=pos, colors=[PURPLE], linewidths=1.7, alpha=0.8)
+    ax.contour(X, Y, V, levels=neg, colors=[TEAL], linewidths=1.7, alpha=0.8, linestyles="solid")
+    ax.contour(X, Y, V, levels=[0.0], colors=[BLUE], linewidths=2.4)
+    ax.add_patch(Circle(cp, 0.2, fc=PURPLE, ec="none", zorder=5))
+    ax.add_patch(Circle(cm, 0.15, fc=TEAL, ec="none", zorder=5))
+    ax.set_xlim(-box + 0.5, box + 0.5); ax.set_ylim(-box + 0.4, box + 0.4)
+    save(fig, "L22-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L22": l22}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

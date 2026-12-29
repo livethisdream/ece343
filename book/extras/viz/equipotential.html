@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --blue:#0067b9; --grn:#3f7d34; }
+          --purple:#8e3a80; --red:#b01e24; --blue:#0067b9; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px;
@@ -196,7 +196,7 @@ function contours(){
 
 function draw(){
   ctx.clearRect(0, 0, W, H);
-  const navy = cssVar('--navy'), amber = cssVar('--amber'), ink3 = cssVar('--ink3');
+  const navy = cssVar('--navy'), purple = cssVar('--purple'), ink3 = cssVar('--ink3');
   contours();
 
   if (state.arrows){
@@ -229,11 +229,11 @@ function draw(){
 
   // the probe
   const [bx, by] = toPx(state.probe[0], state.probe[1]);
-  ctx.fillStyle = amber; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+  ctx.fillStyle = purple; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(bx, by, 7, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
   const [, Ex, Ey] = field(state.probe[0], state.probe[1]);
   const m = Math.hypot(Ex, Ey);
-  if (m > 1e-9) arrow(bx, by, bx + 34*Ex/m, by - 34*Ey/m, amber, 2.4, 8);
+  if (m > 1e-9) arrow(bx, by, bx + 34*Ex/m, by - 34*Ey/m, purple, 2.4, 8);
 
   // scale bar, 5 cm
   const sb = 5*s();

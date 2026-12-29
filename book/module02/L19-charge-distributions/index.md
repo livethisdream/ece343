@@ -500,7 +500,7 @@ charge on a conductor moves until the field inside is zero, as Lesson 24
 shows.
 ::::
 
-::::{frame} A Solid Sphere Is Nested Shells
+::::{frame} A Solid Sphere of Charge
 :class: figure-first
 
 :::{present}

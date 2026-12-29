@@ -431,7 +431,126 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14}
+def l17():
+    """Lesson 17, vector analysis: a sphere drawn by its coordinate curves,
+    with one patch of its surface and the radius that reaches it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    tilt = np.radians(24)
+
+    def proj(th, ph):
+        x, y, z = np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)
+        return y, z * np.cos(tilt) - x * np.sin(tilt), x * np.cos(tilt) + z * np.sin(tilt)
+
+    def line(th, ph, **kw):
+        u, v, d = proj(th, ph)
+        u = np.where(d >= 0, u, np.nan); v = np.where(d >= 0, v, np.nan)   # the near side only
+        ax.plot(u, v, **kw)
+
+    t = np.linspace(0, 2 * np.pi, 361)
+    for th in np.radians(np.arange(15, 180, 15)):          # circles of constant theta
+        line(np.full_like(t, th), t, color=to_rgba(BLUE, 0.32), lw=1.5)
+    for ph in np.radians(np.arange(0, 360, 15)):           # half circles of constant phi
+        line(np.linspace(0, np.pi, 181), np.full(181, ph), color=to_rgba(BLUE, 0.32), lw=1.5)
+    ax.plot(np.cos(t), np.sin(t), color=to_rgba(BLUE, 0.9), lw=3.2)
+    t0, t1, p0, p1 = np.radians(45), np.radians(75), np.radians(15), np.radians(45)
+    a = np.linspace(0, 1, 40)
+    th = np.concatenate([t0 + (t1 - t0) * a, np.full(40, t1), t1 + (t0 - t1) * a, np.full(40, t0)])
+    ph = np.concatenate([np.full(40, p0), p0 + (p1 - p0) * a, np.full(40, p1), p1 + (p0 - p1) * a])
+    u, v, _ = proj(th, ph)
+    ax.fill(u, v, color=to_rgba(PURPLE, 0.3), lw=0)
+    ax.plot(np.r_[u, u[0]], np.r_[v, v[0]], color=PURPLE, lw=4.0, solid_joinstyle="round")
+    u, v, _ = proj((t0 + t1) / 2, (p0 + p1) / 2)
+    ax.plot([0, u], [0, v], color=TEAL, lw=4.5, solid_capstyle="round")
+    ax.plot(0, 0, "o", ms=12, color=TEAL)
+    ax.plot(u, v, "o", ms=12, color=TEAL)
+    ax.set_xlim(-1.06, 1.06); ax.set_ylim(-1.06, 1.06)
+    save(fig, "L17-hero.svg")
+
+
+
+def l18():
+    """Lesson 18, Coulomb's law: the field lines of three unequal point
+    charges, the arrangement of the lesson's worked example."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    charges = ((-3.0, (-1.9, 2.2)), (1.0, (-1.9, -2.6)), (2.0, (2.0, -0.4)))
+    box, r0 = 4.6, 0.2
+
+    def field(p):
+        e = np.zeros(2)
+        for q, c in charges:
+            r = p - np.array(c)
+            e += q * r / (np.hypot(*r) ** 3 + 1e-12)
+        return e / np.hypot(*e)
+
+    # One polyline per field line: forward from each positive charge, and
+    # backward from the negative one, keeping only the lines that arrive
+    # from outside the picture. Each charge gets lines in proportion to it.
+    for q, c in charges:
+        n = int(round(6 * abs(q)))
+        sgn = 1.0 if q > 0 else -1.0
+        for th in np.linspace(0, 2 * np.pi, n, endpoint=False) + np.pi / n:
+            p = np.array(c) + r0 * np.array([np.cos(th), np.sin(th)])
+            pts, hit = [p], False
+            for _ in range(3000):
+                k1 = field(p); k2 = field(p + sgn * 0.015 * k1)
+                p = p + sgn * 0.03 * k2
+                pts.append(p)
+                if max(abs(p)) > box:
+                    break
+                if any(q2 * q < 0 and np.hypot(*(p - np.array(c2))) < r0 for q2, c2 in charges):
+                    hit = True
+                    break
+            if sgn < 0 and hit:
+                continue                # already drawn from the positive end
+            pts = np.array(pts)[::3]
+            if len(pts) < 4:
+                continue
+            ax.plot(pts[:, 0], pts[:, 1], color=BLUE, lw=1.5, alpha=0.75, solid_capstyle="round")
+            m = min(len(pts) - 2, max(1, int(len(pts) * 0.4)))
+            a, b = (pts[m], pts[m + 1]) if sgn > 0 else (pts[m + 1], pts[m])
+            ax.annotate("", xy=b, xytext=a,
+                        arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=0, mutation_scale=15))
+    for q, c in charges:
+        ax.add_patch(Circle(c, 0.13 + 0.05 * abs(q), fc=PURPLE if q > 0 else TEAL, ec="none", zorder=5))
+    ax.set_xlim(-box, box); ax.set_ylim(-box, box)
+    save(fig, "L18-hero.svg")
+
+
+
+
+
+def l19():
+    """Lesson 19, charge distributions: a disk of charge as a stack of
+    rings, one of them picked out, and the field it sets up on the axis."""
+    fig, ax = plt.subplots(figsize=(6.0, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 181)
+    k = 0.34                                         # the disk seen from above its edge
+
+    def ell(r):
+        return r * np.cos(t), k * r * np.sin(t)
+
+    h = 1.75
+    ax.plot([0, 0], [-0.75, h + 0.75], color=to_rgba(BLUE, 0.4), lw=1.6)
+    for r in (0.25, 0.5, 0.75, 1.25, 1.5):
+        ax.plot(*ell(r), color=to_rgba(BLUE, 0.35 + 0.35 * r / 1.5), lw=2.4)
+    ax.plot(*ell(1.0), color=PURPLE, lw=5.0)
+    for ang in np.radians([200, 250, 290, 340]):     # elements of the ring, and their R
+        x, y = np.cos(ang), k * np.sin(ang)
+        ax.plot([x, 0], [y, h], color=to_rgba(PURPLE, 0.45), lw=1.6)
+        ax.plot(x, y, "o", ms=10, color=PURPLE)
+    ax.plot([0, 0], [h, h + 0.5], color=TEAL, lw=6.0, solid_capstyle="butt")
+    ax.fill([-0.13, 0.13, 0], [h + 0.48, h + 0.48, h + 0.8], color=TEAL, lw=0)
+    ax.plot(0, h, "o", ms=13, color=TEAL)
+    ax.set_xlim(-1.6, 1.6); ax.set_ylim(-0.85, h + 0.9)
+    save(fig, "L19-hero.svg")
+
+
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

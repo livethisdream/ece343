@@ -66,7 +66,7 @@ build (beside a figure, `chain`, `compare`, `figure-first`, and `big-figure`
 for a chart the instructor traces on), and no more than
 two frames in a row share one (Neil, 2026-12-24: "does every slide have to
 have that exact same format?"). Frame titles may state the point in plain English.
-**L2 through L14 are in this format**, all with mixed layouts (L2 and L3 were
+**L2 through L14 and L17 through L19 are in this format**, all with mixed layouts (L2 and L3 were
 the pilot, L4 the sample for mixed layouts); the rest move a few lessons at a
 time, in lesson order (Neil, 2026-12-24). An example-problem frame is the
 statement alone with open space, because the instructor works it by hand with
@@ -96,7 +96,7 @@ as its last line. Heroes are purpose-made, one function a lesson in
 `scripts/graphics/hero_figures.py`: no labels, axes, or caption, mid-tone
 strokes on a transparent ground so they read on the light and the dark page,
 and plain paths (the first Lesson 2 hero was an 11 MB stream plot). **L2
-through L14 have heroes**; the others get theirs with the step-frame rollout.
+through L14 and L17 through L19 have heroes**; the others get theirs with the step-frame rollout.
 
 Lessons move to the 444 format one at a time. **L3 and L6 are the worked
 examples** (pilot, 2026-10-18): L3 for a lesson built on figures and a
@@ -178,6 +178,11 @@ through").
   N+2 meets", so a local build without the private repo has no dead links.
   To preview with every solution:
   `scripts/release_solutions.py --src ../ece343-faculty/Practice/solutions --all`.
+- **No hanging indents, anywhere** (Neil, 2026-12-29: "never ever ever use
+  hanging indents. I hate them"). In a practice set a question or part is a
+  block paragraph: the label starts at the left margin and wrapped lines
+  return to it (`latex/ECE343_Practice_main.tex`, `\flushitems`). The
+  instruction lines under the objective carry no bold.
 - After editing a set, rebuild it and commit in **both** repos: the blank here,
   the source and the SOLUTIONS PDF there.
 

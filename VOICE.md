@@ -245,9 +245,21 @@ and no flourish.
 >
 > **After:** Four Elements Model One Short Section
 
-> **Before:** Derivatives Become jω
+**A title is short** (Neil, 2026-12-29: "Some of the titles are getting
+wordy... 'The Gradient Turns a Step into a Change in f.' That's confusing.
+Why not just 'Gradient Means Change'"). Aim for about five words, and seven
+at most after any "Worked Example:" or "Example Problem:" prefix. The title
+names the idea in the words the room would use; the steps and the reading
+text carry the conditions and the detail. If a title needs a comma or a
+second clause, it is two slides or it is too long.
+
+> **Before:** The Gradient Turns a Step into a Change in f
 >
-> **After:** A Derivative in Time Becomes Multiplication by jω
+> **After:** Gradient Means Change
+
+> **Before:** Curl Is the Circulation Around a Small Loop, per Unit Area
+>
+> **After:** Curl Is Circulation
 
 A noun-phrase title is still right where the frame has no single point to
 state: "Learning Objectives", "Where We Were", "Summary", "What's Next", and

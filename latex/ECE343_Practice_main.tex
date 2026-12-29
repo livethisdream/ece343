@@ -74,6 +74,25 @@
 \renewcommand{\choicelabel}{(\thechoice)}
 \renewcommand{\subpartshook}{\setlength{\itemsep}{6pt}}
 
+% No hanging indents (Neil, 2026-12-29: "never ever ever use hanging
+% indents"). A question, part, or subpart is a block paragraph: its label
+% starts at the left margin and every wrapped line returns to that margin.
+\setlength{\parindent}{0pt}
+\newcommand{\flushitems}{%
+	\setlength{\leftmargin}{0pt}%
+	\setlength{\labelsep}{0.4em}%
+	\setlength{\labelwidth}{0pt}%
+	\setlength{\itemindent}{\labelsep}%
+	\setlength{\parindent}{0pt}%
+	\setlength{\listparindent}{0pt}%
+	\setlength{\topsep}{6pt}\setlength{\itemsep}{6pt}\setlength{\parsep}{6pt}%
+	\def\makelabel##1{##1}%
+}
+\renewcommand{\questionshook}{\flushitems}
+\renewcommand{\partshook}{\flushitems}
+\renewcommand{\subpartshook}{\flushitems}
+\renewcommand{\choiceshook}{\flushitems}
+
 \ifkey \printanswers \else \noprintanswers \fi
 
 \ifkey

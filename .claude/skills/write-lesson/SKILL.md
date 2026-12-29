@@ -66,8 +66,9 @@ Every sentence, as you write it:
 - **Is in voice.** Complete sentences, active voice with the agent named,
   plain verbs, no kickers, no figurative or money framing, "we" for the
   lesson's own reasoning, first person for Neil and never "the instructor",
-  bold on terms not claims, Title Case frame titles that are plain and may
-  state the frame's point (VOICE 13), American spelling (VOICE.md, all of
+  bold on terms not claims, Title Case frame titles that are plain, short (about
+  five words: "Gradient Means Change"), and may state the frame's point
+  (VOICE 13), American spelling (VOICE.md, all of
   it).
 - **Says where a result comes from.** Derived on the page, in full, or quoted
   with the lesson that derives it. Define every term the course has not; grep

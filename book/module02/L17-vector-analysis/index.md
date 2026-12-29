@@ -5,7 +5,7 @@ frame_view: true
 # L17 - Vector and Coordinate System Review
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Vector and Coordinate System Review</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we sharpen the vector calculus that every lesson in Module 2 uses.
 
 Module 2: Electrostatics · Lesson 17
+
+<div class="title-hero"><img src="../../viz/img/L17-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -33,16 +35,6 @@ sources, and to read its behavior. This lesson reviews those tools and derives
 each one from a small piece of space, the same way Lesson 3 derived the
 telegrapher's equations from a short section of line. Graded Review 1 is due
 today.
-:::
-::::
-
-::::{frame} Fields Need Vector Calculus
-:::{present}
-- A field $\mathbf{E}(x,y,z)$ assigns a vector to every point in space.
-- **Lessons 18–19:** add up charges with line, surface, and volume integrals.
-- **Lessons 20–21:** flux and divergence.
-- **Lessons 22–23:** gradient and Laplacian.
-:::
 
 A **vector field** assigns a vector to every point in a region: the electric
 field $\mathbf{E}$, the magnetic field $\mathbf{H}$, the current density
@@ -56,16 +48,30 @@ surface, which is the divergence. The potential in Lessons 22 and 23 gives the
 field through the gradient and obeys an equation built on the Laplacian. The
 curl and Stokes' theorem wait for Ampère's law in Module 3, but we derive them
 today alongside their partners.
+:::
 ::::
 
-::::{frame} Three Coordinate Systems
-:::{present}
-<img src="../../viz/img/L17-coordinates.svg"
-     alt="One point P located three ways: by x, y, and z; by the distance rho from the z axis, the angle phi from the x axis, and the height z; and by the distance r from the origin, the angle theta from the z axis, and the angle phi"
-     style="max-width: 700px; width: 100%; display: block; margin: 0 auto;">
+::::{frame} Three Coordinate Systems Locate One Point
+:class: compare
+
+:::{step} **Cartesian** coordinates $(x, y, z)$ suit flat sheets and boxes.
+<img src="../../viz/img/L17-coord-cart.svg"
+     alt="A point P reached from the origin by a distance x along the x axis, a distance y parallel to the y axis, and a height z">
 :::
-:::{present}
-$$\begin{aligned} x &= \rho\cos\phi, & y &= \rho\sin\phi, & \rho &= r\sin\theta, & z &= r\cos\theta \end{aligned}$$
+:::{step} **Cylindrical** coordinates $(\rho, \phi, z)$ suit a line charge or a coaxial cable.
+<img src="../../viz/img/L17-coord-cyl.svg"
+     alt="The same point P located by its distance rho from the z axis, the angle phi of that distance from the x axis, and its height z">
+
+$$x = \class{q1}{\rho}\cos\class{q2}{\phi}, \qquad y = \class{q1}{\rho}\sin\class{q2}{\phi}$$
+:::
+:::{step} **Spherical** coordinates $(r, \theta, \phi)$ suit a point charge or a charged sphere.
+<img src="../../viz/img/L17-coord-sph.svg"
+     alt="The same point P located by its distance r from the origin, the angle theta of r from the z axis, and the angle phi; the distance rho from the z axis and the height z are the legs of a right triangle whose hypotenuse is r">
+
+$$\class{q1}{\rho} = r\sin\theta, \qquad z = r\cos\theta$$
+:::
+:::{takeaway}
+We choose the system that matches the symmetry of the problem. The angle $\theta$ runs from $0$ to $\pi$, measured down from the $+z$ axis.
 :::
 
 We locate a point three ways, and we choose the one that matches the symmetry
@@ -78,7 +84,10 @@ sphere: $r$ is the distance from the origin, $\theta$ is the angle down from
 the $+z$ axis, running from $0$ to $\pi$, and $\phi$ is the same angle as in
 cylindrical coordinates.
 
-The conversions follow from the right triangles in the figure. Dropping $P$
+The conversions follow from the right triangles in the figures, which draw
+$\rho$ in purple and $\phi$ in teal. Both appear in the cylindrical and the
+spherical figure, because they are the same distance and the same angle in
+both systems. Dropping $P$
 onto the $xy$ plane gives a point at distance $\rho$ from the origin, with
 legs $x = \rho\cos\phi$ and $y = \rho\sin\phi$. In the vertical plane through
 $P$ and the $z$ axis, the segment $r$ makes angle $\theta$ with the axis, so
@@ -88,14 +97,26 @@ $\phi = \tan^{-1}(y/x)$ in the correct quadrant, $r = \sqrt{x^2 + y^2 + z^2}$,
 and $\theta = \cos^{-1}(z/r)$.
 ::::
 
-::::{frame} Unit Vectors That Turn
+::::{frame} Cylindrical Unit Vectors Turn
 :::{present}
 <img src="../../viz/img/L17-unit-vectors.svg"
      alt="The unit vectors rho-hat and phi-hat drawn at two points at different angles phi; rho-hat points away from the origin and phi-hat points counterclockwise, so both change direction from one point to the other"
-     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} \hat{\boldsymbol{\rho}} &= \hat{\mathbf{x}}\cos\phi + \hat{\mathbf{y}}\sin\phi \\ \hat{\boldsymbol{\phi}} &= -\hat{\mathbf{x}}\sin\phi + \hat{\mathbf{y}}\cos\phi \end{aligned}$$
+:::{step} The Cartesian unit vectors point the same way everywhere, but $\hat{\boldsymbol{\rho}}$ and $\hat{\boldsymbol{\phi}}$ turn as $\phi$ changes.
+:::
+:::{step} $\hat{\boldsymbol{\rho}}$ has length one and makes the angle $\phi$ with the $x$ axis.
+$$\class{q1}{\hat{\boldsymbol{\rho}}} = \hat{\mathbf{x}}\cos\phi + \hat{\mathbf{y}}\sin\phi$$
+:::
+:::{step} $\hat{\boldsymbol{\phi}}$ is $\hat{\boldsymbol{\rho}}$ rotated $90^\circ$ counterclockwise.
+$$\class{q2}{\hat{\boldsymbol{\phi}}} = -\hat{\mathbf{x}}\sin\phi + \hat{\mathbf{y}}\cos\phi$$
+:::
+:::{step} A unit vector that turns cannot come out of an integral, so we convert it to Cartesian form first.
+:class: result
+$$\int_0^{2\pi} \hat{\boldsymbol{\rho}}\  d\phi = \hat{\mathbf{x}}\int_0^{2\pi}\cos\phi\  d\phi + \hat{\mathbf{y}}\int_0^{2\pi}\sin\phi\  d\phi = 0$$
+:::
+:::{takeaway}
+Around a full circle $\hat{\boldsymbol{\rho}}$ integrates to zero, which is why the sideways field of the ring of charge in Lesson 19 cancels.
 :::
 
 The Cartesian unit vectors $\hat{\mathbf{x}}$, $\hat{\mathbf{y}}$, and
@@ -103,7 +124,8 @@ $\hat{\mathbf{z}}$ point the same way everywhere. The cylindrical ones do not.
 At each point, $\hat{\boldsymbol{\rho}}$ points directly away from the $z$
 axis and $\hat{\boldsymbol{\phi}}$ points in the direction of increasing
 $\phi$, counterclockwise seen from above. The figure draws both at two points,
-and they have turned between them.
+$\hat{\boldsymbol{\rho}}$ in purple and $\hat{\boldsymbol{\phi}}$ in teal, and
+they have turned between them.
 
 To write them in Cartesian form, project each one onto the axes.
 $\hat{\boldsymbol{\rho}}$ has length one and makes angle $\phi$ with the $x$
@@ -133,14 +155,24 @@ The $z$ component of $\hat{\mathbf{r}}$ is $\cos\theta$, which Lesson 19 needs
 for the field of a charged sphere.
 ::::
 
-::::{frame} Position Vectors
+::::{frame} The Separation Vector
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L17-position-vectors.svg"
      alt="A source point with position vector r prime and a field point with position vector r, both drawn from the origin, and the vector R from the source point to the field point"
-     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} \mathbf{R} &= \mathbf{r} - \mathbf{r}' \\ R &= \vert\mathbf{R}\vert = \sqrt{(x - x')^2 + (y - y')^2 + (z - z')^2} \\ \hat{\mathbf{R}} &= \frac{\mathbf{R}}{R} \end{aligned}$$
+:::{step} The **field point** is where we want the field. Its position vector is $\mathbf{r}$.
+:::
+:::{step} The **source point** is where a charge sits. Its position vector is $\class{q2}{\mathbf{r}'}$, and the prime is a label, not a derivative.
+:::
+:::{step} The **separation vector** points from the source point to the field point.
+$$\class{q1}{\mathbf{R}} = \mathbf{r} - \class{q2}{\mathbf{r}'}$$
+:::
+:::{step} Its length is the distance between the two points, and dividing by that length leaves only the direction.
+:class: result
+$$\begin{aligned} R &= \sqrt{(x - x')^2 + (y - y')^2 + (z - z')^2} \\ \hat{\mathbf{R}} &= \frac{\mathbf{R}}{R} \end{aligned}$$
 :::
 
 A **position vector** runs from the origin to a point. In Cartesian
@@ -171,17 +203,26 @@ convert each to Cartesian form before taking the difference. Lesson 18 writes
 Coulomb's law in terms of $\mathbf{R}$.
 ::::
 
-::::{frame} Metric Factors
-:::{present}
-Change one coordinate by $du$, and the point moves a distance $h\  du$:
+::::{frame} Metric Factors Give Distance
+:class: compare
 
-$$\begin{aligned} d\mathbf{l} &= \hat{\boldsymbol{\rho}}\  d\rho + \hat{\boldsymbol{\phi}}\  \rho\  d\phi + \hat{\mathbf{z}}\  dz \\ d\mathbf{l} &= \hat{\mathbf{r}}\  dr + \hat{\boldsymbol{\theta}}\  r\  d\theta + \hat{\boldsymbol{\phi}}\  r\sin\theta\  d\phi \end{aligned}$$
+:::{step} In cylindrical coordinates a change $d\phi$ moves the point along an arc of radius $\rho$.
+<img src="../../viz/img/L17-step-cyl.svg"
+     alt="Seen from above, a point at distance rho from the origin moves a distance d rho outward when rho changes, and a distance rho d phi along a circle when phi changes by d phi">
 
-| System | $h_1$ | $h_2$ | $h_3$ |
-| :-- | :-- | :-- | :-- |
-| Cartesian $(x, y, z)$ | 1 | 1 | 1 |
-| Cylindrical $(\rho, \phi, z)$ | 1 | $\rho$ | 1 |
-| Spherical $(r, \theta, \phi)$ | 1 | $r$ | $r\sin\theta$ |
+$${d\mathbf{l}} = \hat{\boldsymbol{\rho}}\  d\rho + \hat{\boldsymbol{\phi}}\  \class{q1}{\rho\  d\phi} + \hat{\mathbf{z}}\  dz$$
+:::
+:::{step} In spherical coordinates $d\theta$ sweeps an arc of radius $r$, and $d\phi$ sweeps an arc of radius $r\sin\theta$.
+<img src="../../viz/img/L17-step-sph.svg"
+     alt="A point at distance r from the origin and angle theta from the z axis moves a distance d r outward, a distance r d theta along a vertical circle of radius r, and a distance r sine theta d phi along a horizontal circle whose radius is r sine theta">
+
+$$\begin{aligned} d\mathbf{l} = {} & \hat{\mathbf{r}}\  dr + \hat{\boldsymbol{\theta}}\  \class{q2}{r\  d\theta} \\ & + \hat{\boldsymbol{\phi}}\  \class{q1}{r\sin\theta\  d\phi} \end{aligned}$$
+:::
+:::{step} The **metric factor** $h$ multiplies a change in a coordinate to give a distance, and every system has the same form.
+:class: result
+$$d\mathbf{l} = \sum_{i=1}^{3} \hat{\mathbf{u}}_i\  h_i\  du_i$$
+
+$$\begin{aligned} (h_1, h_2, h_3) &= (1,\ 1,\ 1) \\ &= (1,\ \rho,\ 1) \\ &= (1,\ r,\ r\sin\theta) \end{aligned}$$
 :::
 
 An angle is not a length, so a change in an angle moves a point by a distance
@@ -200,21 +241,44 @@ The factor that turns a change in a coordinate into a distance is the
 $(\hat{\mathbf{u}}_1, \hat{\mathbf{u}}_2, \hat{\mathbf{u}}_3)$, every system
 has the same form,
 $d\mathbf{l} = \hat{\mathbf{u}}_1 h_1\  du_1 + \hat{\mathbf{u}}_2 h_2\  du_2 + \hat{\mathbf{u}}_3 h_3\  du_3$.
-The table holds the three sets of metric factors, and every formula in the rest
-of this lesson is written once in terms of them.
+The table holds the three sets of metric factors, and we write every formula in
+the rest of this lesson once in terms of them.
+
+| System | $h_1$ | $h_2$ | $h_3$ |
+| :-- | :-- | :-- | :-- |
+| Cartesian $(x, y, z)$ | 1 | 1 | 1 |
+| Cylindrical $(\rho, \phi, z)$ | 1 | $\rho$ | 1 |
+| Spherical $(r, \theta, \phi)$ | 1 | $r$ | $r\sin\theta$ |
+
+The two figures draw these distances. The arc the point travels when $\phi$
+changes is purple, and the arc it travels when $\theta$ changes is teal. The
+figures of the next frame keep the same two colors.
 ::::
 
-::::{frame} Area and Volume Elements
-:::{present}
-<img src="../../viz/img/L17-elements.svg"
-     alt="A small cylindrical volume element with edges d rho, rho d phi, and d z, and a small spherical volume element with edges d r, r d theta, and r sine theta d phi"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+::::{frame} Volume and Area Elements
+:class: compare
+
+:::{step} The volume of each element is the product of its three edges.
+<img src="../../viz/img/L17-element-cyl.svg"
+     alt="A small cylindrical volume element with edges d rho, rho d phi, and d z">
+
+$$\begin{aligned} dv &= d\rho \cdot \class{q1}{\rho\  d\phi} \cdot dz \\ &= \rho\  d\rho\  d\phi\  dz \end{aligned}$$
 :::
-:::{present}
-$$dv = h_1 h_2 h_3\  du_1\  du_2\  du_3: \qquad dv = \rho\  d\rho\  d\phi\  dz, \qquad dv = r^2\sin\theta\  dr\  d\theta\  d\phi$$
+:::{step} Two edges of the spherical element carry a metric factor.
+<img src="../../viz/img/L17-element-sph.svg"
+     alt="A small spherical volume element with edges d r, r d theta, and r sine theta d phi">
+
+$$\begin{aligned} dv &= dr \cdot \class{q2}{r\  d\theta} \cdot \class{q1}{r\sin\theta\  d\phi} \\ &= r^2\sin\theta\  dr\  d\theta\  d\phi \end{aligned}$$
+:::
+:::{step} A face is a product of two edges, directed along its normal.
+:class: result
+$$\begin{aligned} &\text{On a cylinder, } \rho = a: \\ &\quad d\mathbf{s} = \hat{\boldsymbol{\rho}}\  a\  d\phi\  dz \\[0.6em] &\text{On a sphere, } r = a: \\ &\quad d\mathbf{s} = \hat{\mathbf{r}}\  a^2\sin\theta\  d\theta\  d\phi \end{aligned}$$
+:::
+:::{takeaway}
+In every system $dv = h_1 h_2 h_3\  du_1\  du_2\  du_3$. Leaving out a metric factor gives the wrong units.
 :::
 
-Each small element in the figure is nearly a box, and its edges are the three
+Each small element in the figures is nearly a box, and its edges are the three
 distances from the previous frame. Its volume is the product of the three edges,
 $dv = (h_1\  du_1)(h_2\  du_2)(h_3\  du_3)$. In cylindrical coordinates that is
 $d\rho \cdot \rho\  d\phi \cdot dz = \rho\  d\rho\  d\phi\  dz$; in spherical
@@ -229,9 +293,24 @@ Forgetting the $\rho$ or the $r^2\sin\theta$ is the most common mistake in this
 module; it gives an area or a volume with the wrong units.
 ::::
 
-::::{frame} Worked Example: an Area and a Volume
-:::{present}
-$$\begin{aligned} S_{\text{sphere}} &= \int_0^{2\pi}\!\!\int_0^{\pi} a^2\sin\theta\  d\theta\  d\phi = a^2 \left[-\cos\theta\right]_0^{\pi} \left[\phi\right]_0^{2\pi} = 4\pi a^2 \\ V_{\text{cylinder}} &= \int_0^{h}\!\!\int_0^{2\pi}\!\!\int_0^{a} \rho\  d\rho\  d\phi\  dz = \frac{a^2}{2} \cdot 2\pi \cdot h = \pi a^2 h \end{aligned}$$
+::::{frame} Worked Example: Area and Volume
+:class: chain
+
+:::{step} On a sphere of radius $a$ the area element is $a^2\sin\theta\  d\theta\  d\phi$, and the sphere covers every $\theta$ and $\phi$.
+$$S = \int_0^{2\pi}\!\!\int_0^{\pi} a^2\sin\theta\  d\theta\  d\phi$$
+:::
+:::{step} The integrand separates, so the double integral is a product of two single integrals.
+$$S = a^2 \left[-\cos\theta\right]_0^{\pi} \left[\phi\right]_0^{2\pi} = a^2 \cdot 2 \cdot 2\pi = 4\pi a^2$$
+:::
+:::{step} For a cylinder of radius $a$ and height $h$ we integrate the volume element $\rho\  d\rho\  d\phi\  dz$.
+$$V = \int_0^{h}\!\!\int_0^{2\pi}\!\!\int_0^{a} \rho\  d\rho\  d\phi\  dz$$
+:::
+:::{step} This integral separates into three.
+:class: result
+$$V = \frac{a^2}{2} \cdot 2\pi \cdot h = \pi a^2 h$$
+:::
+:::{takeaway}
+Both answers are formulas we already know, which checks the elements. Without the $\sin\theta$ the area would come out as $2\pi^2 a^2$.
 :::
 
 :::{admonition} Worked example — a sphere and a cylinder
@@ -255,11 +334,21 @@ leaving out the $\rho$ would give $2\pi a h$, which is not even a volume.
 :::
 ::::
 
-::::{frame} The Gradient
-:::{present}
-Chain rule, then $du_i = (\hat{\mathbf{u}}_i \cdot d\mathbf{l})/h_i$:
+::::{frame} Gradient Means Change
+:class: chain
 
-$$\begin{aligned} df &= \frac{\partial f}{\partial u_1}du_1 + \frac{\partial f}{\partial u_2}du_2 + \frac{\partial f}{\partial u_3}du_3 = \nabla f \cdot d\mathbf{l} \\ \nabla f &= \hat{\mathbf{u}}_1\frac{1}{h_1}\frac{\partial f}{\partial u_1} + \hat{\mathbf{u}}_2\frac{1}{h_2}\frac{\partial f}{\partial u_2} + \hat{\mathbf{u}}_3\frac{1}{h_3}\frac{\partial f}{\partial u_3} \end{aligned}$$
+:::{step} By the chain rule, the change in a scalar field $f$ is the sum of the change from each coordinate.
+$$df = \frac{\partial f}{\partial u_1}du_1 + \frac{\partial f}{\partial u_2}du_2 + \frac{\partial f}{\partial u_3}du_3$$
+:::
+:::{step} The unit vectors are perpendicular to one another, so dotting $\hat{\mathbf{u}}_i$ into the step $d\mathbf{l}$ keeps only its own term.
+$$\hat{\mathbf{u}}_i \cdot d\mathbf{l} = h_i\  du_i \quad\Longrightarrow\quad du_i = \frac{\hat{\mathbf{u}}_i \cdot d\mathbf{l}}{h_i}$$
+:::
+:::{step} We substitute each $du_i$ and factor out the step.
+$$df = \left(\sum_i \hat{\mathbf{u}}_i \frac{1}{h_i}\frac{\partial f}{\partial u_i}\right) \cdot d\mathbf{l}$$
+:::
+:::{step} The vector in parentheses is the **gradient**, so $df = \nabla f \cdot d\mathbf{l}$.
+:class: result
+$$\nabla f = \hat{\mathbf{u}}_1\frac{1}{h_1}\frac{\partial f}{\partial u_1} + \hat{\mathbf{u}}_2\frac{1}{h_2}\frac{\partial f}{\partial u_2} + \hat{\mathbf{u}}_3\frac{1}{h_3}\frac{\partial f}{\partial u_3}$$
 :::
 
 The **gradient** answers a practical question: if we take a small step
@@ -285,16 +374,25 @@ not simply $\nabla$ dotted or crossed into a field outside Cartesian
 coordinates; each one has its own derivation below.
 ::::
 
-::::{frame} What the Gradient Means
+::::{frame} The Gradient Points Uphill
 :::{present}
 <img src="../../viz/img/L17-gradient.svg"
-     alt="Circular level curves of f equals x squared plus y squared, with gradient arrows pointing straight outward, perpendicular to the curves, and longer farther from the origin"
-     style="max-width: 360px; width: 100%; display: block; margin: 0 auto;">
+     alt="Circular level curves of f equals x squared plus y squared, with gradient arrows pointing straight outward, perpendicular to the curves, and longer farther from the origin. At the point (1, 1) the gradient and a step d l are drawn with the angle alpha between them"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- $\nabla f$ points the way $f$ increases fastest.
-- $|\nabla f|$ is that fastest rate.
-- $\nabla f$ is perpendicular to the level surfaces of $f$.
+:::{step} The change in $f$ depends on the angle $\alpha$ between the step and the gradient.
+$$df = \class{q1}{\nabla f} \cdot \class{q2}{d\mathbf{l}} = \vert\nabla f\vert\ \vert d\mathbf{l}\vert\cos\alpha$$
+:::
+:::{step} A step along the gradient has $\alpha = 0$ and the largest $df$, so $\nabla f$ points the way $f$ increases fastest, at the rate $\vert\nabla f\vert$.
+:::
+:::{step} Along a **level surface** $df = 0$ for every step, so $\cos\alpha = 0$ and the gradient is perpendicular to the surface.
+:::
+:::{step} The figure shows $f = x^2 + y^2$, whose level curves are circles.
+:class: result
+$$\nabla f = \hat{\mathbf{x}}\  2x + \hat{\mathbf{y}}\  2y, \qquad \class{q1}{\nabla f(1, 1)} = 2\hat{\mathbf{x}} + 2\hat{\mathbf{y}}$$
+:::
+:::{takeaway}
+In Lesson 22 the electric field is $\mathbf{E} = -\nabla V$, so it points downhill in potential, across the equipotentials.
 :::
 
 All three facts come from $df = \nabla f \cdot d\mathbf{l} = |\nabla f|\ |d\mathbf{l}|\cos\alpha$,
@@ -305,7 +403,9 @@ $|\nabla f|$. Along a **level surface**, where $f$ is constant, $df = 0$ for
 every step, so $\cos\alpha = 0$: the gradient is perpendicular to the level
 surface.
 
-The figure shows $f = x^2 + y^2$, whose level curves are circles. In Cartesian
+The figure shows $f = x^2 + y^2$, whose level curves are circles, with the
+gradient at the point $(1, 1)$ in purple and a step $d\mathbf{l}$ in teal, at an
+angle $\alpha$ from it. In Cartesian
 form, $\nabla f = \hat{\mathbf{x}}\  2x + \hat{\mathbf{y}}\  2y$. At the point
 $(1, 1)$ that is $2\hat{\mathbf{x}} + 2\hat{\mathbf{y}}$, with magnitude
 $2\sqrt{2} = 2.83$. The same function in cylindrical coordinates is
@@ -317,14 +417,21 @@ potential, $\mathbf{E} = -\nabla V$, so the field points downhill in potential
 and crosses every equipotential surface at a right angle.
 ::::
 
-::::{frame} Divergence: Flux Out of a Small Box
+::::{frame} Divergence Is Outward Flux
 :::{present}
 <img src="../../viz/img/L17-flux-box.svg"
      alt="A small box with edges delta x, delta y, and delta z; the x component of a field enters the face at x and leaves the face at x plus delta x"
-     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} \nabla \cdot \mathbf{F} &\equiv \lim_{\Delta v \to 0}\frac{\oint_S \mathbf{F}\cdot d\mathbf{s}}{\Delta v} \\ \text{$x$ faces: } \left[F_x(x+\Delta x) - F_x(x)\right]\Delta y\ \Delta z &\ \Rightarrow\  \frac{\partial F_x}{\partial x}\ \Delta x\ \Delta y\ \Delta z \\ \nabla \cdot \mathbf{F} &= \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z} \end{aligned}$$
+:::{step} The **divergence** is the net outward flux per unit volume as the volume shrinks to a point, so it measures the source there.
+$$\nabla \cdot \mathbf{F} \equiv \lim_{\Delta v \to 0}\frac{\oint_S \mathbf{F}\cdot d\mathbf{s}}{\Delta v}$$
+:::
+:::{step} Flux leaves at $x + \Delta x$ and enters at $x$ through faces of area $\Delta y\ \Delta z$. In the limit the difference becomes a derivative.
+$$\left[\class{q1}{F_x(x+\Delta x)} - \class{q2}{F_x(x)}\right]\Delta y\ \Delta z \ \longrightarrow\ \frac{\partial F_x}{\partial x}\ \Delta x\ \Delta y\ \Delta z$$
+:::
+:::{step} The other two pairs of faces add their own terms, and we divide by $\Delta v = \Delta x\ \Delta y\ \Delta z$.
+:class: result
+$$\nabla \cdot \mathbf{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
 :::
 
 The **flux** of a field through a surface, $\int_S \mathbf{F}\cdot d\mathbf{s}$,
@@ -334,7 +441,9 @@ of field leaving. The **divergence** is that net outward flux per unit volume,
 for a volume that shrinks to a point. It measures how much a point acts as a
 source of the field.
 
-We compute it for the small box in the figure. The two faces normal to $x$ each
+We compute it for the small box in the figure, which draws the field entering
+the face at $x$ in teal and the field leaving the face at $x + \Delta x$ in
+purple. The two faces normal to $x$ each
 have area $\Delta y\ \Delta z$. On the face at $x + \Delta x$ the outward
 normal is $+\hat{\mathbf{x}}$, so the flux out is $F_x(x + \Delta x)\ \Delta y\ \Delta z$.
 On the face at $x$ the outward normal is $-\hat{\mathbf{x}}$, so the flux out
@@ -349,11 +458,21 @@ $\Delta v = \Delta x\ \Delta y\ \Delta z$ gives the divergence in Cartesian
 coordinates.
 ::::
 
-::::{frame} Divergence in Any Coordinate System
-:::{present}
-Face area $h_2h_3\ \Delta u_2\ \Delta u_3$ changes with $u_1$, so it goes inside the derivative:
+::::{frame} Divergence in Curvilinear Coordinates
+:class: chain
 
-$$\nabla \cdot \mathbf{F} = \frac{1}{h_1h_2h_3}\left[\frac{\partial (h_2h_3F_1)}{\partial u_1} + \frac{\partial (h_1h_3F_2)}{\partial u_2} + \frac{\partial (h_1h_2F_3)}{\partial u_3}\right]$$
+:::{step} The face normal to $\hat{\mathbf{u}}_1$ has edges $h_2\ \Delta u_2$ and $h_3\ \Delta u_3$, so the flux through it is $F_1$ times their product.
+$$F_1\ h_2 h_3\ \Delta u_2\ \Delta u_3$$
+:::
+:::{step} The area changes with $u_1$, so the metric factors stay inside the derivative of the net flux out of that pair of faces.
+$$\frac{\partial (h_2h_3F_1)}{\partial u_1}\ \Delta u_1\ \Delta u_2\ \Delta u_3$$
+:::
+:::{step} We add the other two pairs of faces and divide by the volume $h_1h_2h_3\ \Delta u_1\ \Delta u_2\ \Delta u_3$.
+:class: result
+$$\begin{aligned} \nabla \cdot \mathbf{F} = \frac{1}{h_1h_2h_3}\bigg[&\frac{\partial (h_2h_3F_1)}{\partial u_1} + \frac{\partial (h_1h_3F_2)}{\partial u_2} \\ &+ \frac{\partial (h_1h_2F_3)}{\partial u_3}\bigg] \end{aligned}$$
+:::
+:::{step} The cylindrical metric factors $(1, \rho, 1)$ give the form we use around a line charge.
+$$= \frac{1}{\rho}\frac{\partial(\rho F_\rho)}{\partial \rho} + \frac{1}{\rho}\frac{\partial F_\phi}{\partial \phi} + \frac{\partial F_z}{\partial z}$$
 :::
 
 In curvilinear coordinates the box from the last frame has curved faces, and
@@ -378,23 +497,35 @@ divergence of the electric flux density at a point equals the charge density
 there, $\nabla \cdot \mathbf{D} = \rho_v$.
 ::::
 
-::::{frame} The Divergence Theorem
+::::{frame} The Divergence Theorem: Shared Faces Cancel
 :::{present}
-<img src="../../viz/img/L17-tiling.svg"
-     alt="Left: two neighboring cells share a face, and the flux out of one through that face is the flux into the other. Right: four small loops tile a square; along each shared edge the two loops run in opposite directions, leaving only the outer boundary"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+<img src="../../viz/img/L17-tiling-div.svg"
+     alt="A volume divided into six cells. The flux through the face shared by cells 1 and 2 leaves cell 1 and enters cell 2. Arrows point outward through the faces on the outer surface S"
+     style="max-width: 480px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\sum_{\text{cells}} \left(\nabla \cdot \mathbf{F}\right)\Delta v = \sum_{\text{cells}} \oint \mathbf{F}\cdot d\mathbf{s} \quad\longrightarrow\quad \int_V \nabla \cdot \mathbf{F}\  dv = \oint_S \mathbf{F}\cdot d\mathbf{s}$$
+:::{step} We divide a volume $V$ into small cells. By the definition of divergence, the flux out of each cell is $(\nabla \cdot \mathbf{F})\ \Delta v$.
+:::
+:::{step} We add the flux out of every cell.
+$$\sum_{\text{cells}} \left(\nabla \cdot \mathbf{F}\right)\Delta v = \sum_{\text{cells}} \oint \mathbf{F}\cdot d\mathbf{s}$$
+:::
+:::{step} The outward normals of cells 1 and 2 are opposite on their shared face, so the two fluxes cancel.
+$$\class{q2}{\mathbf{F}\cdot d\mathbf{s}_1 = -\mathbf{F}\cdot d\mathbf{s}_2}$$
+:::
+:::{step} Only the faces on the outer surface $S$ remain, and as the cells shrink the sum on the left becomes an integral.
+:class: result
+$$\int_V \nabla \cdot \mathbf{F}\  dv = \class{q1}{\oint_S \mathbf{F}\cdot d\mathbf{s}}$$
+:::
+:::{takeaway}
+Lesson 21 uses the **divergence theorem** to turn Gauss's law into its point form.
 :::
 
 The divergence describes one tiny box. The **divergence theorem** adds up the
 boxes. Divide a volume $V$ into many small cells. For each cell, the definition
 of divergence says the flux out of its surface is $(\nabla \cdot \mathbf{F})\ \Delta v$.
-Now add the flux out of every cell. A face shared by two neighboring cells, as
-on the left of the figure, appears twice in the sum: the flux leaving cell 1
+Now add the flux out of every cell. A face shared by two neighboring cells, such
+as the teal face between cells 1 and 2 in the figure, appears twice in the sum: the flux leaving cell 1
 through it is exactly the flux entering cell 2, so the two terms cancel. Every
-interior face cancels this way. Only the faces on the outer surface $S$ have no
+interior face cancels this way. Only the faces on the outer surface $S$, in purple, have no
 neighbor, so the sum of all the cell fluxes is the flux through $S$. As the
 cells shrink, the sum on the left becomes a volume integral.
 
@@ -407,14 +538,23 @@ uses exactly this theorem to turn the integral form of Gauss's law into its
 point form.
 ::::
 
-::::{frame} Curl: Circulation Around a Small Loop
+::::{frame} Curl Is Circulation
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L17-curl-loop.svg"
      alt="A small rectangular loop in the xy plane traversed counterclockwise, with the x component of the field along the bottom and top edges and the y component along the right and left edges"
-     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} (\nabla \times \mathbf{F})\cdot\hat{\mathbf{n}} &\equiv \lim_{\Delta s \to 0}\frac{\oint_C \mathbf{F}\cdot d\mathbf{l}}{\Delta s} \\ \oint_C \mathbf{F}\cdot d\mathbf{l} &= \left[F_y(x+\Delta x) - F_y(x)\right]\Delta y - \left[F_x(y+\Delta y) - F_x(y)\right]\Delta x \\ (\nabla \times \mathbf{F})_z &= \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y} \end{aligned}$$
+:::{step} The **curl** is the circulation around a closed path, per unit area, as the loop shrinks. The right-hand rule sets $\hat{\mathbf{n}}$.
+$$(\nabla \times \mathbf{F})\cdot\hat{\mathbf{n}} \equiv \lim_{\Delta s \to 0}\frac{\oint_C \mathbf{F}\cdot d\mathbf{l}}{\Delta s}$$
+:::
+:::{step} We go around the loop counterclockwise and group the two $F_y$ edges and the two $F_x$ edges.
+$$\begin{aligned} \oint_C \mathbf{F}\cdot d\mathbf{l} = {} & \class{q1}{\left[F_y(x+\Delta x) - F_y(x)\right]\Delta y} \\ & - \class{q2}{\left[F_x(y+\Delta y) - F_x(y)\right]\Delta x} \end{aligned}$$
+:::
+:::{step} Each bracket becomes a derivative in the limit, and we divide by $\Delta s = \Delta x\ \Delta y$.
+:class: result
+$$(\nabla \times \mathbf{F})_z = \class{q1}{\frac{\partial F_y}{\partial x}} - \class{q2}{\frac{\partial F_x}{\partial y}}$$
 :::
 
 The **circulation** of a field around a closed path, $\oint_C \mathbf{F}\cdot d\mathbf{l}$,
@@ -430,22 +570,36 @@ bottom, at height $y$, the path runs in $+x$ and contributes $F_x(y)\ \Delta x$.
 Up the right side, at $x + \Delta x$, it contributes $F_y(x+\Delta x)\ \Delta y$.
 Along the top, at $y + \Delta y$, the path runs in $-x$ and contributes
 $-F_x(y+\Delta y)\ \Delta x$. Down the left side, at $x$, it contributes
-$-F_y(x)\ \Delta y$. Grouping the two $F_y$ terms and the two $F_x$ terms gives
-the second line. Each bracket is a difference, and in the limit the first
+$-F_y(x)\ \Delta y$. Grouping the two $F_y$ terms, on the purple edges, and the two $F_x$ terms, on
+the teal edges, gives two brackets:
+
+$$\oint_C \mathbf{F}\cdot d\mathbf{l} = \left[F_y(x+\Delta x) - F_y(x)\right]\Delta y - \left[F_x(y+\Delta y) - F_x(y)\right]\Delta x$$
+ Each bracket is a difference, and in the limit the first
 becomes $(\partial F_y/\partial x)\ \Delta x\ \Delta y$ and the second
 $(\partial F_x/\partial y)\ \Delta x\ \Delta y$. Dividing by the area
 $\Delta s = \Delta x\ \Delta y$ gives the $z$ component of the curl. Loops in
 the other two planes give the other two components.
 ::::
 
-::::{frame} Curl in Any Coordinate System
-:::{present}
-$$\nabla \times \mathbf{F} = \frac{1}{h_1h_2h_3}\begin{vmatrix} h_1\hat{\mathbf{u}}_1 & h_2\hat{\mathbf{u}}_2 & h_3\hat{\mathbf{u}}_3 \\ \dfrac{\partial}{\partial u_1} & \dfrac{\partial}{\partial u_2} & \dfrac{\partial}{\partial u_3} \\ h_1F_1 & h_2F_2 & h_3F_3 \end{vmatrix}$$
-:::
+::::{frame} Divergence Finds Sources, Curl Finds Circulation
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L17-div-curl.svg"
-     alt="Left: a field pointing radially outward, with divergence and no curl. Right: a field circulating around the origin, with curl and no divergence"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+     alt="Left: a loop bounded by curved coordinate lines, with edges of length h1 delta u1 and h2 delta u2. Center: a field pointing radially outward, with divergence and no curl. Right: a field circulating around the origin, with curl and no divergence"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} On a curvilinear loop the edges are $h_1\ \Delta u_1$ and $h_2\ \Delta u_2$ long, so the metric factors go inside the derivatives.
+$$\begin{aligned} &(\nabla \times \mathbf{F})_3 = {} \\ &\frac{1}{h_1h_2}\left[\frac{\partial(h_2F_2)}{\partial u_1} - \frac{\partial(h_1F_1)}{\partial u_2}\right] \end{aligned}$$
+:::
+:::{step} The field $\class{q1}{\hat{\boldsymbol{\rho}}\ \rho}$ spreads outward. It has divergence and no curl.
+$$\begin{aligned} \nabla \cdot \mathbf{F} &= \frac{1}{\rho}\frac{\partial(\rho^2)}{\partial\rho} = 2 \\ \nabla \times \mathbf{F} &= 0 \end{aligned}$$
+:::
+:::{step} The field $\class{q2}{\hat{\boldsymbol{\phi}}\ \rho}$ circulates. It has curl and no divergence.
+$$\begin{aligned} \nabla \cdot \mathbf{F} &= 0 \\ \nabla \times \mathbf{F} &= \hat{\mathbf{z}}\ \frac{1}{\rho}\frac{\partial(\rho^2)}{\partial\rho} \\ &= 2\hat{\mathbf{z}} \end{aligned}$$
+:::
+:::{takeaway}
+Cycling the indices $1 \to 2 \to 3 \to 1$ gives the other two components of the curl in any coordinate system.
 :::
 
 On a curvilinear loop the edges have lengths $h_1\ \Delta u_1$ and
@@ -457,9 +611,12 @@ $h_1h_2\ \Delta u_1\ \Delta u_2$ gives the component along $\hat{\mathbf{u}}_3$,
 
 $$(\nabla \times \mathbf{F})_3 = \frac{1}{h_1h_2}\left[\frac{\partial(h_2F_2)}{\partial u_1} - \frac{\partial(h_1F_1)}{\partial u_2}\right],$$
 
-and the other two components follow by cycling $1 \to 2 \to 3 \to 1$. The
-determinant above packs all three into one expression. With the metric factors
-from the table, the curl in cylindrical coordinates is
+and the other two components follow by cycling $1 \to 2 \to 3 \to 1$. A
+determinant packs all three into one expression:
+
+$$\nabla \times \mathbf{F} = \frac{1}{h_1h_2h_3}\begin{vmatrix} h_1\hat{\mathbf{u}}_1 & h_2\hat{\mathbf{u}}_2 & h_3\hat{\mathbf{u}}_3 \\ \dfrac{\partial}{\partial u_1} & \dfrac{\partial}{\partial u_2} & \dfrac{\partial}{\partial u_3} \\ h_1F_1 & h_2F_2 & h_3F_3 \end{vmatrix}$$
+
+With the metric factors from the table, the curl in cylindrical coordinates is
 
 $$\nabla \times \mathbf{F} = \hat{\boldsymbol{\rho}}\left[\frac{1}{\rho}\frac{\partial F_z}{\partial \phi} - \frac{\partial F_\phi}{\partial z}\right] + \hat{\boldsymbol{\phi}}\left[\frac{\partial F_\rho}{\partial z} - \frac{\partial F_z}{\partial \rho}\right] + \hat{\mathbf{z}}\ \frac{1}{\rho}\left[\frac{\partial(\rho F_\phi)}{\partial \rho} - \frac{\partial F_\rho}{\partial \phi}\right]$$
 
@@ -467,10 +624,11 @@ and in spherical coordinates it is
 
 $$\begin{aligned} \nabla \times \mathbf{F} = {} & \hat{\mathbf{r}}\ \frac{1}{r\sin\theta}\left[\frac{\partial(\sin\theta\  F_\phi)}{\partial \theta} - \frac{\partial F_\theta}{\partial \phi}\right] + \hat{\boldsymbol{\theta}}\ \frac{1}{r}\left[\frac{1}{\sin\theta}\frac{\partial F_r}{\partial \phi} - \frac{\partial(r F_\phi)}{\partial r}\right] \\ & + \hat{\boldsymbol{\phi}}\ \frac{1}{r}\left[\frac{\partial(r F_\theta)}{\partial r} - \frac{\partial F_r}{\partial \theta}\right] \end{aligned}$$
 
-The figure contrasts the two derivatives. The field $\hat{\boldsymbol{\rho}}\ \rho$
-on the left spreads outward: its divergence is
+The figure draws such a loop on the left and then contrasts the two
+derivatives. The field $\hat{\boldsymbol{\rho}}\ \rho$ in the center, in purple,
+spreads outward: its divergence is
 $(1/\rho)\ \partial(\rho^2)/\partial\rho = 2$ and its curl is zero. The field
-$\hat{\boldsymbol{\phi}}\ \rho$ on the right circulates: its divergence is
+$\hat{\boldsymbol{\phi}}\ \rho$ on the right, in teal, circulates: its divergence is
 $(1/\rho)\ \partial(\rho)/\partial\phi = 0$ and its curl is
 $\hat{\mathbf{z}}\ (1/\rho)\ \partial(\rho^2)/\partial\rho = 2\hat{\mathbf{z}}$.
 Divergence detects sources; curl detects circulation.
@@ -493,21 +651,35 @@ magnetic field behaves in Module 3.
 :::
 ::::
 
-::::{frame} Stokes' Theorem
+::::{frame} Stokes' Theorem: Shared Edges Cancel
 :::{present}
-$$\sum_{\text{loops}} \left(\nabla \times \mathbf{F}\right)\cdot\hat{\mathbf{n}}\ \Delta s = \sum_{\text{loops}} \oint \mathbf{F}\cdot d\mathbf{l} \quad\longrightarrow\quad \int_S \left(\nabla \times \mathbf{F}\right)\cdot d\mathbf{s} = \oint_C \mathbf{F}\cdot d\mathbf{l}$$
-
-- Shared edges cancel; only the boundary $C$ remains.
-- Orientation: right-hand rule from $C$ to $d\mathbf{s}$.
+<img src="../../viz/img/L17-tiling-stokes.svg"
+     alt="Four small loops tile a square surface S, all traversed counterclockwise. Along each shared edge the two loops run in opposite directions, which leaves only the outer boundary C"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We tile a surface $S$ with small loops, all traveled the same way. The circulation around each is $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\ \Delta s$.
+:::
+:::{step} We add the circulation around every loop.
+$$\sum_{\text{loops}} \left(\nabla \times \mathbf{F}\right)\cdot\hat{\mathbf{n}}\ \Delta s = \sum_{\text{loops}} \oint \mathbf{F}\cdot d\mathbf{l}$$
+:::
+:::{step} Two neighboring loops travel their shared edge in opposite directions, so its two terms cancel.
+$$\class{q2}{\mathbf{F}\cdot d\mathbf{l}_1 = -\mathbf{F}\cdot d\mathbf{l}_2}$$
+:::
+:::{step} Only the boundary $C$ remains. The right-hand rule ties its direction of travel to the direction of $d\mathbf{s}$.
+:class: result
+$$\int_S \left(\nabla \times \mathbf{F}\right)\cdot d\mathbf{s} = \class{q1}{\oint_C \mathbf{F}\cdot d\mathbf{l}}$$
+:::
+:::{takeaway}
+The divergence theorem ties a volume to its **closed surface**. **Stokes' theorem** ties an open surface to its **closed path**.
 :::
 
 **Stokes' theorem** does for curl what the divergence theorem does for
 divergence. Tile a surface $S$ with small loops, all traversed in the same
-sense, as on the right of the tiling figure two frames back. For each loop, the
+sense, as in the figure. For each loop, the
 definition of curl says its circulation is $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\ \Delta s$.
 Now add the circulation of every loop. An edge shared by two neighboring loops
 is traversed once in each direction, so its two contributions cancel. Only the
-edges on the boundary $C$ of the surface have no neighbor, and the sum of all
+edges on the boundary $C$ of the surface, in purple, have no neighbor, and the sum of all
 the circulations is the circulation around $C$. As the loops shrink, the sum on
 the left becomes a surface integral.
 
@@ -519,13 +691,22 @@ theorem is tied to the direction of travel around $C$ by the right-hand rule.
 ::::
 
 ::::{frame} Worked Example: Stokes' Theorem
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L17-stokes-example.svg"
      alt="A quarter disk of radius 2 in the first quadrant, bounded by path 1 along the x axis, path 2 along the arc, and path 3 down the y axis, traversed counterclockwise"
-     style="max-width: 300px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\mathbf{E} = \hat{\boldsymbol{\rho}}\ \rho\sin\phi + \hat{\boldsymbol{\phi}}\ \rho^2: \qquad \oint_C \mathbf{E}\cdot d\mathbf{l} = 0 + 4\pi - 2 = \int_S (3\rho - \cos\phi)\ \rho\  d\rho\  d\phi$$
+:::{step} We check Stokes' theorem on a quarter disk of radius 2, traveled counterclockwise.
+$$\mathbf{E} = \hat{\boldsymbol{\rho}}\ \rho\sin\phi + \hat{\boldsymbol{\phi}}\ \rho^2$$
+:::
+:::{step} Along path 1, where $\phi = 0$, the field has no $\rho$ component. Path 2 has $E_\phi = 4$, and path 3 has $E_\rho = \rho$ with travel inward.
+$$\oint_C \mathbf{E}\cdot d\mathbf{l} = \class{q1}{\int_0^{\pi/2} 4 \cdot 2\  d\phi} + \class{q2}{\int_2^0 \rho\  d\rho} = \class{q1}{4\pi} \class{q2}{{} - 2}$$
+:::
+:::{step} The surface faces $+\hat{\mathbf{z}}$, so we integrate $(\nabla\times\mathbf{E})_z = 3\rho - \cos\phi$ over the quarter disk, and the two sides agree.
+:class: result
+$$\int_0^{\pi/2}\!\!\int_0^{2}(3\rho - \cos\phi)\ \rho\  d\rho\  d\phi = 4\pi - 2 = 10.57$$
 :::
 
 :::{admonition} Worked example — both sides of Stokes' theorem
@@ -554,9 +735,24 @@ law in Module 3, the theorem is used in the other direction.
 :::
 ::::
 
-::::{frame} The Laplacian
-:::{present}
-$$\begin{aligned} \nabla^2 f &\equiv \nabla \cdot \nabla f = \frac{1}{h_1h_2h_3}\sum_i \frac{\partial}{\partial u_i}\left(\frac{h_1h_2h_3}{h_i^2}\frac{\partial f}{\partial u_i}\right) \\ \nabla^2 f &= \frac{1}{\rho}\frac{\partial}{\partial \rho}\left(\rho\frac{\partial f}{\partial \rho}\right) + \frac{1}{\rho^2}\frac{\partial^2 f}{\partial \phi^2} + \frac{\partial^2 f}{\partial z^2} \end{aligned}$$
+::::{frame} Laplacian: Divergence of the Gradient
+:class: chain
+
+:::{step} The **Laplacian** of a scalar field is the divergence of its gradient.
+$$\nabla^2 f \equiv \nabla \cdot \nabla f$$
+:::
+:::{step} The components of the gradient go into the general divergence as $F_i$.
+$$F_i = \frac{1}{h_i}\frac{\partial f}{\partial u_i}$$
+:::
+:::{step} The first term holds $h_2h_3/h_1$, which equals $h_1h_2h_3/h_1^2$, and the other two terms follow the same pattern.
+:class: result
+$$\nabla^2 f = \frac{1}{h_1h_2h_3}\sum_i \frac{\partial}{\partial u_i}\left(\frac{h_1h_2h_3}{h_i^2}\frac{\partial f}{\partial u_i}\right)$$
+:::
+:::{step} With the cylindrical metric factors $(1, \rho, 1)$ the sum has these three terms.
+$$= \frac{1}{\rho}\frac{\partial}{\partial \rho}\left(\rho\frac{\partial f}{\partial \rho}\right) + \frac{1}{\rho^2}\frac{\partial^2 f}{\partial \phi^2} + \frac{\partial^2 f}{\partial z^2}$$
+:::
+:::{takeaway}
+In Lesson 23 the potential in any region without charge obeys **Laplace's equation**, $\nabla^2 V = 0$.
 :::
 
 The **Laplacian** of a scalar field is the divergence of its gradient. To
@@ -577,6 +773,47 @@ $(1/r^2)\ \partial(r^2 \cdot (-1/r^2))/\partial r = 0$ everywhere except the
 origin. That function is the potential of a point charge, and in Lesson 23 the
 potential in any region without charge obeys **Laplace's equation**,
 $\nabla^2 V = 0$.
+::::
+
+::::{frame} Example Problem: A Hemisphere
+:::{present}
+The field $\mathbf{F} = \hat{\mathbf{r}}\  r^2$ fills the solid hemisphere $r \le 2$, $0 \le \theta \le \pi/2$.
+
+- Find $\int_V \nabla \cdot \mathbf{F}\  dv$.
+- Find the flux of $\mathbf{F}$ out of the dome and out of the flat base, and compare.
+:::
+
+:::{admonition} Example problem — solution
+:class: tip
+The field has only an $r$ component, $F_r = r^2$, so only the first term of the
+spherical divergence remains:
+
+$$\nabla \cdot \mathbf{F} = \frac{1}{r^2}\frac{\partial(r^2 F_r)}{\partial r} = \frac{1}{r^2}\frac{\partial(r^4)}{\partial r} = 4r$$
+
+We integrate it over the hemisphere with the spherical volume element. The
+upper half of a sphere covers $0 \le \theta \le \pi/2$ and every $\phi$, and the
+integral separates into three:
+
+$$\begin{aligned} \int_V \nabla \cdot \mathbf{F}\  dv &= \int_0^{2\pi}\!\!\int_0^{\pi/2}\!\!\int_0^{2} 4r \cdot r^2\sin\theta\  dr\  d\theta\  d\phi \\ &= \left[r^4\right]_0^{2} \left[-\cos\theta\right]_0^{\pi/2} \left[\phi\right]_0^{2\pi} \\ &= 16 \cdot 1 \cdot 2\pi = 32\pi = 100.5 \end{aligned}$$
+
+The closed surface of the hemisphere has two pieces. On the dome, $r = 2$, the
+outward normal is $\hat{\mathbf{r}}$, so $d\mathbf{s} = \hat{\mathbf{r}}\  2^2\sin\theta\  d\theta\  d\phi$,
+and the field there is $F_r = 2^2 = 4$:
+
+$$\int_{\text{dome}} \mathbf{F}\cdot d\mathbf{s} = \int_0^{2\pi}\!\!\int_0^{\pi/2} 4 \cdot 4\sin\theta\  d\theta\  d\phi = 16 \cdot 1 \cdot 2\pi = 32\pi$$
+
+On the flat base, $\theta = \pi/2$, the outward normal is $-\hat{\mathbf{z}}$. The $z$
+component of $\hat{\mathbf{r}}$ is $\cos\theta$, which is zero on the base, so the field
+is parallel to the base and no flux crosses it:
+
+$$\int_{\text{base}} \mathbf{F}\cdot d\mathbf{s} = 0$$
+
+The total flux out of the closed surface is $32\pi + 0 = 32\pi$, which equals
+the volume integral of the divergence, as the divergence theorem requires. The
+base cannot be left out of the argument: the theorem holds for a closed
+surface, and the base contributes nothing here only because this field is
+radial.
+:::
 ::::
 
 ::::{frame} Summary

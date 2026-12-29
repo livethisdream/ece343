@@ -173,7 +173,7 @@ the radial term gives the part of the field that symmetry no longer removes.
 :::
 ::::
 
-::::{frame} A Disk Is Nested Rings
+::::{frame} A Disk of Charge
 :class: big-figure
 
 :::{present}

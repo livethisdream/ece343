@@ -689,7 +689,27 @@ def l25():
     save(fig, "L25-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25}
+def l29():
+    """Lesson 29, Ampere's law: a current out of the page, the field circling
+    it, and one closed path of any shape around it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 241)
+    for k, r in enumerate((0.55, 1.05, 1.6, 2.2, 2.85)):
+        ax.plot(r * np.cos(t), r * np.sin(t), color=to_rgba(TEAL, 0.8 - 0.14 * k), lw=2.6 - 0.3 * k)
+        for a in (0.5 + 0.9 * k, 0.5 + 0.9 * k + np.pi):
+            x, y = r * np.cos(a), r * np.sin(a)
+            ax.fill([x + 0.1 * np.cos(a), x - 0.1 * np.cos(a), x - 0.2 * np.sin(a)],
+                    [y + 0.1 * np.sin(a), y - 0.1 * np.sin(a), y + 0.2 * np.cos(a)],
+                    color=to_rgba(TEAL, 0.85 - 0.14 * k), lw=0)
+    rr = 1.9 + 0.42 * np.cos(2 * t + 0.3) + 0.26 * np.sin(3 * t)
+    ax.plot(rr * np.cos(t), rr * np.sin(t), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.fill(0.2 * np.cos(t), 0.2 * np.sin(t), color=BLUE, lw=0)
+    ax.set_xlim(-3.2, 3.2); ax.set_ylim(-3.2, 3.2)
+    save(fig, "L29-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L29": l29}
 
 
 if __name__ == "__main__":

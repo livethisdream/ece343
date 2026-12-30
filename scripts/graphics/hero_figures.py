@@ -689,7 +689,30 @@ def l25():
     save(fig, "L25-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25}
+def l28():
+    """Lesson 28, magnetic fields: a current loop and the closed field lines
+    that thread it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n = 181
+    x = np.linspace(-2.6, 2.6, n); z = np.linspace(-2.6, 2.6, n)
+    X, Z = np.meshgrid(x, z)
+    ph = (np.arange(360) + 0.5) * 2 * np.pi / 360
+    rho = np.abs(X)
+    r = np.sqrt(rho[..., None] ** 2 + 1 + Z[..., None] ** 2 - 2 * rho[..., None] * np.cos(ph))
+    psi = rho * (np.cos(ph) / r).sum(-1) * 2 * np.pi / 360     # the flux function of the loop
+    for lv, al in ((0.3, 0.45), (0.6, 0.55), (1.0, 0.7), (1.5, 0.8), (2.2, 0.9), (3.2, 1.0)):
+        ax.contour(X, Z, psi, levels=[lv], colors=[to_rgba(TEAL, al)], linewidths=2.2)
+    ax.plot([0, 0], [-2.6, 2.6], color=to_rgba(TEAL, 0.9), lw=2.2)
+    t = np.linspace(0, 2 * np.pi, 181)
+    ax.plot(np.cos(t), 0.26 * np.sin(t), color=BLUE, lw=6.0)                  # the loop, seen from above its edge
+    ax.fill([-0.2, -0.2, 0.16], [-0.14, -0.38, -0.26], color=BLUE, lw=0)      # the current's direction
+    ax.fill([-0.14, 0.14, 0], [1.25, 1.25, 1.62], color=TEAL, lw=0)           # the field's direction
+    ax.set_xlim(-2.6, 2.6); ax.set_ylim(-2.6, 2.6)
+    save(fig, "L28-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L28": l28}
 
 
 if __name__ == "__main__":

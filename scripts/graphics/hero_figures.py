@@ -620,7 +620,27 @@ def l22():
     save(fig, "L22-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22}
+def l24():
+    """Lesson 24, electric boundary conditions: field lines that bend where
+    they cross from one dielectric into another. The lines are purple above
+    the boundary and teal below it, and the boundary is blue."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    box = 3.0
+    th1, ratio = np.radians(24), 3.0
+    th2 = np.arctan(ratio * np.tan(th1))
+    far = 3 * box
+    for x in np.arange(-4 * box, 4 * box, 0.62):
+        ax.plot([x - far * np.sin(th1), x], [far * np.cos(th1), 0], color=PURPLE, lw=1.9, alpha=0.85,
+                solid_capstyle="round")
+        ax.plot([x, x + far * np.sin(th2)], [0, -far * np.cos(th2)], color=TEAL, lw=1.9, alpha=0.85,
+                solid_capstyle="round")
+    ax.plot([-box, box], [0, 0], color=BLUE, lw=3.0, solid_capstyle="round")
+    ax.set_xlim(-box, box); ax.set_ylim(-box, box)
+    save(fig, "L24-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L24": l24}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

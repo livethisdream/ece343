@@ -377,7 +377,7 @@ charge accumulates, and wherever it diverges, the charge decreases.
      alt="A wire carrying current i into a parallel-plate capacitor. A closed path C circles the wire. The wire crosses a flat surface S1 inside C; a bag-shaped surface S2 with the same edge passes between the plates and the wire does not cross it."
      style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} Ampere's law equates the circulation of $\mathbf{H}$ around $\class{q1}{C}$ to the current through any surface with that edge.
+:::{step} Ampere's law says the line integral of $\mathbf{H}$ around $\class{q1}{C}$ equals the current through any surface with that edge.
 :::
 :::{step} The wire crosses the flat surface $\class{q1}{S_1}$.
 $$\int_{S_1} \mathbf{J}\cdot d\mathbf{s} = i$$
@@ -386,17 +386,17 @@ $$\int_{S_1} \mathbf{J}\cdot d\mathbf{s} = i$$
 $$\int_{S_2} \mathbf{J}\cdot d\mathbf{s} = 0$$
 :::
 :::{takeaway}
-The circulation around $C$ cannot equal both $i$ and zero, so the static law fails where charge accumulates.
+The line integral of $\mathbf{H}$ around $C$ cannot equal both $i$ and zero, so the static law fails where charge accumulates.
 :::
 
 The static Ampere's law cannot hold while charge accumulates, and a charging
 capacitor shows the failure. The figure draws the path $C$ and two surfaces
 that share it as their edge in purple. A current $i$ charges the
-plates, and the path $C$ circles the wire. Ampere's law says the circulation
+plates, and the path $C$ circles the wire. Ampere's law says the line integral
 of $\mathbf{H}$ around $C$ equals the current through any surface bounded by
 $C$. The wire crosses the flat surface $S_1$, which gives $i$. The bag
 $S_2$ has the same edge, but it passes between the plates, where no charge
-crosses it, and gives zero. The circulation around $C$ cannot equal both. In
+crosses it, and gives zero. The line integral around $C$ cannot equal both. In
 Lesson 29's frame Any Surface Will Do, the two-surface argument worked because a steady current leaves
 no charge inside the volume between the surfaces; here the charge on the
 plate inside that volume grows.

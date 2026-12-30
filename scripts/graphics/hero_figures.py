@@ -667,7 +667,29 @@ def l24():
     save(fig, "L24-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24}
+
+def l25():
+    """Lesson 25, capacitance: two charged plates and the field between them,
+    straight in the gap and bulging outward at the edges."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    w, h = 1.6, 0.62
+    for x in np.linspace(-w + 0.2, w - 0.2, 9):
+        ax.plot([x, x], [h - 0.12, -h + 0.3], color=to_rgba(BLUE, 0.7), lw=2.4, solid_capstyle="butt")
+        ax.fill([x - 0.075, x + 0.075, x], [-h + 0.32, -h + 0.32, -h + 0.1], color=BLUE, lw=0)
+    t = np.linspace(-np.pi / 2, np.pi / 2, 61)
+    for k, bulge in enumerate((0.38, 0.85, 1.4)):
+        yy = (h + 0.16 + 0.34 * k) * np.sin(t)
+        xx = w + 0.1 * k + bulge * np.cos(t)
+        for sgn in (1, -1):
+            ax.plot(sgn * xx, -yy, color=to_rgba(BLUE, 0.75 - 0.15 * k), lw=2.2)
+    ax.plot([-w, w], [h, h], color=PURPLE, lw=9.0, solid_capstyle="round")
+    ax.plot([-w, w], [-h, -h], color=TEAL, lw=9.0, solid_capstyle="round")
+    ax.set_xlim(-3.2, 3.2); ax.set_ylim(-3.2, 3.2)
+    save(fig, "L25-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25}
 
 
 if __name__ == "__main__":

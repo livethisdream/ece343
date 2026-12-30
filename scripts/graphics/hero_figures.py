@@ -689,7 +689,28 @@ def l25():
     save(fig, "L25-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25}
+def l27():
+    """Lesson 27, current density: a free electron drifting through a lattice
+    of ions. The ions are blue, the path of the electron purple, and the
+    field that drives it teal."""
+    from l27_figures import drift_path
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    for xi in np.arange(0.45, 8.0, 1.0):
+        for yi in np.arange(-3.0, 3.1, 1.0):
+            ax.add_patch(Circle((xi, yi), 0.15, fc=to_rgba(BLUE, 0.45), ec="none"))
+    pts, hits = drift_path(seed=11, start=(7.3, -0.9), stop=0.9, clip=2.4)
+    pts = pts * np.array([1.0, 1.9])
+    ax.plot(pts[:, 0], pts[:, 1], color=PURPLE, lw=2.6, solid_joinstyle="round", solid_capstyle="round")
+    ax.add_patch(Circle(tuple(pts[-1]), 0.17, fc=PURPLE, ec="none", zorder=5))
+    for y in (-3.55, 3.55):
+        ax.plot([1.4, 6.0], [y, y], color=TEAL, lw=3.0, solid_capstyle="round")
+        ax.fill([6.0, 6.0, 6.55], [y - 0.2, y + 0.2, y], color=TEAL, lw=0)
+    ax.set_xlim(-0.1, 7.9); ax.set_ylim(-4.0, 4.0)
+    save(fig, "L27-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27}
 
 
 if __name__ == "__main__":

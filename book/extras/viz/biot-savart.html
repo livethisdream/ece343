@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px;
@@ -200,7 +200,9 @@ function traceLoop(x0, z0){
 function draw(){
   if (!W) return;
   ctx.clearRect(0,0,W,H);
-  const navy = cssVar('--navy'), red = cssVar('--red'), amber = cssVar('--amber'), ink3 = cssVar('--ink3');
+  // the module's colors: the field is teal, the probe purple, the current navy
+  const navy = cssVar('--navy'), purple = cssVar('--purple'), teal = cssVar('--teal'), ink3 = cssVar('--ink3');
+  const line = 'rgba(11,107,125,0.62)';
 
   // grid, 5 cm
   ctx.strokeStyle = '#eef3f8'; ctx.lineWidth = 1;
@@ -220,19 +222,19 @@ function draw(){
         const hy = field(gx, gz)[1], m = Math.abs(hy);
         const t = Math.max(0, Math.min(1, 1 + Math.log10(m/hmax)/2.2));
         if (t <= 0.02) continue;
-        const r = 1.6 + 4.2*t, col = `rgba(0,74,133,${0.25 + 0.6*t})`;
+        const r = 1.6 + 4.2*t, col = `rgba(11,107,125,${0.3 + 0.6*t})`;
         (hy > 0 ? into : outof)(sx(gx), sy(gz), r, col, 1);
       }
     }
     // the wire, with its current
-    ctx.strokeStyle = red; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.strokeStyle = navy; ctx.lineWidth = 4; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(sx(0), sy(-state.L/2)); ctx.lineTo(sx(0), sy(state.L/2)); ctx.stroke();
     ctx.lineCap = 'butt';
-    arrowHead(sx(0), sy(state.L/2) - 4, -Math.PI/2, 8, red);
-    htext(ctx, 'I', sx(0) + 9, sy(state.L/2) + 8, 15, red, 'left', true);
+    arrowHead(sx(0), sy(state.L/2) - 4, -Math.PI/2, 8, navy);
+    htext(ctx, 'I', sx(0) + 9, sy(state.L/2) + 8, 15, navy, 'left', true);
   } else {
     // field lines, seeded across the inside of the loop
-    ctx.strokeStyle = '#7fa3c4'; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = line; ctx.lineWidth = 1.2;
     const a = state.a, seeds = [];
     for (let k = 1; k <= 5; k++){ const f = k/6; seeds.push(-a*f, a*f); }
     seeds.push(0);
@@ -241,12 +243,12 @@ function draw(){
         ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(sx(p[0]), sy(p[1])) : ctx.moveTo(sx(p[0]), sy(p[1]))); ctx.stroke();
       }
       const [hx, , hz] = field(s0, 0);
-      arrowHead(sx(s0), sy(0), Math.atan2(-hz, hx), 5, '#7fa3c4');
+      arrowHead(sx(s0), sy(0), Math.atan2(-hz, hx), 5, line);
     }
     // the two crossings of the loop
-    outof(sx(-a), sy(0), 7, red, 2);
-    into(sx(a), sy(0), 7, red, 2);
-    stext(ctx, 'I', sx(-a) - 11, sy(0) - 11, 13, red, 'right', true);
+    outof(sx(-a), sy(0), 7, navy, 2);
+    into(sx(a), sy(0), 7, navy, 2);
+    stext(ctx, 'I', sx(-a) - 11, sy(0) - 11, 13, navy, 'right', true);
   }
 
   // axis labels last, on a white halo, so the field symbols never cover them
@@ -257,17 +259,17 @@ function draw(){
 
   // the probe
   const [px, pz] = state.probe;
-  ctx.fillStyle = '#fff'; ctx.strokeStyle = amber; ctx.lineWidth = 2;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = purple; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(sx(px), sy(pz), 6, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
   if (state.mode === 'loop'){
     const [hx, , hz] = field(px, pz), m = Math.hypot(hx, hz);
     if (m > 0){
       const L = 34, x0 = sx(px), y0 = sy(pz), x1 = x0 + L*hx/m, y1 = y0 - L*hz/m;
-      ctx.strokeStyle = amber; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      arrowHead(x1, y1, Math.atan2(y1 - y0, x1 - x0), 8, amber);
+      ctx.strokeStyle = teal; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      arrowHead(x1, y1, Math.atan2(y1 - y0, x1 - x0), 8, teal);
     }
   }
-  stext(ctx, 'probe', sx(px) + 9, sy(pz) - 14, 11, amber, 'left', true);   // above the axis, clear of the x tick labels
+  stext(ctx, 'probe', sx(px) + 9, sy(pz) - 14, 11, purple, 'left', true);   // above the axis, clear of the x tick labels
 }
 
 // ---- dragging the probe, snapped to a 0.5 cm grid ----

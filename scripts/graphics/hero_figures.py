@@ -620,7 +620,34 @@ def l22():
     save(fig, "L22-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22}
+def l23():
+    """Lesson 23, boundary value problems: the equipotentials between a
+    grounded box and two electrodes inside it, found by averaging neighbors.
+    Purple where the potential is positive, teal where it is negative."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n = 121
+    g = np.linspace(-1, 1, n)
+    X, Y = np.meshgrid(g, g)
+    plus = np.hypot(X + 0.38, Y - 0.3) < 0.2
+    minus = (np.abs(X - 0.42) < 0.09) & (np.abs(Y + 0.25) < 0.42)
+    V = np.zeros((n, n))
+    for _ in range(4000):
+        V[1:-1, 1:-1] = 0.25 * (V[2:, 1:-1] + V[:-2, 1:-1] + V[1:-1, 2:] + V[1:-1, :-2])
+        V[plus] = 1.0
+        V[minus] = -1.0
+    lev = [0.08, 0.2, 0.35, 0.5, 0.65, 0.82]
+    ax.contour(X, Y, V, levels=lev, colors=[PURPLE], linewidths=1.7, alpha=0.8)
+    ax.contour(X, Y, V, levels=[-v for v in lev[::-1]], colors=[TEAL], linewidths=1.7, alpha=0.8,
+               linestyles="solid")
+    ax.add_patch(Circle((-0.38, 0.3), 0.2, fc=PURPLE, ec="none", zorder=5))
+    ax.add_patch(plt.Rectangle((0.33, -0.67), 0.18, 0.84, fc=TEAL, ec="none", zorder=5))
+    ax.plot([-1, 1, 1, -1, -1], [-1, -1, 1, 1, -1], color=BLUE, lw=2.6, solid_joinstyle="miter")
+    ax.set_xlim(-1.04, 1.04); ax.set_ylim(-1.04, 1.04)
+    save(fig, "L23-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

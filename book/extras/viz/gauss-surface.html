@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; --fill:#e3edf6; }
+          --red:#b01e24; --purple:#8e3a80; --teal:#0b6b7d; --fill:#e3edf6; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -81,8 +81,8 @@ function stext(ctx,str,x,y,px,color,align,bold){ ctx.fillStyle=color; ctx.font=(
 // both charges and evaluated numerically over the full 3D surface: a midpoint
 // rule in (θ, φ) on the sphere, and on a grid over each cube face. It is not
 // looked up from Q_encl; that it lands on Q_encl is the point. The canvas shows
-// the slice z = 0, with the surface outline drawn blue where D points out of
-// it and red where D points in, its width growing with |D·n̂|.
+// the slice z = 0, with the surface outline drawn purple where D points out of
+// it and teal where D points in, its width growing with |D·n̂|.
 const CHARGES = [ { x:-0.5, y:0.0, q: 2 }, { x:1.6, y:0.35, q:-1 } ];   // q in nC, position in m
 const state = { size: 1.0, cx: -0.5, cube: false, q2: true };
 const sEl = document.getElementById('size'), xEl = document.getElementById('cx');
@@ -171,7 +171,7 @@ function draw(){
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.width/(dpr*SCL), h = canvas.height/(dpr*SCL);
   ctx.clearRect(0,0,w,h);
-  const navy = cssVar('--navy'), mid = cssVar('--mid'), red = cssVar('--red'), ink3 = cssVar('--ink3'), fill = cssVar('--fill');
+  const navy = cssVar('--navy'), red = cssVar('--red'), out = cssVar('--purple'), inn = cssVar('--teal'), ink3 = cssVar('--ink3'), fill = cssVar('--fill');
   const k = Math.min(w / (2*XHALF), (h - 30) / (2*YHALF));
   const X = x => w/2 + x*k, Y = y => h/2 + 10 - y*k;
   const xv = (w/2)/k, yv = (h/2)/k;
@@ -225,7 +225,7 @@ function draw(){
   ctx.lineCap = 'round';
   for (const g of segs){
     const D = Dat(g.xm, g.ym, 0), dn = D[0]*g.nx + D[1]*g.ny;
-    ctx.strokeStyle = dn >= 0 ? mid : red;
+    ctx.strokeStyle = dn >= 0 ? out : inn;
     ctx.lineWidth = 1.2 + 5*Math.sqrt(Math.min(1, Math.abs(dn)/DREF));
     ctx.beginPath(); ctx.moveTo(X(g.x0), Y(g.y0)); ctx.lineTo(X(g.x1), Y(g.y1)); ctx.stroke();
   }
@@ -239,11 +239,11 @@ function draw(){
   }
 
   stext(ctx, 'slice through z = 0', 10, 12, 11, ink3, 'left', true);
-  stext(ctx, 'out', w - 74, 12, 11, mid, 'right', true);
-  stext(ctx, 'in', w - 12, 12, 11, red, 'right', true);
+  stext(ctx, 'out', w - 74, 12, 11, out, 'right', true);
+  stext(ctx, 'in', w - 12, 12, 11, inn, 'right', true);
   ctx.lineWidth = 4;
-  ctx.strokeStyle = mid; ctx.beginPath(); ctx.moveTo(w-68, 12); ctx.lineTo(w-50, 12); ctx.stroke();
-  ctx.strokeStyle = red; ctx.beginPath(); ctx.moveTo(w-44, 12); ctx.lineTo(w-26, 12); ctx.stroke();
+  ctx.strokeStyle = out; ctx.beginPath(); ctx.moveTo(w-68, 12); ctx.lineTo(w-50, 12); ctx.stroke();
+  ctx.strokeStyle = inn; ctx.beginPath(); ctx.moveTo(w-44, 12); ctx.lineTo(w-26, 12); ctx.stroke();
 }
 
 const fmtQ = v => (Math.abs(v) < 0.005 ? '0.00' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(2)) + ' nC';

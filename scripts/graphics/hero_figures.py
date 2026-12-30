@@ -548,9 +548,79 @@ def l19():
     save(fig, "L19-hero.svg")
 
 
+def l21():
+    """Lesson 21, Gauss's law at a point: a closed surface shrinking onto one
+    point, and the flux that leaves the smallest one."""
+    fig, ax = plt.subplots(figsize=(6.0, 6.0))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 181)
+
+    def blob(s):
+        r = s * (1 + 0.13 * np.cos(3 * t + 0.6) + 0.08 * np.sin(2 * t))
+        return r * np.cos(t), r * np.sin(t)
+
+    for s, a in ((2.3, 0.3), (1.75, 0.45), (1.25, 0.65)):
+        ax.plot(*blob(s), color=to_rgba(BLUE, a), lw=2.4)
+    x, y = blob(0.72)
+    ax.fill(x, y, color=to_rgba(TEAL, 0.25), lw=0)
+    ax.plot(x, y, color=PURPLE, lw=5.0)
+    for i in range(8, 180, 22):
+        u = np.array([x[i], y[i]]); n = u / np.hypot(*u)
+        p, q = u + 0.1 * n, u + 0.52 * n
+        ax.plot([p[0], q[0]], [p[1], q[1]], color=BLUE, lw=4.0, solid_capstyle="butt")
+        w = 0.11 * np.array([-n[1], n[0]])
+        ax.fill(*zip(q + w, q - w, q + 0.26 * n), color=BLUE, lw=0)
+    ax.plot(0, 0, "o", ms=12, color=TEAL)
+    ax.set_xlim(-2.75, 2.75); ax.set_ylim(-2.75, 2.75)
+    save(fig, "L21-hero.svg")
+
+def l20():
+    """Lesson 20, Gauss's law: the field lines of a point charge crossing a
+    closed surface drawn around it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    R = 1.25
+    t = np.linspace(0, 2 * np.pi, 181)
+    for th in np.linspace(0, 2 * np.pi, 16, endpoint=False):
+        u = np.array([np.cos(th), np.sin(th)])
+        nrm = np.array([-u[1], u[0]])
+        ax.plot(*zip(0.2 * u, 1.95 * u), color=to_rgba(BLUE, 0.6), lw=2.4, solid_capstyle="butt")
+        tip, base = 2.15 * u, 1.93 * u
+        ax.fill(*zip(tip, base + 0.075 * nrm, base - 0.075 * nrm), color=BLUE, lw=0)
+        ax.plot(*(R * u), "o", ms=8, color=TEAL)
+    ax.plot(R * np.cos(t), R * np.sin(t), color=TEAL, lw=5.0)
+    half = t[t >= np.pi]
+    ax.plot(R * np.cos(half), 0.3 * R * np.sin(half), color=to_rgba(TEAL, 0.6), lw=2.0)
+    ax.plot(0, 0, "o", ms=20, color=PURPLE)
+    ax.set_xlim(-2.25, 2.25); ax.set_ylim(-2.25, 2.25)
+    save(fig, "L20-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19}
+
+
+def l22():
+    """Lesson 22, electric potential: the equipotentials of two unequal
+    opposite charges, purple where the potential is positive and teal where
+    it is negative, with the zero equipotential in blue."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    box = 3.2
+    cp, cm, qp, qm = np.array([-0.9, -0.5]), np.array([1.1, 0.7]), 2.0, -1.0
+    g = np.linspace(-box - 0.7, box + 0.7, 281)
+    X, Y = np.meshgrid(g, g)
+    V = qp / np.hypot(X - cp[0], Y - cp[1]).clip(1e-3) + qm / np.hypot(X - cm[0], Y - cm[1]).clip(1e-3)
+    pos = [0.28, 0.42, 0.6, 0.85, 1.25, 1.9, 3.0, 5.0]
+    neg = [-3.0, -1.7, -1.0, -0.55, -0.28, -0.12]
+    ax.contour(X, Y, V, levels=pos, colors=[PURPLE], linewidths=1.7, alpha=0.8)
+    ax.contour(X, Y, V, levels=neg, colors=[TEAL], linewidths=1.7, alpha=0.8, linestyles="solid")
+    ax.contour(X, Y, V, levels=[0.0], colors=[BLUE], linewidths=2.4)
+    ax.add_patch(Circle(cp, 0.2, fc=PURPLE, ec="none", zorder=5))
+    ax.add_patch(Circle(cm, 0.15, fc=TEAL, ec="none", zorder=5))
+    ax.set_xlim(-box + 0.5, box + 0.5); ax.set_ylim(-box + 0.4, box + 0.4)
+    save(fig, "L22-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

@@ -79,10 +79,34 @@
         var t = f.querySelector('.takeaway');
         if (t) { t.classList.add('build'); p.push(t); }
       }
+      mathUnder(f, p);
       f._parts = p;
       f._min = (p.length && !f.querySelector('.stage > .present:not(.steps)')) ? 1 : 0;
     }
     return f._parts;
+  }
+  /* `math-under`: the steps are words alone, and each step's equation sits
+     under the figure, where it comes in with its step (Neil, 2026-12-30, of
+     a mockup: "I kind of like option 3"). The page keeps each equation
+     inside its step, which is what read mode and a phone show; here a copy
+     goes into a stack under the figure and frames.css shows one or the
+     other. */
+  function mathUnder(f, p) {
+    if (!f.classList.contains('math-under')) return;
+    var fig = f.querySelector('.stage > .present:not(.steps)');
+    if (!fig) return;
+    var stack = document.createElement('div');
+    stack.className = 'eq-stack';
+    p.forEach(function (el) {
+      el._eq = [];
+      Array.prototype.forEach.call(el.querySelectorAll('.step-body div.math'), function (m) {
+        var c = document.createElement('div');
+        c.className = 'eq-item';
+        c.appendChild(m.cloneNode(true));
+        stack.appendChild(c); el._eq.push(c);
+      });
+    });
+    if (stack.children.length) fig.appendChild(stack);
   }
   function build(f, n) {
     var p = parts(f);
@@ -91,6 +115,10 @@
     p.forEach(function (el, k) {
       el.classList.toggle('shown', k < n);
       el.classList.toggle('current', k === n - 1);
+      (el._eq || []).forEach(function (c) {
+        c.classList.toggle('shown', k < n);
+        c.classList.toggle('current', k === n - 1);
+      });
     });
   }
   function presenting() {

@@ -351,30 +351,30 @@ def gradient():
         ax.plot([-0.06, 0.06], [k, k], color=GRAY, lw=1.0)
         txt(ax, (k, -0.24), str(k), color=GRAY, size=12, italic=False)
         txt(ax, (-0.2, k), str(k), color=GRAY, size=12, italic=False)
+    # The gradient and nothing else (Neil, 2026-12-29: "that slide is over
+    # complicating the gradient"): level curves of f = x^2 + y^2 in equal
+    # steps of f, and the gradient at a grid of points. The arrows point
+    # straight across the curves and grow where the curves crowd. No step dl,
+    # no angle: "Gradient Means Change" derives df = grad f . dl.
     t = np.linspace(0, 2 * np.pi, 200)
+    ray = np.radians(250)
     for c in (1, 2, 3, 4):                      # f = x^2 + y^2 in equal steps
         r = np.sqrt(c)
         ax.plot(r * np.cos(t), r * np.sin(t), color=GRAY, lw=1.0)
+        ax.text(r * np.cos(ray), r * np.sin(ray), f"f = {c}", color=GRAY, fontsize=11.5,
+                ha="center", va="center", fontstyle="italic",
+                bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.9))
     g = np.linspace(-1.6, 1.6, 5)
     for x in g:
         for y in g:
-            if (abs(x) < 1e-9 and abs(y) < 1e-9) or (x > 0.5 and y > 0.5):
+            if abs(x) < 1e-9 and abs(y) < 1e-9:
                 continue
+            if (x > 0.5 and y > 0.5) or (-1.0 < x < -0.5 and y < -1.5):
+                continue                        # room for the marked arrow and the labels
             arrow(ax, (x, y), (x + 0.16 * x, y + 0.16 * y), color=BLUE, lw=1.5, ms=10)
-    # the point the text evaluates: its gradient 2x + 2y, and a step dl at an
-    # angle α from it
-    al = np.radians(70)
-    d = 1.0 * np.array([np.cos(np.pi / 4 + al), np.sin(np.pi / 4 + al)])
-    arrow(ax, (1, 1), (1.72, 1.72), color=PURPLE, lw=3.0, ms=18)
-    arrow(ax, (1, 1), (1 + d[0], 1 + d[1]), color=TEAL, lw=2.6, ms=16)
-    a = np.linspace(np.pi / 4, np.pi / 4 + al, 20)
-    ax.plot(1 + 0.5 * np.cos(a), 1 + 0.5 * np.sin(a), color=GRAY, lw=1.2)
+    arrow(ax, (1, 1), (1.64, 1.64), color=NAVY, lw=3.0, ms=18)
     ax.plot([1], [1], "o", color=NAVY, ms=8, zorder=5)
-    m = np.pi / 4 + al / 2
-    txt(ax, (1 + 0.72 * np.cos(m), 1 + 0.72 * np.sin(m)), "α", color=GRAY, size=15)
-    txt(ax, (2.0, 2.0), "∇f", color=PURPLE)
-    ax.text(0.5, 2.22, "d", color=TEAL, fontsize=17, ha="right", va="center", fontstyle="italic")
-    ax.text(0.5, 2.22, "l", color=TEAL, fontsize=17, ha="left", va="center", fontweight="bold")
+    txt(ax, (1.95, 1.9), "∇f", color=NAVY)
     save(fig, "L17-gradient.svg")
 
 

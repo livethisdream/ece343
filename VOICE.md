@@ -573,6 +573,13 @@ frame's `:class:` picks how they sit in present mode:
   as tall as the slide can spare. Use it for a figure the room reads closely
   and the instructor traces on with the pen, such as a Smith chart. It counts
   as the same layout as no class when counting frames in a row.
+- `math-under`: words on the right, mathematics under the figure (Neil,
+  2026-12-30: "When we have cards that have lots of words and equations, I
+  feel like it gets to be a lot"). The steps are plain rows with no box, and
+  each step's equation comes in below the picture as its step does. Write
+  the equation inside its step as usual; the shell moves it. Use it where a
+  step card would hold a sentence and an equation, and the equations are
+  short enough to fit under the figure (three lines at most).
 
 No more than two frames in a row use the same layout. A figure that sits
 beside a build without changing or being pointed at by the steps is not

@@ -5,7 +5,7 @@ frame_view: true
 # L27 - Current Density, Conductivity, and Resistance
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Current Density, Conductivity, and Resistance</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we describe current at a point and derive the resistance of a conductor from it.
 
 Module 3: Magnetostatics · Lesson 27
+
+<div class="title-hero"><img src="../../viz/img/L27-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -40,13 +42,20 @@ $G'$ that Lesson 3 put in the lumped-element model.
 :::
 ::::
 
-::::{frame} From Static Charge to Steady Current
-:::{present}
-**Lesson 24**: inside a conductor in electrostatics, $\mathbf{E} = 0$.
+::::{frame} Static Charge to Steady Current
+:class: figure-first
 
-- Connect a battery: it holds a field inside the wire.
-- The field pushes the free charge, and a current flows.
-- **Steady**: the current does not change with time.
+:::{present}
+<img src="../../viz/img/L27-static-steady.svg"
+     alt="Three panels. First, a metal bar on its own, labeled E equals zero. Second, the same bar connected across a battery, with a field E pointing along the bar from the positive end to the negative end. Third, the same circuit with a current I flowing around the loop and through the bar."
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} **Lesson 24**: in electrostatics the free charge in a conductor settles until $\mathbf{E} = 0$ inside.
+:::
+:::{step} A battery holds a field $\class{q2}{\mathbf{E}}$ inside the wire, and the field pushes the free charge.
+:::
+:::{step} The charge flows as a current. A **steady** current does not change with time.
+:class: result
 :::
 
 Lesson 24 showed that the free charge in a conductor rearranges itself until
@@ -60,18 +69,33 @@ same, so the field it produces does not change with time either. Module 4
 lifts that restriction.
 ::::
 
-::::{frame} Charge Crossing a Small Area
+::::{frame} Current Density
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L27-charge-tube.svg"
-     alt="Side view of a small area delta S seen edge-on, with unit normal n-hat pointing right; positive charges move with velocity u tilted upward from the normal; the charges inside a slanted tube of slant length u delta t behind the area, drawn in red, all cross it in the time delta t; the height of the tube measured along n-hat is u dot n-hat delta t"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
-
-- Every charge in the slanted tube crosses $\Delta S$ within the time $\Delta t$.
+     alt="Side view of a small area delta S seen edge-on, with unit normal n-hat pointing right. Positive charges move with velocity u, tilted upward from the normal. The charges inside a slanted tube of slant length u delta t behind the area all cross it in the time delta t. The height of the tube measured along n-hat is u dot n-hat delta t."
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Charge of density $\rho_v$ moves with velocity $\class{q2}{\mathbf{u}}$ toward a small area $\class{q1}{\Delta S}$ whose unit normal is $\class{q1}{\hat{\mathbf{n}}}$.
+:::
+:::{step} In a time $\Delta t$, every charge in the slanted tube crosses the area. The tube's height along the normal sets its volume.
+$$\Delta Q = \rho_v\ \left(\class{q2}{\mathbf{u}}\cdot\class{q1}{\hat{\mathbf{n}}}\ \Delta t\right)\ \class{q1}{\Delta S}$$
+:::
+:::{step} We divide by $\Delta t$ to get the current through the area.
+$$\Delta I = \Delta Q/\Delta t = \left(\rho_v\ \class{q2}{\mathbf{u}}\right)\cdot\class{q1}{\hat{\mathbf{n}}\ \Delta S}$$
+:::
+:::{step} The vector that multiplies $\hat{\mathbf{n}}\ \Delta S$ is the **current density**, in $\text{A/m}^2$.
+:class: result
+$$\mathbf{J} = \rho_v\ \class{q2}{\mathbf{u}}$$
+:::
+:::{takeaway}
+$\mathbf{J}$ points along the motion of positive charge, and its magnitude is the current per unit area.
 :::
 
 To describe current at a point, we picture a small flat area $\Delta S$, with
 unit normal $\hat{\mathbf{n}}$, inside a region where charge of volume
-density $\rho_v$ moves with velocity $\mathbf{u}$. The figure shows the area
+density $\rho_v$ moves with velocity $\mathbf{u}$, teal in the figure. The figure shows the area, in purple,
 edge-on. In a short time $\Delta t$, each charge travels a distance
 $u\ \Delta t$ along $\mathbf{u}$. The charges that cross $\Delta S$ in that
 time are exactly the ones that start inside the tube behind it: its end is
@@ -79,18 +103,8 @@ $\Delta S$, and its sides run parallel to $\mathbf{u}$ for the slant length
 $u\ \Delta t$. Charges farther back do not reach the area in time, and
 charges already past it have crossed. Counting the charge in the tube gives
 the charge that crosses the area, and dividing by $\Delta t$ gives the current.
-::::
 
-::::{frame} Current Density
-:::{present}
-<img src="../../viz/img/L27-charge-tube.svg"
-     alt="The slanted tube of charge behind the area delta S, with its height along the normal marked u dot n-hat delta t"
-     style="max-width: 340px; width: 100%; display: block; margin: 0 auto;">
-
-$$\begin{aligned} \Delta Q &= \rho_v\ \left(\mathbf{u}\cdot\hat{\mathbf{n}}\ \Delta t\right)\ \Delta S \\ \Delta I = \frac{\Delta Q}{\Delta t} &= \left(\rho_v\ \mathbf{u}\right)\cdot\hat{\mathbf{n}}\ \Delta S \\ \mathbf{J} &= \rho_v\ \mathbf{u} \quad \text{(A/m}^2\text{)} \end{aligned}$$
-:::
-
-The slanted tube of the previous frame has the same volume as a straight
+The slanted tube has the same volume as a straight
 tube with the same end $\Delta S$ and the same height, measured along the
 normal. The tilt shortens that height: the slant length is $u\ \Delta t$, and
 its component along $\hat{\mathbf{n}}$ is $\mathbf{u}\cdot\hat{\mathbf{n}}\ \Delta t$,
@@ -103,19 +117,28 @@ it points along the motion of positive charge, and its magnitude is the
 current per unit area through a surface perpendicular to it.
 ::::
 
-::::{frame} Current Through a Surface
+::::{frame} Current Is the Flux of J
 :::{present}
-Add the currents through every small piece $d\mathbf{s} = \hat{\mathbf{n}}\ ds$:
-
-$$I = \int_S \mathbf{J}\cdot d\mathbf{s}$$
-
-- The direction of $d\mathbf{s}$ sets the sign of $I$.
+<img src="../../viz/img/L27-flux.svg"
+     alt="A surface S seen at an angle. The current density J crosses it as a set of parallel arrows. Shading marks one small element of the surface, and its vector d s points along the normal to the surface there."
+     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We divide a surface $S$ into small pieces. Each has a vector $\class{q1}{d\mathbf{s}} = \hat{\mathbf{n}}\ ds$ along its normal and carries the current $\class{q2}{\mathbf{J}}\cdot\class{q1}{d\mathbf{s}}$.
+:::
+:::{step} We add the currents through all of the pieces.
+:class: result
+$$I = \int_S \class{q2}{\mathbf{J}}\cdot\class{q1}{d\mathbf{s}}$$
+:::
+:::{step} We choose the direction of $\class{q1}{d\mathbf{s}}$. A negative $I$ means the current flows the other way.
+:::
+:::{takeaway}
+Lesson 20 took the same flux integral of $\mathbf{D}$ and found charge. The flux of $\mathbf{J}$ is current.
 :::
 
 A large surface is a collection of small pieces, and the current through it is
-the sum of the currents through the pieces. Each piece contributes
+the sum of the currents through the pieces. Each piece, purple in the figure, contributes
 $\mathbf{J}\cdot\hat{\mathbf{n}}\ ds$, and in the limit of small pieces the sum
-becomes the surface integral of the current density. This is the same flux
+becomes the surface integral of the current density, teal in the figure. This is the same flux
 integral that Lesson 20 used for $\mathbf{D}$ in Gauss's law, now applied to
 $\mathbf{J}$: the current through a surface is the flux of the current density
 through it. We choose the direction of $d\mathbf{s}$ when we set up the
@@ -124,8 +147,29 @@ we chose.
 ::::
 
 ::::{frame} Worked Example: Current in a Wire
-:::{present}
-$$\begin{aligned} I = \int_0^{2\pi}\int_0^a J_z\ \rho\ d\rho\ d\phi &= 2\pi\int_0^a J_z\ \rho\ d\rho \\ J_z = 8\ \text{A/m}^2,\ a = 3\ \text{mm}: \quad I &= \pi a^2 J_z = 226\ \mu\text{A} \\ J_z = J_0\ \rho/a: \quad I &= \tfrac{2}{3}\pi a^2 J_0 \end{aligned}$$
+:class: compare
+
+:::{step} A wire of radius $a$ carries $\class{q2}{\mathbf{J}} = \hat{\mathbf{z}}\ J_z$. We sum over rings of area $\class{q1}{2\pi\rho\ d\rho}$.
+<img src="../../viz/img/L27-wire-ring.svg"
+     alt="The round cross section of a wire of radius a, seen end-on, with the current density J coming out of the page. Shading marks a thin ring of radius rho and width d rho.">
+
+$$I = \int_0^a J_z\ \class{q1}{2\pi\rho\ d\rho}$$
+:::
+:::{step} A uniform $J_z = 8\ \text{A/m}^2$, with $a = 3$ mm, comes out of the integral.
+<img src="../../viz/img/L27-wire-uniform.svg"
+     alt="The cross section filled with current-density markers of equal size, all pointing out of the page.">
+
+$$I = \pi a^2 J_z = 226\ \mu\text{A}$$
+:::
+:::{step} The current crowds outward: $J_z = J_0\ \rho/a$.
+:class: result
+<img src="../../viz/img/L27-wire-edge.svg"
+     alt="The cross section with current-density markers that grow from nothing at the center to full size at the surface.">
+
+$$I = \tfrac{2\pi J_0}{a}\int_0^a \rho^2\ d\rho = \tfrac{2}{3}\pi a^2 J_0$$
+:::
+:::{takeaway}
+Current is $J$ times the area only for a uniform $\mathbf{J}$.
 :::
 
 :::{admonition} Worked example — uniform and nonuniform current in a round wire
@@ -154,10 +198,23 @@ integrate rather than multiply by the area.
 ::::
 
 ::::{frame} Continuity of Steady Current
-:::{present}
-For a closed surface $S$ around a volume $V$:
+:class: chain
 
-$$\begin{aligned} \oint_S \mathbf{J}\cdot d\mathbf{s} &= -\frac{dQ_\text{encl}}{dt} = 0 \quad \text{(steady)} \\ \int_V \nabla\cdot\mathbf{J}\ dv &= 0 \quad \text{for every } V \\ \nabla\cdot\mathbf{J} &= 0 \end{aligned}$$
+:::{step} No process creates or destroys charge, so the current out of a closed surface $S$ drains the charge inside it.
+$$\oint_S \mathbf{J}\cdot d\mathbf{s} = -\frac{dQ_\text{encl}}{dt}$$
+:::
+:::{step} A steady current lets no charge pile up, so the enclosed charge is constant.
+$$\oint_S \mathbf{J}\cdot d\mathbf{s} = 0$$
+:::
+:::{step} Lesson 17's divergence theorem turns the flux into an integral over the volume $V$ inside $S$.
+$$\int_V \nabla\cdot\mathbf{J}\ dv = 0$$
+:::
+:::{step} The integral is zero for every volume, so the integrand is zero at every point.
+:class: result
+$$\nabla\cdot\mathbf{J} = 0$$
+:::
+:::{takeaway}
+This is Kirchhoff's current law for any closed surface. Lesson 29 needs the point form.
 :::
 
 No process creates or destroys charge, so the net current flowing out through a closed surface
@@ -172,13 +229,27 @@ requires the integrand to be zero at every point. Lesson 29 needs this point
 form, and Lesson 33 removes the steady assumption.
 ::::
 
-::::{frame} Why Current Follows the Field
+::::{frame} Ohm's Law in Point Form
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L27-drift.svg"
-     alt="A free electron in a lattice of ions: its path is a zigzag of short curved segments, each bending away from the direction of E between collisions with ions, so the electron drifts slowly opposite to E"
-     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
-
-$$\begin{aligned} \mathbf{u} &= -\frac{e\tau}{m}\mathbf{E} = -\mu_e\mathbf{E} \\ \mathbf{J} = \rho_v\ \mathbf{u} &= \left(-ne\right)\left(-\mu_e\mathbf{E}\right) = \sigma\mathbf{E}, \qquad \sigma = ne\mu_e = \frac{ne^2\tau}{m} \end{aligned}$$
+     alt="A free electron in a lattice of ions. Its path is a zigzag of short curved segments between collisions with the ions. The field E points to the right, and the net drift u of the electron points to the left, opposite to E."
+     style="max-width: 470px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A field $\class{q2}{\mathbf{E}}$ pushes each free electron, of mass $m$, with force $-e\mathbf{E}$. A collision every $\tau$ seconds, on average, erases its directed motion.
+:::
+:::{step} The electrons **drift** opposite to the field, with **mobility** $\mu_e = e\tau/m$.
+$$\class{q1}{\mathbf{u}} = -\frac{e\tau}{m}\class{q2}{\mathbf{E}} = -\mu_e\class{q2}{\mathbf{E}}$$
+:::
+:::{step} With $n$ free electrons per cubic meter, $\rho_v = -ne$, and the two minus signs cancel.
+$$\mathbf{J} = \rho_v\ \class{q1}{\mathbf{u}} = \left(-ne\right)\left(-\mu_e\class{q2}{\mathbf{E}}\right) = \sigma\class{q2}{\mathbf{E}}$$
+:::
+:::{step} This is **Ohm's law in point form**. The constant is the **conductivity** $\sigma = ne\mu_e$, in S/m.
+:class: result
+:::
+:::{takeaway}
+The current density points along the field, whatever the sign of the carriers.
 :::
 
 In a metal, each atom releases about one electron that moves freely through
@@ -188,25 +259,34 @@ $-e\mathbf{E}/m$. Each collision with the vibrating lattice scatters the
 electron in a random direction, which erases its directed motion. With an
 average time $\tau$ between collisions, the directed velocity the field adds
 averages to $-e\tau\mathbf{E}/m$, while the random parts average to zero. The
-result is a **drift velocity** proportional to the field and opposite to it,
+result is a **drift velocity**, purple in the figure, proportional to the
+field, teal, and opposite to it,
 $\mathbf{u} = -\mu_e\mathbf{E}$, where the **mobility**
 $\mu_e = e\tau/m$, in $\text{m}^2/(\text{V}\cdot\text{s})$, measures how
 easily the electrons move. The charge density of the free electrons is
 $\rho_v = -ne$. The two minus
 signs cancel, so the current density points along $\mathbf{E}$ and is
 proportional to it. This is **Ohm's law in point form**, and the constant of
-proportionality is the **conductivity** $\sigma$, in siemens per meter.
+proportionality is the **conductivity** $\sigma$, in siemens per meter:
+
+$$\sigma = ne\mu_e = \frac{ne^2\tau}{m}$$
 ::::
 
 ::::{frame} Worked Example: Drift in Copper
-:::{present}
-$1$ A in a copper wire of cross section $1\ \text{mm}^2$; $n = 8.5 \times 10^{28}\ \text{m}^{-3}$:
+:class: chain
 
-| Quantity | Value |
-| :-- | :-- |
-| $J = I/A$ | $1.0 \times 10^6\ \text{A/m}^2$ |
-| $E = J/\sigma$ | $17.2\ \text{mV/m}$ |
-| $u = J/(ne)$ | $0.073\ \text{mm/s}$ |
+:::{step} A copper wire of cross section $A = 1\ \text{mm}^2$ carries $1$ A, spread uniformly.
+$$J = \frac{I}{A} = \frac{1}{10^{-6}} = 1.0 \times 10^6\ \text{A/m}^2$$
+:::
+:::{step} Copper has $\sigma = 5.8 \times 10^7$ S/m, so a small field drives this current.
+$$E = \frac{J}{\sigma} = \frac{10^6}{5.8 \times 10^7} = 17.2\ \text{mV/m}$$
+:::
+:::{step} Copper has $n = 8.5 \times 10^{28}$ free electrons per cubic meter, and each carries $e = 1.602 \times 10^{-19}$ C.
+:class: result
+$$u = \frac{J}{ne} = 0.073\ \text{mm/s}$$
+:::
+:::{takeaway}
+The electrons drift a quarter of a meter per hour. The signal is the wave of Lesson 4, which crosses a meter of cable in nanoseconds.
 :::
 
 :::{admonition} Worked example — the field and the drift speed in a wire
@@ -235,12 +315,19 @@ $\tau = m\mu_e/e = 2.4 \times 10^{-14}$ s.
 ::::
 
 ::::{frame} Conductivity of Common Materials
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L27-conductivity.svg"
-     alt="Horizontal bar chart of conductivity on a logarithmic axis: copper 5.8 times 10 to the 7, gold 4.4 times 10 to the 7, aluminum 3.7 times 10 to the 7, iron 1.0 times 10 to the 7, and carbon 1.3 times 10 to the 5 lie above the good-conductor line at 10 to the 5 siemens per meter; seawater 4, tap water 10 to the minus 2, silicon 4.4 times 10 to the minus 4, dry soil 10 to the minus 4, and distilled water 6 times 10 to the minus 6 lie below it"
+     alt="Horizontal bar chart of conductivity on a logarithmic axis. Copper at 5.8 times 10 to the 7, gold at 4.4 times 10 to the 7, aluminum at 3.7 times 10 to the 7, iron at 1.0 times 10 to the 7, and carbon at 1.3 times 10 to the 5 lie above the good-conductor line at 10 to the 5 siemens per meter. Seawater at 4, tap water at 10 to the minus 2, silicon at 4.4 times 10 to the minus 4, dry soil at 10 to the minus 4, and distilled water at 6 times 10 to the minus 6 lie below it. A second line marks a good insulator at 10 to the minus 10, and a marker shows the RG-58 dielectric at 100 megahertz."
      style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
-
-- A **good conductor** has $\sigma > 10^5$ S/m; a good insulator, $\sigma < 10^{-10}$ S/m.
+:::
+:::{step} Conductivity spans more than twenty orders of magnitude, so the axis is logarithmic.
+:::
+:::{step} A **good conductor** has $\class{q1}{\sigma > 10^5}$ S/m. The metals sit near $10^7$ S/m.
+:::
+:::{step} A **good insulator** has $\sigma < 10^{-10}$ S/m. Free space has $\sigma = 0$.
+:class: result
 :::
 
 Conductivity spans more orders of magnitude than almost any other material
@@ -250,13 +337,13 @@ resistors. Seawater conducts because its dissolved salt supplies ions that
 carry charge, and tap water conducts less because it carries less salt;
 distilled water, with almost no ions, conducts very little. Pure silicon
 sits below seawater. Good insulators such as glass and polyethylene fall
-below $10^{-10}$ S/m, left of the dashed insulator line, and free space, with
-no charge to move, has $\sigma = 0$. The two thresholds are conventions, the
+below $10^{-10}$ S/m, left of the gray dashed line, and free space, with
+no charge to move, has $\sigma = 0$. The two thresholds, of which the figure draws the good-conductor one in purple, are conventions, the
 ones Ellingson's Chapter 6 uses, not physical boundaries. Lesson 33 compares
 the conduction current $\sigma E$ with the displacement current
 $\omega\epsilon E$, and the comparison gives the thresholds a meaning: for
 copper at 100 MHz, $\sigma/(\omega\epsilon_0) = 5.8 \times 10^7/(5.6 \times 10^{-3}) = 1.0 \times 10^{10}$,
-so the conduction current dominates completely. The red marker is the RG-58
+so the conduction current dominates completely. The gray triangle marks the RG-58
 dielectric at 100 MHz, which the last frames of this lesson compute. It sits
 far to the right of polyethylene's DC value because it is an effective
 conductivity that accounts for the dielectric's loss at 100 MHz, not a
@@ -264,18 +351,28 @@ current of free charge.
 ::::
 
 ::::{frame} What Makes a Good Conductor
-:::{present}
-$$\sigma = e\left(n\mu_n + p\mu_p\right)$$
+:class: compare
 
-| | Carriers ($\text{m}^{-3}$) | Mobility ($\text{m}^2/\text{V}\cdot\text{s}$) | $\sigma$ (S/m) |
-| :-- | :-- | :-- | :-- |
-| Copper | $n = 8.5 \times 10^{28}$ | $0.0043$ | $5.8 \times 10^7$ |
-| Silicon | $n = p = 1.5 \times 10^{16}$ | $0.14 + 0.045$ | $4.4 \times 10^{-4}$ |
+:::{step} Each copper atom frees about one electron: $n = 8.5 \times 10^{28}\ \text{m}^{-3}$, with $\mu_e = 0.0043\ \text{m}^2/(\text{V}\cdot\text{s})$.
+<img src="../../viz/img/L27-carriers-copper.svg"
+     alt="A block of copper: a lattice of ions with one free electron beside every ion.">
+
+$$\sigma = ne\mu_e = 5.8 \times 10^7\ \text{S/m}$$
+:::
+:::{step} Pure silicon has few electrons and as many **holes**: $n = p = 1.5 \times 10^{16}\ \text{m}^{-3}$, with $\mu_n = 0.14$ and $\mu_p = 0.045$.
+:class: result
+<img src="../../viz/img/L27-carriers-silicon.svg"
+     alt="A block of silicon: the same lattice with only two free electrons and two holes.">
+
+$$\sigma = e\left(n\mu_n + p\mu_p\right) = 4.4 \times 10^{-4}\ \text{S/m}$$
+:::
+:::{takeaway}
+Silicon's carriers are more mobile, but copper has more than $10^{12}$ times as many. The number of free carriers decides.
 :::
 
 A semiconductor carries current with two kinds of carrier: free electrons, of
 density $n$ and mobility $\mu_n$, and holes, the vacancies an electron leaves
-behind, which move as positive charges with density $p$ and mobility $\mu_p$.
+behind, which move as positive charges, red rings in the figure, with density $p$ and mobility $\mu_p$.
 Each kind adds its own term to the conductivity. Pure silicon at room
 temperature has $1.5 \times 10^{16}$ of each per cubic meter, so
 $\sigma = 1.602 \times 10^{-19} \times 1.5 \times 10^{16} \times (0.14 + 0.045) = 4.4 \times 10^{-4}$
@@ -289,10 +386,23 @@ class.
 ::::{frame} Resistance of a Wire
 :::{present}
 <img src="../../viz/img/L27-wire.svg"
-     alt="A straight wire of radius a and length l along the z axis, held at plus V on the left end and zero on the right; the uniform field E and current density J equal sigma E point along the axis from the high end to the low end"
-     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
-
-- Uniform wire, steady current: $\mathbf{E} = \hat{\mathbf{z}}\ E$ is the same everywhere inside.
+     alt="A straight wire of length l along the z axis, held at plus V at the end z equals zero and at zero at the end z equals l. The uniform field E and the current density J equal sigma E point along the axis from the high end to the low end, and a label names the end face as the cross section A."
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A uniform wire carries a steady current, so $\class{q2}{\mathbf{E}} = \hat{\mathbf{z}}\ E$ is the same everywhere inside it.
+:::
+:::{step} Lesson 22's line integral, from the low end to the high end, gives the voltage.
+$$V = -\int_{\ell}^{0} \class{q2}{E}\ dz = \class{q2}{E}\ell$$
+:::
+:::{step} The current is the flux of $\class{q2}{\mathbf{J}} = \sigma\mathbf{E}$ through the cross section $\class{q1}{A}$.
+$$I = \int_{\class{q1}{A}} \sigma \class{q2}{E}\ ds = \sigma \class{q2}{E} \class{q1}{A}$$
+:::
+:::{step} We divide, and the field cancels.
+:class: result
+$$R = \frac{V}{I} = \frac{E\ell}{\sigma E A} = \frac{\ell}{\sigma A}$$
+:::
+:::{takeaway}
+Resistance grows with length and falls with conductivity and area. The field we assumed does not appear in it.
 :::
 
 A wire of length $\ell$ and radius $a$, with conductivity $\sigma$, has its end
@@ -320,12 +430,6 @@ two ends, and $\nabla W$ has no normal component on the side, so the same
 integral vanishes and the same proof applies. The field is therefore a
 constant $\hat{\mathbf{z}}\ E$ throughout the metal, uniform across each cross
 section at DC, and we can find the voltage and the current from it.
-::::
-
-::::{frame} Deriving the Resistance
-:::{present}
-$$\begin{aligned} V &= -\int_{\ell}^{0} E\ dz = E\ell \\ I &= \int_S \sigma E\ \hat{\mathbf{z}}\cdot\hat{\mathbf{z}}\ ds = \sigma E A \\ R &= \frac{V}{I} = \frac{E\ell}{\sigma E A} = \frac{\ell}{\sigma A} \end{aligned}$$
-:::
 
 The voltage of the $z = 0$ end relative to the $z = \ell$ end is the line
 integral from Lesson 22,
@@ -335,7 +439,7 @@ $$V_B - V_A = -\int_A^B \mathbf{E}\cdot d\mathbf{l}$$
 taken from $A$, the low end at $z = \ell$, to $B$, the high end at $z = 0$,
 with $d\mathbf{l} = \hat{\mathbf{z}}\ dz$. Reversing the limits cancels the minus
 sign, and the voltage is the field times the length. The current is the flux
-of $\mathbf{J} = \sigma E\ \hat{\mathbf{z}}$ through the cross section of area
+of $\mathbf{J} = \sigma E\ \hat{\mathbf{z}}$ through the cross section, purple in the figure, of area
 $A = \pi a^2$, and since $\mathbf{J}$ is uniform, the integral is $\sigma E A$.
 The ratio of voltage to current is the resistance. The field cancels, which
 confirms that the resistance depends only on the material and the geometry: it
@@ -343,14 +447,27 @@ grows with length and falls with conductivity and cross-sectional area.
 ::::
 
 ::::{frame} Worked Example: The RG-58 Center Conductor
-:::{present}
-$a = 0.405$ mm, copper:
+:class: compare
 
-$$R' = \frac{R}{\ell} = \frac{1}{\sigma\pi a^2} = \frac{1}{5.8 \times 10^7 \times \pi \times \left(0.405 \times 10^{-3}\right)^2} = 33.5\ \text{m}\Omega/\text{m}$$
+:::{step} At DC the current fills the copper, $a = 0.405$ mm, so the area is $\class{q2}{\pi a^2}$.
+<img src="../../viz/img/L27-skin-dc.svg"
+     alt="The round cross section of the center conductor, radius a, shaded all the way across.">
 
-- At 100 MHz the center conductor carries its current in a skin depth $\delta = 6.6\ \mu$m: $R' = 1.03\ \Omega$/m, $31$ times larger.
+$$R' = \frac{1}{\sigma\ \class{q2}{\pi a^2}} = 33.5\ \text{m}\Omega/\text{m}$$
+:::
+:::{step} At 100 MHz the current flows within a **skin depth** $\delta = 6.6\ \mu$m of the surface, so the area is $\class{q2}{2\pi a\delta}$.
+:class: result
+<img src="../../viz/img/L27-skin-rf.svg"
+     alt="The same cross section with only a thin layer at the surface shaded, of thickness delta, not to scale.">
+
+$$R' = \frac{1}{\sigma\ \class{q2}{2\pi a\delta}} = 1.03\ \Omega/\text{m}$$
+:::
+:::{takeaway}
+The same $\ell/(\sigma A)$ gives both. The smaller area at 100 MHz raises the resistance $31$ times.
 :::
 
+:::{admonition} Worked example — the resistance per meter of the RG-58 center conductor
+:class: tip
 The center conductor of RG-58 has radius $a = 0.405$ mm, so its cross section
 is $A = 5.15 \times 10^{-7}\ \text{m}^2$, and a meter of it has a DC resistance
 of $33.5$ m$\Omega$. At high frequency the current crowds toward the surface
@@ -362,7 +479,7 @@ $$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}} = \frac{1}{\sqrt{\pi \times 10^8 \tim
 
 for copper at 100 MHz. Here $\mu$ is the permeability of Lesson 2, which for
 copper is $\mu_0 = 4\pi \times 10^{-7}$ H/m, and not a mobility; the mobilities
-in this lesson always carry a subscript. This lesson quotes $\delta$: it comes from the wave
+in this lesson always carry a subscript. We quote $\delta$ here: it comes from the wave
 inside a conductor, which Lesson 36 derives from the time-varying fields of
 Module 4. Treating the current as a layer of thickness $\delta$ around the
 circumference, the area is $2\pi a\delta$ in place of $\pi a^2$, and
@@ -371,16 +488,24 @@ $31$ times the DC value. The shield, of inner radius $b = 1.475$ mm, adds
 $1/(\sigma\ 2\pi b\delta) = 0.28\ \Omega$/m, and the sum, $1.31\ \Omega$/m,
 is the $R'$ that [Lesson 5](../../module01/L05-characteristic-impedance/index.md)
 used from the equation sheet.
+:::
 ::::
 
 ::::{frame} Leakage Through a Coax Dielectric
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L27-coax-leak.svg"
-     alt="Cross section of a coaxial line whose dielectric has conductivity sigma and permittivity epsilon; the inner conductor of radius a is at voltage V and the shield of radius b at zero; the leakage current density J points radially outward, and a dashed circle of radius rho marks a cylinder that the current crosses"
-     style="max-width: 360px; width: 100%; display: block; margin: 0 auto;">
-
-- Voltage $V$ on the inner conductor, $0$ on the shield; the dielectric has a small $\sigma$.
-- The same current crosses every cylinder of radius $\rho$.
+     alt="Cross section of a coaxial line whose dielectric has conductivity sigma and permittivity epsilon. The inner conductor of radius a is at voltage V and the shield of inner radius b is at zero. The leakage current density J points radially outward, and a dashed circle of radius rho marks a cylinder that the current crosses."
+     style="max-width: 330px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The dielectric conducts slightly, so $V$ drives a leakage current $\class{q2}{\mathbf{J}} = \sigma\mathbf{E}$ radially through it. Lesson 3 modeled it as $G'$.
+:::
+:::{step} Lesson 25 found the field and the voltage for a charge $\rho_\ell$ per meter on the inner conductor.
+$$\mathbf{E} = \hat{\boldsymbol{\rho}}\ \frac{\rho_\ell}{2\pi\epsilon\rho}, \qquad V = \frac{\rho_\ell}{2\pi\epsilon}\ln\frac{b}{a}$$
+:::
+:::{step} The current is the flux of $\class{q2}{\mathbf{J}}$ through a cylinder of radius $\class{q1}{\rho}$ and length $\ell$, where $d\mathbf{s} = \hat{\boldsymbol{\rho}}\ \rho\ d\phi\ dz$.
+:class: result
 :::
 
 No real insulator has $\sigma = 0$. When the dielectric of a coaxial line
@@ -394,11 +519,21 @@ $\sigma\mathbf{E}$ for the current, and divide. The current now spreads over
 cylinders of growing area instead of flowing through a fixed cross section.
 ::::
 
-::::{frame} Deriving the Leakage Conductance
-:::{present}
-Charge $\rho_\ell$ per meter on the inner conductor, length $\ell$:
+::::{frame} The Leakage Conductance
+:class: chain
 
-$$\begin{aligned} \mathbf{E} &= \hat{\boldsymbol{\rho}}\ \frac{\rho_\ell}{2\pi\epsilon\rho}, \qquad V = \frac{\rho_\ell}{2\pi\epsilon}\ln\frac{b}{a} \\ I &= \int_0^{\ell}\int_0^{2\pi} \sigma\frac{\rho_\ell}{2\pi\epsilon\rho}\ \rho\ d\phi\ dz = \frac{\sigma\rho_\ell\ \ell}{\epsilon} \\ G &= \frac{I}{V} = \frac{2\pi\sigma\ell}{\ln(b/a)}, \qquad G' = \frac{G}{\ell} = \frac{2\pi\sigma}{\ln(b/a)} \end{aligned}$$
+:::{step} We take the flux of $\sigma\mathbf{E}$ through the cylinder. The area's factor of $\rho$ cancels the field's $1/\rho$.
+$$I = \int_0^{\ell}\int_0^{2\pi} \sigma\frac{\rho_\ell}{2\pi\epsilon\rho}\ \rho\ d\phi\ dz = \frac{\sigma\rho_\ell\ \ell}{\epsilon}$$
+:::
+:::{step} We divide the current by the voltage, and $\rho_\ell$ cancels.
+$$G = \frac{I}{V} = \frac{2\pi\sigma\ell}{\ln(b/a)}$$
+:::
+:::{step} Each meter of line adds a leakage path in parallel, so a transmission line uses the conductance per meter.
+:class: result
+$$G' = \frac{G}{\ell} = \frac{2\pi\sigma}{\ln(b/a)}$$
+:::
+:::{takeaway}
+The same current crosses every cylinder between the conductors, as $\nabla\cdot\mathbf{J} = 0$ requires.
 :::
 
 The field and the voltage come directly from Lesson 25: a line charge density
@@ -417,19 +552,38 @@ another leakage path in parallel, so the transmission-line quantity is $G'$.
 ::::
 
 ::::{frame} G′ and C′
-:::{present}
-$$\frac{G'}{C'} = \frac{2\pi\sigma/\ln(b/a)}{2\pi\epsilon/\ln(b/a)} = \frac{\sigma}{\epsilon}$$
+:class: compare
 
-- RG-58 at 100 MHz: $G' = 1.22 \times 10^{-5}$ S/m in [Lesson 5](../../module01/L05-characteristic-impedance/index.md) gives $\sigma = 2.5\ \mu$S/m.
+:::{step} **Lesson 25**: charge on the conductors and the field $\class{q2}{\mathbf{E}}$ give the capacitance per meter.
+<img src="../../viz/img/L27-coax-c.svg"
+     alt="Coaxial cross section with positive charge on the inner conductor, negative charge on the shield, and the field E pointing radially outward through a dielectric of permittivity epsilon.">
+
+$$C' = \frac{2\pi\epsilon}{\ln(b/a)}$$
+:::
+:::{step} **Today**: $\class{q2}{\mathbf{J}} = \sigma\mathbf{E}$ follows the same lines and gives the conductance per meter.
+<img src="../../viz/img/L27-coax-g.svg"
+     alt="The same coaxial cross section with the leakage current density J pointing radially outward through a dielectric of conductivity sigma.">
+
+$$G' = \frac{2\pi\sigma}{\ln(b/a)}$$
+:::
+:::{step} The logarithm cancels, so the dielectric alone sets the ratio of Lesson 3's shunt elements.
+:class: result
+$$\frac{G'}{C'} = \frac{\sigma}{\epsilon}$$
+:::
+:::{takeaway}
+For RG-58 at 100 MHz, Lesson 5's $G' = 1.22 \times 10^{-5}$ S/m gives $\sigma = 2.5\ \mu$S/m.
 :::
 
-Lesson 25 derived $C' = 2\pi\epsilon/\ln(b/a)$ for the same geometry. The
+[Lesson 25](../../module02/L25-capacitance/index.md) derived
+$C' = 2\pi\epsilon/\ln(b/a)$ for the same geometry, and Lesson 3 placed $G'$ and
+$C'$ side by side as the two shunt elements of the lumped-element model. The
 logarithm, which carries all of the geometry, appears in both results, so
 their ratio depends only on the dielectric: $G'/C' = \sigma/\epsilon$. Once we
 know the capacitance per meter of a line, we know its conductance per meter
 for any dielectric conductivity, without a second derivation. For RG-58,
-$\epsilon = 2.25\epsilon_0$ and $C' = 96.8$ pF/m, so the $G'$ that Lesson 5
-used at 100 MHz corresponds to
+$\epsilon = 2.25\epsilon_0$ and $C' = 96.8$ pF/m, so the $G'$ that
+[Lesson 5](../../module01/L05-characteristic-impedance/index.md) used at
+100 MHz corresponds to
 
 $$\sigma = \frac{\epsilon\ G'}{C'} = \frac{2.25 \times 8.854 \times 10^{-12} \times 1.22 \times 10^{-5}}{96.8 \times 10^{-12}} = 2.5 \times 10^{-6}\ \text{S/m}$$
 
@@ -447,7 +601,13 @@ attenuation was so small.
 
 ::::{frame} Example Problem: A Ground Electrode
 :::{present}
-A hemispherical metal electrode of radius $a = 0.5$ m sits flush with the surface of dry soil, $\sigma = 10^{-4}$ S/m. A current $I$ flows from it into the soil. Find the resistance between the electrode and distant ground.
+A hemispherical metal electrode of radius $a = 0.5$ m sits flush with the surface of dry soil, $\sigma = 10^{-4}$ S/m. A current $I$ flows from it into the soil.
+
+Find the resistance between the electrode and distant ground.
+
+<img src="../../viz/img/L27-electrode.svg"
+     alt="A hemispherical electrode of radius a set into the ground, with its flat face flush with the surface. A wire brings the current I down into it. Air lies above the surface and soil of conductivity sigma below."
+     style="max-width: 500px; width: 100%; display: block; margin: 0 auto;">
 :::
 
 :::{admonition} Example problem — solution
@@ -502,8 +662,8 @@ the electrode.
 
 ::::{frame} What's Next
 :::{present}
-- **Lesson 28**: a steady current produces a magnetic field, by the Biot-Savart law.
-- **Lesson 29**: Ampere's law, which needs $\nabla\cdot\mathbf{J} = 0$.
+- **Lesson 28**: a steady current produces a magnetic field, which the Biot-Savart law finds as Coulomb's law finds $\mathbf{E}$.
+- **Lesson 29**: Ampere's law, the counterpart of Gauss's law, which needs $\nabla\cdot\mathbf{J} = 0$.
 - **Lesson 30**: the coaxial $L'$, and with it $Z_0$.
 :::
 

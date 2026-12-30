@@ -5,7 +5,7 @@ frame_view: true
 # L29 - Ampere's Law
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Ampere's Law</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we find the magnetic field of a symmetric current without integrating the Biot-Savart law.
 
 Module 3: Magnetostatics · Lesson 29
+
+<div class="title-hero"><img src="../../viz/img/L29-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -59,39 +61,72 @@ up $\mathbf{H}$ along a closed path around the wire.
 ::::
 
 ::::{frame} Circulation
+:class: math-under
+
 :::{present}
-The **circulation** of $\mathbf{H}$ around a closed path $C$:
-
+<img src="../../viz/img/L29-path.svg"
+     alt="A closed path C traversed counterclockwise, with one short step dl marked on it. The field H leans away from the step, and a dotted line drops from its tip to the line of the step to mark its part along the step. The surface normal n-hat points out of the page."
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We break the closed path $C$ into short steps $\class{q1}{d\mathbf{l}}$, each pointing in the direction of travel.
+:::
+:::{step} Only the part of $\class{q2}{\mathbf{H}}$ along the step counts, and the dot product keeps that part.
+$$\class{q2}{\mathbf{H}}\cdot\class{q1}{d\mathbf{l}}$$
+:::
+:::{step} The **circulation** adds the steps. $\mathbf{H}$ is in A/m and $dl$ in m, so circulation is in amperes.
 $$\oint_C \mathbf{H}\cdot d\mathbf{l}$$
-
-- Its units are amperes.
-- The right-hand rule ties the direction around $C$ to the surface it bounds.
+:::
+:::{step} The **right-hand rule** sets the normal of the surface inside $C$: the fingers curl along the path, and the thumb gives $\hat{\mathbf{n}}$.
+:class: result
+:::
+:::{takeaway}
+Lesson 20 added the flux of $\mathbf{D}$ over a closed surface. Today we add $\mathbf{H}$ along a closed path.
 :::
 
 The **circulation** of $\mathbf{H}$ adds up the component of $\mathbf{H}$
 along a closed path $C$. We break the path into short steps $d\mathbf{l}$,
 each pointing in the direction of travel, and add $\mathbf{H}\cdot d\mathbf{l}$
-over every step. A field that runs along the path contributes $H\ dl$, and a
+over every step. The figure draws $\mathbf{H}$ in teal and the step in purple.
+A field that runs along the path contributes $H\ dl$, and a
 field perpendicular to it contributes nothing. Since $\mathbf{H}$ is in A/m
 and $dl$ in meters, circulation has units of amperes. The circle on the
 integral sign marks a closed path, the same notation Lesson 22 used for
-$\oint_C \mathbf{E}\cdot d\mathbf{l} = 0$. The path is the edge of a surface,
+$\oint_C \mathbf{E}\cdot d\mathbf{l} = 0$. Circulation plays the part today
+that flux played in Lesson 20: there we added the part of $\mathbf{D}$ normal
+to a closed surface, and here we add the part of $\mathbf{H}$ along a closed
+path.
+
+The path is the edge of a surface,
 and the **right-hand rule** links the two: curl the fingers of the right hand
 in the direction of travel, and the thumb gives the positive normal of the
-surface. Lesson 17 used the same convention for Stokes' theorem. It is the
+surface. The path in the figure runs counterclockwise, so its normal
+$\hat{\mathbf{n}}$ points out of the page. Lesson 17 used the same convention
+for Stokes' theorem. It is the
 rule of Lesson 28 seen from the other side: with the right thumb along a
 current through the surface, the fingers curl the way $\mathbf{H}$ circles it,
 so a current along the normal gives a positive circulation.
 ::::
 
-::::{frame} The Circulation Around a Line Current
-:::{present}
-$$\begin{aligned} \mathbf{H}\cdot d\mathbf{l} &= \frac{I}{2\pi\rho}\ \rho\ d\phi = \frac{I}{2\pi}\ d\phi \\ \oint_C \mathbf{H}\cdot d\mathbf{l} &= \frac{I}{2\pi}\oint_C d\phi = \begin{cases} I & \text{in} \\ 0 & \text{out} \end{cases} \end{aligned}$$
-:::
+::::{frame} Circulation Follows Angle
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L29-circulation.svg"
-     alt="A line current inside a lumpy closed path, with a near step and a far step that sweep the same angle d phi and a shorter H arrow at the far step; and a line current outside the path, where the angle is swept forward on one side and back on the other"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+     alt="A line current I coming out of the page inside a lumpy closed path C. A near step and a far step of the path sweep the same angle d phi as seen from the wire. The far step is longer, and the H arrow there is shorter."
+     style="max-width: 540px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The field of a line current, from Lesson 28, circles the wire and falls as $1/\rho$.
+$$\class{q2}{\mathbf{H}} = \hat{\boldsymbol{\phi}}\ \frac{I}{2\pi\rho}$$
+:::
+:::{step} Only the part of the step along $\hat{\boldsymbol{\phi}}$ survives the dot product. Lesson 17 gives that part as $\rho\ d\phi$.
+$$\class{q2}{\mathbf{H}}\cdot\class{q1}{d\mathbf{l}} = \frac{I}{2\pi\rho}\ \rho\ d\phi$$
+:::
+:::{step} The contribution of a step depends on the angle it sweeps alone, not on its distance or its tilt.
+:class: result
+$$\class{q2}{\mathbf{H}}\cdot\class{q1}{d\mathbf{l}} = \frac{I}{2\pi}\ d\phi$$
+:::
+:::{takeaway}
+A farther step meets a weaker field, but it must be longer to sweep the same angle. The two effects cancel because $\mathbf{H}$ falls as $1/\rho$.
 :::
 
 We take any closed path $C$ in a plane perpendicular to the wire and work out
@@ -100,45 +135,83 @@ $\hat{\boldsymbol{\phi}}$ survives the dot product, and from Lesson 17 that
 part is $\rho\ d\phi$, where $d\phi$ is the angle the step sweeps as seen from
 the wire. The $\rho$ in the step cancels the $1/\rho$ in the field, so each
 step contributes $I/2\pi$ times its angle, however far from the wire it lies
-and however the path tilts there. The left panel of the figure shows a near
-step and a far step that sweep the same angle $d\phi$. The far step sees a
-weaker field, drawn as a shorter arrow, but it is longer, and the two effects
-cancel exactly because the field falls off as $1/\rho$.
-
-Now we go all the way around; "in" and "out" in the equation mean the wire is
-inside or outside $C$. If the wire is **inside** $C$, the angle as seen
-from the wire grows steadily by $2\pi$, and the circulation is exactly $I$. If
-the wire is **outside**, as on the right of the figure, the angle grows along
-one side of the path and shrinks by the same amount along the other, so the
-total angle is zero, and so is the circulation. This is the same argument
-Lesson 20 made with solid angle, one dimension lower.
+and however the path tilts there. The figure shows a near
+step and a far step, in purple, that sweep the same angle $d\phi$. The far
+step sees a weaker field, drawn as a shorter teal arrow, but it is longer, and
+the two effects cancel exactly because the field falls off as $1/\rho$.
+Lesson 20 made the same argument with solid angle, one dimension higher: there
+a patch of surface subtended a solid angle $d\Omega$ at a charge, and here a
+step of path subtends an angle $d\phi$ at a current.
 ::::
 
 ::::{frame} Ampere's Law
-:::{present}
-$$\oint_C \mathbf{H}\cdot d\mathbf{l} = I_\text{encl} = \int_S \mathbf{J}\cdot d\mathbf{s}$$
+:class: compare
 
-$S$ is any surface whose edge is $C$, with its normal set by the right-hand rule.
+:::{step} With the current inside, the angle seen from the wire grows by $2\pi$ in one trip around the path.
+<img src="../../viz/img/L29-ampere-inside.svg"
+     alt="A line current coming out of the page inside a closed path. Arrows for H at ten points on the path all point counterclockwise around the wire.">
+
+$$\oint_C \mathbf{H}\cdot d\mathbf{l} = \frac{I}{2\pi}\cdot 2\pi = I$$
 :::
-:::{present}
-<img src="../../viz/img/L29-two-caps.svg"
-     alt="A closed path C drawn as an ellipse, a flat surface S1 inside it and a dome S2 above it, each with a normal pointing up, and one current I passing up through both"
-     style="max-width: 320px; width: 100%; display: block; margin: 0 auto;">
+:::{step} With the current outside, the path sweeps each angle twice: backward on the near side and forward on the far side.
+<img src="../../viz/img/L29-ampere-outside.svg"
+     alt="A line current outside a closed path. Two rays from the wire mark a small angle. They cut a short piece from the near side of the path, marked minus d phi, and a longer piece from the far side, marked plus d phi.">
+
+$$\frac{I}{2\pi}\left(\class{q1}{d\phi} - \class{q2}{d\phi}\right) = 0$$
 :::
+:::{step} Any set of straight currents is a sum, so only the current through the path counts. This is **Ampere's law**.
+:class: result
+<img src="../../viz/img/L29-ampere-many.svg"
+     alt="A closed path C with two currents coming out of the page and one going into it inside the path, and three more currents outside it, drawn faded.">
+
+$$\oint_C \mathbf{H}\cdot d\mathbf{l} = I_\text{encl}$$
+:::
+
+Now we go all the way around. If the wire is **inside** $C$, the angle as seen
+from the wire grows steadily by $2\pi$, and the circulation is exactly $I$. A
+lumpy path can double back, so that a ray from the wire crosses it three
+times, forward, backward, and forward, and the extra pair cancels. If
+the wire is **outside**, as in the second figure, the angle shrinks along
+the near side of the path, in teal, and grows by the same amount along the
+far side, in purple. The total angle is zero, and so is the circulation.
 
 A collection of straight currents is a sum, and the circulation of the sum is
 the sum of the circulations. Currents that pass through the path contribute
-their current, and currents outside it contribute nothing. A current that
-passes through in the direction of the thumb counts as positive, and one in
-the opposite direction counts as negative. The result is **Ampere's law**: the
+their current, and currents outside it contribute nothing. The result is
+**Ampere's law**: the
 circulation of $\mathbf{H}$ around any closed path equals the current
-enclosed, $I_\text{encl}$. When the current is spread out with a density
-$\mathbf{J}$ in A/m², the current enclosed is the flux of $\mathbf{J}$ through
-a surface $S$ bounded by the path. Nothing about the shape or size of the path
+enclosed, $I_\text{encl}$. Nothing about the shape or size of the path
 appears in the result.
+::::
+
+::::{frame} Any Surface Will Do
+:class: math-under
+
+:::{present}
+<img src="../../viz/img/L29-two-caps.svg"
+     alt="A closed path C drawn as an ellipse, a flat surface S1 inside it and a dome S2 above it, each with a normal pointing up, and one current I passing up through both"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A current along the thumb of the right-hand rule counts as positive, and one against it counts as negative.
+:::
+:::{step} For a current density $\mathbf{J}$, the enclosed current is the flux of $\mathbf{J}$ through a surface $S$ whose edge is $\class{q1}{C}$.
+$$\oint_{\class{q1}{C}} \mathbf{H}\cdot d\mathbf{l} = I_\text{encl} = \int_S \mathbf{J}\cdot d\mathbf{s}$$
+:::
+:::{step} $S_1$ and $S_2$ together close a volume. A steady current that enters it must leave, so both surfaces carry the same current.
+:class: result
+$$\int_{S_1} \mathbf{J}\cdot d\mathbf{s} = \int_{S_2} \mathbf{J}\cdot d\mathbf{s}$$
+:::
+
+A current that
+passes through the path in the direction of the thumb counts as positive, and
+one in the opposite direction counts as negative. When the current is spread
+out with a density
+$\mathbf{J}$ in A/m², the current enclosed is the flux of $\mathbf{J}$ through
+a surface $S$ bounded by the path, with its normal set by the right-hand rule.
 
 Any surface with $C$ as its edge gives the same enclosed current, as the
-figure shows for a flat surface $S_1$ and a dome $S_2$. Together the two
+figure shows for a flat surface $S_1$ and a dome $S_2$ on the purple path.
+Together the two
 surfaces close a volume. Lesson 27 showed that a steady current has
 $\oint \mathbf{J}\cdot d\mathbf{s} = 0$ over every closed surface, so the
 current that enters the volume through one surface leaves through the other,
@@ -146,7 +219,7 @@ and the flux of $\mathbf{J}$ is the same through both.
 
 So far the derivation covers straight currents only. The loops of Lesson 28,
 the solenoid and toroid of Lesson 30, and the boundary loop of Lesson 31 are
-not straight, so the last two derivation frames of this lesson prove the law
+not straight, so the last derivation frame of this lesson proves the law
 for any steady current, starting from the Biot-Savart law. Module 4 adds a
 second term for currents that change with time.
 ::::
@@ -166,23 +239,38 @@ second term for currents that change with time.
 
 The widget places a $3$ A current coming out of the page and a $2$ A current
 going into it near a closed path traversed counterclockwise. The outline is
-blue where $\mathbf{H}$ runs along the direction of travel and red where it
+purple where $\mathbf{H}$ runs along the direction of travel and teal where it
 runs against it, and it is thicker where the component along the path is
 larger. The middle readout is the line integral, computed numerically in 2000
 steps around the path. Grow the circle,
 and its length rises while the circulation holds at 3.00 A. Switch to the
 lumpy path, and $\mathbf{H}$ varies along every part of it, but the total does
 not change. Slide the path until it also encloses the $2$ A current, and the
-circulation drops to 1.00 A; slide it off both currents, and blue and red
+circulation drops to 1.00 A; slide it off both currents, and purple and teal
 cancel to zero.
 ::::
 
 ::::{frame} Using Ampere's Law
+:class: figure-first
+
 :::{present}
-1. Use **symmetry** to find the direction of $\mathbf{H}$ and what it depends on.
-2. Choose an **Amperian path** on which $\mathbf{H}$ is tangent and constant, or perpendicular.
-3. Evaluate $\oint_C \mathbf{H}\cdot d\mathbf{l}$ and $I_\text{encl}$.
-4. Solve for $H$; then $\mathbf{B} = \mu\mathbf{H}$.
+<img src="../../viz/img/L29-paths.svg"
+     alt="Three Amperian paths. A circle around a wire, with H running along it. A rectangle around part of a sheet of current, with H along its two long sides in opposite directions. A rectangle through the winding of a solenoid, with H along the side that lies inside the solenoid."
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We use **symmetry** to find the direction of $\class{q2}{\mathbf{H}}$ and the coordinates it depends on.
+:::
+:::{step} We choose an **Amperian path** on which $\class{q2}{\mathbf{H}}$ is tangent and constant, or perpendicular.
+:::
+:::{step} $H$ then comes outside the integral, and we find the current the path encloses.
+$$H \times \text{length} = I_\text{encl}$$
+:::
+:::{step} We solve for $H$ and multiply by the permeability.
+:class: result
+$$\mathbf{B} = \mu\mathbf{H}$$
+:::
+:::{takeaway}
+Today's path is the circle. Lesson 30 uses the rectangles for a sheet of current and a solenoid.
 :::
 
 Ampere's law holds for every closed path, but it gives the field only when we
@@ -192,18 +280,34 @@ $\mathbf{H}$ runs along the path with the same magnitude everywhere on that
 piece, so the integral is $H$ times the length, or $\mathbf{H}$ is
 perpendicular to the path, so that piece contributes nothing. The path is an
 imaginary curve we draw through the point where we want the field. The method
-is the one Lesson 20 used for Gauss's law, with a path in place of a closed
-surface and current in place of charge.
+is the one Lesson 20 used for Gauss's law, with an Amperian path in place of a
+Gaussian surface and current in place of charge. The figure draws three such
+paths in purple, with $\mathbf{H}$ in teal: a circle around a wire, which we
+use today, and the rectangles that Lesson 30 uses for a sheet of current and
+for a solenoid. On each rectangle, $\mathbf{H}$ runs along the long sides and
+is perpendicular to the short ones.
 ::::
 
-::::{frame} Infinite Line Current
+::::{frame} An Infinite Line Current
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L29-line-current.svg"
-     alt="A circular Amperian path of radius rho around a line current coming out of the page, with H tangent to the circle"
-     style="max-width: 280px; width: 100%; display: block; margin: 0 auto;">
+     alt="A circular Amperian path C of radius rho around a line current I coming out of the page. H is tangent to the circle all the way around, counterclockwise, and the figure marks one step dl of the circle."
+     style="max-width: 540px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} \mathbf{H} &= \hat{\boldsymbol{\phi}}\ H_\phi(\rho), \qquad d\mathbf{l} = \hat{\boldsymbol{\phi}}\ \rho\ d\phi \\ \oint_C \mathbf{H}\cdot d\mathbf{l} &= \int_0^{2\pi} H_\phi\ \rho\ d\phi = 2\pi\rho\ H_\phi = I \\ \mathbf{H} &= \hat{\boldsymbol{\phi}}\ \frac{I}{2\pi\rho} \end{aligned}$$
+:::{step} By symmetry and the right-hand rule, $\class{q2}{\mathbf{H}}$ circles the wire and depends on $\rho$ alone.
+$$\class{q2}{\mathbf{H}} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$$
+:::
+:::{step} The matching path is a circle of radius $\rho$, with the step of Lesson 17.
+$$\class{q1}{d\mathbf{l}} = \hat{\boldsymbol{\phi}}\ \rho\ d\phi$$
+:::
+:::{step} $H_\phi$ is constant on the circle, so it comes outside the integral.
+$$\oint_C \class{q2}{\mathbf{H}}\cdot\class{q1}{d\mathbf{l}} = \int_0^{2\pi} H_\phi\ \rho\ d\phi = 2\pi\rho\ H_\phi$$
+:::
+:::{step} The circle encloses $I$, which recovers Lesson 28's result.
+:class: result
+$$2\pi\rho\ H_\phi = I \quad\Rightarrow\quad \mathbf{H} = \hat{\boldsymbol{\phi}}\ \frac{I}{2\pi\rho}$$
 :::
 
 We test the method on the case Lesson 28 already solved. An infinite straight
@@ -214,21 +318,40 @@ perpendicular to the element, so $\mathbf{H}$ has no $z$ component. It has no
 $\rho$ component either: Gauss's law for magnetism from Lesson 28 says the net
 flux of $\mathbf{B}$ out of a closed cylinder around the wire is zero, and a
 radial $\mathbf{B}$ would give a flux of $2\pi\rho L\ \mu H_\rho$ through the
-side. That leaves $\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$.
+side. That leaves $\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$. The
+right-hand rule gives its sense: with the right thumb along the current, the
+fingers curl the way $\mathbf{H}$ circles the wire. In the figure the current
+comes out of the page, so $\mathbf{H}$, in teal, runs counterclockwise.
 
-The matching path is a circle of radius $\rho$ centered on the wire. On it,
+The matching path is a circle of radius $\rho$ centered on the wire, drawn in
+purple with one step $d\mathbf{l}$ marked. On it,
 $\mathbf{H}$ is tangent and constant, and the step from Lesson 17 is
 $\rho\ d\phi$ along $\hat{\boldsymbol{\phi}}$. The circulation is $H_\phi$ times
 the circumference $2\pi\rho$, and the circle encloses the whole current $I$.
 Dividing recovers the Biot-Savart result of Lesson 28 without an integral
-along the wire.
+along the wire. Lesson 20 recovered the field of a line charge the same way,
+with a closed cylinder in place of the circle.
 ::::
 
 ::::{frame} Worked Example: The Field Near a Wire
-:::{present}
-$I = 10$ A, $\rho = 1$ cm, in air:
+:class: math-under
 
-$$\begin{aligned} H &= \frac{10}{2\pi \times 0.01} = 159\ \text{A/m} \\ B &= \mu_0 H = 4\pi\times10^{-7} \times 159 = 200\ \mu\text{T} \end{aligned}$$
+:::{present}
+<img src="../../viz/img/L29-near-wire.svg"
+     alt="The flux density in air against distance from a wire carrying 10 amperes. It falls as one over rho, is 200 microtesla at 1 centimeter, and crosses the Earth's field of 50 microtesla at 4 centimeters."
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A long straight wire in air carries a steady $10$ A. We want the field $1$ cm from its axis.
+:::
+:::{step} Ampere's law gives $H$ from the current and the distance alone.
+$$H = \frac{I}{2\pi\rho} = \frac{10}{2\pi (0.01)} = 159\ \text{A/m}$$
+:::
+:::{step} In air $\mu = \mu_0$, and the flux density follows.
+:class: result
+$$\class{q2}{B} = \mu_0 H = (4\pi\times10^{-7})(159) = \class{q2}{200\ \mu\text{T}}$$
+:::
+:::{takeaway}
+That is four times the Earth's field of about $50\ \mu\text{T}$. The two fields match at 4 cm.
 :::
 
 :::{admonition} Worked example — the field 1 cm from a wire
@@ -246,42 +369,83 @@ The Earth's field at the surface is about $50\ \mu\text{T}$, so this wire
 produces four times the Earth's field at 1 cm, and a compass held there points
 around the wire rather than north. The field falls as $1/\rho$, so it matches
 the Earth's field at 4 cm and is a tenth of it at 40 cm. That is why a compass
-near a wire carrying a few amperes misreads by a large angle.
+near a wire carrying a few amperes misreads by a large angle. The figure plots
+$B$ against distance, with the value at 1 cm in teal.
 :::
 ::::
 
-::::{frame} A Round Wire with Uniform Current
+::::{frame} Inside a Round Wire
 :::{present}
-$$\begin{aligned} \rho < a:& \quad 2\pi\rho\ H_\phi = J\pi\rho^2 = I\frac{\rho^2}{a^2} \ \Rightarrow\  H_\phi = \frac{I\rho}{2\pi a^2} \\ \rho > a:& \quad 2\pi\rho\ H_\phi = I \ \Rightarrow\  H_\phi = \frac{I}{2\pi\rho} \end{aligned}$$
+<img src="../../viz/img/L29-wire-path.svg"
+     alt="Cross section of a round wire of radius a that carries a uniform current out of the page. A circular Amperian path C of radius rho lies inside the wire. Darker shading marks the current the path encloses, and H runs counterclockwise along the path."
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-<img src="../../viz/img/L29-solid-wire.svg"
-     alt="H against radius for a round wire carrying a uniform current: rising linearly inside radius a and falling as one over rho outside"
-     style="max-width: 480px; width: 100%; display: block; margin: 0 auto;">
+:::{step} The symmetry is the line current's, so we use the same circle, and the circulation is $H_\phi$ times its circumference.
+$$\oint_C \mathbf{H}\cdot d\mathbf{l} = \class{q1}{2\pi\rho}\ H_\phi$$
+:::
+:::{step} The current density is $J = I/(\pi a^2)$. For $\rho < a$ the circle encloses the flux of $\mathbf{J}$ through the disk inside it.
+$$\begin{aligned} I_\text{encl} &= \int_0^{2\pi}\!\!\int_0^{\rho} J\ \rho'\ d\rho'\ d\phi \\ &= J\pi\rho^2 = I\ \frac{\rho^2}{a^2} \end{aligned}$$
+:::
+:::{step} The enclosed current grows as $\rho^2$ and the circumference as $\rho$, so the field grows in proportion to $\rho$.
+:class: result
+$$\class{q1}{2\pi\rho}\ H_\phi = I\ \frac{\rho^2}{a^2} \quad\Rightarrow\quad \mathbf{H} = \hat{\boldsymbol{\phi}}\ \frac{I\rho}{2\pi a^2}$$
 :::
 
 A real wire has a radius $a$, and at DC the current $I$ spreads uniformly over
 its cross section with density $J = I/(\pi a^2)$ along $\hat{\mathbf{z}}$. The
 symmetry is the same as the line current's, so the path is the same circle
-and the left side is again $2\pi\rho\ H_\phi$. All that changes is the current
+and the left side is again $2\pi\rho\ H_\phi$. The figure draws the circle in
+purple and $\mathbf{H}$ in teal, and shades the current the circle encloses.
+All that changes is the current
 enclosed. For a circle inside the wire, $\rho < a$, the enclosed current is the
 flux of $\mathbf{J}$ through the disk of radius $\rho$, using $\rho'$ for the
 integration variable:
 
 $$I_\text{encl} = \int_0^{2\pi}\!\!\int_0^{\rho} J\ \rho'\ d\rho'\ d\phi = J \cdot \frac{\rho^2}{2} \cdot 2\pi = J\pi\rho^2 = I\frac{\rho^2}{a^2}$$
 
-For a circle outside the wire, the radial integral stops at $a$ and the circle
-encloses all of $I$.
-
 Inside the wire, the enclosed current grows as $\rho^2$ while the
 circumference grows as $\rho$, so the field grows in proportion to $\rho$ and
-is zero on the axis. Outside, the field is that of a line current. The two
+is zero on the axis. Lesson 20 found the same growth for the electric field
+inside a cylinder of volume charge.
+::::
+
+::::{frame} Inside and Outside the Wire
+:class: figure-first
+
+:::{present}
+<img src="../../viz/img/L29-solid-wire.svg"
+     alt="H against radius for a round wire carrying a uniform current: rising linearly inside radius a to its largest value at the surface, and falling as one over rho outside"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Inside the wire, $\rho < a$, the field rises from zero on the axis.
+$$\class{q1}{\mathbf{H} = \hat{\boldsymbol{\phi}}\ \frac{I\rho}{2\pi a^2}}$$
+:::
+:::{step} Outside, $\rho > a$, the radial integral stops at $a$, and the circle encloses all of $I$.
+$$2\pi\rho\ H_\phi = I$$
+:::
+:::{step} The field outside is that of a line current on the axis.
+:class: result
+$$\class{q2}{\mathbf{H} = \hat{\boldsymbol{\phi}}\ \frac{I}{2\pi\rho}}$$
+:::
+:::{takeaway}
+Both expressions give $I/(2\pi a)$ at $\rho = a$, so the field is continuous, and it is largest at the surface of the wire.
+:::
+
+For a circle outside the wire, $\rho > a$, the radial integral stops at $a$,
+where the current ends, and the circle
+encloses all of $I$. The left side is still $2\pi\rho\ H_\phi$, so the field
+outside is that of a line current. The figure plots both results, with the
+field inside in purple and the field outside in teal. The two
 expressions agree at $\rho = a$, where the field is largest, $I/(2\pi a)$.
 ::::
 
 ::::{frame} Example Problem: A Hollow Conductor
 :::{present}
 A long copper tube with inner radius $a = 2$ mm and outer radius $b = 4$ mm carries $I = 6$ A, uniform over its wall. Find $H_\phi(\rho)$ in all three regions, and evaluate it at $\rho = 3$ mm and at $\rho = b$.
+
+<img src="../../viz/img/L29-tube-problem.svg"
+     alt="Cross section of a tube with inner radius a and outer radius b. The wall carries a uniform current of 6 amperes out of the page, and the bore is empty."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
 :::
 
 :::{admonition} Example problem — solution
@@ -324,9 +488,21 @@ a line current that carries the same $6$ A.
 :::
 ::::
 
-::::{frame} The Point Form of Ampere's Law
-:::{present}
-$$\begin{aligned} \oint_C \mathbf{H}\cdot d\mathbf{l} &= \int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s} \qquad \text{(Stokes, Lesson 17)} \\ \int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s} &= \int_S \mathbf{J}\cdot d\mathbf{s} \quad \text{for every } S \\ \nabla\times\mathbf{H} &= \mathbf{J} \end{aligned}$$
+::::{frame} The Point Form
+:class: chain
+
+:::{step} **Stokes' theorem**, from Lesson 17, turns the circulation around $C$ into the flux of the curl through $S$.
+$$\oint_C \mathbf{H}\cdot d\mathbf{l} = \int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s}$$
+:::
+:::{step} Ampere's law says the same circulation is the flux of $\mathbf{J}$ through $S$, so the two surface integrals are equal.
+$$\int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s} = \int_S \mathbf{J}\cdot d\mathbf{s}$$
+:::
+:::{step} That holds for every surface, however small, so the integrands are equal at every point. This is the **point form**.
+:class: result
+$$\nabla\times\mathbf{H} = \mathbf{J}$$
+:::
+:::{takeaway}
+In Lesson 17 the curl was the circulation around a small loop, per unit area. Ampere's law says that for $\mathbf{H}$ it equals the current density.
 :::
 
 The integral form relates the field on a path to the current through a whole
@@ -339,7 +515,9 @@ small, and wherever we put it. If $\nabla\times\mathbf{H}$ and $\mathbf{J}$
 differed at some point, a small surface around that point would make the two
 integrals differ, so the integrands must be equal everywhere. The result is
 the **point form** of Ampere's law: the curl of $\mathbf{H}$ at a point equals
-the current density at that point. Where there is no current,
+the current density at that point. Lesson 17 described the curl as the
+circulation around a small loop, per unit area, and the point form is
+Ampere's law for that loop. Where there is no current,
 $\nabla\times\mathbf{H} = 0$, even if $\mathbf{H}$ itself is large.
 
 The point form agrees with Lesson 27. The divergence of any curl is zero:
@@ -353,11 +531,24 @@ current. A current that piled charge up somewhere would contradict Ampere's
 law in this form; Module 4 repairs the law for that case.
 ::::
 
-::::{frame} Checking the Point Form on the Wire
+::::{frame} Checking the Point Form
 :::{present}
-For $\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$, only one term of the curl survives:
-
-$$\begin{aligned} \left(\nabla\times\mathbf{H}\right)_z &= \frac{1}{\rho}\frac{d}{d\rho}\left(\rho H_\phi\right) \\ \rho < a:\quad &= \frac{1}{\rho}\frac{d}{d\rho}\left(\frac{I\rho^2}{2\pi a^2}\right) = \frac{I}{\pi a^2} = J \\ \rho > a:\quad &= \frac{1}{\rho}\frac{d}{d\rho}\left(\frac{I}{2\pi}\right) = 0 \end{aligned}$$
+<img src="../../viz/img/L29-curl-check.svg"
+     alt="Two plots against radius for the round wire. The upper plot is H, rising linearly inside the wire and falling as one over rho outside. The lower plot is the z component of the curl of H, equal to the current density J inside the wire and zero outside."
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} For $\mathbf{H} = \hat{\boldsymbol{\phi}}\ H_\phi(\rho)$, only the $z$ component of Lesson 17's cylindrical curl survives.
+$$\left(\nabla\times\mathbf{H}\right)_z = \frac{1}{\rho}\frac{d}{d\rho}\left(\rho H_\phi\right)$$
+:::
+:::{step} Inside the wire, $\rho H_\phi$ grows as $\rho^2$, and the curl is the current density.
+$$\class{q1}{\frac{1}{\rho}\frac{d}{d\rho}\left(\frac{I\rho^2}{2\pi a^2}\right) = \frac{I}{\pi a^2} = J}$$
+:::
+:::{step} Outside, $\rho H_\phi$ is constant, and the curl is zero.
+:class: result
+$$\class{q2}{\frac{1}{\rho}\frac{d}{d\rho}\left(\frac{I}{2\pi}\right) = 0}$$
+:::
+:::{takeaway}
+Outside the wire the field lines still curve, but the circulation around a small loop there is zero, and so is the curl.
 :::
 
 We check the point form against the round wire. Lesson 17 gives the curl in
@@ -367,21 +558,44 @@ $\rho$ and $\phi$ components of the curl vanish. The $z$ component is
 $(1/\rho)\ d(\rho H_\phi)/d\rho$. Inside the wire, $\rho H_\phi$ grows as
 $\rho^2$, and the curl is the current density $I/(\pi a^2)$, exactly as the
 point form requires. Outside, $\rho H_\phi = I/2\pi$ is a constant, and the
-curl is zero, as it must be where there is no current. Curved field lines do
+curl is zero, as it must be where there is no current. The figure plots
+$H_\phi$ above its curl, with the wire's interior in purple and the outside in
+teal. Curved field lines do
 not by themselves mean a nonzero curl: the curl measures the circulation around
 a small loop at the point, and outside the wire that circulation is zero.
 ::::
 
-::::{frame} The Field as the Curl of a Vector Potential
-:::{present}
-$$\begin{aligned} \mathbf{H}(\mathbf{r}) &= \int \frac{\mathbf{J}(\mathbf{r}')\times\mathbf{R}}{4\pi R^3}\ dv' \\ \frac{\mathbf{R}}{R^3} &= -\nabla\frac{1}{R} \\ \mathbf{J}\times\frac{\mathbf{R}}{R^3} &= \nabla\frac{1}{R}\times\mathbf{J} = \nabla\times\frac{\mathbf{J}}{R} \\ \mathbf{H} &= \nabla\times\mathbf{A} \\ \mathbf{A}(\mathbf{r}) &= \int\frac{\mathbf{J}(\mathbf{r}')}{4\pi R}\ dv' \end{aligned}$$
+::::{frame} Any Steady Current
+:class: chain
+
+:::{step} We start from the Biot-Savart law of Lesson 28 for a volume current, with $\mathbf{R} = \mathbf{r} - \mathbf{r}'$.
+$$\mathbf{H}(\mathbf{r}) = \int \frac{\mathbf{J}(\mathbf{r}')\times\mathbf{R}}{4\pi R^3}\ dv'$$
+:::
+:::{step} Since $\mathbf{R}/R^3 = -\nabla(1/R)$, the field is the curl of a **vector potential** $\mathbf{A}$.
+$$\mathbf{H} = \nabla\times\mathbf{A}, \qquad \mathbf{A}(\mathbf{r}) = \int\frac{\mathbf{J}(\mathbf{r}')}{4\pi R}\ dv'$$
+:::
+:::{step} We take the curl of both sides and expand the curl of a curl.
+$$\nabla\times\mathbf{H} = \nabla\left(\nabla\cdot\mathbf{A}\right) - \nabla^2\mathbf{A}$$
+:::
+:::{step} Each component of $\mathbf{A}$ obeys Lesson 23's Poisson equation, and a steady current, from Lesson 27, makes the divergence zero.
+$$\nabla^2\mathbf{A} = -\mathbf{J}, \qquad \nabla\cdot\mathbf{A} = 0$$
+:::
+:::{step} The point form holds for any steady current, and Stokes' theorem returns the integral form for every closed path.
+:class: result
+$$\nabla\times\mathbf{H} = \mathbf{J} \quad\Rightarrow\quad \oint_C \mathbf{H}\cdot d\mathbf{l} = I_\text{encl}$$
 :::
 
 Now we prove Ampere's law for any steady current, starting from the
 Biot-Savart law of Lesson 28 for a volume element, $\mathbf{J}\ dv'$ in place
-of $I\ d\mathbf{l}$. The vector $\mathbf{R} = \mathbf{r} - \mathbf{r}'$ runs
+of $I\ d\mathbf{l}$. As in Lessons 17 and 18, the vector
+$\mathbf{R} = \mathbf{r} - \mathbf{r}'$ runs
 from the source point $\mathbf{r}'$ to the field point $\mathbf{r}$, and
-$\nabla$ acts on the field point only. The second line comes from
+$\nabla$ acts on the field point only. The first half of the proof writes the
+field as a curl:
+
+$$\begin{aligned} \mathbf{H}(\mathbf{r}) &= \int \frac{\mathbf{J}(\mathbf{r}')\times\mathbf{R}}{4\pi R^3}\ dv' \\ \frac{\mathbf{R}}{R^3} &= -\nabla\frac{1}{R} \\ \mathbf{J}\times\frac{\mathbf{R}}{R^3} &= \nabla\frac{1}{R}\times\mathbf{J} = \nabla\times\frac{\mathbf{J}}{R} \\ \mathbf{H} &= \nabla\times\mathbf{A} \\ \mathbf{A}(\mathbf{r}) &= \int\frac{\mathbf{J}(\mathbf{r}')}{4\pi R}\ dv' \end{aligned}$$
+
+The second line comes from
 differentiating $1/R$ with respect to the field point. With
 $R = \sqrt{(x - x')^2 + (y - y')^2 + (z - z')^2}$,
 
@@ -402,12 +616,10 @@ components has the same form as the potential $V$ of Lesson 22. Most
 textbooks define the vector potential with a factor of $\mu$, so that
 $\mathbf{B} = \nabla\times\mathbf{A}$; the $\mathbf{A}$ on this page is that
 one divided by $\mu$.
-::::
 
-::::{frame} Ampere's Law for Any Steady Current
-:::{present}
+The second half takes the curl of the field:
+
 $$\begin{aligned} \nabla\times\mathbf{H} &= \nabla\times\left(\nabla\times\mathbf{A}\right) \\ &= \nabla\left(\nabla\cdot\mathbf{A}\right) - \nabla^2\mathbf{A} \\ \nabla^2\mathbf{A} &= -\mathbf{J} \quad \text{(Lesson 23)} \\ \nabla\cdot\mathbf{A} &= 0 \quad \text{(Lesson 27)} \\ \nabla\times\mathbf{H} &= \mathbf{J} \\ \oint_C \mathbf{H}\cdot d\mathbf{l} &= I_\text{encl} \end{aligned}$$
-:::
 
 We take the curl of $\mathbf{H} = \nabla\times\mathbf{A}$ and expand the curl
 of a curl. Writing out the $x$ component,

@@ -61,11 +61,11 @@ superposition, which is the second fact we use today.
      alt="A surface S with one small patch ds marked. The unit normal n-hat stands on the patch. The flux density D leans away from the normal, and a dotted line drops from its tip to the normal to mark its normal part, D dot n-hat."
      style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} We break the surface $S$ into small patches. Each has an area $ds$ and a unit normal $\class{q2}{\hat{\mathbf{n}}}$.
-$$\class{q2}{d\mathbf{s}} = \class{q2}{\hat{\mathbf{n}}}\ ds$$
+:::{step} We break the surface $S$ into small patches. Each has an area $ds$ and a unit normal $\class{q1}{\hat{\mathbf{n}}}$.
+$$\class{q1}{d\mathbf{s}} = \class{q1}{\hat{\mathbf{n}}}\ ds$$
 :::
-:::{step} Only the part of $\class{q1}{\mathbf{D}}$ along the normal crosses the patch, and the dot product keeps that part.
-$$d\Psi = \class{q1}{\mathbf{D}} \cdot \class{q2}{d\mathbf{s}}$$
+:::{step} Only the part of $\class{q2}{\mathbf{D}}$ along the normal crosses the patch, and the dot product keeps that part.
+$$d\Psi = \class{q2}{\mathbf{D}} \cdot \class{q1}{d\mathbf{s}}$$
 :::
 :::{step} The **electric flux** $\Psi$ adds the patches. $\mathbf{D}$ is in C/m² and $ds$ in m², so flux is in coulombs.
 $$\Psi = \int_S \mathbf{D} \cdot d\mathbf{s}$$
@@ -79,7 +79,7 @@ The **electric flux** $\Psi$ through a surface measures how much of the flux
 density passes through it. We break the surface into small patches of area
 $ds$, each with a unit normal $\hat{\mathbf{n}}$, and add up the component of
 $\mathbf{D}$ along the normal times the area. The figure draws
-$\mathbf{D}$ in purple and the patch and its normal in teal. A field parallel
+$\mathbf{D}$ in teal and the patch and its normal in purple. A field parallel
 to the surface contributes nothing; a field normal to it contributes $D\ ds$.
 Since $\mathbf{D}$ is in C/m² and $ds$ in m², flux is measured in coulombs.
 For a **closed surface**, one that encloses a volume, we always choose the
@@ -97,14 +97,14 @@ closed surface.
      style="max-width: 540px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The flux through one patch uses the flux density of a point charge, from Lesson 18.
-$$d\Psi = \mathbf{D} \cdot \class{q2}{d\mathbf{s}} = \frac{Q}{4\pi}\ \frac{\hat{\mathbf{r}} \cdot \class{q2}{d\mathbf{s}}}{r^2}$$
+$$d\Psi = \mathbf{D} \cdot \class{q1}{d\mathbf{s}} = \frac{Q}{4\pi}\ \frac{\hat{\mathbf{r}} \cdot \class{q1}{d\mathbf{s}}}{r^2}$$
 :::
 :::{step} That ratio is the **solid angle** the patch subtends at the charge, in steradians.
-$$\class{q1}{d\Omega} = \frac{\hat{\mathbf{r}} \cdot \class{q2}{d\mathbf{s}}}{r^2}$$
+$$\class{q2}{d\Omega} = \frac{\hat{\mathbf{r}} \cdot \class{q1}{d\mathbf{s}}}{r^2}$$
 :::
 :::{step} The flux through the patch depends on its solid angle alone, not on its distance or its tilt.
 :class: result
-$$d\Psi = \frac{Q}{4\pi}\ \class{q1}{d\Omega}$$
+$$d\Psi = \frac{Q}{4\pi}\ \class{q2}{d\Omega}$$
 :::
 :::{takeaway}
 A farther patch meets a weaker field, but it must be larger to cover the same cone. The two effects cancel because $\mathbf{D}$ falls as $1/r^2$.
@@ -116,7 +116,7 @@ Substituting $\mathbf{D}$ from Lesson 18 gives the first line. The ratio
 $\hat{\mathbf{r}} \cdot d\mathbf{s}/r^2$ is the **solid angle** $d\Omega$ the
 patch subtends at the charge: the dot product keeps only the part of the patch
 that faces the charge, and dividing by $r^2$ shrinks it onto a sphere of unit
-radius. The figure draws the patch in teal and the solid angle in purple, as
+radius. The figure draws the patch in purple and the solid angle in teal, as
 the opening of the cone at the charge. Solid angle is measured in steradians,
 and the whole sphere around a point is $4\pi$ steradians. The flux through the
 patch is therefore $Q/4\pi$ times its solid angle, no matter how far away the
@@ -201,9 +201,9 @@ now encloses neither charge, and purple and teal cancel to 0.00 nC.
      alt="Three Gaussian surfaces. A sphere around a point charge, with D pointing radially out. A closed cylinder around a line charge, with D pointing out through its side. A pillbox through a sheet of charge, with D pointing out through its two flat faces."
      style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} We use **symmetry** to find the direction of $\class{q1}{\mathbf{D}}$ and the coordinates it depends on.
+:::{step} We use **symmetry** to find the direction of $\class{q2}{\mathbf{D}}$ and the coordinates it depends on.
 :::
-:::{step} We choose a **Gaussian surface** on which $\class{q1}{\mathbf{D}}$ is normal and constant, or tangent.
+:::{step} We choose a **Gaussian surface** on which $\class{q2}{\mathbf{D}}$ is normal and constant, or tangent.
 :::
 :::{step} $D$ then comes outside the integral, and we find the charge the surface encloses.
 $$D \times \text{area} = Q_\text{encl}$$
@@ -224,7 +224,7 @@ part, so the integral is $D$ times the area, or $\mathbf{D}$ is tangent to the
 surface, so that part contributes nothing. The surface need not be a physical
 object; it is an imaginary boundary we draw through the point where we want the
 field. Three symmetries work, and the figure draws the surface for each, with
-$\mathbf{D}$ in purple. The rest of this lesson uses each one.
+$\mathbf{D}$ in teal. The rest of this lesson uses each one.
 
 | Symmetry | Gaussian surface | Example |
 | :-- | :-- | :-- |
@@ -249,14 +249,14 @@ plate, it approaches that of a line or a sheet.
      alt="A spherical Gaussian surface of radius r centered on a point charge Q. D points radially outward all over the sphere, and the figure marks one patch ds of the sphere."
      style="max-width: 540px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} A point charge looks the same from every direction, so $\class{q1}{\mathbf{D}}$ is radial.
-$$\class{q1}{\mathbf{D}} = \hat{\mathbf{r}}\ D_r(r)$$
+:::{step} A point charge looks the same from every direction, so $\class{q2}{\mathbf{D}}$ is radial.
+$$\class{q2}{\mathbf{D}} = \hat{\mathbf{r}}\ D_r(r)$$
 :::
 :::{step} The matching surface is a sphere of radius $r$, with the area element of Lesson 17.
-$$\class{q2}{d\mathbf{s}} = \hat{\mathbf{r}}\ r^2 \sin\theta\ d\theta\ d\phi$$
+$$\class{q1}{d\mathbf{s}} = \hat{\mathbf{r}}\ r^2 \sin\theta\ d\theta\ d\phi$$
 :::
 :::{step} $D_r$ is constant on the sphere, so the flux is $D_r$ times the sphere's area.
-$$\oint_S \class{q1}{\mathbf{D}} \cdot \class{q2}{d\mathbf{s}} = D_r\ r^2 \int_0^{2\pi}\!\!\int_0^\pi \sin\theta\ d\theta\ d\phi = 4\pi r^2 D_r$$
+$$\oint_S \class{q2}{\mathbf{D}} \cdot \class{q1}{d\mathbf{s}} = D_r\ r^2 \int_0^{2\pi}\!\!\int_0^\pi \sin\theta\ d\theta\ d\phi = 4\pi r^2 D_r$$
 :::
 :::{step} The sphere encloses $Q$, which recovers Coulomb's law from Lesson 18.
 :class: result
@@ -270,7 +270,7 @@ direction in space, and the charge has none. The surface that matches is a
 sphere of radius $r$ centered on the charge. On it, $\mathbf{D}$ is normal and
 constant, and the area element from Lesson 17 is
 $r^2\sin\theta\ d\theta\ d\phi$, pointing along $\hat{\mathbf{r}}$. The figure
-draws $\mathbf{D}$ in purple and one such element in teal. The
+draws $\mathbf{D}$ in teal and one such element in purple. The
 $\theta$ integral gives 2 and the $\phi$ integral gives $2\pi$, so the flux is
 $D_r$ times the area of the sphere, $4\pi r^2$. The sphere encloses $Q$, and
 dividing by $4\pi r^2$ and by $\epsilon$ recovers Coulomb's law from Lesson 18.
@@ -282,14 +282,14 @@ dividing by $4\pi r^2$ and by $\epsilon$ recovers Coulomb's law from Lesson 18.
      alt="A closed cylindrical Gaussian surface of radius rho and length L around a line charge on the z axis. D points radially outward through the curved side, which carries one marked patch ds. The outward normals of the flat top and bottom point along the line."
      style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} Sliding the line along $z$, rotating it, or flipping it changes nothing, so $\class{q1}{\mathbf{D}}$ is radial.
-$$\class{q1}{\mathbf{D}} = \hat{\boldsymbol{\rho}}\ D_\rho(\rho)$$
+:::{step} Sliding the line along $z$, rotating it, or flipping it changes nothing, so $\class{q2}{\mathbf{D}}$ is radial.
+$$\class{q2}{\mathbf{D}} = \hat{\boldsymbol{\rho}}\ D_\rho(\rho)$$
 :::
 :::{step} $\mathbf{D}$ is tangent to the flat ends, so only the side carries flux.
 $$\oint_S \mathbf{D} \cdot d\mathbf{s} = \int_\text{side} + \underbrace{\int_\text{top} + \int_\text{bottom}}_{0}$$
 :::
-:::{step} On the side the area element is $\class{q2}{\rho\ d\phi\ dz}$, and $D_\rho$ is constant.
-$$\int_0^L\!\!\int_0^{2\pi} D_\rho\ \class{q2}{\rho\ d\phi\ dz} = 2\pi\rho L\ D_\rho$$
+:::{step} On the side the area element is $\class{q1}{\rho\ d\phi\ dz}$, and $D_\rho$ is constant.
+$$\int_0^L\!\!\int_0^{2\pi} D_\rho\ \class{q1}{\rho\ d\phi\ dz} = 2\pi\rho L\ D_\rho$$
 :::
 :::{step} The cylinder encloses $\rho_\ell L$, and we recover Lesson 18's field for $L \gg \rho$.
 :class: result
@@ -302,7 +302,7 @@ $\mathbf{D}$ cannot depend on $z$ or $\phi$. Turning the picture upside down
 also leaves it unchanged, so $\mathbf{D}$ has no $z$ component, and it points
 radially, along $\hat{\boldsymbol{\rho}}$. The matching surface is a closed
 cylinder of radius $\rho$ and length $L$. On the curved side, $\mathbf{D}$ is
-normal and constant, and the area element is $\rho\ d\phi\ dz$, the teal patch
+normal and constant, and the area element is $\rho\ d\phi\ dz$, the purple patch
 in the figure. On the flat
 top and bottom, the normal is $\pm\hat{\mathbf{z}}$ and $\mathbf{D}$ is tangent,
 so they contribute nothing. The side's area is $2\pi\rho L$, and the cylinder
@@ -320,11 +320,11 @@ taking the limit $L \gg \rho$.
      alt="A wide sheet of surface charge in the plane z equals zero, with a pillbox Gaussian surface passing through it. The box has a flat face of area A above the sheet and another below it. D points up out of the top face and down out of the bottom face. Shading shows the patch of sheet inside the box."
      style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} Sliding the sheet in $x$ or $y$ changes nothing, and reflecting it swaps its sides, so $\class{q1}{\mathbf{D}}$ points away on both sides.
-$$\class{q1}{\mathbf{D}} = \pm\hat{\mathbf{z}}\ D_z \quad (z \gtrless 0)$$
+:::{step} Sliding the sheet in $x$ or $y$ changes nothing, and reflecting it swaps its sides, so $\class{q2}{\mathbf{D}}$ points away on both sides.
+$$\class{q2}{\mathbf{D}} = \pm\hat{\mathbf{z}}\ D_z \quad (z \gtrless 0)$$
 :::
-:::{step} The flux leaves through the two faces of the **pillbox**, each of area $\class{q2}{A}$. On its sides $\mathbf{D}$ is tangent.
-$$\underbrace{D_z \class{q2}{A}}_\text{top} + \underbrace{D_z \class{q2}{A}}_\text{bottom} + \underbrace{0}_\text{sides}$$
+:::{step} The flux leaves through the two faces of the **pillbox**, each of area $\class{q1}{A}$. On its sides $\mathbf{D}$ is tangent.
+$$\underbrace{D_z \class{q1}{A}}_\text{top} + \underbrace{D_z \class{q1}{A}}_\text{bottom} + \underbrace{0}_\text{sides}$$
 :::
 :::{step} The box encloses the charge $\rho_s A$, and the area cancels.
 :class: result
@@ -340,7 +340,7 @@ depends at most on $z$ and has no $x$ or $y$ component. Reflecting the picture
 through the sheet swaps the two sides, so $\mathbf{D}$ points away from the
 sheet on both sides with the same magnitude: $+\hat{\mathbf{z}}$ above and
 $-\hat{\mathbf{z}}$ below. The matching surface is a **pillbox**, a box with
-two faces of area $A$ parallel to the sheet, one on each side, drawn in teal.
+two faces of area $A$ parallel to the sheet, one on each side, drawn in purple.
 On both faces
 $\mathbf{D}$ points outward, so each contributes $D_z A$; on the sides,
 $\mathbf{D}$ is tangent and contributes nothing. The box encloses a charge
@@ -353,17 +353,17 @@ over a disk of radius $a$ and letting $a \to \infty$.
 ::::{frame} The Coaxial Line
 :class: compare
 
-:::{step} As for the line charge, $\class{q2}{2\pi\rho L}\ D_\rho = Q_\text{encl}$. Inside the inner conductor the cylinder encloses no charge.
+:::{step} As for the line charge, $\class{q1}{2\pi\rho L}\ D_\rho = Q_\text{encl}$. Inside the inner conductor the cylinder encloses no charge.
 <img src="../../viz/img/L20-coax-inner.svg"
      alt="Cross section of a coaxial line. Positive charge sits on the surface of the inner conductor, radius a, and negative charge on the inner surface of the shield, radius b. A dashed Gaussian circle of radius rho lies inside the inner conductor.">
 
 $$Q_\text{encl} = 0 \ \Rightarrow\ \mathbf{E} = 0$$
 :::
-:::{step} Between the conductors the cylinder encloses the inner conductor's charge, and $\class{q1}{\mathbf{E}}$ falls as $1/\rho$.
+:::{step} Between the conductors the cylinder encloses the inner conductor's charge, and $\class{q2}{\mathbf{E}}$ falls as $1/\rho$.
 <img src="../../viz/img/L20-coax-between.svg"
      alt="The same cross section with the dashed Gaussian circle between the conductors. It encloses the positive charge on the inner conductor, and D points radially outward across the dielectric.">
 
-$$Q_\text{encl} = \rho_\ell L \ \Rightarrow\ \class{q1}{\mathbf{E}} = \hat{\boldsymbol{\rho}}\ \frac{\rho_\ell}{2\pi\epsilon\rho}$$
+$$Q_\text{encl} = \rho_\ell L \ \Rightarrow\ \class{q2}{\mathbf{E}} = \hat{\boldsymbol{\rho}}\ \frac{\rho_\ell}{2\pi\epsilon\rho}$$
 :::
 :::{step} Outside the shield the cylinder encloses both conductors, and their charges cancel.
 :class: result
@@ -384,13 +384,13 @@ of the shield. Lesson 24 derives it from the zero field inside a conductor. The
 line has the same cylindrical symmetry as the line charge, so we use the
 same closed cylinder of radius $\rho$ and length $L$, and only its side
 contributes: $2\pi\rho L\ D_\rho = Q_\text{encl}$. Each figure draws that
-cylinder in cross section as a dashed teal circle. All that changes from one
+cylinder in cross section as a dashed purple circle. All that changes from one
 region to the next is the charge enclosed.
 
 - **Inside the inner conductor**, $\rho < a$: the charge is all on the surface
   at $\rho = a$, so the cylinder encloses none, and the field is zero.
 - **Between the conductors**, $a < \rho < b$: the cylinder encloses $\rho_\ell L$,
-  exactly as for the line charge, and the field, in purple, falls as $1/\rho$
+  exactly as for the line charge, and the field, in teal, falls as $1/\rho$
   in the dielectric.
 - **Outside the shield**, $\rho > b$: the cylinder encloses
   $\rho_\ell L - \rho_\ell L = 0$, and the field is zero.
@@ -456,21 +456,21 @@ field from $a$ to $b$ to find the voltage between the conductors.
      style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The symmetry is the line charge's, so we use the same closed cylinder, and only its side carries flux.
-$$\oint_S \mathbf{D} \cdot d\mathbf{s} = \class{q2}{2\pi\rho L}\ D_\rho$$
+$$\oint_S \mathbf{D} \cdot d\mathbf{s} = \class{q1}{2\pi\rho L}\ D_\rho$$
 :::
 :::{step} The enclosed charge is the integral of $\rho_v$ over the volume inside the Gaussian cylinder. Here $\rho < a$.
-$$\begin{aligned} \class{q1}{Q_\text{encl}} &= \int_0^L\!\!\int_0^{2\pi}\!\!\int_0^{\rho} \rho_v\ \rho'\ d\rho'\ d\phi\ dz \\ &= \rho_v\ \pi \rho^2 L \end{aligned}$$
+$$\begin{aligned} \class{q2}{Q_\text{encl}} &= \int_0^L\!\!\int_0^{2\pi}\!\!\int_0^{\rho} \rho_v\ \rho'\ d\rho'\ d\phi\ dz \\ &= \rho_v\ \pi \rho^2 L \end{aligned}$$
 :::
 :::{step} The enclosed charge grows as $\rho^2$ and the area as $\rho$, so the field grows in proportion to $\rho$.
 :class: result
-$$\class{q2}{2\pi\rho L}\ D_\rho = \class{q1}{\rho_v\ \pi\rho^2 L} \quad\Rightarrow\quad \mathbf{E} = \hat{\boldsymbol{\rho}}\ \frac{\rho_v\ \rho}{2\epsilon}$$
+$$\class{q1}{2\pi\rho L}\ D_\rho = \class{q2}{\rho_v\ \pi\rho^2 L} \quad\Rightarrow\quad \mathbf{E} = \hat{\boldsymbol{\rho}}\ \frac{\rho_v\ \rho}{2\epsilon}$$
 :::
 
 Now the charge fills a volume: an infinitely long cylinder of radius $a$
 carries a uniform volume charge density $\rho_v$, in C/m³. The symmetry is
 cylindrical again, so the Gaussian surface is the same closed cylinder and the
 left side is again $2\pi\rho L\ D_\rho$. The figure draws the Gaussian
-cylinder in teal and the charge it encloses in purple. The charge enclosed is
+cylinder in purple and the charge it encloses in teal. The charge enclosed is
 the integral of $\rho_v$ over the part of the charged region inside the
 Gaussian cylinder. For a Gaussian cylinder inside the charge, $\rho < a$,
 using $\rho'$ for the integration variable,

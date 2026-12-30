@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-29T17:38:34.413306</dc:date>
+    <dc:date>2026-12-30T16:39:59.441691</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -191,7 +191,7 @@ L 28.37565 237.479648
 L 26.702446 240.460889 
 L 25.034964 243.446708 
 z
-" clip-path="url(#pec05202c75)" style="fill: #e3edf6; stroke: #004a85; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#p7b451c3160)" style="fill: #e3edf6; stroke: #004a85; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 142.533741 225.3024 
@@ -199,62 +199,62 @@ L 191.842729 233.520565
 L 215.3232 202.995953 
 L 166.014212 194.777788 
 z
-" clip-path="url(#pec05202c75)" style="fill: #0b6b7d; opacity: 0.55; stroke: #0b6b7d; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p7b451c3160)" style="fill: #8e3a80; opacity: 0.55; stroke: #8e3a80; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 281.655529 79.136471 
 L 193.313165 70.302234 
-" clip-path="url(#pec05202c75)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #5b6573"/>
+" clip-path="url(#p7b451c3160)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #5b6573"/>
    </g>
    <g id="text_1">
     <text style="font-style: italic; font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #004a85" x="61.526118" y="235.372322" transform="rotate(-0 61.526118 235.372322)">S</text>
    </g>
    <g id="text_2">
-    <text style="font-style: italic; font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b6b7d" x="224.715388" y="237.943611" transform="rotate(-0 224.715388 237.943611)">ds</text>
+    <text style="font-style: italic; font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #8e3a80" x="224.715388" y="237.943611" transform="rotate(-0 224.715388 237.943611)">ds</text>
    </g>
    <g id="patch_4">
     <path d="M 178.928471 214.149176 
 Q 186.120818 142.225705 192.812546 75.308418 
-" clip-path="url(#pec05202c75)" style="fill: none; opacity: 0.4; stroke: #8e3a80; stroke-width: 4.5; stroke-linecap: round"/>
+" clip-path="url(#p7b451c3160)" style="fill: none; opacity: 0.4; stroke: #0b6b7d; stroke-width: 4.5; stroke-linecap: round"/>
     <path d="M 192.573737 75.686533 
 L 192.812546 75.308418 
 L 192.971752 75.726334 
 z
-" clip-path="url(#pec05202c75)" style="fill: #8e3a80; opacity: 0.4; stroke: #8e3a80; stroke-width: 4.5; stroke-linecap: round"/>
+" clip-path="url(#p7b451c3160)" style="fill: #0b6b7d; opacity: 0.4; stroke: #0b6b7d; stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #0b6b7d" x="175.073566" y="138.908667" transform="rotate(-0 175.073566 138.908667)">n̂</text>
+    <text style="font-weight: 700; font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #8e3a80" x="175.073566" y="138.908667" transform="rotate(-0 175.073566 138.908667)">n̂</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #8e3a80" x="290.460706" y="79.814205" transform="rotate(-0 290.460706 79.814205)">D</text>
+    <text style="font-weight: 700; font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b6b7d" x="290.460706" y="79.814205" transform="rotate(-0 290.460706 79.814205)">D</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #8e3a80" x="181.57293" y="76.486316" transform="rotate(-0 181.57293 76.486316)">D · n̂</text>
+    <text style="font-weight: 700; font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #0b6b7d" x="181.57293" y="76.486316" transform="rotate(-0 181.57293 76.486316)">D · n̂</text>
    </g>
    <g id="patch_5">
     <path d="M 178.928471 214.149176 
 Q 182.871136 174.722525 186.546804 137.965839 
-" clip-path="url(#pec05202c75)" style="fill: none; stroke: #0b6b7d; stroke-width: 2.4; stroke-linecap: round"/>
+" clip-path="url(#p7b451c3160)" style="fill: none; stroke: #8e3a80; stroke-width: 2.4; stroke-linecap: round"/>
     <path d="M 182.248244 144.771893 
 L 186.546804 137.965839 
 L 189.412511 145.48832 
 z
-" clip-path="url(#pec05202c75)" style="fill: #0b6b7d; stroke: #0b6b7d; stroke-width: 2.4; stroke-linecap: round"/>
+" clip-path="url(#p7b451c3160)" style="fill: #8e3a80; stroke: #8e3a80; stroke-width: 2.4; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
     <path d="M 178.928471 214.149176 
 Q 230.292 146.642824 280.030744 81.271903 
-" clip-path="url(#pec05202c75)" style="fill: none; stroke: #8e3a80; stroke-width: 2.4; stroke-linecap: round"/>
+" clip-path="url(#p7b451c3160)" style="fill: none; stroke: #0b6b7d; stroke-width: 2.4; stroke-linecap: round"/>
     <path d="M 272.806003 84.821991 
 L 280.030744 81.271903 
 L 278.53597 89.181748 
 z
-" clip-path="url(#pec05202c75)" style="fill: #8e3a80; stroke: #8e3a80; stroke-width: 2.4; stroke-linecap: round"/>
+" clip-path="url(#p7b451c3160)" style="fill: #0b6b7d; stroke: #0b6b7d; stroke-width: 2.4; stroke-linecap: round"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pec05202c75">
+  <clipPath id="p7b451c3160">
    <rect x="5.76" y="5.76" width="334.596706" height="299.376"/>
   </clipPath>
  </defs>

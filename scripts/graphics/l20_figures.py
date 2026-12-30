@@ -50,8 +50,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from l18_figures import lab, vec, arrow, point, save, charge  # noqa: E402
 
 NAVY, GRAY, INK = "#004a85", "#5b6573", "#15202b"
-PURPLE = "#8e3a80"    # D, or the first colored quantity of a frame
-TEAL = "#0b6b7d"      # the Gaussian surface or its element, or the second
+PURPLE = "#8e3a80"    # the Gaussian surface or its element (Neil, 2026-12-30: recolored so the
+                      # field is teal through Module 2, as in Lessons 18, 22, 23, and 25)
+TEAL = "#0b6b7d"      # D or E
 RED = "#b01e24"       # positive charge, and nothing else
 FILL = "#e3edf6"      # the inside of a closed surface, a dielectric
 PINK = "#f6dcdd"      # a charged surface or volume
@@ -98,18 +99,18 @@ def flux():
     o = np.array([0.15, -0.45])
     u, v = np.array([0.42, -0.07]), np.array([0.2, 0.26])
     ax.add_patch(Polygon([o - u - v, o + u - v, o + u + v, o - u + v], closed=True,
-                         fc=TEAL, ec=TEAL, lw=1.4, alpha=0.55))
-    lab(ax, o[0] + 0.78, o[1] - 0.3, "ds", size=17, color=TEAL, ha="left")
+                         fc=PURPLE, ec=PURPLE, lw=1.4, alpha=0.55))
+    lab(ax, o[0] + 0.78, o[1] - 0.3, "ds", size=17, color=PURPLE, ha="left")
     n = np.array([0.1, 1.0]); n = n / np.hypot(*n)
     D = np.array([1.75, 2.3])
     foot = (D @ n) * n
     ax.plot(*zip(o + D, o + foot), color=GRAY, lw=1.0, ls=":")
-    arrow(ax, o, o + foot, color=PURPLE, lw=4.5, ms=1, alpha=0.4)
-    arrow(ax, o, o + 1.35 * n, color=TEAL, lw=2.4, ms=18, z=4)
-    arrow(ax, o, o + D, color=PURPLE, lw=2.4, ms=18, z=4)
-    vec(ax, *(o + 1.35 * n + np.array([-0.2, 0.05])), "n̂", size=18, color=TEAL, ha="right")
-    vec(ax, *(o + D + np.array([0.15, 0.1])), "D", size=18, color=PURPLE, ha="left")
-    vec(ax, *(o + foot + np.array([-0.2, 0.0])), "D · n̂", size=17, color=PURPLE, ha="right")
+    arrow(ax, o, o + foot, color=TEAL, lw=4.5, ms=1, alpha=0.4)
+    arrow(ax, o, o + 1.35 * n, color=PURPLE, lw=2.4, ms=18, z=4)
+    arrow(ax, o, o + D, color=TEAL, lw=2.4, ms=18, z=4)
+    vec(ax, *(o + 1.35 * n + np.array([-0.2, 0.05])), "n̂", size=18, color=PURPLE, ha="right")
+    vec(ax, *(o + D + np.array([0.15, 0.1])), "D", size=18, color=TEAL, ha="left")
+    vec(ax, *(o + foot + np.array([-0.2, 0.0])), "D · n̂", size=17, color=TEAL, ha="right")
     save(fig, "L20-flux.svg")
 
 
@@ -146,10 +147,10 @@ def solid_angle():
     for th in (th0 - dth / 2, th0 + dth / 2):
         ax.plot(*zip((0, 0), 1.0 * blob_xy(th)), color=GRAY, lw=1.0, ls="--")
     tt = np.linspace(th0 - dth / 2, th0 + dth / 2, 30)
-    ax.plot(*blob_xy(tt), color=TEAL, lw=6, solid_capstyle="butt")
+    ax.plot(*blob_xy(tt), color=PURPLE, lw=6, solid_capstyle="butt")
     ax.add_patch(Wedge((0, 0), 0.75, np.degrees(th0 - dth / 2), np.degrees(th0 + dth / 2),
-                       fc=PURPLE, ec="none", alpha=0.6))
-    lab(ax, 0.62, 0.42, "dΩ", size=17, color=PURPLE, ha="left", italic=False)
+                       fc=TEAL, ec="none", alpha=0.6))
+    lab(ax, 0.62, 0.42, "dΩ", size=17, color=TEAL, ha="left", italic=False)
     p = blob_xy(th0)
     dt = 1e-3
     tan = blob_xy(th0 + dt) - p
@@ -159,8 +160,8 @@ def solid_angle():
     arrow(ax, p, p + 0.95 * rhat, color=NAVY, lw=2.0)
     vec(ax, *(p + 1.0 * n + np.array([-0.14, 0.0])), "n̂", size=17, color=NAVY, ha="right")
     vec(ax, *(p + 1.0 * rhat + np.array([0.14, 0.02])), "r̂", size=17, color=NAVY, ha="left")
-    lab(ax, *(p + np.array([-0.62, 0.42])), "ds", size=17, color=TEAL, ha="right")
-    ax.plot(*zip(p + np.array([-0.58, 0.36]), p + np.array([-0.12, 0.1])), color=TEAL, lw=0.9)
+    lab(ax, *(p + np.array([-0.62, 0.42])), "ds", size=17, color=PURPLE, ha="right")
+    ax.plot(*zip(p + np.array([-0.58, 0.36]), p + np.array([-0.12, 0.1])), color=PURPLE, lw=0.9)
     lab(ax, *(0.6 * p + np.array([-0.3, 0.05])), "r", size=17, color=GRAY)
     charge(ax, 0, 0, +1)
     lab(ax, -0.25, -0.3, "Q", size=17, color=RED, ha="right")
@@ -176,7 +177,7 @@ def gauss_panel(kind):
         for th in np.linspace(0, 2 * np.pi, 12, endpoint=False) + 0.2:
             p = blob_xy(th)
             u = p / np.hypot(*p)
-            arrow(ax, 0.24 * u, p + 0.5 * u, color=PURPLE, lw=1.6, ms=14)
+            arrow(ax, 0.24 * u, p + 0.5 * u, color=TEAL, lw=1.6, ms=14)
         charge(ax, 0, 0, +1, r=0.2)
     elif kind == "outside":
         q = np.array([-2.85, -0.35])
@@ -213,10 +214,10 @@ def draw_sphere(ax, o=(0, 0), R=1.25, detail=True):
     ax.add_patch(Ellipse(o, 2 * R, 0.48 * R, fc="none", ec=NAVY, lw=1.0, ls="--"))
     for a in np.radians([0, 45, 90, 135, 180, 225, 270, 315]):
         u = np.array([np.cos(a), np.sin(a)])
-        arrow(ax, o + R * u, o + (R + 0.62) * u, color=PURPLE, lw=2.0, ms=15)
+        arrow(ax, o + R * u, o + (R + 0.62) * u, color=TEAL, lw=2.0, ms=15)
     if detail:
         tt = np.radians(np.linspace(36, 54, 20))
-        ax.plot(o[0] + R * np.cos(tt), o[1] + R * np.sin(tt), color=TEAL, lw=7, solid_capstyle="butt")
+        ax.plot(o[0] + R * np.cos(tt), o[1] + R * np.sin(tt), color=PURPLE, lw=7, solid_capstyle="butt")
         a = np.radians(150)
         ax.plot([o[0], o[0] + R * np.cos(a)], [o[1], o[1] + R * np.sin(a)], color=GRAY, lw=1.2)
         lab(ax, o[0] + 0.55 * R * np.cos(a) + 0.08, o[1] + 0.55 * R * np.sin(a) + 0.2, "r", size=17, color=GRAY)
@@ -227,9 +228,9 @@ def sphere():
     fig, ax = frame((6.0, 5.4), (-2.45, 2.75), (-2.3, 2.4))
     draw_sphere(ax)
     lab(ax, -0.2, -0.55, "Q", size=17, color=RED, ha="right")
-    vec(ax, 1.5, 1.6, "D", size=18, color=PURPLE, ha="left")
-    lab(ax, 1.3, 0.55, "ds", size=17, color=TEAL, ha="left")
-    ax.plot([1.27, 1.0], [0.62, 0.8], color=TEAL, lw=0.9)
+    vec(ax, 1.5, 1.6, "D", size=18, color=TEAL, ha="left")
+    lab(ax, 1.3, 0.55, "ds", size=17, color=PURPLE, ha="left")
+    ax.plot([1.27, 1.0], [0.62, 0.8], color=PURPLE, lw=0.9)
     save(fig, "L20-sphere.svg")
 
 
@@ -247,17 +248,17 @@ def draw_cylinder(ax, o=(0, 0), R=0.9, H=1.4, e=0.28, detail=True, tail=0.55):
     ax.plot([ox, ox], [oy - H - tail, oy + H + tail], color=RED, lw=3.4)
     ys = (-0.85, 0.0, 0.85) if detail else (-0.7, 0.0, 0.7)
     for y in ys:
-        arrow(ax, (ox + R, oy + y), (ox + R + 0.62, oy + y), color=PURPLE, lw=2.0, ms=15)
-        arrow(ax, (ox - R, oy + y), (ox - R - 0.62, oy + y), color=PURPLE, lw=2.0, ms=15)
+        arrow(ax, (ox + R, oy + y), (ox + R + 0.62, oy + y), color=TEAL, lw=2.0, ms=15)
+        arrow(ax, (ox - R, oy + y), (ox - R - 0.62, oy + y), color=TEAL, lw=2.0, ms=15)
 
 
 def cylinder():
     fig, ax = frame((6.0, 5.4), (-2.9, 3.1), (-2.55, 2.85))
     R, H = 0.9, 1.4
     draw_cylinder(ax, tail=0.8)
-    ax.plot([R, R], [0.2, 0.65], color=TEAL, lw=7, solid_capstyle="butt")
-    lab(ax, R + 0.2, 0.45, "ds", size=17, color=TEAL, ha="left")
-    vec(ax, R + 0.72, -0.85, "D", size=18, color=PURPLE, ha="left")
+    ax.plot([R, R], [0.2, 0.65], color=PURPLE, lw=7, solid_capstyle="butt")
+    lab(ax, R + 0.2, 0.45, "ds", size=17, color=PURPLE, ha="left")
+    vec(ax, R + 0.72, -0.85, "D", size=18, color=TEAL, ha="left")
     lab(ax, -0.2, H + 1.0, "ρ", "ℓ", size=17, color=RED, ha="right")
     ax.plot([0, R], [H, H], color=GRAY, lw=1.2)
     lab(ax, 0.62, H + 0.52, "ρ", size=17, color=GRAY)
@@ -284,7 +285,7 @@ def draw_pillbox(ax, o=(0, 0), w=2.4, d=0.9, h=0.85, sx=6.0, sd=1.1, detail=True
                 (ox + ww / 2 + dd / 2, oy + z + dd / 2), (ox - ww / 2 + dd / 2, oy + z + dd / 2)]
 
     lo, mid, hi = face(-h), face(0), face(h)
-    ax.add_patch(Polygon(lo, fc=TEAL, ec=TEAL, lw=1.6, alpha=0.45))
+    ax.add_patch(Polygon(lo, fc=PURPLE, ec=PURPLE, lw=1.6, alpha=0.45))
     for k in (0, 1, 2):
         ax.plot([lo[k][0]] * 2, [lo[k][1], mid[k][1]], color=NAVY, lw=1.4)
     sheet = [(ox - sx - sd / 2, oy - sd / 2), (ox + sx - sd / 2, oy - sd / 2),
@@ -293,10 +294,10 @@ def draw_pillbox(ax, o=(0, 0), w=2.4, d=0.9, h=0.85, sx=6.0, sd=1.1, detail=True
     ax.add_patch(Polygon(mid, fc=BAND, ec=RED, lw=1.0))
     for k in (0, 1, 2):
         ax.plot([mid[k][0]] * 2, [mid[k][1], hi[k][1]], color=NAVY, lw=1.8)
-    ax.add_patch(Polygon(hi, fc=TEAL, ec=TEAL, lw=1.6, alpha=0.45))
+    ax.add_patch(Polygon(hi, fc=PURPLE, ec=PURPLE, lw=1.6, alpha=0.45))
     L = 0.8 if detail else 0.62
-    arrow(ax, (ox, oy + h), (ox, oy + h + L), color=PURPLE, lw=2.4 if detail else 2.0, ms=18 if detail else 15)
-    arrow(ax, (ox, oy - h), (ox, oy - h - L), color=PURPLE, lw=2.4 if detail else 2.0, ms=18 if detail else 15)
+    arrow(ax, (ox, oy + h), (ox, oy + h + L), color=TEAL, lw=2.4 if detail else 2.0, ms=18 if detail else 15)
+    arrow(ax, (ox, oy - h), (ox, oy - h - L), color=TEAL, lw=2.4 if detail else 2.0, ms=18 if detail else 15)
     return lo, mid, hi
 
 
@@ -304,10 +305,10 @@ def pillbox():
     """Wide, for a figure-first frame."""
     fig, ax = frame((12.4, 2.9), (-8.4, 8.4), (-1.95, 1.95))
     lo, mid, hi = draw_pillbox(ax, w=2.6, d=0.9, h=0.95, sx=6.6, sd=1.1)
-    vec(ax, 0.22, 1.62, "D", size=19, color=PURPLE, ha="left")
-    vec(ax, 0.22, -1.62, "D", size=19, color=PURPLE, ha="left")
-    lab(ax, hi[1][0] + 0.55, 0.95 - 0.1, "A", size=19, color=TEAL, ha="left")
-    lab(ax, lo[1][0] + 0.2, -0.95 - 0.35, "A", size=19, color=TEAL, ha="left")
+    vec(ax, 0.22, 1.62, "D", size=19, color=TEAL, ha="left")
+    vec(ax, 0.22, -1.62, "D", size=19, color=TEAL, ha="left")
+    lab(ax, hi[1][0] + 0.55, 0.95 - 0.1, "A", size=19, color=PURPLE, ha="left")
+    lab(ax, lo[1][0] + 0.2, -0.95 - 0.35, "A", size=19, color=PURPLE, ha="left")
     lab(ax, -5.2, 0.0, "ρ", "s", size=19, color=RED)
     lab(ax, 4.2, 0.0, "z = 0", size=18, color=GRAY, italic=False)
     arrow(ax, (7.75, -0.9), (7.75, 0.9), color=AXIS, lw=1.4, ms=13)
@@ -343,21 +344,21 @@ def coax_panel(kind):
         ax.text((b - 0.1) * np.cos(ang), (b - 0.1) * np.sin(ang), "−", fontsize=12,
                 color=NAVY, ha="center", va="center", fontweight="bold")
     rg = {"inner": 0.36, "between": 1.0, "outer": 1.92}[kind]
-    ax.add_patch(Circle((0, 0), rg, fc="none", ec=TEAL, lw=2.8, ls=(0, (4, 2.2))))
+    ax.add_patch(Circle((0, 0), rg, fc="none", ec=PURPLE, lw=2.8, ls=(0, (4, 2.2))))
     ang = np.radians(40)
     tip = np.array([rg * np.cos(ang), rg * np.sin(ang)])
     if kind == "outer":
-        ax.plot([0, tip[0]], [0, tip[1]], color=TEAL, lw=1.4)
-        lab(ax, tip[0] + 0.12, tip[1] + 0.22, "ρ", size=20, color=TEAL, ha="left")
+        ax.plot([0, tip[0]], [0, tip[1]], color=PURPLE, lw=1.4)
+        lab(ax, tip[0] + 0.12, tip[1] + 0.22, "ρ", size=20, color=PURPLE, ha="left")
     else:
         if kind == "between":
-            ax.plot([0, tip[0]], [0, tip[1]], color=TEAL, lw=1.4)
-        ax.plot([tip[0], 1.62], [tip[1], 1.62 * np.tan(ang)], color=TEAL, lw=1.0, ls=":")
-        lab(ax, 1.72, 1.62 * np.tan(ang) + 0.2, "ρ", size=20, color=TEAL, ha="left")
+            ax.plot([0, tip[0]], [0, tip[1]], color=PURPLE, lw=1.4)
+        ax.plot([tip[0], 1.62], [tip[1], 1.62 * np.tan(ang)], color=PURPLE, lw=1.0, ls=":")
+        lab(ax, 1.72, 1.62 * np.tan(ang) + 0.2, "ρ", size=20, color=PURPLE, ha="left")
     if kind == "between":
         for an in np.radians([100, 160, 220, 280, 340]):
             u = np.array([np.cos(an), np.sin(an)])
-            arrow(ax, (a + 0.2) * u, (b - 0.2) * u, color=PURPLE, lw=2.2, ms=16, z=6)
+            arrow(ax, (a + 0.2) * u, (b - 0.2) * u, color=TEAL, lw=2.2, ms=16, z=6)
     ax.plot([0, 0], [0, -a], color=INK, lw=1.2)
     lab(ax, 0.17, -0.36, "a", size=17, color=INK)
     an = np.radians(195)
@@ -413,19 +414,19 @@ def rod_surface():
     R, H, eg = 0.85, 1.1, 0.23
     yc = -0.55
     ax.add_patch(Polygon([(-R, yc - H), (-R, yc + H), (R, yc + H), (R, yc - H)],
-                         fc=PURPLE, ec="none", alpha=0.3))
-    ax.add_patch(Ellipse((0, yc - H), 2 * R, 2 * eg, fc=PURPLE, ec="none", alpha=0.3))
-    ax.add_patch(Ellipse((0, yc + H), 2 * R, 2 * eg, fc="#dcbfd7", ec=TEAL, lw=2.4, ls=(0, (4, 2.2))))
-    ax.add_patch(Ellipse((0, yc - H), 2 * R, 2 * eg, fc="none", ec=TEAL, lw=2.4, ls=(0, (4, 2.2))))
+                         fc=TEAL, ec="none", alpha=0.3))
+    ax.add_patch(Ellipse((0, yc - H), 2 * R, 2 * eg, fc=TEAL, ec="none", alpha=0.3))
+    ax.add_patch(Ellipse((0, yc + H), 2 * R, 2 * eg, fc="#bcd9de", ec=PURPLE, lw=2.4, ls=(0, (4, 2.2))))
+    ax.add_patch(Ellipse((0, yc - H), 2 * R, 2 * eg, fc="none", ec=PURPLE, lw=2.4, ls=(0, (4, 2.2))))
     for sx in (-R, R):
-        ax.plot([sx, sx], [yc - H, yc + H], color=TEAL, lw=2.4, ls=(0, (4, 2.2)))
-    ax.plot([0, R], [yc + H, yc + H], color=TEAL, lw=1.4)
-    lab(ax, 0.42, yc + H + 0.42, "ρ", size=17, color=TEAL)
+        ax.plot([sx, sx], [yc - H, yc + H], color=PURPLE, lw=2.4, ls=(0, (4, 2.2)))
+    ax.plot([0, R], [yc + H, yc + H], color=PURPLE, lw=1.4)
+    lab(ax, 0.42, yc + H + 0.42, "ρ", size=17, color=PURPLE)
     for y in (-0.75, 0.0, 0.75):
         arrow(ax, (R, yc + y), (R + 0.55, yc + y), color=NAVY, lw=2.0, ms=15)
         arrow(ax, (-R, yc + y), (-R - 0.55, yc + y), color=NAVY, lw=2.0, ms=15)
     vec(ax, -R - 0.3, yc + 0.38, "D", size=18, color=NAVY)
-    lab(ax, 0, yc - 0.1, "Q", "encl", size=17, color=PURPLE)
+    lab(ax, 0, yc - 0.1, "Q", "encl", size=17, color=TEAL)
     ax.annotate("", xy=(a + 0.65, yc + H), xytext=(a + 0.65, yc - H),
                 arrowprops=dict(arrowstyle="<|-|>", color=GRAY, lw=1.0))
     ax.plot([R, a + 0.75], [yc + H, yc + H], color=GRAY, lw=0.8, ls=":")

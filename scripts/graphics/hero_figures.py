@@ -783,7 +783,30 @@ def l30():
     save(fig, "L30-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30}
+def l31():
+    """Lesson 31, magnetic boundary conditions: lines of B drawn into an iron
+    cylinder. They are purple in the air, where they bend to meet the surface
+    almost along the normal, and teal in the iron, where they run straight.
+    The lines are contours of the flux function of the exact solution (see
+    l31_figures.py, iron())."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    box, a, mur = 3.0, 1.45, 1000.0
+    alpha = (1 - mur) / (1 + mur)
+    x, y = np.meshgrid(np.linspace(-box, box, 241), np.linspace(-box, box, 241))
+    r = np.maximum(np.hypot(x, y), 1e-9)
+    out = (r - alpha * a**2 / r) * y / r
+    ins = 2 * mur / (1 + mur) * y
+    levels = np.arange(-2.8, 2.81, 0.4)
+    ax.contour(x, y, np.where(r >= a, out, np.nan), levels=levels, colors=[PURPLE], linewidths=2.2, alpha=0.9, linestyles="solid")
+    ax.contour(x, y, np.where(r <= a, ins, np.nan), levels=levels, colors=[TEAL], linewidths=2.2, alpha=0.9, linestyles="solid")
+    t = np.linspace(0, 2 * np.pi, 181)
+    ax.plot(a * np.cos(t), a * np.sin(t), color=BLUE, lw=3.0)
+    ax.set_xlim(-box, box); ax.set_ylim(-box, box)
+    save(fig, "L31-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31}
 
 
 if __name__ == "__main__":

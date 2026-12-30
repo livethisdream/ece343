@@ -5,7 +5,7 @@ frame_view: true
 # L24 - Electric Boundary Conditions
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Electric Boundary Conditions</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we find what the electric field must do where one material meets another.
 
 Module 2: Electrostatics · Lesson 24
+
+<div class="title-hero"><img src="../../viz/img/L24-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -39,9 +41,15 @@ surface of a conductor from the field next to it.
 
 ::::{frame} Where We Were
 :::{present}
-The two laws of electrostatics, in integral form:
+**Lesson 20: Gauss's law**, for any closed surface $S$
 
-$$\oint_S \mathbf{D}\cdot d\mathbf{s} = Q_\text{enc}, \qquad \oint_C \mathbf{E}\cdot d\mathbf{l} = 0, \qquad \mathbf{D} = \epsilon\mathbf{E}$$
+$$\oint_S \mathbf{D}\cdot d\mathbf{s} = Q_\text{enc}$$
+
+**Lesson 22: the loop law**, for any closed path $C$
+
+$$\oint_C \mathbf{E}\cdot d\mathbf{l} = 0$$
+
+- Inside a material, $\mathbf{D} = \epsilon\mathbf{E}$.
 :::
 
 Lesson 20 introduced **Gauss's law**: the flux of the electric flux density
@@ -58,13 +66,21 @@ $\mathbf{D} = \epsilon\mathbf{E}$. Today we apply both integral laws to
 surfaces and paths so small that they see only the boundary, and nothing else.
 ::::
 
-::::{frame} The Tangential Field: A Thin Loop
+::::{frame} Tangential and Normal Components
 :::{present}
-<img src="../../viz/img/L24-loop.svg"
-     alt="A rectangular loop a, b, c, d of width W and height h straddles the boundary between region 1 with permittivity epsilon 1 above and region 2 with permittivity epsilon 2 below; the field E1 above the boundary and E2 below it point in different directions"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
-
-- Shrink the height: $h \to 0$.
+<img src="../../viz/img/L24-components.svg"
+     alt="A flat boundary between region 1, with permittivity epsilon 1, above and region 2, with permittivity epsilon 2, below. The unit normal n hat points up from the boundary and the unit tangent t hat points along it. The field E1 above and the field E2 below are each drawn with a component along the boundary and a component along the normal."
+     style="max-width: 500px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Two materials meet at a flat boundary. The unit normal $\hat{\mathbf{n}}$ points from region 2 into region 1, and $\hat{\mathbf{t}}$ lies along the boundary.
+:::
+:::{step} The **tangential** component of a field is its part along the boundary: $\class{q1}{E_{t1}}$ in region 1 and $\class{q1}{E_{t2}}$ in region 2.
+:::
+:::{step} The **normal** component is its part along $\hat{\mathbf{n}}$: $\class{q2}{E_{n1}}$ in region 1 and $\class{q2}{E_{n2}}$ in region 2.
+:class: result
+:::
+:::{takeaway}
+Today we find one condition on the tangential components and one on the normal components. Together they give the field on one side from the field on the other.
 :::
 
 Two materials with permittivities $\epsilon_1$ and $\epsilon_2$ meet at a flat
@@ -72,41 +88,83 @@ boundary. We define a unit normal $\hat{\mathbf{n}}$ that points from region 2
 into region 1, and a unit tangent $\hat{\mathbf{t}}$ along the boundary. Any
 field splits into a **tangential** component along $\hat{\mathbf{t}}$ and a
 **normal** component along $\hat{\mathbf{n}}$: in region 1 these are $E_{t1}$
-and $E_{n1}$, and in region 2, $E_{t2}$ and $E_{n2}$.
+and $E_{n1}$, and in region 2, $E_{t2}$ and $E_{n2}$. The flux density
+$\mathbf{D}$ splits the same way, into $D_{t1}$, $D_{n1}$, $D_{t2}$, and
+$D_{n2}$. Every figure today draws a tangential component in purple and a
+normal component in teal. The two components together are the whole field, so
+one condition on each is enough to carry the field across the boundary.
+::::
 
-To relate the tangential components, we take the rectangular path
+::::{frame} A Thin Loop
+:class: math-under
+
+:::{present}
+<img src="../../viz/img/L24-loop.svg"
+     alt="A rectangular path a, b, c, d of width W and height h straddles the boundary, with side a b in region 1 and side c d in region 2. Arrows on the sides show the direction of travel. The tangential component E t1 is drawn beside side a b and the tangential component E t2 beside side c d, both pointing along t hat."
+     style="max-width: 500px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Lesson 22 found $\nabla\times\mathbf{E} = 0$, and Stokes' theorem from Lesson 17 makes the integral of $\mathbf{E}$ around any closed path zero.
+$$\oint_C \mathbf{E}\cdot d\mathbf{l} = 0$$
+:::
+:::{step} We take the path $a \to b \to c \to d \to a$ across the boundary, short enough that the field is uniform along each long side.
+:::
+:::{step} Side $ab$ runs along $\hat{\mathbf{t}}$ in region 1, and side $cd$ runs back along $-\hat{\mathbf{t}}$ in region 2.
+$$\int_a^b = \class{q1}{E_{t1}}\ W, \qquad \int_c^d = -\class{q1}{E_{t2}}\ W$$
+:::
+:::{step} We shrink the height $h$ to zero. The field on the two short sides is finite, so their integrals vanish.
+:class: result
+:::
+
+To relate the tangential components, we use the loop law. Lesson 22 found
+that the static field has zero curl, and Stokes' theorem from Lesson 17 turns
+that into a statement about any closed path $C$: the integral of
+$\mathbf{E}$ around it is zero. We take the rectangular path
 $a \to b \to c \to d \to a$, with its long sides of length $W$ parallel to the
 boundary, one in each region, and its short sides of height $h$ crossing it.
 We make $W$ small enough that the field is uniform along each long side, and
 then shrink $h$ toward zero, so that the long sides sit just above and just
 below the boundary.
+
+We split the closed path into its four sides:
+
+$$\oint_C \mathbf{E}\cdot d\mathbf{l} = \int_a^b + \int_b^c + \int_c^d + \int_d^a = 0$$
+
+Along side $ab$ the path runs in the $+\hat{\mathbf{t}}$ direction through
+region 1, so $d\mathbf{l} = \hat{\mathbf{t}}\ dl$, and the dot product picks
+out the tangential component $E_{t1}$, in purple beside that side. It is
+constant along the side, so the integral is $E_{t1}$ times the length $W$.
+Along side $cd$ the path runs back in the $-\hat{\mathbf{t}}$ direction
+through region 2, which gives $-E_{t2} W$:
+
+$$\begin{aligned} \int_a^b \mathbf{E}_1\cdot\hat{\mathbf{t}}\ dl &= E_{t1} W \\ \int_c^d \mathbf{E}_2\cdot\left(-\hat{\mathbf{t}}\right) dl &= -E_{t2} W \end{aligned}$$
+ The two short sides each have
+length $h$, and the field on them is finite, so their integrals are at most
+the field times $h$ and vanish as $h \to 0$.
 ::::
 
-::::{frame} Evaluating the Loop
-:::{present}
-$$\begin{aligned} \oint \mathbf{E}\cdot d\mathbf{l} &= \int_a^b + \int_b^c + \int_c^d + \int_d^a = 0 \\ \int_a^b \mathbf{E}_1\cdot\hat{\mathbf{t}}\ dl &= E_{t1} W \\ \int_c^d \mathbf{E}_2\cdot\left(-\hat{\mathbf{t}}\right) dl &= -E_{t2} W \\ \int_b^c,\ \int_d^a &\to 0 \quad \text{as } h \to 0 \\ E_{t1} W - E_{t2} W &= 0 \end{aligned}$$
+::::{frame} Tangential E Is Continuous
+:class: chain
+
+:::{step} Only the two long sides are left, and they must still add to zero, because the loop law holds for every closed path.
+$$E_{t1} W - E_{t2} W = 0$$
+:::
+:::{step} We divide by $W$, which gives the **tangential boundary condition**.
+:class: result
+$$E_{t1} = E_{t2}$$
+:::
+:::{step} The cross product with the normal keeps only the tangential part of a vector, so it states the same condition for any orientation.
+$$\hat{\mathbf{n}}\times\left(\mathbf{E}_1 - \mathbf{E}_2\right) = 0$$
+:::
+:::{step} On each side $\mathbf{D} = \epsilon\mathbf{E}$, so the tangential components of $\mathbf{D}$ differ by the ratio of the permittivities.
+$$\frac{D_{t1}}{\epsilon_1} = \frac{D_{t2}}{\epsilon_2}$$
+:::
+:::{takeaway}
+The derivation did not use the materials or any charge on the boundary, so tangential $\mathbf{E}$ is continuous across every boundary in electrostatics.
 :::
 
-We split the closed path into its four sides. Along side $ab$ the path runs in
-the $+\hat{\mathbf{t}}$ direction through region 1, so $d\mathbf{l} =
-\hat{\mathbf{t}}\ dl$, and the dot product picks out the tangential component
-$E_{t1}$, which is constant along the long side $ab$; the integral is $E_{t1}$
-times the length $W$. Along side $cd$ the path runs back in the
-$-\hat{\mathbf{t}}$ direction through region 2, which gives $-E_{t2} W$. The
-two short sides each have length $h$, and the field on them is finite, so their
-integrals are at most the field times $h$ and vanish as $h \to 0$. What is
-left must still sum to zero, because the loop law holds for every closed path.
-::::
-
-::::{frame} The Tangential Condition
-:::{present}
-$$E_{t1} = E_{t2} \qquad\Longleftrightarrow\qquad \hat{\mathbf{n}}\times\left(\mathbf{E}_1 - \mathbf{E}_2\right) = 0$$
-
-- Tangential $\mathbf{E}$ is continuous across any boundary.
-- Tangential $\mathbf{D}$ is not: $\frac{D_{t1}}{\epsilon_1} = \frac{D_{t2}}{\epsilon_2}$.
-:::
-
-Dividing the last line by $W$ gives the **tangential boundary condition**: the
+What is left of the loop integral is the two long sides, and they must still
+sum to zero, because the loop law holds for every closed path. Dividing by
+$W$ gives the **tangential boundary condition**: the
 component of $\mathbf{E}$ along the boundary is the same on both sides. The
 cross product with the normal is the same statement written for any
 orientation, since $\hat{\mathbf{n}}\times\mathbf{E}$ keeps only the
@@ -117,34 +175,49 @@ $\mathbf{D} = \epsilon\mathbf{E}$ on each side, the tangential components of
 $\mathbf{D}$ differ by the ratio of the permittivities.
 ::::
 
-::::{frame} The Normal Field: A Thin Pillbox
+::::{frame} A Thin Pillbox
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L24-pillbox.svg"
-     alt="A short cylinder with flat faces of area delta A, one in each region, straddles the boundary, which carries surface charge rho s; the outward normal of the top face is n hat and of the bottom face is minus n hat"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
-
-- Shrink the height: $h \to 0$.
+     alt="A short cylinder of height h with flat faces of area delta A, one in each region, straddles the boundary, which carries positive surface charge rho s. The outward normal of the top face is n hat and of the bottom face is minus n hat. The normal component D n1 leaves through the top face and the normal component D n2 enters through the bottom face."
+     style="max-width: 500px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Gauss's law from Lesson 20 holds for any closed surface $S$.
+$$\oint_S \mathbf{D}\cdot d\mathbf{s} = Q_\text{enc}$$
+:::
+:::{step} We take a short cylinder, a **pillbox**, with one face of area $\Delta A$ in each region. The boundary carries a **surface charge density** $\rho_s$.
+:::
+:::{step} The outward normal is $\hat{\mathbf{n}}$ on the top face and $-\hat{\mathbf{n}}$ on the bottom face.
+$$\int_\text{top} = \class{q2}{D_{n1}}\ \Delta A, \qquad \int_\text{bottom} = -\class{q2}{D_{n2}}\ \Delta A$$
+:::
+:::{step} We shrink the height $h$ to zero. The side then carries no flux, and the box holds only the charge on the boundary.
+:class: result
 :::
 
-To relate the normal components, we apply Gauss's law to a closed surface
-that straddles the boundary: a short cylinder, or **pillbox**, whose two flat
-faces of area $\Delta A$ lie parallel to the boundary, one in each region.
-The boundary may carry a **surface charge density** $\rho_s$, in C/m². We make
+To relate the normal components, we apply Gauss's law from Lesson 20 to a
+closed surface that straddles the boundary: a short cylinder, or **pillbox**,
+whose two flat faces of area $\Delta A$ lie parallel to the boundary, one in
+each region. The boundary may carry a **surface charge density** $\rho_s$, in
+C/m², which the figure draws as plus signs. We make
 $\Delta A$ small enough that $\mathbf{D}$ is uniform over each face and
 $\rho_s$ is uniform over the patch of boundary inside the box, and then shrink
 the height $h$ toward zero.
-::::
 
-::::{frame} Evaluating the Pillbox
-:::{present}
-$$\begin{aligned} \oint \mathbf{D}\cdot d\mathbf{s} &= \int_\text{top} + \int_\text{bottom} + \int_\text{side} = Q_\text{enc} \\ \int_\text{top} \mathbf{D}_1\cdot\hat{\mathbf{n}}\ ds &= D_{n1}\ \Delta A \\ \int_\text{bottom} \mathbf{D}_2\cdot\left(-\hat{\mathbf{n}}\right) ds &= -D_{n2}\ \Delta A \\ \int_\text{side} &\to 0 \quad \text{as } h \to 0 \\ Q_\text{enc} &= \rho_s\ \Delta A \end{aligned}$$
-:::
+The closed surface has three parts:
 
-The closed surface has three parts. On the top face, in region 1, the outward
+$$\oint_S \mathbf{D}\cdot d\mathbf{s} = \int_\text{top} + \int_\text{bottom} + \int_\text{side} = Q_\text{enc}$$
+
+On the top face, in region 1, the outward
 normal is $\hat{\mathbf{n}}$, so $d\mathbf{s} = \hat{\mathbf{n}}\ ds$ and the
-flux is the normal component $D_{n1}$ times the area. On the bottom face, in
-region 2, the outward normal points the other way, $-\hat{\mathbf{n}}$, so the
-flux is $-D_{n2}\ \Delta A$. The curved side has area $2\pi r h$ for a pillbox
+flux is the normal component $D_{n1}$, in teal, times the area. On the bottom
+face, in region 2, the outward normal points the other way,
+$-\hat{\mathbf{n}}$, so the
+flux is $-D_{n2}\ \Delta A$:
+
+$$\begin{aligned} \int_\text{top} \mathbf{D}_1\cdot\hat{\mathbf{n}}\ ds &= D_{n1}\ \Delta A \\ \int_\text{bottom} \mathbf{D}_2\cdot\left(-\hat{\mathbf{n}}\right) ds &= -D_{n2}\ \Delta A \end{aligned}$$
+
+The curved side has area $2\pi r h$ for a pillbox
 of radius $r$, which vanishes as $h \to 0$, and so does its flux. The charge
 inside is the surface charge on the enclosed patch, $\rho_s\ \Delta A$. Any
 volume charge density $\rho_v$ near the boundary contributes
@@ -152,12 +225,24 @@ $\rho_v\ \Delta A\ h$, which also vanishes as $h \to 0$; only a true surface
 charge survives the limit.
 ::::
 
-::::{frame} The Normal Condition
-:::{present}
-$$D_{n1} - D_{n2} = \rho_s \qquad\Longleftrightarrow\qquad \hat{\mathbf{n}}\cdot\left(\mathbf{D}_1 - \mathbf{D}_2\right) = \rho_s$$
+::::{frame} Normal D Jumps at Surface Charge
+:class: chain
 
-- Between two dielectrics, $\rho_s = 0$, so $D_{n1} = D_{n2}$.
-- Then $\epsilon_1 E_{n1} = \epsilon_2 E_{n2}$: normal $\mathbf{E}$ jumps.
+:::{step} The flux through the two faces equals the charge on the patch of boundary inside the box.
+$$D_{n1}\ \Delta A - D_{n2}\ \Delta A = \rho_s\ \Delta A$$
+:::
+:::{step} We divide by $\Delta A$, which gives the **normal boundary condition**.
+:class: result
+$$D_{n1} - D_{n2} = \rho_s$$
+:::
+:::{step} The dot product with the normal keeps only the normal part of a vector, so it states the same condition for any orientation.
+$$\hat{\mathbf{n}}\cdot\left(\mathbf{D}_1 - \mathbf{D}_2\right) = \rho_s$$
+:::
+:::{step} Two dielectrics hold no free charge on their boundary, so $\rho_s = 0$ and normal $\mathbf{D}$ is continuous.
+$$\epsilon_1 E_{n1} = \epsilon_2 E_{n2}$$
+:::
+:::{takeaway}
+Between two dielectrics, normal $\mathbf{E}$ is smaller in the material with the larger permittivity, by the ratio $\epsilon_1/\epsilon_2$.
 :::
 
 Collecting the terms and dividing by $\Delta A$ gives the **normal boundary
@@ -172,41 +257,84 @@ with the larger permittivity, by the ratio $\epsilon_1/\epsilon_2$.
 ::::
 
 ::::{frame} Both Conditions
-:::{present}
+:class: compare
+
+:::{step} The loop law makes the tangential component of $\mathbf{E}$ the same on both sides.
+<img src="../../viz/img/L24-both-t.svg"
+     alt="The field E2 arrives at a point on the boundary from region 2 and the field E1 leaves it into region 1, at a steeper angle. Purple arrows mark their components along the boundary, which have the same length.">
+
+$$\class{q1}{E_{t1}} = \class{q1}{E_{t2}}$$
+:::
+:::{step} Gauss's law makes the normal component of $\mathbf{D}$ step by the surface charge. Here $\rho_s = 0$.
+:class: result
+<img src="../../viz/img/L24-both-n.svg"
+     alt="The flux density D2 arrives at a point on the boundary from region 2 and the flux density D1 leaves it into region 1, at a steeper angle. Teal arrows mark their components along the normal, which have the same length.">
+
+$$\class{q2}{D_{n1}} - \class{q2}{D_{n2}} = \rho_s$$
+:::
+:::{takeaway}
+A field has only a tangential part and a normal part, so these two conditions give the whole field on one side from the field on the other.
+:::
+
+The two conditions and their versions for the other field are
+
 | | Tangential | Normal |
 | :-- | :-- | :-- |
 | $\mathbf{E}$ | $E_{t1} = E_{t2}$ | $\epsilon_1 E_{n1} - \epsilon_2 E_{n2} = \rho_s$ |
 | $\mathbf{D}$ | $\frac{D_{t1}}{\epsilon_1} = \frac{D_{t2}}{\epsilon_2}$ | $D_{n1} - D_{n2} = \rho_s$ |
-:::
 
-The table collects the two conditions and their versions for the other field.
-Each row says the same thing twice, once for each field, because
+Each column says the same thing twice, once for each field, because
 $\mathbf{D} = \epsilon\mathbf{E}$. The tangential condition came from the loop
 law and the normal condition from Gauss's law, so between them they carry all
 of electrostatics to the boundary. Given the field on one side, they fix both
 components of the field on the other side, which is all there is: a field
 has a tangential part and a normal part, and we now know how each crosses.
+The two figures draw the same boundary, with $\epsilon_2 = 2\epsilon_1$ and no
+surface charge. On the left, $\mathbf{E}_2$ and $\mathbf{E}_1$ have equal
+tangential components, in purple, and different normal components. On the
+right, $\mathbf{D}_2$ and $\mathbf{D}_1$ have equal normal components, in
+teal, and different tangential components.
 ::::
 
 ::::{frame} How the Field Bends
+:class: big-figure
+
 :::{present}
-Measure each angle from the normal, with $\rho_s = 0$:
-
-$$\begin{aligned} \tan\theta_1 &= \frac{E_{t1}}{E_{n1}}, \qquad \tan\theta_2 = \frac{E_{t2}}{E_{n2}} \\ \frac{\tan\theta_1}{\tan\theta_2} &= \frac{E_{t1}}{E_{t2}} \cdot \frac{E_{n2}}{E_{n1}} = 1 \cdot \frac{\epsilon_1}{\epsilon_2} \end{aligned}$$
-
-- The field leans further from the normal in the larger $\epsilon$.
+<img src="../../viz/img/L24-bend.svg"
+     alt="The field E1 arrives at the boundary from region 1 at the angle theta 1 from the normal, and the field E2 leaves into region 2 at the larger angle theta 2 from the normal. Each field is drawn with its tangential component, E t1 and E t2, which are equal, and its normal component, E n1 and E n2, where E n2 is half of E n1."
+     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We measure each angle from the normal, so its tangent is the tangential component over the normal component.
+$$\tan\theta_1 = \frac{\class{q1}{E_{t1}}}{\class{q2}{E_{n1}}}, \qquad \tan\theta_2 = \frac{\class{q1}{E_{t2}}}{\class{q2}{E_{n2}}}$$
+:::
+:::{step} We divide one by the other. The tangential components are equal, so they cancel.
+$$\frac{\tan\theta_1}{\tan\theta_2} = \frac{\class{q2}{E_{n2}}}{\class{q2}{E_{n1}}}$$
+:::
+:::{step} With $\rho_s = 0$, the normal condition sets that ratio.
+:class: result
+$$\frac{\tan\theta_1}{\tan\theta_2} = \frac{\epsilon_1}{\epsilon_2}$$
+:::
+:::{takeaway}
+Here $\epsilon_2 = 2\epsilon_1$, and the field bends from $30^\circ$ to $49.1^\circ$: it leans further from the normal in the larger permittivity.
 :::
 
 A field line that crosses the boundary changes direction. Let $\theta_1$ and
 $\theta_2$ be the angles between the field and the normal on each side, so the
 tangent of each angle is the tangential component over the normal component.
-Dividing one by the other separates the two conditions. The tangential
+Dividing one by the other separates the two conditions:
+
+$$\frac{\tan\theta_1}{\tan\theta_2} = \frac{E_{t1}}{E_{t2}} \cdot \frac{E_{n2}}{E_{n1}} = 1 \cdot \frac{\epsilon_1}{\epsilon_2}$$
+
+The tangential
 components cancel, because they are equal. The normal components leave the
 ratio $E_{n2}/E_{n1}$, which the normal condition sets to
 $\epsilon_1/\epsilon_2$ when there is no surface charge. So the tangents of
 the angles stand in the ratio of the permittivities. In the material with the
 larger permittivity the normal component is smaller while the tangential
-component is unchanged, so the field there tilts toward the boundary.
+component is unchanged, so the field there tilts toward the boundary. The
+figure draws $\epsilon_2 = 2\epsilon_1$ with $\theta_1 = 30^\circ$: the purple
+tangential legs are equal, the teal normal leg halves, and
+$\theta_2 = \tan^{-1}(2\tan 30^\circ) = 49.1^\circ$.
 ::::
 
 ::::{frame} The Field at a Dielectric Boundary
@@ -226,7 +354,8 @@ The widget draws the field crossing from region 1, above, into region 2,
 below, with no surface charge on the boundary. Set the two relative
 permittivities and the angle $\theta_1$ from the normal; the bold arrows are
 $\mathbf{E}_1$ and $\mathbf{E}_2$ at one point, drawn to scale, and the dashed
-lines are their tangential and normal components. Start at the default,
+lines are their components, purple for the tangential and teal for the
+normal, as in the last figure. Start at the default,
 free space over $\epsilon_r = 4$: the tangential components match, the normal
 component shrinks by four, and the field in region 2 leans out to $66.6^\circ$.
 Turn on **Show D** and the normal components match instead. Set the two
@@ -237,9 +366,22 @@ enters region 2.
 
 ::::{frame} Worked Example: Free Space and a Dielectric
 :::{present}
-Region 1, $y > 0$: free space. Region 2, $y < 0$: $\epsilon_r = 2$, with $\mathbf{E}_2 = \hat{\mathbf{x}}3 + \hat{\mathbf{y}}4 + \hat{\mathbf{z}}5$ V/m.
-
-$$\begin{aligned} E_{1x} &= 3, \quad E_{1z} = 5 \\ \epsilon_0 E_{1y} &= 2\epsilon_0 \times 4 \ \Rightarrow\  E_{1y} = 8 \\ \mathbf{E}_1 &= \hat{\mathbf{x}}3 + \hat{\mathbf{y}}8 + \hat{\mathbf{z}}5\ \text{V/m} \end{aligned}$$
+<img src="../../viz/img/L24-example.svg"
+     alt="The boundary y equals zero, with free space above and a dielectric with relative permittivity 2 below. The field E2 arrives at the boundary with a tangential component of 5.83 volts per meter and a normal component of 4, and the field E1 leaves with the same tangential component and a normal component of 8."
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Free space fills $y > 0$ and a dielectric with $\epsilon_r = 2$ fills $y < 0$. The boundary carries no free charge.
+$$\mathbf{E}_2 = \hat{\mathbf{x}}3 + \hat{\mathbf{y}}4 + \hat{\mathbf{z}}5\ \text{V/m}$$
+:::
+:::{step} The normal is $\hat{\mathbf{y}}$, so the $x$ and $z$ components are tangential and cross unchanged.
+$$\class{q1}{E_{1x}} = 3, \qquad \class{q1}{E_{1z}} = 5$$
+:::
+:::{step} The normal condition with $\rho_s = 0$ equates the $y$ components of $\mathbf{D}$.
+$$\epsilon_0\ \class{q2}{E_{1y}} = 2\epsilon_0 \times 4 \ \Rightarrow\ \class{q2}{E_{1y}} = 8$$
+:::
+:::{step} The field in free space has the same tangential part and twice the normal part.
+:class: result
+$$\mathbf{E}_1 = \hat{\mathbf{x}}3 + \hat{\mathbf{y}}8 + \hat{\mathbf{z}}5\ \text{V/m}$$
 :::
 
 :::{admonition} Worked example — the field on the other side of a boundary
@@ -270,7 +412,10 @@ As a check,
 $$\frac{\tan\theta_1}{\tan\theta_2} = \frac{5.83/8}{5.83/4} = \frac{0.729}{1.458} = 0.500 = \frac{\epsilon_1}{\epsilon_2}$$
 
 The field leans further from the normal in the
-dielectric, the region with the larger permittivity.
+dielectric, the region with the larger permittivity. The figure draws both
+fields to scale, in the plane that holds the normal and the tangential
+component, with the values in V/m: the purple tangential legs are both
+$5.83$, and the teal normal leg doubles from $4$ to $8$.
 :::
 ::::
 
@@ -279,6 +424,10 @@ dielectric, the region with the larger permittivity.
 The plane $y = x$ separates air, region 1 at $y > x$, from a dielectric with $\epsilon_r = 3$, region 2. The boundary carries no free charge. Next to it in region 1, $\mathbf{E}_1 = \hat{\mathbf{x}}2 + \hat{\mathbf{y}}8$ V/m.
 
 Find $\mathbf{E}_2$.
+
+<img src="../../viz/img/L24-oblique.svg"
+     alt="The x and y axes with the line y equals x drawn through the origin. Region 1, air, lies above and to the left of the line, and region 2, with relative permittivity 3, below and to the right. The field E1 starts at a point on the line and points up and slightly to the right, into region 1."
+     style="max-width: 310px; width: 100%; display: block; margin: 0 auto;">
 :::
 
 :::{admonition} Example problem — solution
@@ -321,33 +470,58 @@ $\vert\mathbf{E}_1\vert = \sqrt{68} = 8.25$ V/m.
 :::
 ::::
 
-::::{frame} Conductors
+::::{frame} No Field Inside a Conductor
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L24-conductor.svg"
-     alt="A conductor below a dielectric; positive surface charge sits on the conductor's surface, the field inside the conductor is zero, and the field outside points straight away from the surface"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
-
-- In electrostatics, $\mathbf{E} = 0$ inside a conductor.
-- Its charge sits on the surface: $\rho_v = \nabla\cdot\mathbf{D} = 0$ inside.
+     alt="A conductor surrounded by a dielectric. Positive charge sits all around the conductor's surface, as the surface charge density rho s. Inside the conductor the field E is zero and the volume charge density rho v is zero."
+     style="max-width: 500px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A conductor is full of charges that are free to move, and any field inside it pushes them.
+:::
+:::{step} They move until their own field cancels the field inside. In the static state, $\mathbf{E} = 0$ everywhere in the conductor.
+:::
+:::{step} Then $\mathbf{D} = 0$ inside too, and the point form of Gauss's law from Lesson 21 gives the charge density there.
+$$\rho_v = \nabla\cdot\mathbf{D} = 0$$
+:::
+:::{step} Any charge the conductor carries sits on its surface, as the surface charge density $\rho_s$.
+:class: result
 :::
 
 A conductor is full of charges free to move. If any electric field existed
 inside it, that field would push those charges, and they would keep moving
-until their own field cancelled it. The static state, the one electrostatics
+until their own field canceled it. The static state, the one electrostatics
 describes, is reached when the field inside is zero everywhere. Then
 $\mathbf{D} = 0$ inside too, and the differential form of Gauss's law from
 Lesson 21 says the volume charge density there is $\nabla\cdot\mathbf{D} = 0$.
 Any charge a conductor carries must therefore sit on its surface, as the
-surface charge density $\rho_s$.
+surface charge density $\rho_s$, which the figure draws as plus signs. This
+is the fact that Lessons 19 and 20 took as given for a charged shell and for
+the coaxial line.
 ::::
 
-::::{frame} The Field at a Conductor's Surface
+::::{frame} The Field Leaves Along the Normal
+:class: math-under
+
 :::{present}
-Region 2 is the conductor, so $\mathbf{E}_2 = \mathbf{D}_2 = 0$:
-
-$$\begin{aligned} E_{t1} &= E_{t2} = 0 \\ D_{n1} &= \rho_s \\ \mathbf{E}_1 &= \hat{\mathbf{n}}\ \frac{\rho_s}{\epsilon_1} \end{aligned}$$
-
-- The field leaves a conductor along the normal.
+<img src="../../viz/img/L24-surface.svg"
+     alt="A conductor below a dielectric with permittivity epsilon 1. Positive surface charge rho s sits on the conductor's surface, the field E2 inside the conductor is zero, and the field E1 outside points straight away from the surface, along the unit normal n hat."
+     style="max-width: 500px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We make the conductor region 2, so $\mathbf{E}_2 = 0$ and $\mathbf{D}_2 = 0$.
+:::
+:::{step} Tangential $\mathbf{E}$ is continuous, so just outside the conductor $E_{t1} = E_{t2} = 0$.
+:::
+:::{step} With $D_{n2} = 0$, the normal condition gives the normal component just outside.
+$$\class{q2}{D_{n1}} = \rho_s$$
+:::
+:::{step} The field just outside points along the normal, and the charge under it sets its strength.
+:class: result
+$$\class{q2}{\mathbf{E}_1} = \hat{\mathbf{n}}\ \frac{\rho_s}{\epsilon_1}$$
+:::
+:::{takeaway}
+A field of $100\ \text{kV/m}$ next to a conductor in air means the surface carries $\rho_s = \epsilon_0 E = 0.885\ \mu\text{C/m}^2$.
 :::
 
 We apply both boundary conditions with the conductor as region 2. The
@@ -355,7 +529,8 @@ tangential condition says the tangential field just outside equals the
 tangential field inside, which is zero. The normal condition, with
 $\mathbf{D}_2 = 0$, says the normal flux density just outside equals the
 surface charge density. So the field next to a conductor points straight away
-from the surface, and its strength gives the charge underneath it, or the
+from the surface, in teal in the figure, and its strength gives the charge
+underneath it, or the
 reverse. Positive charge sends the field outward; negative charge, inward. A
 field of $100\ \text{kV/m}$ next to a conductor in air means the surface
 carries $\rho_s = \epsilon_0 E = 8.854 \times 10^{-12} \times 10^5 =

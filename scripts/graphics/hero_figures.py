@@ -620,7 +620,77 @@ def l22():
     save(fig, "L22-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22}
+def l23():
+    """Lesson 23, boundary value problems: the equipotentials between a
+    grounded box and two electrodes inside it, found by averaging neighbors.
+    Purple where the potential is positive, teal where it is negative."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n = 121
+    g = np.linspace(-1, 1, n)
+    X, Y = np.meshgrid(g, g)
+    plus = np.hypot(X + 0.38, Y - 0.3) < 0.2
+    minus = (np.abs(X - 0.42) < 0.09) & (np.abs(Y + 0.25) < 0.42)
+    V = np.zeros((n, n))
+    for _ in range(4000):
+        V[1:-1, 1:-1] = 0.25 * (V[2:, 1:-1] + V[:-2, 1:-1] + V[1:-1, 2:] + V[1:-1, :-2])
+        V[plus] = 1.0
+        V[minus] = -1.0
+    lev = [0.08, 0.2, 0.35, 0.5, 0.65, 0.82]
+    ax.contour(X, Y, V, levels=lev, colors=[PURPLE], linewidths=1.7, alpha=0.8)
+    ax.contour(X, Y, V, levels=[-v for v in lev[::-1]], colors=[TEAL], linewidths=1.7, alpha=0.8,
+               linestyles="solid")
+    ax.add_patch(Circle((-0.38, 0.3), 0.2, fc=PURPLE, ec="none", zorder=5))
+    ax.add_patch(plt.Rectangle((0.33, -0.67), 0.18, 0.84, fc=TEAL, ec="none", zorder=5))
+    ax.plot([-1, 1, 1, -1, -1], [-1, -1, 1, 1, -1], color=BLUE, lw=2.6, solid_joinstyle="miter")
+    ax.set_xlim(-1.04, 1.04); ax.set_ylim(-1.04, 1.04)
+    save(fig, "L23-hero.svg")
+
+
+def l24():
+    """Lesson 24, electric boundary conditions: field lines that bend where
+    they cross from one dielectric into another. The lines are purple above
+    the boundary and teal below it, and the boundary is blue."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    box = 3.0
+    th1, ratio = np.radians(24), 3.0
+    th2 = np.arctan(ratio * np.tan(th1))
+    far = 3 * box
+    for x in np.arange(-4 * box, 4 * box, 0.62):
+        ax.plot([x - far * np.sin(th1), x], [far * np.cos(th1), 0], color=PURPLE, lw=1.9, alpha=0.85,
+                solid_capstyle="round")
+        ax.plot([x, x + far * np.sin(th2)], [0, -far * np.cos(th2)], color=TEAL, lw=1.9, alpha=0.85,
+                solid_capstyle="round")
+    ax.plot([-box, box], [0, 0], color=BLUE, lw=3.0, solid_capstyle="round")
+    ax.set_xlim(-box, box); ax.set_ylim(-box, box)
+    save(fig, "L24-hero.svg")
+
+
+
+def l25():
+    """Lesson 25, capacitance: two charged plates and the field between them,
+    straight in the gap and bulging outward at the edges."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    w, h = 1.6, 0.62
+    for x in np.linspace(-w + 0.2, w - 0.2, 9):
+        ax.plot([x, x], [h - 0.12, -h + 0.3], color=to_rgba(BLUE, 0.7), lw=2.4, solid_capstyle="butt")
+        ax.fill([x - 0.075, x + 0.075, x], [-h + 0.32, -h + 0.32, -h + 0.1], color=BLUE, lw=0)
+    t = np.linspace(-np.pi / 2, np.pi / 2, 61)
+    for k, bulge in enumerate((0.38, 0.85, 1.4)):
+        yy = (h + 0.16 + 0.34 * k) * np.sin(t)
+        xx = w + 0.1 * k + bulge * np.cos(t)
+        for sgn in (1, -1):
+            ax.plot(sgn * xx, -yy, color=to_rgba(BLUE, 0.75 - 0.15 * k), lw=2.2)
+    ax.plot([-w, w], [h, h], color=PURPLE, lw=9.0, solid_capstyle="round")
+    ax.plot([-w, w], [-h, -h], color=TEAL, lw=9.0, solid_capstyle="round")
+    ax.set_xlim(-3.2, 3.2); ax.set_ylim(-3.2, 3.2)
+    save(fig, "L25-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25}
+
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or FIGS):

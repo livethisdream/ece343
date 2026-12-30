@@ -369,8 +369,8 @@ equal. This **continuity equation** says that wherever current converges,
 charge accumulates, and wherever it diverges, the charge decreases.
 ::::
 
-::::{frame} Two Surfaces Disagree
-:class: figure-first
+::::{frame} Ampere's Law Fails at a Capacitor
+:class: big-figure
 
 :::{present}
 <img src="../../viz/img/L33-capacitor.svg"
@@ -385,25 +385,13 @@ $$\int_{S_1} \mathbf{J}\cdot d\mathbf{s} = i$$
 :::{step} The bag $\class{q1}{S_2}$ passes between the plates, where no charge crosses it.
 $$\int_{S_2} \mathbf{J}\cdot d\mathbf{s} = 0$$
 :::
-:::{step} The divergence of a curl is zero, but continuity makes $\nabla\cdot\mathbf{J}$ nonzero where charge accumulates.
-:class: result
-$$\nabla\cdot\mathbf{J} = -\frac{\partial\rho_v}{\partial t} \neq 0$$
-:::
 :::{takeaway}
 The circulation around $C$ cannot equal both $i$ and zero, so the static law fails where charge accumulates.
 :::
 
-The static Ampere's law cannot hold while charge accumulates. Lesson 29
-showed that the divergence of any curl is zero, so taking the divergence of
-$\nabla\times\mathbf{H} = \mathbf{J}$ would require $\nabla\cdot\mathbf{J} = 0$:
-
-$$\begin{aligned} \nabla\cdot\left(\nabla\times\mathbf{H}\right) &= 0 \\ \nabla\cdot\mathbf{J} &= -\frac{\partial\rho_v}{\partial t} \neq 0 \end{aligned}$$
-
-The continuity equation says the second line holds wherever $\rho_v$ changes,
-so the static law contradicts the conservation of charge there.
-
-The capacitor shows the failure with two surfaces, drawn in purple with the
-path they share. A current $i$ charges the
+The static Ampere's law cannot hold while charge accumulates, and a charging
+capacitor shows the failure. The figure draws the path $C$ and two surfaces
+that share it as their edge in purple. A current $i$ charges the
 plates, and the path $C$ circles the wire. Ampere's law says the circulation
 of $\mathbf{H}$ around $C$ equals the current through any surface bounded by
 $C$. The wire crosses the flat surface $S_1$, which gives $i$. The bag
@@ -412,6 +400,16 @@ crosses it, and gives zero. The circulation around $C$ cannot equal both. In
 Lesson 29's frame Any Surface Will Do, the two-surface argument worked because a steady current leaves
 no charge inside the volume between the surfaces; here the charge on the
 plate inside that volume grows.
+
+The point form fails the same way. Lesson 29
+showed that the divergence of any curl is zero, so taking the divergence of
+$\nabla\times\mathbf{H} = \mathbf{J}$ would require $\nabla\cdot\mathbf{J} = 0$:
+
+$$\begin{aligned} \nabla\cdot\left(\nabla\times\mathbf{H}\right) &= 0 \\ \nabla\cdot\mathbf{J} &= -\frac{\partial\rho_v}{\partial t} \neq 0 \end{aligned}$$
+
+The continuity equation says the second line holds wherever $\rho_v$ changes,
+so the static law contradicts the conservation of charge there. The next
+frame starts from that contradiction.
 ::::
 
 ::::{frame} The Displacement Current

@@ -753,7 +753,37 @@ def l29():
     save(fig, "L29-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29}
+def l30():
+    """Lesson 30, Ampere's law applied: a solenoid cut along its axis, the
+    field lines that run through it and return outside, and the rectangular
+    path that gives the field inside."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n = 161
+    z = np.linspace(-3.4, 3.4, n); y = np.linspace(-3.4, 3.4, n)
+    Z, Y = np.meshgrid(z, y)
+    ph = (np.arange(180) + 0.5) * 2 * np.pi / 180
+    rho = np.abs(Y)
+    zs = np.linspace(-1.8, 1.8, 10)                      # the turns
+    psi = np.zeros_like(Z)
+    for z0 in zs:                                        # the flux function of each turn
+        r = np.sqrt(rho[..., None] ** 2 + 1 + (Z[..., None] - z0) ** 2 - 2 * rho[..., None] * np.cos(ph))
+        psi += rho * (np.cos(ph) / r).sum(-1) * 2 * np.pi / 180
+    top = psi[n // 2 + 8, n // 2]
+    for f, al in ((0.12, 0.5), (0.3, 0.6), (0.55, 0.75), (0.85, 0.9), (1.25, 1.0), (1.8, 1.0)):
+        ax.contour(Z, Y, psi, levels=[f * top], colors=[to_rgba(TEAL, al)], linewidths=2.2)
+    ax.plot([-3.4, 3.4], [0, 0], color=to_rgba(TEAL, 0.9), lw=2.2)
+    ax.fill([1.0, 1.0, 1.36], [-0.14, 0.14, 0], color=TEAL, lw=0)           # the field's direction
+    ax.plot([-0.6, 0.6, 0.6, -0.6, -0.6], [0.45, 0.45, 1.75, 1.75, 0.45], color=PURPLE, lw=5.0,
+            solid_joinstyle="round")
+    for z0 in zs:
+        ax.add_patch(Circle((z0, 1.0), 0.13, fc=BLUE, ec="none", zorder=5))
+        ax.add_patch(Circle((z0, -1.0), 0.13, fc=BLUE, ec="none", zorder=5))
+    ax.set_xlim(-3.4, 3.4); ax.set_ylim(-3.4, 3.4)
+    save(fig, "L30-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30}
 
 
 if __name__ == "__main__":

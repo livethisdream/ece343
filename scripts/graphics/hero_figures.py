@@ -806,7 +806,33 @@ def l31():
     save(fig, "L31-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31}
+def l33():
+    """Lesson 33, Faraday's law: a changing field threading a loop, and the
+    current it drives around the loop."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    a, b = 2.3, 0.8
+    th = np.linspace(0, np.pi, 121)
+    # the far half of the loop, behind the field lines
+    ax.plot(a * np.cos(th), b * np.sin(th), color=to_rgba(PURPLE, 0.55), lw=4.0, solid_capstyle="round")
+    y = np.linspace(-2.9, 2.9, 121)
+    for k, x0 in enumerate((-1.5, -0.75, 0.0, 0.75, 1.5)):
+        x = x0 * (1 + 0.16 * y ** 2)
+        al = 0.9 - 0.12 * abs(k - 2)
+        ax.plot(x, y, color=to_rgba(TEAL, al), lw=2.6)
+        for i in (88, 30):
+            dx, dy = x[i + 1] - x[i], y[i + 1] - y[i]
+            n = np.hypot(dx, dy); dx, dy = dx / n, dy / n
+            ax.fill([x[i] + 0.22 * dx, x[i] - 0.11 * dy, x[i] + 0.11 * dy],
+                    [y[i] + 0.22 * dy, y[i] + 0.11 * dx, y[i] - 0.11 * dx], color=to_rgba(TEAL, al), lw=0)
+    # the near half, in front, with the direction of the induced current
+    ax.plot(a * np.cos(-th), b * np.sin(-th), color=PURPLE, lw=5.5, solid_capstyle="round")
+    ax.fill([-0.3, 0.12, 0.12], [-b, -b + 0.24, -b - 0.24], color=PURPLE, lw=0)
+    ax.set_xlim(-3.9, 3.9); ax.set_ylim(-3.9, 3.9)
+    save(fig, "L33-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
 
 
 if __name__ == "__main__":

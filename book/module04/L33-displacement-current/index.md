@@ -5,7 +5,7 @@ frame_view: true
 # L33 - Faraday's Law and Displacement Current
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Faraday's Law and Displacement Current</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we let the fields change in time.
 
 Module 4: Dynamic Fields · Lesson 33
+
+<div class="title-hero"><img src="../../viz/img/L33-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -56,48 +58,75 @@ the electric field around a loop.
 ::::
 
 ::::{frame} Lenz's Law
-:::{present}
-<img src="../../viz/img/L33-lenz.svg"
-     alt="A bar magnet with its north pole facing a ring. Approaching, the magnet's field through the ring grows and the ring's induced current makes a field pointing back toward the magnet. Receding, the induced field points the same way as the magnet's field"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+:class: compare
 
-- A changing flux through a loop drives a current in it.
-- The induced current's field opposes the **change** in flux.
+:::{step} As the north pole approaches, the flux of $\class{q2}{\mathbf{B}}$ through the ring grows, so the field of $\class{q1}{I_\text{ind}}$ points left, against the growth.
+<img src="../../viz/img/L33-lenz-approach.svg"
+     alt="A bar magnet with its north pole facing a ring moves toward the ring. The magnet's field B passes through the ring to the right. The induced current runs up the near side of the ring, and its field inside the ring points left, back toward the magnet.">
+:::
+:::{step} As the magnet recedes, the flux shrinks, so $\class{q1}{I_\text{ind}}$ reverses and its field points right, to hold the flux up.
+:class: result
+<img src="../../viz/img/L33-lenz-recede.svg"
+     alt="The same magnet moves away from the ring. The induced current runs down the near side of the ring, and its field inside the ring points right, the same way as the magnet's field.">
+:::
+:::{takeaway}
+**Lenz's law**: the induced current's field opposes the change in flux. With the right fingers curled along the current, the thumb points along its field.
 :::
 
 Michael Faraday found by experiment that a magnet moving near a closed wire loop
 drives a current around the loop, and that the current stops when the magnet
 stops. The current depends on the motion, not on the magnet's position.
 **Lenz's law** gives its direction: the induced current flows the way that
-makes its own magnetic field oppose the change in flux through the loop. As
-the north pole approaches, the flux through the ring to the right grows, and
-the induced field $\mathbf{B}_\text{ind}$ points left, against the growth. As
+makes its own magnetic field oppose the change in flux through the loop. The
+figures draw the magnet's field $\mathbf{B}$ and the induced field
+$\mathbf{B}_\text{ind}$ in teal, and the ring with its induced current in
+purple. We see the ring from the right and in front, so its heavier left half
+is the near half. As the north pole approaches, the flux through the ring to
+the right grows, and the induced field points left, against the growth. As
 the magnet recedes, the flux shrinks, and the induced field points right, to
 hold the flux up. The induced current reverses between the two panels. The
+right-hand rule of Lesson 28 connects the current to its field: with the
+fingers of the right hand curled along the current, the thumb points along
+the field inside the ring. In the first panel the current runs up the near
+side of the ring, so the thumb points left. The
 same opposition explains the diamagnetism of Lesson 31: an applied field
 induces atomic currents whose fields oppose it.
 ::::
 
 ::::{frame} Faraday's Law
+:class: math-under
+
 :::{present}
-$$\oint_C \mathbf{E}\cdot d\mathbf{l} = -\frac{d\Phi}{dt}$$
-
-$$\Phi = \int_S \mathbf{B}\cdot d\mathbf{s}$$
-
-- $S$ is a surface with edge $C$, its normal set by the right-hand rule.
-- $N$ turns multiply the flux, and the EMF, by $N$.
+<img src="../../viz/img/L33-faraday.svg"
+     alt="A closed path C traversed counterclockwise as seen from above, around a flat surface S. The normal n-hat points up, and the field B passes up through the surface. The induced current runs clockwise, against the direction of C."
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The flux $\Phi$ adds up $\class{q2}{\mathbf{B}}$ over a surface $S$ whose edge is the closed path $\class{q1}{C}$.
+$$\Phi = \int_S \class{q2}{\mathbf{B}}\cdot d\mathbf{s}$$
+:::
+:::{step} **Faraday's law**: the **EMF**, the work per unit charge that $\mathbf{E}$ does around $\class{q1}{C}$, is minus the rate of change of the flux.
+$$\oint_{\class{q1}{C}} \mathbf{E}\cdot d\mathbf{l} = -\frac{d\Phi}{dt}$$
+:::
+:::{step} The right-hand rule sets the normal: the fingers curl along $\class{q1}{C}$, and the thumb gives $\hat{\mathbf{n}}$.
+:::
+:::{step} The minus sign is Lenz's law. When the flux along $\hat{\mathbf{n}}$ grows, the EMF is negative and drives the current against $\class{q1}{C}$.
+:class: result
 :::
 
 **Faraday's law** puts Lenz's law into an equation. The left side is the
 **electromotive force**, or **EMF**: the work per unit charge the electric
 field does on a charge carried once around the closed path $C$, in volts.
 The right side is the rate of change of the magnetic flux $\Phi$ through a
-surface $S$ bounded by $C$, the same flux Lesson 30 used for inductance. We
+surface $S$ bounded by $C$, the same flux Lesson 30 used for inductance. The
+figure draws the path in purple and $\mathbf{B}$ in teal. We
 use the right-hand rule of Lesson 29: curl the fingers along $C$, and the
-thumb gives the normal of $S$. The minus sign is Lenz's law. If the flux
+thumb gives the normal of $S$. The path in the figure runs counterclockwise as
+seen from above, so $\hat{\mathbf{n}}$ points up. The minus sign is Lenz's
+law. If the flux
 along the normal grows, the EMF is negative, so the current it drives
 circulates against the direction of $C$, and its field points against the
-normal. Faraday's law is an experimental law, like Coulomb's law in
+normal. The figure shows that case: the induced current runs clockwise as seen
+from above. Faraday's law is an experimental law, like Coulomb's law in
 Lesson 18: we do not derive it from the static laws, because the static laws
 say nothing about fields that change. A coil of $N$ turns is $N$ loops in
 series, each linking the same flux, so its EMF is $N$ times one loop's.
@@ -124,7 +153,8 @@ difference, because a potential would give zero around any closed path.
 The widget moves a loop 20 cm wide and 10 cm tall to the right at speed $v$
 through a region 30 cm wide that holds a uniform $\mathbf{B}$ out of the
 page. We take the path $C$ counterclockwise, so its normal points out of the
-page, along $\mathbf{B}$. The upper plot is the flux through the loop against
+page, along $\mathbf{B}$. The field and its flux are teal, and the loop and the
+EMF around it are purple. The upper plot is the flux through the loop against
 the position of its front edge, and the lower plot is the EMF, $-d\Phi/dt$.
 While the loop enters, the flux grows at the steady rate $B\ell v$, where
 $\ell = 10$ cm is the side that crosses the field's edge, and the EMF is
@@ -139,11 +169,22 @@ is.
 
 ::::{frame} A Loop in a Changing Field
 :::{present}
-$\mathbf{B} = \hat{\mathbf{z}}\ B_0\cos\omega t$ through a loop of area $A$ in the $xy$ plane:
-
-$$\begin{aligned} \Phi &= B_0 A\cos\omega t \\ \oint_C \mathbf{E}\cdot d\mathbf{l} &= -\frac{d\Phi}{dt} = \omega B_0 A\sin\omega t \end{aligned}$$
-
-A loop of radius 5 cm in 1 mT at 60 Hz gives $2.96$ mV per turn, and 100 turns give $0.296$ V.
+<img src="../../viz/img/L33-ac-loop.svg"
+     alt="The flux through a fixed loop and the EMF around it over one period. The flux is a cosine and the EMF is a sine, so the EMF reaches its peak a quarter period later, where the flux passes through zero."
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A uniform field $\mathbf{B} = \hat{\mathbf{z}}\ B_0\cos\omega t$ passes through a fixed loop of area $A$ in the $xy$ plane. Counterclockwise travel makes $\hat{\mathbf{n}} = \hat{\mathbf{z}}$.
+$$\class{q2}{\Phi} = B_0 A\cos\omega t$$
+:::
+:::{step} Faraday's law differentiates the flux. The EMF is largest where the flux passes through zero, because the flux changes fastest there.
+$$\class{q1}{\oint_C \mathbf{E}\cdot d\mathbf{l}} = -\frac{d\Phi}{dt} = \omega B_0 A\sin\omega t$$
+:::
+:::{step} A loop of radius 5 cm in a 1 mT field at 60 Hz has $A = 7.85\times10^{-3}\ \text{m}^2$ and $\omega = 377$ rad/s.
+$$\omega B_0 A = (377)(10^{-3})(7.85\times10^{-3}) = 2.96\ \text{mV}$$
+:::
+:::{step} A coil of 100 turns is 100 loops in series that link the same flux, so its EMF is 100 times one loop's.
+:class: result
+$$100 \times 2.96\ \text{mV} = 0.296\ \text{V}$$
 :::
 
 The simplest case holds the loop still and lets the field change. A uniform
@@ -152,7 +193,8 @@ passes through a flat loop of area $A$ in the $xy$ plane. We traverse the
 loop counterclockwise as seen from $+z$, so its normal is $\hat{\mathbf{z}}$
 and the flux is $B_0 A\cos\omega t$. Differentiating gives the EMF, whose
 amplitude $\omega B_0 A$ grows with frequency, with field strength, and with
-area. For a loop of radius 5 cm, the area is
+area. The figure plots the flux in teal and the EMF in purple over one period
+$T$. For a loop of radius 5 cm, the area is
 $\pi \times 0.05^2 = 7.85 \times 10^{-3}\ \text{m}^2$, and a 1 mT field at
 60 Hz, with $\omega = 377$ rad/s, gives
 $377 \times 10^{-3} \times 7.85 \times 10^{-3} = 2.96$ mV. A coil of 100
@@ -162,25 +204,41 @@ secondary winding produces its voltage, which Lesson 34 takes up.
 ::::
 
 ::::{frame} A Moving Bar
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L33-sliding-bar.svg"
-     alt="A conducting bar of length l sliding to the right at speed v on two rails closed at the left end, in a uniform field B into the page, at distance x from the closed end, with the induced current running up the bar"
-     style="max-width: 380px; width: 100%; display: block; margin: 0 auto;">
+     alt="A conducting bar of length l slides to the right at velocity v on two rails closed at the left end, at distance x from the closed end, in a uniform field B into the page. A charge q in the bar feels a force F up the bar. The path C runs counterclockwise around the loop, its normal n-hat points out of the page, and the induced current runs counterclockwise."
+     style="max-width: 540px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} \mathbf{F} &= q\mathbf{v}\times\mathbf{B} \\ &= q\ vB\ \hat{\mathbf{y}} \\ \oint_C \frac{\mathbf{F}}{q}\cdot d\mathbf{l} &= vB\ell \\ \Phi &= -B\ell x \\ -\frac{d\Phi}{dt} &= vB\ell \end{aligned}$$
+:::{step} A charge in the bar feels Lesson 28's force. Fingers along $\mathbf{v}$, curled into $\class{q2}{\mathbf{B}}$, put the thumb up the bar.
+$$\mathbf{F} = q\mathbf{v}\times\class{q2}{\mathbf{B}} = q\ vB\ \hat{\mathbf{y}}$$
+:::
+:::{step} Only the bar moves, so the force per unit charge adds up to $vB\ell$ around $\class{q1}{C}$. That is the EMF.
+$$\oint_{\class{q1}{C}} \frac{\mathbf{F}}{q}\cdot d\mathbf{l} = vB\ell$$
+:::
+:::{step} The flux gives the same EMF. Counterclockwise travel makes $\hat{\mathbf{n}} = +\hat{\mathbf{z}}$, against $\class{q2}{\mathbf{B}}$, so $\Phi = -B\ell x$, and $dx/dt = v$.
+:class: result
+$$-\frac{d\Phi}{dt} = B\ell\ \frac{dx}{dt} = vB\ell$$
+:::
+:::{takeaway}
+The current runs counterclockwise. Its field points out of the page, against the growing flux into it.
 :::
 
 The flux can also change because the loop moves. A conducting bar slides at
 speed $v$ along two rails a distance $\ell$ apart, closed at the left end, in
-a uniform field $\mathbf{B} = -\hat{\mathbf{z}}\ B$ into the page. Each
+a uniform field $\mathbf{B} = -\hat{\mathbf{z}}\ B$ into the page, drawn as
+teal crosses. Each
 charge in the bar moves with it, and Lesson 28's magnetic force on a moving
 charge gives
 
 $$\begin{aligned} q\mathbf{v}\times\mathbf{B} &= q\ vB\ \left(\hat{\mathbf{x}}\times(-\hat{\mathbf{z}})\right) \\ &= q\ vB\ \hat{\mathbf{y}}, \end{aligned}$$
 
-up the bar. Only the bar moves, so only the bar contributes, and the integral of the
-force per unit charge around the loop, counterclockwise, is $vB\ell$. That is the EMF,
+up the bar. The right-hand rule gives the same direction: point the fingers
+of the right hand along $\mathbf{v}$, to the right, and curl them toward
+$\mathbf{B}$, into the page, and the thumb points up the bar. Only the bar
+moves, so only the bar contributes, and the integral of the
+force per unit charge around the purple path $C$, counterclockwise, is $vB\ell$. That is the EMF,
 and it drives the current counterclockwise, up the bar.
 
 The rate of change of flux gives the same EMF. Counterclockwise travel makes the normal
@@ -191,11 +249,24 @@ growing flux into it, as Lenz's law requires. For a bar 0.5 m long moving at
 2 m/s in 0.2 T, the EMF is $0.2 \times 0.5 \times 2 = 0.2$ V.
 ::::
 
-::::{frame} The Point Form of Faraday's Law
-:::{present}
-For a path and surface that do not move:
+::::{frame} The Point Form
+:class: chain
 
-$$\begin{aligned} \oint_C \mathbf{E}\cdot d\mathbf{l} &= \int_S \left(\nabla\times\mathbf{E}\right)\cdot d\mathbf{s} \\ -\frac{d}{dt}\int_S \mathbf{B}\cdot d\mathbf{s} &= -\int_S \frac{\partial\mathbf{B}}{\partial t}\cdot d\mathbf{s} \\ \nabla\times\mathbf{E} &= -\frac{\partial\mathbf{B}}{\partial t} \end{aligned}$$
+:::{step} **Stokes' theorem**, from Lesson 17, turns the circulation of $\mathbf{E}$ around $C$ into the flux of its curl through $S$.
+$$\oint_C \mathbf{E}\cdot d\mathbf{l} = \int_S \left(\nabla\times\mathbf{E}\right)\cdot d\mathbf{s}$$
+:::
+:::{step} Faraday's law sets the same circulation equal to minus the rate of change of the flux of $\mathbf{B}$.
+$$\int_S \left(\nabla\times\mathbf{E}\right)\cdot d\mathbf{s} = -\frac{d}{dt}\int_S \mathbf{B}\cdot d\mathbf{s}$$
+:::
+:::{step} The path and the surface do not move, so the time derivative acts on $\mathbf{B}$ alone and moves inside the integral.
+$$\int_S \left(\nabla\times\mathbf{E}\right)\cdot d\mathbf{s} = -\int_S \frac{\partial\mathbf{B}}{\partial t}\cdot d\mathbf{s}$$
+:::
+:::{step} That holds for every surface, however small, so the integrands are equal at every point. This is the **point form**.
+:class: result
+$$\nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}$$
+:::
+:::{takeaway}
+Wherever $\mathbf{B}$ changes with time, $\mathbf{E}$ has a curl. When nothing changes, we recover Lesson 22's $\nabla\times\mathbf{E} = 0$.
 :::
 
 We find the point form the way Lesson 29 did for Ampere's law. Stokes'
@@ -213,13 +284,26 @@ previous frame.
 ::::
 
 ::::{frame} The Telegrapher's L′ Term
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L33-coax-strip.svg"
-     alt="A section of coaxial line in side view: current i to the right in the inner conductor and back in the shield, and a strip of length delta z between them. The path C runs counterclockwise around the strip: along the inner conductor from z to z plus delta z, across to the shield, back along the shield, and across to the inner conductor. The two short sides carry the voltages v of z and v of z plus delta z, and the strip's normal phi-hat points out of the page, along B"
+     alt="A section of coaxial line in side view: current i to the right in the inner conductor and back in the shield, and a strip of length delta z between them. The path C runs counterclockwise around the strip: along the inner conductor from z to z plus delta z, across to the shield, back along the shield, and across to the inner conductor. The two short sides carry the voltages v of z and v of z plus delta z, and B points out of the page through the strip."
      style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} \oint_C \mathbf{E}\cdot d\mathbf{l} &= v(z+\Delta z) - v(z) \\ &= -\frac{\partial}{\partial t}\left(L'\Delta z\ i\right) \\ -\frac{\partial v}{\partial z} &= L'\frac{\partial i}{\partial t} \end{aligned}$$
+:::{step} We apply Faraday's law to a strip of coax of length $\Delta z$. Its edge $\class{q1}{C}$ runs counterclockwise, so $\hat{\mathbf{n}}$ points along $\class{q2}{\mathbf{B}}$.
+:::
+:::{step} The sides along the perfect conductors add nothing, because tangential $\mathbf{E}$ is zero there (Lesson 24). The short sides give the two voltages.
+$$\oint_{\class{q1}{C}} \mathbf{E}\cdot d\mathbf{l} = v(z+\Delta z) - v(z)$$
+:::
+:::{step} Lesson 30 gave the flux through the strip as $L'\Delta z\ i$. Faraday's law sets the circulation equal to minus its rate of change.
+:::
+:::{step} We divide by $\Delta z$ and take the limit. This is Lesson 3's first telegrapher's equation, without its $R'$ term.
+:class: result
+$$-\frac{\partial v}{\partial z} = L'\frac{\partial i}{\partial t}$$
+:::
+:::{takeaway}
+The series inductance in Lesson 3's lumped section is Faraday's law for the flux between the conductors.
 :::
 
 Lesson 30 defined inductance as flux per amp, $\Phi = Li$, and Faraday's law
@@ -228,20 +312,25 @@ changes $\Phi$, and the EMF it induces appears across the terminals as
 $v = L\ di/dt$, the circuit law; for a coil of $N$ turns, $\Phi$ counts the
 flux linked by all the turns. A strip of coaxial line is the same statement
 per unit length, with the inductance per meter $L'$ of Lesson 30. We take the
-strip of the figure, of length $\Delta z$, and its edge $C$: out
+strip of the figure, of length $\Delta z$, and its edge $C$, in purple: out
 along the inner conductor from $z$ to $z+\Delta z$, across to the shield,
 back along the shield, and across to the inner conductor. With this direction
-the right-hand rule makes the strip's normal $\hat{\boldsymbol{\phi}}$, the
-direction of $\mathbf{B}$, so the flux is $L'\Delta z\ i$. The two sides along
+the right-hand rule makes the strip's normal $\hat{\boldsymbol{\phi}}$, out of
+the page, the
+direction of $\mathbf{B}$, in teal, so the flux is $L'\Delta z\ i$. The two sides along
 perfect conductors contribute nothing, because the tangential electric field
 at a conductor is zero (Lesson 24). The side from the inner conductor to the
 shield at $z+\Delta z$ contributes the voltage $v(z+\Delta z)$ between them,
-and the return side at $z$ contributes $-v(z)$. Each of these is still a
+and the return side at $z$ contributes $-v(z)$. Faraday's law then gives
+
+$$\begin{aligned} \oint_C \mathbf{E}\cdot d\mathbf{l} &= v(z+\Delta z) - v(z) \\ &= -\frac{\partial}{\partial t}\left(L'\Delta z\ i\right) \\ -\frac{\partial v}{\partial z} &= L'\frac{\partial i}{\partial t} \end{aligned}$$
+
+where the last line divides by $\Delta z$ and takes the limit. Each of the two voltages is still a
 voltage, although the fields change with time: $\mathbf{B}$ points along
 $\hat{\boldsymbol{\phi}}$, so no flux passes through a surface that lies in one
 transverse plane, and the integral of $\mathbf{E}$ from the inner conductor to
-the shield is the same along every path in that plane. Dividing by $\Delta z$ and
-taking the limit gives the first telegrapher's equation of Lesson 3, without
+the shield is the same along every path in that plane. The result is the first
+telegrapher's equation of Lesson 3, without
 its $R'$ term. Conductors with resistance add an electric field along the two
 long sides, and their contribution is the $R'\Delta z\ i$ that Lesson 3 put in
 series with $L'$.
@@ -249,13 +338,30 @@ series with $L'$.
 
 ::::{frame} Charge Continuity
 :::{present}
-$$\begin{aligned} \oint_S \mathbf{J}\cdot d\mathbf{s} &= -\frac{dQ_\text{encl}}{dt} \\ \int_V \nabla\cdot\mathbf{J}\ dv &= -\int_V \frac{\partial\rho_v}{\partial t}\ dv \\ \nabla\cdot\mathbf{J} &= -\frac{\partial\rho_v}{\partial t} \end{aligned}$$
+<img src="../../viz/img/L33-continuity.svg"
+     alt="A closed surface S with the current density J pointing outward across it all the way around, and the charge Q enclosed inside it."
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Lesson 27 said the current out of a closed surface $\class{q1}{S}$ drains the charge inside it. Today we keep that rate.
+$$\oint_{\class{q1}{S}} \class{q2}{\mathbf{J}}\cdot d\mathbf{s} = -\frac{dQ_\text{encl}}{dt}$$
+:::
+:::{step} Lesson 17's divergence theorem turns the left side into a volume integral. The volume does not change, so the time derivative moves inside.
+$$\int_V \nabla\cdot\class{q2}{\mathbf{J}}\ dv = -\int_V \frac{\partial\rho_v}{\partial t}\ dv$$
+:::
+:::{step} The equality holds for every volume, so the integrands are equal. This is the **continuity equation**.
+:class: result
+$$\nabla\cdot\class{q2}{\mathbf{J}} = -\frac{\partial\rho_v}{\partial t}$$
+:::
+:::{takeaway}
+Where current diverges, the charge density falls. Where current converges, charge accumulates.
 :::
 
 Now we turn to Ampere's law, starting from the conservation of charge.
 Lesson 27 said the current out of a closed surface equals the rate at which
 the charge inside decreases, and then set that rate to zero for steady
-currents. Here we keep it. The divergence theorem of Lesson 17 turns the
+currents. Here we keep it. The figure draws the closed surface in purple and
+the current density that leaves it in teal, the colors Lesson 27 used. The
+divergence theorem of Lesson 17 turns the
 surface integral on the left into a volume integral of $\nabla\cdot\mathbf{J}$,
 and with the volume held fixed, the time derivative moves inside the integral
 on the right. The equality holds for every volume, so the integrands are
@@ -263,40 +369,69 @@ equal. This **continuity equation** says that wherever current converges,
 charge accumulates, and wherever it diverges, the charge decreases.
 ::::
 
-::::{frame} Ampere's Law and a Charging Capacitor
+::::{frame} Two Surfaces Disagree
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L33-capacitor.svg"
-     alt="A wire carrying current i into a parallel-plate capacitor. A closed path C circles the wire. The wire crosses a flat surface S1 inside C; a bag-shaped surface S2 with the same edge passes between the plates, where only the growing field D is present"
-     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
+     alt="A wire carrying current i into a parallel-plate capacitor. A closed path C circles the wire. The wire crosses a flat surface S1 inside C; a bag-shaped surface S2 with the same edge passes between the plates and the wire does not cross it."
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} \nabla\cdot\left(\nabla\times\mathbf{H}\right) &= 0 \\ \nabla\cdot\mathbf{J} &= -\frac{\partial\rho_v}{\partial t} \neq 0 \end{aligned}$$
+:::{step} Ampere's law equates the circulation of $\mathbf{H}$ around $\class{q1}{C}$ to the current through any surface with that edge.
+:::
+:::{step} The wire crosses the flat surface $\class{q1}{S_1}$.
+$$\int_{S_1} \mathbf{J}\cdot d\mathbf{s} = i$$
+:::
+:::{step} The bag $\class{q1}{S_2}$ passes between the plates, where no charge crosses it.
+$$\int_{S_2} \mathbf{J}\cdot d\mathbf{s} = 0$$
+:::
+:::{step} The divergence of a curl is zero, but continuity makes $\nabla\cdot\mathbf{J}$ nonzero where charge accumulates.
+:class: result
+$$\nabla\cdot\mathbf{J} = -\frac{\partial\rho_v}{\partial t} \neq 0$$
+:::
+:::{takeaway}
+The circulation around $C$ cannot equal both $i$ and zero, so the static law fails where charge accumulates.
 :::
 
 The static Ampere's law cannot hold while charge accumulates. Lesson 29
 showed that the divergence of any curl is zero, so taking the divergence of
-$\nabla\times\mathbf{H} = \mathbf{J}$ would require $\nabla\cdot\mathbf{J} = 0$,
-and the continuity equation says that is false wherever $\rho_v$ changes.
+$\nabla\times\mathbf{H} = \mathbf{J}$ would require $\nabla\cdot\mathbf{J} = 0$:
 
-The capacitor shows the failure with two surfaces. A current $i$ charges the
+$$\begin{aligned} \nabla\cdot\left(\nabla\times\mathbf{H}\right) &= 0 \\ \nabla\cdot\mathbf{J} &= -\frac{\partial\rho_v}{\partial t} \neq 0 \end{aligned}$$
+
+The continuity equation says the second line holds wherever $\rho_v$ changes,
+so the static law contradicts the conservation of charge there.
+
+The capacitor shows the failure with two surfaces, drawn in purple with the
+path they share. A current $i$ charges the
 plates, and the path $C$ circles the wire. Ampere's law says the circulation
 of $\mathbf{H}$ around $C$ equals the current through any surface bounded by
 $C$. The wire crosses the flat surface $S_1$, which gives $i$. The bag
 $S_2$ has the same edge, but it passes between the plates, where no charge
 crosses it, and gives zero. The circulation around $C$ cannot equal both. In
-Lesson 29, the two-surface argument worked because a steady current leaves
+Lesson 29's frame Any Surface Will Do, the two-surface argument worked because a steady current leaves
 no charge inside the volume between the surfaces; here the charge on the
 plate inside that volume grows.
 ::::
 
 ::::{frame} The Displacement Current
-:::{present}
-<img src="../../viz/img/L33-displacement.svg"
-     alt="The charging capacitor again: the conduction current i crosses the flat surface S1 in the wire, and the displacement current, the growing D between the plates, crosses the bag S2. The magnetic field H circles the path C around the wire, and both surfaces carry the same current i"
-     style="max-width: 480px; width: 100%; display: block; margin: 0 auto;">
+:class: chain
+
+:::{step} We start from the continuity equation, which the static Ampere's law contradicts.
+$$\nabla\cdot\mathbf{J} = -\frac{\partial\rho_v}{\partial t}$$
 :::
-:::{present}
-$$\begin{aligned} \nabla\cdot\mathbf{J} &= -\frac{\partial\rho_v}{\partial t} \\ &= -\frac{\partial}{\partial t}\left(\nabla\cdot\mathbf{D}\right) \\ \nabla\cdot\left(\mathbf{J} + \frac{\partial\mathbf{D}}{\partial t}\right) &= 0 \\ \nabla\times\mathbf{H} &= \mathbf{J} + \frac{\partial\mathbf{D}}{\partial t} \end{aligned}$$
+:::{step} Gauss's law from Lesson 21, $\rho_v = \nabla\cdot\mathbf{D}$, replaces the charge density.
+$$\nabla\cdot\mathbf{J} = -\frac{\partial}{\partial t}\left(\nabla\cdot\mathbf{D}\right)$$
+:::
+:::{step} We swap the order of the two derivatives and collect both terms under one divergence.
+$$\nabla\cdot\left(\mathbf{J} + \frac{\partial\mathbf{D}}{\partial t}\right) = 0$$
+:::
+:::{step} This sum has zero divergence, so it can equal a curl. Maxwell added the **displacement current density** $\partial\mathbf{D}/\partial t$ to Ampere's law.
+:class: result
+$$\nabla\times\mathbf{H} = \mathbf{J} + \frac{\partial\mathbf{D}}{\partial t}$$
+:::
+:::{takeaway}
+Between the capacitor's plates $D = Q/A$, so the displacement current through $S_2$ is $dQ/dt = i$, the same current that crosses $S_1$.
 :::
 
 Gauss's law supplies the missing term. Lesson 21 gave $\rho_v = \nabla\cdot\mathbf{D}$,
@@ -316,18 +451,30 @@ $$\oint_C \mathbf{H}\cdot d\mathbf{l} = \int_S \mathbf{J}\cdot d\mathbf{s} + \fr
 for a surface that does not move. For the capacitor, the plates carry charge
 $Q$ on area $A$, and Lesson 25 gave $D = \rho_s = Q/A$ between them, so the
 displacement current through $S_2$ is $A\ d(Q/A)/dt = dQ/dt = i$. Both
-surfaces now give the same circulation, as the figure shows: the conduction
+surfaces now give the same circulation: the conduction
 current crosses $S_1$, and the same current, as displacement current,
-crosses $S_2$.
+crosses $S_2$. The figure on the next frame draws the growing $\mathbf{D}$
+that crosses $S_2$.
 ::::
 
 ::::{frame} Worked Example: Displacement Current in a Capacitor
 :::{present}
-Air gap, $A = 10\ \text{cm}^2$, $d = 1$ mm, $v = 10\sin(2\pi \times 10^6\ t)$ V:
-
-$$\begin{aligned} J_d &= \epsilon_0\frac{\partial E}{\partial t} \\ &= \frac{\epsilon_0\ \omega V_0}{d}\cos\omega t \\ &= 0.556\cos\omega t\ \ \text{A/m}^2 \\ i_d &= J_d A = 0.556\cos\omega t\ \ \text{mA} \end{aligned}$$
-
-The wire carries the same current, $C\ dv/dt$, with $C = 8.85$ pF.
+<img src="../../viz/img/L33-displacement.svg"
+     alt="The charging capacitor again: the current i in the wire crosses the flat surface S1, and the growing field D between the plates crosses the bag S2."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} An air capacitor has $A = 10\ \text{cm}^2$, $d = 1$ mm, and $v = 10\sin\omega t$ V at 1 MHz. Its field is uniform.
+$$E = \frac{v}{d} = 10^4\sin\omega t\ \ \text{V/m}$$
+:::
+:::{step} The displacement current density is the time derivative of $\class{q2}{D} = \epsilon_0 E$.
+$$J_d = \epsilon_0\frac{\partial E}{\partial t} = 0.556\cos\omega t\ \ \text{A/m}^2$$
+:::
+:::{step} It crosses the bag $\class{q1}{S_2}$ over the plate area.
+$$i_d = J_d A = 0.556\cos\omega t\ \ \text{mA}$$
+:::
+:::{step} The wire carries the same current through $\class{q1}{S_1}$, with $C = \epsilon_0 A/d = 8.85$ pF from Lesson 25.
+:class: result
+$$C\frac{dv}{dt} = \omega C V_0\cos\omega t = 0.556\cos\omega t\ \ \text{mA}$$
 :::
 
 :::{admonition} Worked example — the displacement current between the plates
@@ -344,22 +491,33 @@ The displacement current density is $0.556\cos\omega t$ A/m², and over the
 plate area the displacement current is $0.556$ mA in amplitude.
 The capacitance from Lesson 25 is $C = \epsilon_0 A/d = 8.85$ pF, and the
 current in the wire is $C\ dv/dt = \omega C V_0\cos\omega t$, with amplitude
-$2\pi \times 10^6 \times 8.85 \times 10^{-12} \times 10 = 0.556$ mA. The
+$2\pi \times 10^6 \times 8.85 \times 10^{-12} \times 10 = 0.556$ mA, where
+$V_0 = 10$ V is the amplitude of the source. The
 current in the wire continues across the gap as displacement current, with
-the same value.
+the same value. The figure draws $\mathbf{D}$ in teal and the path and its two
+surfaces in purple: the conduction current crosses $S_1$, and the
+displacement current crosses $S_2$.
 :::
 ::::
 
 ::::{frame} Conduction or Displacement Current?
-:::{present}
-For $E = E_0\cos\omega t$ in a material with $\sigma$ and $\epsilon$, the amplitudes compare as $\sigma/(\omega\epsilon)$:
+:class: figure-first
 
-| Material | Frequency | $\sigma/(\omega\epsilon)$ |
-| :-- | :-- | :-- |
-| Copper | 100 MHz | $1.0\times10^{10}$ |
-| Seawater | 1 MHz | $8.9\times10^{2}$ |
-| Seawater | 1 GHz | $0.89$ |
-| RG-58 polyethylene | 100 MHz | $2\times10^{-4}$ |
+:::{present}
+<img src="../../viz/img/L33-ratio.svg"
+     alt="The ratio of conduction to displacement current, sigma over omega epsilon, against frequency on logarithmic axes. Copper and seawater fall in proportion to one over frequency, and copper stays far above one. Seawater crosses one at 0.89 gigahertz. Polyethylene stays at two ten-thousandths."
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A field $E = E_0\cos\omega t$ in a material drives a conduction current, from Lesson 27, and a displacement current.
+$$\begin{aligned} J_c &= \sigma E_0\cos\omega t \\ J_d &= -\omega\epsilon E_0\sin\omega t \end{aligned}$$
+:::
+:::{step} Their amplitudes compare as one ratio, which falls as the frequency rises.
+$$\frac{\sigma E_0}{\omega\epsilon E_0} = \frac{\sigma}{\omega\epsilon}$$
+:::
+:::{step} A ratio much greater than one makes the material a good conductor. A ratio much less than one makes it a good insulator.
+:::
+:::{step} Copper conducts at every frequency we use. Seawater changes sides at 0.89 GHz, and RG-58's polyethylene stays at its loss tangent, $2\times10^{-4}$.
+:class: result
 :::
 
 In a material with conductivity $\sigma$, a sinusoidal field drives two
@@ -370,26 +528,47 @@ amplitudes compare as $\sigma/(\omega\epsilon)$, the ratio Lesson 27 used to
 give its conductor and insulator thresholds a meaning. Where the ratio is much
 greater than one, the material behaves as a good conductor at that frequency;
 where it is much less than one, it behaves as a good insulator; near one it is
-neither. In copper at 100 MHz,
+neither. The figure plots the ratio against frequency, and the table lists four
+points on it.
+
+| Material | Frequency | $\sigma/(\omega\epsilon)$ |
+| :-- | :-- | :-- |
+| Copper | 100 MHz | $1.0\times10^{10}$ |
+| Seawater | 1 MHz | $8.9\times10^{2}$ |
+| Seawater | 1 GHz | $0.89$ |
+| RG-58 polyethylene | 100 MHz | $2\times10^{-4}$ |
+
+In copper at 100 MHz,
 conduction exceeds displacement by ten orders of magnitude, so copper is a
 good conductor at every frequency this course uses. Seawater, with
 $\sigma = 4$ S/m and $\epsilon_r = 81$, is a good conductor at 1 MHz and
 nearer an equal mix at 1 GHz; the two currents are equal at
 $f = \sigma/(2\pi\epsilon) = 0.89$ GHz. The polyethylene in RG-58 has the
 effective conductivity $\omega\epsilon\tan\delta$ that Lesson 27 derived from
-its loss, so its ratio is the loss tangent of Lesson 5, $2 \times 10^{-4}$:
+its loss, so its ratio is the loss tangent of Lesson 5, $2 \times 10^{-4}$, at
+every frequency:
 the polyethylene is a good insulator, and almost all of its current is
 displacement current.
 ::::
 
 ::::{frame} Relaxation Time
 :::{present}
-$$\begin{aligned} -\frac{\partial\rho_v}{\partial t} &= \nabla\cdot\mathbf{J} = \nabla\cdot\left(\sigma\mathbf{E}\right) \\ &= \frac{\sigma}{\epsilon}\nabla\cdot\mathbf{D} = \frac{\sigma}{\epsilon}\rho_v \\ \rho_v(t) &= \rho_0\ e^{-t/\tau_r} \\ \tau_r &= \frac{\epsilon}{\sigma} \end{aligned}$$
-:::
-:::{present}
 <img src="../../viz/img/L33-relaxation.svg"
-     alt="Free charge density inside a conductor against time, falling exponentially from one to 0.37 at one relaxation time tau and nearly zero by four tau"
-     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+     alt="Free charge density inside a material against time, falling exponentially from one to 0.37 at one relaxation time and nearly zero by four relaxation times"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} In a uniform material, Ohm's law $\mathbf{J} = \sigma\mathbf{E}$ and $\mathbf{D} = \epsilon\mathbf{E}$ tie the current to the charge through Gauss's law.
+$$\nabla\cdot\mathbf{J} = \frac{\sigma}{\epsilon}\nabla\cdot\mathbf{D} = \frac{\sigma}{\epsilon}\rho_v$$
+:::
+:::{step} The continuity equation then says the charge density at each point falls at a rate proportional to itself.
+$$\frac{\partial\rho_v}{\partial t} = -\frac{\sigma}{\epsilon}\rho_v$$
+:::
+:::{step} The solution is an exponential decay. Its time constant is the **relaxation time**.
+:class: result
+$$\rho_v(t) = \rho_0\ e^{-t/\tau_r}, \qquad \class{q1}{\tau_r = \frac{\epsilon}{\sigma}}$$
+:::
+:::{takeaway}
+After one $\tau_r$, 37% of the charge remains. The current carries the rest to the surface, which is why Lesson 24 put a conductor's free charge there.
 :::
 
 The continuity equation also says what happens to free charge placed inside
@@ -400,7 +579,7 @@ $\sigma/\epsilon$ times the divergence of $\mathbf{D}$, which Gauss's law
 makes $\rho_v$. The continuity equation then says that the charge density at
 each point decreases at a rate proportional to itself. The solution is an
 exponential decay with time constant $\tau_r = \epsilon/\sigma$, the
-**relaxation time**: after one $\tau_r$, 37% of the charge remains, and after
+**relaxation time**, marked in purple on the figure: after one $\tau_r$, 37% of the charge remains, and after
 $4\tau_r$, 2%. The subscript keeps it apart from the transmission coefficient
 $\tau$ of Lessons 6 and 38. The charge does not vanish; the current carries it to the
 material's surface, where it stays. This is why Lesson 24 could put the free
@@ -411,14 +590,35 @@ time.
 ::::
 
 ::::{frame} Relaxation Times of Real Materials
+:class: figure-first
+
 :::{present}
+<img src="../../viz/img/L33-relax-scale.svg"
+     alt="A logarithmic time axis from attoseconds to years. Copper sits at 1.5 times ten to the minus 19 seconds, seawater at 0.18 nanoseconds, distilled water at 0.12 milliseconds, and polystyrene at 26 days. A separate mark shows the collision time in copper, about 24 femtoseconds."
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Ohm's law gives copper $1.5\times10^{-19}$ s, but it cannot describe a change faster than one collision, $2.4\times10^{-14}$ s.
+:::
+:::{step} Seawater relaxes in 0.18 ns, and $1/(2\pi\tau_r) = 0.89$ GHz is its crossover frequency.
+:::
+:::{step} Distilled water has about a millionth of seawater's conductivity and takes 0.12 ms.
+:::
+:::{step} Polystyrene holds its charge for 26 days, which is why a charged insulator stays charged.
+:class: result
+:::
+:::{takeaway}
+The relaxation time spans 25 orders of magnitude. Since $\sigma/(\omega\epsilon) = 1/(\omega\tau_r)$, a material is a good conductor when the period is much longer than $\tau_r$.
+:::
+
+The figure places four materials on one logarithmic time axis, and the table
+lists the values behind it.
+
 | Material | $\sigma$ (S/m) | $\epsilon_r$ | $\tau_r = \epsilon/\sigma$ |
 | :-- | :-- | :-- | :-- |
 | Copper | $5.8\times10^{7}$ | 1 | $1.5\times10^{-19}$ s |
 | Seawater | $4$ | 81 | $1.8\times10^{-10}$ s |
 | Distilled water | $6\times10^{-6}$ | 80 | $1.2\times10^{-4}$ s |
 | Polystyrene | $10^{-17}$ | 2.56 | $2.3\times10^{6}$ s |
-:::
 
 The relaxation time spans 25 orders of magnitude across ordinary materials.
 For copper, $\tau_r = 8.854\times10^{-12}/(5.8\times10^{7}) = 1.5\times10^{-19}$ s.
@@ -426,7 +626,7 @@ That number comes from Ohm's law, and Ohm's law is an average over many
 collisions: Lesson 27 found that an electron in copper collides every
 $2.4\times10^{-14}$ s, so Ohm's law cannot describe a change faster than one
 collision. The true time for copper to move its charge to the surface is
-therefore of the order of the collision time. Either way the charge reaches
+therefore of the order of the collision time, the open circle on the figure. Either way the charge reaches
 the surface far faster than the period of any signal in this course.
 Seawater relaxes in 0.18 ns, and $1/(2\pi\tau_r) = 0.89$ GHz is the
 crossover of the previous frame. A charge placed inside polystyrene, with

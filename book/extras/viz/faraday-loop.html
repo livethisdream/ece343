@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; --fill:#e3edf6; }
+          --purple:#8e3a80; --teal:#0b6b7d; --fill:#e3edf6; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -122,8 +122,10 @@ function draw(){
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.width/(dpr*SCL), hh = canvas.height/(dpr*SCL);
   ctx.clearRect(0,0,w,hh);
-  const navy = cssVar('--navy'), mid = cssVar('--mid'), red = cssVar('--red'), ink3 = cssVar('--ink3'),
-        fill = cssVar('--fill'), amber = cssVar('--amber'), ink = cssVar('--ink');
+  // Module 4's colors: the field B and its flux are teal; the loop and the EMF
+  // around it are purple; the induced current is navy.
+  const navy = cssVar('--navy'), teal = cssVar('--teal'), purple = cssVar('--purple'), ink3 = cssVar('--ink3'),
+        fill = cssVar('--fill'), ink = cssVar('--ink');
   const xmin = -0.05, xmax = 0.55, left = 62, right = w - 16;
   const X = x => left + (x - xmin)/(xmax - xmin)*(right - left);
 
@@ -133,14 +135,14 @@ function draw(){
   ctx.strokeStyle = '#b9d2e5'; ctx.lineWidth = 1; ctx.strokeRect(X(0), top, X(LB) - X(0), sceneH);
   for (let i=0;i<6;i++) for (let j=0;j<3;j++){
     const cx = X((i + 0.5)*LB/6), cy = top + (j + 0.5)*sceneH/3;
-    ctx.strokeStyle = mid; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 2*Math.PI); ctx.stroke();
-    ctx.fillStyle = mid; ctx.beginPath(); ctx.arc(cx, cy, 1.6, 0, 2*Math.PI); ctx.fill();
+    ctx.strokeStyle = teal; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 2*Math.PI); ctx.stroke();
+    ctx.fillStyle = teal; ctx.beginPath(); ctx.arc(cx, cy, 1.6, 0, 2*Math.PI); ctx.fill();
   }
-  stext(ctx, 'B out of the page', X(0), top - 8, fs(11), mid, 'left', true);
+  stext(ctx, 'B out of the page', X(0), top - 8, fs(11), teal, 'left', true);
 
   // the loop stays inside the field band, so its current arrows clear the label above
   const s = state.s, lh = Math.min(HL*pxPerM*0.9, sceneH*0.78), x0 = X(s - W), x1 = X(s);
-  ctx.strokeStyle = ink; ctx.lineWidth = 3;
+  ctx.strokeStyle = purple; ctx.lineWidth = 3;
   ctx.strokeRect(x0, ym - lh/2, x1 - x0, lh);
   // the velocity arrow
   ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
@@ -151,19 +153,19 @@ function draw(){
   const e = emf(s);
   if (Math.abs(e) > 1e-12){
     const cw = e < 0;   // negative EMF around the counterclockwise path: clockwise current
-    ctx.strokeStyle = red; ctx.lineWidth = 2.2;
+    ctx.strokeStyle = navy; ctx.lineWidth = 2.2;
     const xa = x0 + 0.3*(x1 - x0), xb = x0 + 0.7*(x1 - x0);
     for (const [yy, dirRight] of [[ym - lh/2 - 7, cw], [ym + lh/2 + 7, !cw]]){
       ctx.beginPath(); ctx.moveTo(xa, yy); ctx.lineTo(xb, yy); ctx.stroke();
-      if (dirRight) arrowHead(xb + 4, yy, 0, 9, red); else arrowHead(xa - 4, yy, Math.PI, 9, red);
+      if (dirRight) arrowHead(xb + 4, yy, 0, 9, navy); else arrowHead(xa - 4, yy, Math.PI, 9, navy);
     }
-    stext(ctx, 'I', xa - 14, ym + lh/2 + 7, fs(12.5), red, 'right', true);
+    stext(ctx, 'I', xa - 14, ym + lh/2 + 7, fs(12.5), navy, 'right', true);
   }
 
   // two plots against the position of the leading edge
   const plots = [
-    { y0: top + sceneH + 30, h: 72, f: flux, scale: 1e3, unit: 'mWb', name: 'Φ', color: navy, peak: state.B*HL*W*1e3 },
-    { y0: top + sceneH + 128, h: 72, f: emf, scale: 1e3, unit: 'mV', name: 'EMF', color: amber, peak: state.B*HL*state.v*1e3 }
+    { y0: top + sceneH + 30, h: 72, f: flux, scale: 1e3, unit: 'mWb', name: 'Φ', color: teal, peak: state.B*HL*W*1e3 },
+    { y0: top + sceneH + 128, h: 72, f: emf, scale: 1e3, unit: 'mV', name: 'EMF', color: purple, peak: state.B*HL*state.v*1e3 }
   ];
   for (const P of plots){
     const ytop = P.y0, ybot = P.y0 + P.h, signed = P.name === 'EMF';

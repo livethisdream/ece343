@@ -61,9 +61,10 @@ and "no slide should be a wall of text. Text and images/widgets working
 together to tell a story is the way"). A derivation, a method, or a worked
 example is written as `:::{step} <sentence>` blocks beside a figure, with a
 `:::{takeaway}` bar where one sentence carries the result; present mode shows
-one step per advance. A frame's `:class:` picks one of five layouts for the
-build (beside a figure, `chain`, `compare`, `figure-first`, and `big-figure`
-for a chart the instructor traces on), and no more than
+one step per advance. A frame's `:class:` picks one of six layouts for the
+build (beside a figure, `chain`, `compare`, `figure-first`, `big-figure`
+for a chart the instructor traces on, and `math-under`, which sets each
+step's equation under the figure and leaves the steps as words), and no more than
 two frames in a row share one (Neil, 2026-12-24: "does every slide have to
 have that exact same format?"). Frame titles may state the point in plain English.
 **L2 through L14 and L17 through L22 are in this format**, all with mixed layouts (L2 and L3 were

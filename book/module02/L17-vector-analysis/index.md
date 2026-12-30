@@ -156,7 +156,7 @@ for the field of a charged sphere.
 ::::
 
 ::::{frame} The Separation Vector
-:class: big-figure
+:class: math-under
 
 :::{present}
 <img src="../../viz/img/L17-position-vectors.svg"
@@ -375,6 +375,8 @@ coordinates; each one has its own derivation below.
 ::::
 
 ::::{frame} The Gradient Points Uphill
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L17-gradient.svg"
      alt="Circular level curves of f equals x squared plus y squared, labeled f equals 1, 2, 3, and 4, which crowd closer together away from the origin. Gradient arrows point straight outward across the curves and grow longer where the curves crowd; a heavier arrow shows the gradient at the point (1, 1)"

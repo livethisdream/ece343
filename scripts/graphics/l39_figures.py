@@ -274,12 +274,12 @@ def gamma_te():
     fig, ax = plt.subplots(figsize=(6.2, 4.6))
     ax.axhline(0, color="#9fb6cc", lw=1.0)
     ax.plot(th, G, color=PURPLE, lw=2.8)
-    ax.plot(th, tau, color=TEAL, lw=2.8)
+    ax.plot(th, tau, color=NAVY, lw=2.8)
     lab(ax, 70, -0.36, "Γ", "TE", size=19, color=PURPLE)
-    lab(ax, 70, 0.66, "τ", "TE", size=19, color=TEAL)
+    lab(ax, 70, 0.66, "τ", "TE", size=19, color=NAVY)
     for y in (G[0], tau[0]):
         ax.text(2.5, y + 0.1, f"{y:.3f}".replace("-", "−"), fontsize=15,
-                color=PURPLE if y < 0 else TEAL, ha="left", va="center")
+                color=PURPLE if y < 0 else NAVY, ha="left", va="center")
     ax.set_xlim(0, 90); ax.set_ylim(-1.05, 1.05)
     ax.set_xticks([0, 30, 60, 90])
     ax.set_xticklabels(["0°", "30°", "60°", "90°"])

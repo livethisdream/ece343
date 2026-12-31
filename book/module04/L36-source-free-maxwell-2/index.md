@@ -131,10 +131,10 @@ $E_0^-$, the subject of Lesson 38.
      style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} Multiplying by $e^{j\omega t}$ and taking the real part turns the first term into a cosine that travels toward $+z$.
-$$\class{q2}{\left\vert E_0^+\right\vert\cos\left(\omega t - \beta z + \phi^+\right)}$$
+$$\class{q1}{\left\vert E_0^+\right\vert\cos\left(\omega t - \beta z + \phi^+\right)}$$
 :::
 :::{step} The second term travels toward $-z$ at the same speed.
-$$\class{q1}{\left\vert E_0^-\right\vert\cos\left(\omega t + \beta z + \phi^-\right)}$$
+$$\class{q2}{\left\vert E_0^-\right\vert\cos\left(\omega t + \beta z + \phi^-\right)}$$
 :::
 :::{step} A crest moves at the **phase velocity**, and at a fixed instant the field repeats every **wavelength**.
 :class: result
@@ -150,8 +150,8 @@ real part, with $E_0^\pm = \left\vert E_0^\pm\right\vert e^{j\phi^\pm}$:
 $$\begin{aligned} E_x(z,t) &= \left\vert E_0^+\right\vert\cos\left(\omega t - \beta z + \phi^+\right) \\ &+ \left\vert E_0^-\right\vert\cos\left(\omega t + \beta z + \phi^-\right) \end{aligned}$$
 
 The figure draws each term at $t = 0$, faded, and a short time later. As in
-Lesson 4, a point of constant phase on the first term, in teal, moves toward
-$+z$ at the **phase velocity** $\omega/\beta$, and the second term, in purple,
+Lesson 4, a point of constant phase on the first term, in purple, moves toward
+$+z$ at the **phase velocity** $\omega/\beta$, and the second term, in teal,
 moves toward $-z$ at the same speed. Substituting
 $\beta = \omega\sqrt{\mu\epsilon}$ gives $v_p = 1/\sqrt{\mu\epsilon}$, the
 speed Lesson 35 read from the wave equation. At a fixed instant, the field

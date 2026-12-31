@@ -104,12 +104,12 @@ def plane():
 
 def travel():
     """The two terms of the general solution, each at t = 0 (faded) and a
-    little later (solid). The forward wave (teal) has moved toward +z and the
-    backward wave (purple) toward −z. λ is the distance between two crests."""
+    little later (solid). The forward wave (purple) has moved toward +z and the
+    backward wave (teal) toward −z, the colors Lesson 4 gave the two line waves. λ is the distance between two crests."""
     fig, axs = plt.subplots(1, 2, figsize=(10.0, 3.3))
     z = np.linspace(0, 2.6, 700)                 # z/λ
     sh = 0.22
-    for ax, s, col in ((axs[0], +1, TEAL), (axs[1], -1, PURPLE)):
+    for ax, s, col in ((axs[0], +1, PURPLE), (axs[1], -1, TEAL)):
         ax.axis("off")
         ax.set_xlim(-0.08, 2.75); ax.set_ylim(-2.0, 1.95)
         arrow(ax, (-0.05, 0), (2.72, 0), color=METAL, lw=1.2, ms=12, z=1)

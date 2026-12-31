@@ -450,9 +450,9 @@ grazing incidence, which is the total internal reflection of Lesson 40.
 :::
 :::{step} A nonmagnetic material has $\eta = \eta_0/n$, so acrylic, with $n_2 = 1.49$, has $\eta_2 = 252.8\ \Omega$.
 :::
-:::{step} At normal incidence from air, $\class{q1}{\Gamma_\text{TE}} = -0.197$ and $\class{q2}{\tau_\text{TE}} = 0.803$.
+:::{step} At normal incidence from air, $\class{q1}{\Gamma_\text{TE}} = -0.197$ and $\tau_\text{TE} = 0.803$.
 :::
-:::{step} $\class{q1}{\Gamma_\text{TE}}$ stays negative and grows in magnitude to $-1$ at grazing incidence, while $\class{q2}{\tau_\text{TE}}$ falls to zero.
+:::{step} $\class{q1}{\Gamma_\text{TE}}$ stays negative and grows in magnitude to $-1$ at grazing incidence, while $\tau_\text{TE}$ falls to zero.
 :class: result
 :::
 :::{takeaway}
@@ -460,7 +460,7 @@ Going into a larger refractive index, the reflected electric field points opposi
 :::
 
 The plot shows both TE coefficients for a wave in air striking acrylic, the
-reflection coefficient in purple and the transmission coefficient in teal. For a
+reflection coefficient in purple and the transmission coefficient in navy. For a
 nonmagnetic material, $\eta = \eta_0/n$, so acrylic has
 $\eta_2 = 376.7/1.49 = 252.8\ \Omega$. At normal incidence
 $\Gamma_\text{TE} = -0.197$, and $\vert\Gamma_\text{TE}\vert$ grows steadily

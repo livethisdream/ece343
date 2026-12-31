@@ -431,6 +431,50 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
+def l15():
+    """Lesson 15, the reflection lab: a handheld network analyzer whose screen
+    shows a Smith chart, with the trace of a load running along the rim, and
+    the cable that carries the wave out and back."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 181)
+
+    def rounded(x0, y0, w, h, r, color, lw):
+        c = np.linspace(0, np.pi / 2, 16)
+        xs, ys = [], []
+        for cx, cy, a0 in ((x0 + w - r, y0 + h - r, 0), (x0 + r, y0 + h - r, np.pi / 2),
+                           (x0 + r, y0 + r, np.pi), (x0 + w - r, y0 + r, 3 * np.pi / 2)):
+            xs += list(cx + r * np.cos(a0 + c)); ys += list(cy + r * np.sin(a0 + c))
+        ax.plot(xs + xs[:1], ys + ys[:1], color=color, lw=lw, solid_joinstyle="round")
+
+    rounded(-1.5, -1.15, 2.6, 2.3, 0.22, to_rgba(BLUE, 0.9), 3.2)        # the case
+    rounded(-1.32, -0.97, 2.24, 1.94, 0.1, to_rgba(BLUE, 0.5), 1.8)      # the screen
+    # the chart on the screen
+    cx, rad = -0.2, 0.84
+    ax.plot(cx + rad * np.cos(t), rad * np.sin(t), color=to_rgba(BLUE, 0.8), lw=2.2)
+    ax.plot([cx - rad, cx + rad], [0, 0], color=to_rgba(BLUE, 0.4), lw=1.4)
+    for r in (0.4, 1.0, 2.5):
+        ax.plot(cx + rad * (r / (1 + r) + np.cos(t) / (1 + r)), rad * np.sin(t) / (1 + r),
+                color=to_rgba(BLUE, 0.36), lw=1.4)
+    u = np.linspace(0, 1, 70) ** 2 * 300
+    for x in (1.0, -1.0):
+        z = u + 1j * x
+        g = (z - 1) / (z + 1)
+        ax.plot(cx + rad * g.real, rad * g.imag, color=to_rgba(BLUE, 0.36), lw=1.4)
+    arc = np.linspace(0, -np.radians(74), 60)                            # the trace
+    ax.plot(cx + rad * np.cos(arc), rad * np.sin(arc), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.plot(cx + rad * np.cos(arc[-1]), rad * np.sin(arc[-1]), "o", ms=12, color=PURPLE)
+    # the two ports and the cable to the load
+    for y in (0.55, -0.55):
+        ax.plot([1.1, 1.3], [y, y], color=to_rgba(BLUE, 0.9), lw=7.0, solid_capstyle="butt")
+    s = np.linspace(0, 1, 80)
+    ax.plot(1.3 + 0.75 * np.sin(np.pi * s) + 0.05 * s, 0.55 + 1.05 * s ** 1.3 + 0.0 * s,
+            color=TEAL, lw=3.2, solid_capstyle="round")
+    ax.plot(1.35, 1.6, "o", ms=12, color=TEAL)
+    ax.set_xlim(-1.62, 2.2); ax.set_ylim(-1.5, 2.0)
+    save(fig, "L15-hero.svg")
+
+
 def l17():
     """Lesson 17, vector analysis: a sphere drawn by its coordinate curves,
     with one patch of its surface and the radius that reaches it."""
@@ -832,7 +876,7 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
 
 
 if __name__ == "__main__":

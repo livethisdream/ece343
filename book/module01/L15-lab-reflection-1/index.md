@@ -5,7 +5,7 @@ frame_view: true
 # L15 - Reflection and Transmission Coefficient Lab I
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Reflection and Transmission Coefficient Lab I</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today you calibrate a network analyzer and measure loads whose reflection coefficients you can predict.
 
 Module 1: Foundations · Lesson 15
+
+<div class="title-hero"><img src="../../viz/img/L15-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -37,6 +39,8 @@ the same instrument to identify a device you cannot see.
 ::::
 
 ::::{frame} Where We Were
+:class: read-only
+
 :::{present}
 **Lesson 6**: the reflection coefficient and the special loads
 
@@ -57,49 +61,99 @@ can predict from them.
 ::::
 
 ::::{frame} What a VNA Measures
+:class: figure-first
+
 :::{present}
-- $S_{11}$: the wave reflected back into port 1, over the wave sent out. With a load on port 1, $S_{11} = \Gamma$.
-- $S_{21}$: the wave arriving at port 2, over the wave sent from port 1. This is a transmission coefficient.
+<img src="../../viz/img/L15-vna.svg"
+     alt="Block diagram of a vector network analyzer. Inside the instrument a source feeds a coupler, which feeds port 1. A cable runs from port 1 to a load. One arrow marks the wave sent toward the load and a second marks the wave that returns. Two receivers under the coupler measure the sent wave and the returned wave. Port 2 is drawn faded."
+     style="max-width: 1000px; width: 100%; display: block; margin: 0 auto;">
 :::
+:::{step} The source sends a wave of amplitude $\class{q1}{V_0^+}$ out of port 1 to the load, one frequency at a time.
+:::
+:::{step} The load reflects a wave $\class{q2}{V_0^-}$, and a **coupler** separates the two waves so that a receiver measures each.
+:::
+:::{step} The VNA divides the two, which gives the reflection coefficient of Lesson 6.
+:class: result
+$$S_{11} = \frac{\class{q2}{V_0^-}}{\class{q1}{V_0^+}} = \Gamma$$
+:::
+
+Lesson 6 wrote the voltage on a line as a wave $V_0^+$ traveling toward the
+load and a wave $V_0^-$ traveling back, and defined the reflection coefficient
+as their ratio. A VNA measures that ratio directly. Its source sends a sinusoid
+out of port 1, and it steps the frequency of that sinusoid across the band you
+set. Between the source and the port sits a **coupler**, a device that
+separates the waves on a line by their direction of travel. It passes a sample
+of the wave going out to one receiver and a sample of the wave coming back to
+a second receiver. Each receiver measures a magnitude and a phase, so the ratio
+of the two is a complex number at each frequency.
 
 A VNA describes a device by its **scattering parameters**, or S-parameters,
 which are ratios of waves rather than of voltages and currents. The subscripts
-name the receiving port and then the sending port, so $S_{21}$ is the wave
-received at port 2 when port 1 transmits. With a single load connected to
-port 1, the reflected wave over the incident wave is exactly the reflection
-coefficient of Lesson 6, so $S_{11} = \Gamma$. Lesson 16 uses $S_{21}$ as well.
-The NanoVNA displays four traces at once: $\vert S_{11}\vert$ in dB in yellow,
-$\vert S_{21}\vert$ in dB in blue, the phase of $S_{11}$ in magenta, and $S_{11}$ on a
-Smith chart in green.
+name the receiving port and then the sending port. $S_{11}$ is the wave
+reflected back into port 1 over the wave sent out of port 1, so with a single
+load connected to port 1, $S_{11} = \Gamma$. $S_{21}$ is the wave arriving at
+port 2 over the wave sent from port 1, which is a transmission coefficient.
+Today's loads have one port, so we do not use port 2; Lesson 16 uses $S_{21}$ as
+well. The NanoVNA displays four traces at once: $\vert S_{11}\vert$ in dB in
+yellow, $\vert S_{21}\vert$ in dB in blue, the phase of $S_{11}$ in magenta,
+and $S_{11}$ on a Smith chart in green.
 ::::
 
 ::::{frame} Reflection in Decibels
 :::{present}
-The VNA reports the magnitude as a voltage ratio in dB:
-
+<img src="../../viz/img/L15-db.svg"
+     alt="The analyzer's magnitude grid from 50 kHz to 5 MHz, with 0 dB on the top line and 10 dB a division below it. A heavy line along the top marks a reflection coefficient of magnitude 1. A shaded band from minus 30 to minus 50 dB marks where a good 50 ohm load reads."
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The receivers measure wave amplitudes, which are voltages, so the VNA converts the magnitude with $20\log_{10}$.
 $$\vert\Gamma\vert_\text{dB} = 20\log_{10}\vert\Gamma\vert$$
+:::
+:::{step} A load that reflects everything reads 0 dB, the top line of the screen.
+$$\class{q1}{\vert\Gamma\vert = 1} \ \longrightarrow\ 0\ \text{dB}$$
+:::
+:::{step} A perfect match would read $-\infty$ dB, and a good $50\ \Omega$ resistor reads far down the screen.
+$$\vert\Gamma\vert = 0 \ \longrightarrow\ -\infty\ \text{dB}, \qquad \text{measured: } \class{q2}{{-30}\text{ to }{-50}\ \text{dB}}$$
+:::
+:::{takeaway}
+Each 20 dB down the screen is a reflected wave 10 times smaller. How well you calibrated sets the lowest value the VNA can read.
+:::
+
+The analyzer measures wave amplitudes, which are voltages, so it converts the
+magnitude of $\Gamma$ to decibels with $20\log_{10}$, not $10\log_{10}$. The
+figure shows the grid the NanoVNA draws for this trace: 0 dB is the top line,
+and each division below it is 10 dB. A load that reflects everything reads
+$0$ dB. Each factor of 10 in $\vert\Gamma\vert$ is 20 dB, so
+$\vert\Gamma\vert = 0.1$ reads $-20$ dB and $\vert\Gamma\vert = 0.01$ reads
+$-40$ dB. A perfect match reads $-\infty$ dB, which no real measurement
+reaches: a good $50\ \Omega$ resistor reads somewhere between $-30$ and $-50$
+dB, and the floor is set by how well you calibrated.
 
 | $\vert\Gamma\vert$ | $\vert\Gamma\vert_\text{dB}$ |
 | :-- | :-- |
 | $1$ (open, short) | $0$ dB |
 | $0.905$ ($1\ \text{k}\Omega$) | $-0.87$ dB |
 | $0$ (matched) | $-\infty$ dB |
-:::
 
-The analyzer measures wave amplitudes, which are voltages, so it converts the
-magnitude of $\Gamma$ to decibels with $20\log_{10}$, not $10\log_{10}$. A load
-that reflects everything reads $0$ dB. A perfect match reads $-\infty$ dB, which
-no real measurement reaches: a good $50\ \Omega$ resistor reads somewhere between
-$-30$ and $-50$ dB, and the floor is set by how well you calibrated. The
-$1\ \text{k}\Omega$ value comes from
+The $1\ \text{k}\Omega$ value comes from
 $\Gamma = \frac{1000 - 50}{1000 + 50} = 0.905$.
 ::::
 
 ::::{frame} Why Calibrate
+:class: figure-first
+
 :::{present}
-- Cables, adapters, and clips add delay and reflections.
-- Three known standards (open, short, $50\ \Omega$) let the VNA solve for that error and remove it.
-- Recalibrate after any change of cable or frequency range.
+<img src="../../viz/img/L15-cal-plane.svg"
+     alt="Port 1 of the VNA, then a cable, an adapter, and a pair of clip leads, all marked as the hardware between the port and the load. A dashed line at the tips of the clips marks the calibration plane, z equals 0, and the load sits just past it."
+     style="max-width: 1000px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The cable, the adapter, and the clip leads add delay and reflections, so the port sees the load through them.
+:::
+:::{step} At the clip tips we connect three loads whose $\Gamma$ we know: an open, a short, and $50\ \Omega$.
+:::
+:::{step} The VNA solves for the hardware's error at each frequency and removes it, which puts $z = 0$ at the clip tips.
+:::
+:::{takeaway}
+The correction holds only for the hardware and the frequencies you calibrated with, so you must recalibrate after you change a cable or the frequency range.
 :::
 
 Between the analyzer's port and the load sit a cable, an SMA-to-BNC adapter,
@@ -110,17 +164,33 @@ You connect three loads whose reflection coefficients are known exactly, the
 open, the short, and the $50\ \Omega$ load, at the exact point where the device
 will go. From the three measurements the VNA solves for the error the hardware
 introduces at each frequency, and it removes that error from every later
-measurement. The correction holds only for the hardware and the frequencies you
-calibrated with.
+measurement. The point where you connected the three loads is the
+**calibration plane**: after calibration the VNA reports every impedance as
+seen at the tips of the clips, which is $z = 0$ in the notation of Lesson 6.
+The correction holds only for the hardware and the frequencies you calibrated
+with.
 ::::
 
 ::::{frame} Predicting a Capacitor
+:class: big-figure
+
 :::{present}
-For $Z_L = -jX$, with $X = \frac{1}{\omega C}$:
-
-$$\Gamma = \frac{-jX - Z_0}{-jX + Z_0} = \frac{X - jZ_0}{X + jZ_0} = e^{-j2\phi}, \qquad \phi = \tan^{-1}\frac{Z_0}{X}$$
-
-$\vert\Gamma\vert = 1$ at every frequency; only the phase changes.
+<img src="../../viz/img/L15-capacitor.svg"
+     alt="Smith chart with the open at the right edge and the short at the left edge. An arrow from the center to a point on the rim in the lower right is the reflection coefficient of a capacitor, at an angle of minus 2 phi below the real axis. An arrow outside the rim shows the point moving clockwise toward the short as the frequency rises."
+     style="max-width: 450px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A capacitor's impedance is a pure reactance, and it falls as the frequency rises.
+$$Z_L = -jX, \qquad X = \frac{1}{\omega C}$$
+:::
+:::{step} We substitute it into $\Gamma$ of Lesson 6 and multiply the numerator and the denominator by $j$.
+$$\Gamma = \frac{-jX - Z_0}{-jX + Z_0} = \frac{X - jZ_0}{X + jZ_0}$$
+:::
+:::{step} The numerator is the conjugate of the denominator, so the magnitude is 1 and the angle is minus twice the denominator's.
+:class: result
+$$\Gamma = e^{\class{q1}{-j2\phi}}, \qquad \phi = \tan^{-1}\frac{Z_0}{X}$$
+:::
+:::{takeaway}
+$\vert\Gamma\vert = 1$ at every frequency, so the trace stays on the rim. As the frequency rises, it moves clockwise from the open toward the short.
 :::
 
 A capacitor stores energy and dissipates none, so Lesson 6 predicts
@@ -130,22 +200,31 @@ denominator, so the ratio has magnitude one and a phase of minus twice the
 denominator's angle. At low frequency $X$ is large, $\phi$ is small, and the
 capacitor looks like an open. As the frequency rises, $X$ falls and the phase
 grows more negative, so on the Smith chart the measurement traces the outer
-circle clockwise from the open toward the short.
+circle clockwise from the open toward the short. The rim of the chart is
+$r = 0$, a pure reactance (Lesson 10), and the lower half holds the capacitive
+loads, which is where the figure draws the point.
 ::::
 
 ::::{frame} Pre-Lab: The 470 pF Capacitor
 :::{present}
+A 470 pF capacitor is the load on a $50\ \Omega$ system. Before the lab:
+
+- Find $Z_C$ at the packet's ten frequencies.
+- Plot the ten points on the Smith chart.
+- Predict which way the trace moves as the frequency rises.
+:::
+
+The packet asks you to fill in the expected impedance of the 470 pF capacitor at
+ten frequencies from 50 kHz to 5 MHz and plot them on the Smith chart before the
+lab. The table shows four of them, worked with the result of the previous frame.
+
 | $f$ | $Z_C$ | $\Gamma$ |
 | :-- | :-- | :-- |
 | 50 kHz | $-j6773\ \Omega$ | $1\angle -0.8^\circ$ |
 | 500 kHz | $-j677\ \Omega$ | $1\angle -8.4^\circ$ |
 | 2 MHz | $-j169\ \Omega$ | $1\angle -32.9^\circ$ |
 | 5 MHz | $-j67.7\ \Omega$ | $1\angle -72.9^\circ$ |
-:::
 
-The packet asks you to fill in the expected impedance of the 470 pF capacitor at
-ten frequencies from 50 kHz to 5 MHz and plot them on the Smith chart before the
-lab. The table shows four of them, worked with the result of the previous frame.
 At 5 MHz, for example,
 
 $$X = \frac{1}{2\pi \times 5 \times 10^6 \times 470 \times 10^{-12}} = 67.7\ \Omega, \qquad \phi = \tan^{-1}\frac{50}{67.7} = 36.4^\circ$$
@@ -158,6 +237,8 @@ reactance equals $50\ \Omega$ at 6.8 MHz, just above the top of the sweep.
 ::::
 
 ::::{frame} Pre-Lab: The Complex Load
+:class: read-only
+
 :::{present}
 The $50\ \Omega$ resistor and the 470 pF capacitor in series, at 2 MHz:
 

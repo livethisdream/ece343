@@ -806,6 +806,27 @@ def l31():
     save(fig, "L31-hero.svg")
 
 
+def l32():
+    """Lesson 32, the magnetostatics lab: a wound coil seen from the side,
+    its field along the axis falling with distance, and the points where the
+    Hall sensor reads it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 121)
+    for k, x0 in enumerate(np.linspace(-2.6, -1.9, 6)):                    # the turns
+        ax.plot(x0 + 0.34 * np.cos(t), 1.5 * np.sin(t) - 1.2, color=to_rgba(BLUE, 0.5 + 0.1 * k), lw=3.2)
+    ax.plot([-3.1, 3.3], [-1.2, -1.2], color=to_rgba(TEAL, 0.5), lw=1.8, dashes=(5, 4))   # the axis
+    z = np.linspace(0, 5.2, 120)
+    b = 3.6 / (1 + (z / 1.5) ** 2) ** 1.5                                   # the loop's field on its axis
+    ax.plot(z - 1.9, b - 1.2, color=TEAL, lw=4.0, solid_capstyle="round")
+    for zk in np.arange(0, 5.2, 0.75):
+        bk = 3.6 / (1 + (zk / 1.5) ** 2) ** 1.5
+        ax.plot([zk - 1.9, zk - 1.9], [-1.2, bk - 1.2], color=to_rgba(PURPLE, 0.4), lw=1.6)
+        ax.add_patch(Circle((zk - 1.9, bk - 1.2), 0.13, fc=PURPLE, ec="none", zorder=5))
+    ax.set_xlim(-3.2, 3.4); ax.set_ylim(-3.3, 3.3)
+    save(fig, "L32-hero.svg")
+
+
 def l33():
     """Lesson 33, Faraday's law: a changing field threading a loop, and the
     current it drives around the loop."""
@@ -832,7 +853,7 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33}
 
 
 if __name__ == "__main__":

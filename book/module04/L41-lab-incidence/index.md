@@ -5,7 +5,7 @@ frame_view: true
 # L41 - Incidence Lab
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Incidence Lab</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today you solve Maxwell's curl equations on a grid and measure reflection and refraction at a boundary.
 
 Module 4: Dynamic Fields · Lesson 41
+
+<div class="title-hero"><img src="../../viz/img/L41-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -39,6 +41,8 @@ machine, and you work in a team of two or three.
 ::::
 
 ::::{frame} Where We Were
+:class: read-only
+
 :::{present}
 | Lesson | Result the lab checks |
 | :-- | :-- |
@@ -61,27 +65,35 @@ Snell's law, and the two polarizations gave $\Gamma_\text{TE}$,
 $\Gamma_\text{TM}$, the Brewster angle, and the critical angle.
 ::::
 
-::::{frame} From the Curl Equations to an Update
-:::{present}
-$$\begin{aligned} \frac{\partial H_y}{\partial t} &= -\frac{1}{\mu}\frac{\partial E_x}{\partial z} \\ \frac{\partial E_x}{\partial t} &= -\frac{1}{\epsilon}\frac{\partial H_y}{\partial z} \end{aligned}$$
+::::{frame} From Curl Equations to an Update
+:class: chain
 
-$$\begin{aligned} E_x\big|^{n+1}_{k} = E_x\big|^{n}_{k} &- \frac{\Delta t}{\epsilon\Delta z}\left(H_y\big|^{n+1/2}_{k+1/2}\right. \\ &\left. - H_y\big|^{n+1/2}_{k-1/2}\right) \end{aligned}$$
+:::{step} For a plane wave along $z$, Faraday's law and the Ampere–Maxwell law of Lesson 33 each leave one equation.
+$$\begin{aligned} \frac{\partial H_y}{\partial t} &= -\frac{1}{\mu}\frac{\partial E_x}{\partial z} \\ \frac{\partial E_x}{\partial t} &= -\frac{1}{\epsilon}\frac{\partial H_y}{\partial z} \end{aligned}$$
+:::
+:::{step} We replace both derivatives in the second equation with centered differences, at node $k$ and time step $n + \tfrac{1}{2}$.
+$$\frac{E_x\big|^{n+1}_{k} - E_x\big|^{n}_{k}}{\Delta t} = -\frac{1}{\epsilon}\ \frac{H_y\big|^{n+1/2}_{k+1/2} - H_y\big|^{n+1/2}_{k-1/2}}{\Delta z}$$
+:::
+:::{step} Solving for the newest value gives the update for $E_x$.
+$$E_x\big|^{n+1}_{k} = E_x\big|^{n}_{k} - \frac{\Delta t}{\epsilon\Delta z}\left(H_y\big|^{n+1/2}_{k+1/2} - H_y\big|^{n+1/2}_{k-1/2}\right)$$
+:::
+:::{step} The first equation gives the matching update for $H_y$, and the code applies the two in turn.
+:class: result
+$$H_y\big|^{n+1/2}_{k+1/2} = H_y\big|^{n-1/2}_{k+1/2} - \frac{\Delta t}{\mu\Delta z}\left(E_x\big|^{n}_{k+1} - E_x\big|^{n}_{k}\right)$$
 :::
 
 A plane wave along $z$ with $\mathbf{E} = \hat{\mathbf{x}}E_x$ and
 $\mathbf{H} = \hat{\mathbf{y}}H_y$ depends only on $z$ and $t$. The $y$
 component of Faraday's law and the $x$ component of the Ampere–Maxwell law,
 both from Lesson 33, in a source-free and lossless medium, are the first two
-equations. The grid replaces each derivative with a centered difference. For
-the second equation, the time derivative at step $n + \tfrac{1}{2}$ and the
-space derivative at node $k$ become
-
-$$\begin{aligned} &\frac{E_x\big|^{n+1}_{k} - E_x\big|^{n}_{k}}{\Delta t} \\ &= -\frac{1}{\epsilon}\ \frac{H_y\big|^{n+1/2}_{k+1/2} - H_y\big|^{n+1/2}_{k-1/2}}{\Delta z}, \end{aligned}$$
-
-and solving for the newest value gives the update on the slide. Faraday's law
-gives the matching update for $H_y$:
-
-$$\begin{aligned} H_y\big|^{n+1/2}_{k+1/2} = H_y\big|^{n-1/2}_{k+1/2} &- \frac{\Delta t}{\mu\Delta z}\left(E_x\big|^{n}_{k+1}\right. \\ &\left. - E_x\big|^{n}_{k}\right). \end{aligned}$$
+equations. The grid replaces each derivative with a centered difference: the
+difference of two samples, one half step to each side of a point, divided by
+the step. For the second equation the point is step $n + \tfrac{1}{2}$ in time
+and node $k$ in space, so the time derivative uses $E_x$ at steps $n$ and
+$n + 1$, and the space derivative uses $H_y$ at nodes $k - \tfrac{1}{2}$ and
+$k + \tfrac{1}{2}$. Solving for the newest value, $E_x$ at step $n + 1$, gives
+the update for $E_x$. Faraday's law, centered at step $n$ and node
+$k + \tfrac{1}{2}$, gives the matching update for $H_y$ the same way.
 
 The code applies the two updates in turn, once per time step, at every node at
 once. Where a material boundary falls on an $E_x$ node, the cell around it,
@@ -102,36 +114,67 @@ $E$, is continuous; Part B meets that case.
 <img src="../../viz/img/L41-yee.svg"
      alt="Electric field nodes at whole cells and whole time steps, magnetic field nodes halfway between in space and in time, with two stencils: a new electric field value at node k comes from the old one below it and the two magnetic field values beside it, and a new magnetic field value at k plus one half comes from the old one below it and the two electric field values beside it"
      style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
-
-- The grid stores $E_x$ at whole cells and whole steps.
-- It stores $H_y$ halfway between, in space and in time.
+:::
+:::{step} The grid stores $\class{q2}{E_x}$ at whole cells $k$ and whole time steps $n$.
+:::
+:::{step} It stores $\class{q1}{H_y}$ halfway between, in space and in time, where the centered differences need it.
+:::
+:::{step} A new $\class{q2}{E_x}$ at node $k$ comes from the old one there and the two $\class{q1}{H_y}$ values beside it.
+:::
+:::{step} A new $\class{q1}{H_y}$ at $k + \tfrac{1}{2}$ comes from the old one there and the two $\class{q2}{E_x}$ values beside it.
+:class: result
+:::
+:::{takeaway}
+This staggered arrangement is the **Yee grid**. Each update uses only its neighbors, so a computer can sweep it across millions of cells.
 :::
 
 The centered differences need each field halfway between the samples of the
 other. The grid therefore stores $E_x$ at $z = k\Delta z$ and $t = n\Delta t$,
 and $H_y$ at $z = (k + \tfrac{1}{2})\Delta z$ and $t = (n + \tfrac{1}{2})\Delta t$.
-This staggered arrangement is the **Yee grid**. The navy arrows show the
-$E_x$ update: the new $E_x$ at node $k$ comes from the old $E_x$ there and the
-two $H_y$ values on either side, half a step earlier. The amber arrows show the
-$H_y$ update at $k + \tfrac{1}{2}$, from the old $H_y$ and the two $E_x$ values
-on either side. Each update uses only its neighbors, so a computer can sweep it
-across millions of cells.
+This staggered arrangement is the **Yee grid**. The figure draws $E_x$ in teal
+and $H_y$ in purple. The teal arrows show the $E_x$ update: the new $E_x$ at
+node $k$ comes from the old $E_x$ there and the two $H_y$ values on either
+side, half a step earlier. The purple arrows show the $H_y$ update at
+$k + \tfrac{1}{2}$, from the old $H_y$ and the two $E_x$ values on either side.
+Each update uses only its neighbors, so a computer can sweep it across millions
+of cells.
 ::::
 
 ::::{frame} The Time Step
-:::{present}
-Substitute $E, H \propto e^{j(\omega n\Delta t - \beta k\Delta z)}$:
+:class: compare
 
-$$\sin\frac{\omega\Delta t}{2} = S\sin\frac{\beta\Delta z}{2}$$
+:::{step} With $S \le 1$ the wave travels $\class{q2}{v_p\Delta t}$ in one step, no farther than the one cell $\class{q1}{\Delta z}$ that the update reaches.
+<img src="../../viz/img/L41-courant-ok.svg"
+     alt="Two rows of grid nodes, at time steps n and n plus 1. The update at node k reads the nodes one cell to each side at step n. The wave that arrives at node k started less than one cell away, inside that reach.">
 
-$$S = \frac{v_p\Delta t}{\Delta z}$$
+$$S = \frac{\class{q2}{v_p\Delta t}}{\class{q1}{\Delta z}} \le 1$$
+:::
+:::{step} With $S > 1$ the wave would travel farther than the update reaches, and the computed fields grow without bound.
+:class: result
+<img src="../../viz/img/L41-courant-over.svg"
+     alt="The same two rows of grid nodes. The wave that arrives at node k started more than one cell away, beyond the nodes the update reads.">
 
-- The grid is stable only for $S \le 1$.
-- At $S = 1$, $\omega = v_p\beta$ exactly.
+$$S = \frac{\class{q2}{v_p\Delta t}}{\class{q1}{\Delta z}} > 1$$
+:::
+:::{takeaway}
+The **Courant condition** is $S \le 1$. The notebook runs air at $S = 1$, where the grid carries every wave at exactly $v_p$.
 :::
 
-A time step that is too long makes the computed fields grow without bound. To
-find the limit, we substitute $E_x = E_0e^{j(\omega n\Delta t - \beta k\Delta z)}$
+A time step that is too long makes the computed fields grow without bound, and
+the figures show the reason. In one time step the wave travels $v_p\Delta t$,
+drawn in teal. In the same step the $E_x$ update at node $k$ reads the two
+$H_y$ values beside it, which came from the $E_x$ values one cell $\Delta z$ to
+each side, drawn in purple. The ratio of the two distances is the
+**Courant number**,
+
+$$S = \frac{v_p\Delta t}{\Delta z}.$$
+
+With $S \le 1$ the wave that arrives at node $k$ started within the nodes the
+update reads. With $S > 1$ it started beyond them, so the update has no way to
+compute it.
+
+To find the limit from the updates themselves, we substitute
+$E_x = E_0e^{j(\omega n\Delta t - \beta k\Delta z)}$
 and $H_y = H_0e^{j(\omega n\Delta t - \beta k\Delta z)}$ into the two updates.
 A centered time difference of $e^{j\omega n\Delta t}$ is
 $(2j/\Delta t)\sin(\omega\Delta t/2)$ times the wave at the half step, and a
@@ -147,8 +190,12 @@ Multiplying the two equations eliminates $E_0H_0$:
 
 $$\begin{aligned} \mu\epsilon\left(\frac{2}{\Delta t}\right)^2\sin^2\frac{\omega\Delta t}{2} &= \left(\frac{2}{\Delta z}\right)^2 \\ &\times \sin^2\frac{\beta\Delta z}{2}, \end{aligned}$$
 
-and with $v_p = 1/\sqrt{\mu\epsilon}$ its square root is the slide's **grid
-dispersion relation**. The shortest wave on the grid has $\beta\Delta z = \pi$,
+and with $v_p = 1/\sqrt{\mu\epsilon}$ its square root is the **grid
+dispersion relation**:
+
+$$\sin\frac{\omega\Delta t}{2} = S\sin\frac{\beta\Delta z}{2}.$$
+
+The shortest wave on the grid has $\beta\Delta z = \pi$,
 so its sine is 1, and for $S > 1$ it would need $\sin(\omega\Delta t/2) > 1$:
 $\omega$ becomes complex, and that wave grows without bound. The **Courant
 condition** $S \le 1$ prevents it. At $S = 1$ the two sines are equal,
@@ -165,7 +212,7 @@ quickly below about 15 cells per wavelength.
 ::::
 
 ::::{frame} Explore: The Courant Limit
-:class: viz-frame
+:class: viz-frame read-only
 
 :::{present}
 <iframe src="../../viz/fdtd-1d.html"
@@ -189,6 +236,8 @@ also gives $S$ in the dielectric, $S/\sqrt{\epsilon_{r2}}$.
 ::::
 
 ::::{frame} An Edge That Absorbs
+:class: read-only
+
 :::{present}
 At the left end the wave leaves toward $-z$, $E_x = f(t + z/v_p)$, so
 
@@ -200,7 +249,7 @@ $$\begin{aligned} E_x\big|^{n+1}_{0} = E_x\big|^{n}_{1} &+ \frac{v_p\Delta t - \
 The grid has to end, and a wave that reaches the end must leave without
 reflecting, as if the medium continued. At the left end every wave travels
 toward $-z$, so it has the form $f(t + z/v_p)$, and differentiating shows that
-it obeys the one-way equation on the slide. We write that equation with
+it obeys the one-way equation above. We write that equation with
 centered differences at $z = \Delta z/2$ and $t = (n + \tfrac{1}{2})\Delta t$,
 averaging the two nodes and the two time steps, at the point the figure marks:
 
@@ -215,7 +264,7 @@ the left gives
 
 $$\begin{aligned} &(v_p\Delta t + \Delta z)\ E_x\big|^{n+1}_{0} \\ &= (v_p\Delta t + \Delta z)\ E_x\big|^{n}_{1} \\ &+ (v_p\Delta t - \Delta z)\left(E_x\big|^{n+1}_{1} - E_x\big|^{n}_{0}\right), \end{aligned}$$
 
-and dividing by $v_p\Delta t + \Delta z$ gives the slide's **Mur boundary**.
+and dividing by $v_p\Delta t + \Delta z$ gives the **Mur boundary** above.
 The right end is its mirror image. At $S = 1$ the coefficient is zero and the
 end node copies its neighbor's previous value, which is exact for a wave that
 moves one cell per step.
@@ -225,13 +274,11 @@ moves one cell per step.
 :::{present}
 <img src="../../viz/img/L41-line.svg"
      alt="A strip of grid cells: a source and a probe in air on the left, the boundary, the dielectric of relative permittivity 4 on the right with a second probe, an optional layer just before the boundary, Mur ends, and arrows for the incident, reflected, and transmitted pulses"
-     style="max-width: 430px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
 
-Air meets $\epsilon_r = 4$, so $\eta_2 = \eta_1/2$:
+A pulse in air meets a dielectric of $\epsilon_r = 4$ at normal incidence.
 
-$$\Gamma = -\tfrac{1}{3}, \qquad \tau = \tfrac{2}{3}$$
-
-$$\vert\Gamma\vert^2 + \frac{\eta_1}{\eta_2}\vert\tau\vert^2 = 1$$
+Predict $\Gamma$ and $\tau$, and show that the reflected and transmitted powers add up to the incident power.
 :::
 
 Work these before the lab period. The pulse starts at the source, passes the
@@ -241,7 +288,11 @@ $\eta_2 = \eta_1/2$ gives
 
 $$\Gamma = \frac{\tfrac{1}{2} - 1}{\tfrac{1}{2} + 1} = -\frac{1}{3}, \qquad \tau = 1 + \Gamma = \frac{2}{3},$$
 
-and the power check is $\tfrac{1}{9} + 2\cdot\tfrac{4}{9} = 1$. A layer between
+and the power check, from Lesson 38, is
+
+$$\vert\Gamma\vert^2 + \frac{\eta_1}{\eta_2}\vert\tau\vert^2 = \frac{1}{9} + 2\cdot\frac{4}{9} = 1.$$
+
+A layer between
 the air and the dielectric acts as Lesson 7's section of transmission line: a
 quarter wavelength thick inside itself, it turns the dielectric's $\eta_2$ into
 $\eta_c^2/\eta_2$, which equals $\eta_1$ when $\eta_c = \sqrt{\eta_1\eta_2}$, so
@@ -259,6 +310,8 @@ below: a null at 1 GHz and $\vert\Gamma\vert < 0.1$ from about 0.82 to
 ::::
 
 ::::{frame} Two Dimensions, Two Polarizations
+:class: read-only
+
 :::{present}
 <img src="../../viz/img/L41-yee2d.svg"
      alt="One cell of the two-dimensional TE grid with x to the right and z down: E y at the grid nodes, H x halfway between nodes along z, H z halfway between nodes along x, with the grid spacing Delta marked"
@@ -313,16 +366,31 @@ $0.5/1.49 = 0.336$ in the acrylic, at 24 cells per free-space wavelength.
 ::::
 
 ::::{frame} The Simulation
+:class: big-figure
+
 :::{present}
 <picture>
 <source media="(max-width: 600px)" srcset="../../viz/img/L41-setup-phone.svg">
 <img src="../../viz/img/L41-setup.svg"
-     alt="A rectangle lined by an absorbing layer; a green source line near the top, with a Gaussian taper sketched on it, launches a beam at the angle theta i toward the boundary between medium 1 above and medium 2 below, and a faint arrow shows the beam it also launches upward into the absorbing layer; a reflected beam and a transmitted beam at theta t leave the boundary; two dashed lines, one above and one below the boundary, mark where the notebook measures power"
+     alt="A rectangle lined by an absorbing layer; a source line near the top, with a Gaussian taper sketched on it, launches a beam at the angle theta i toward the boundary between medium 1 above and medium 2 below, and a faint arrow shows the beam it also launches upward into the absorbing layer; a reflected beam and a transmitted beam at theta t leave the boundary; two dashed lines, one above and one below the boundary, mark where the notebook measures the power P"
      style="max-width: 880px; width: 100%; display: block; margin: 0 auto;">
 </picture>
-
-The source is $g(x)\sin\left(\omega t - \beta_1 x\sin\theta_i\right)$.
 :::
+:::{step} A source line launches a beam toward the boundary at $\class{q2}{\theta_i}$, and an absorbing layer removes whatever reaches the edges.
+:::
+:::{step} The grid steps the curl equations, and the reflected and transmitted beams appear with no boundary condition imposed.
+:::
+:::{step} The notebook adds up the time-average Poynting vector along each dashed line, which gives the power $\class{q1}{P}$ that crosses it.
+:::
+:::{step} The reflected fraction is $R = \vert\Gamma\vert^2$, the transmitted fraction is $T$, and every run checks that $R + T = 1$.
+:class: result
+:::
+
+The figure draws the beams in teal and, in purple, the two lines where the
+notebook measures power; Measuring Power, below, gives the measurement in
+full. The source is
+
+$$g(x)\sin\left(\omega t - \beta_1 x\sin\theta_i\right).$$
 
 A line of cells parallel to the boundary drives the field. Its Gaussian taper
 $g(x)$ makes a beam rather than an infinite plane wave, and its phase advances
@@ -353,6 +421,8 @@ beyond this course, and on the notebook's grid the layer reflects well under 1%.
 ::::
 
 ::::{frame} Measuring Power
+:class: read-only
+
 :::{present}
 <picture>
 <source media="(max-width: 600px)" srcset="../../viz/img/L41-separation-phone.svg">
@@ -381,6 +451,8 @@ every run checks that $R + T = 1$, which also tests the absorbing layer.
 ::::
 
 ::::{frame} Pre-Lab: Part B Predictions
+:class: read-only
+
 :::{present}
 | Quantity | Air onto acrylic, $n = 1.49$ |
 | :-- | :-- |
@@ -417,6 +489,8 @@ Lessons 39 and 40.
 ::::
 
 ::::{frame} Why a Beam Is Not a Plane Wave
+:class: read-only
+
 :::{present}
 <img src="../../viz/img/L41-beam-brewster.svg"
      alt="The TM reflection magnitude against angle from 30 to 75 degrees: the plane-wave curve falls to zero at the Brewster angle of 56.1 degrees, the curve averaged over a beam 2.5 wavelengths wide bottoms out near 0.04, and the notebook's FDTD points follow the beam curve"

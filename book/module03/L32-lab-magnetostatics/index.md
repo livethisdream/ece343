@@ -5,7 +5,7 @@ frame_view: true
 # L32 - Magnetostatics Lab
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Magnetostatics Lab</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today you compute the magnetic fields of Module 3 in Python, then wind a coil and measure its field.
 
 Module 3: Magnetostatics · Lesson 32
+
+<div class="title-hero"><img src="../../viz/img/L32-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -57,47 +59,39 @@ law for the long solenoid and added up loops for a finite one.
 
 ::::{frame} The Biot-Savart Law as a Sum
 :::{present}
-$$\mathbf{H} \approx \sum_{k=1}^{M} \frac{I\ \Delta\mathbf{l}_k\times\mathbf{R}_k}{4\pi R_k^3}$$
-
-- Each piece's current sits at its center.
-- More pieces, smaller error, as long as each piece is short compared with $R$.
+<img src="../../viz/img/L32-sum.svg"
+     alt="A straight wire carrying current I, split into M short pieces with a dot at the center of each. One piece carries the label I delta l sub k, its current element; the vector R sub k runs from its center to a field point, and the field H at the field point points into the page"
+     style="max-width: 500px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The notebook splits the wire into $M$ straight pieces and puts each piece's current element $\class{q1}{I\ \Delta\mathbf{l}_k}$ at the piece's center.
+:::
+:::{step} Each piece adds Lesson 28's field at the field point, with $\mathbf{R}_k$ drawn from the piece's center.
+$$\Delta\mathbf{H}_k = \frac{\class{q1}{I\ \Delta\mathbf{l}_k}\times\mathbf{R}_k}{4\pi R_k^3}$$
+:::
+:::{step} The sum over the $M$ pieces replaces Lesson 28's integral.
+:class: result
+$$\class{q2}{\mathbf{H}} \approx \sum_{k=1}^{M} \frac{\class{q1}{I\ \Delta\mathbf{l}_k}\times\mathbf{R}_k}{4\pi R_k^3}$$
+:::
+:::{takeaway}
+More pieces give a smaller error, as long as each piece is short compared with its distance $R_k$ to the field point.
 :::
 
 The notebook replaces Lesson 28's integral with a sum. It splits a wire into
 $M$ straight pieces, treats each piece's current element $I\ \Delta\mathbf{l}_k$
 as if it sat at the piece's center, and adds the contributions, with
-$\mathbf{R}_k$ the vector from that center to the field point. As $M$ grows the
-sum approaches the integral. The approximation is good only when a piece is
-short compared with its distance to the field point, so a point close to the
-wire needs more pieces; you measure how many in Part A1. NumPy evaluates each
-piece's contribution at every field point at once, so the only loop is over
-the pieces.
-::::
-
-::::{frame} Pre-Lab: Predictions
-:::{present}
-Flat coil: $N = 100$, $a = 2.0\ \text{cm}$, $I = 1.0\ \text{A}$
-
-$$B(z) = \frac{\mu_0 N I a^2}{2\left(a^2 + z^2\right)^{3/2}}$$
-
-| $z$ (cm) | 0 | 2 | 4 |
-| :-- | :-: | :-: | :-: |
-| $B$ (mT) | 3.14 | 1.11 | 0.281 |
-:::
-
-Work the predictions before the lab period. The coil's 100 turns sit close
-together, so on its axis they act like a single loop carrying $NI$.
-Lesson 28's on-axis field, multiplied by $N$ and by $\mu_0$ to give $B$, is the
-formula above. At the center,
-
-$$B(0) = \frac{\mu_0 N I}{2a} = \frac{(4\pi\times10^{-7})(100)(1.0)}{2(0.020)} = 3.14\ \text{mT},$$
-
-and at $z = a$ the factor $(a^2 + z^2)^{3/2}$ grows by $2^{3/2}$, so the field
-falls to 35% of its center value. The notebook also asks for the sensor's
-output and the coil's resistance; both are on later frames.
+$\mathbf{R}_k$ the vector from that center to the field point. The figure
+marks one piece's current element in purple and the field at the field point
+in teal; the gray lines run from the other pieces, whose fields the sum adds.
+As $M$ grows the sum approaches the integral. The approximation is good only
+when a piece is short compared with its distance to the field point, so a
+point close to the wire needs more pieces; you measure how many in Part A1.
+NumPy evaluates each piece's contribution at every field point at once, so
+the only loop is over the pieces.
 ::::
 
 ::::{frame} A Helmholtz Pair
+:class: read-only
+
 :::{present}
 Two loops at $z = \pm a/2$, each carrying $I$:
 
@@ -117,6 +111,8 @@ within 1% of its center value for $\vert z\vert < 0.62\ \text{cm}$.
 ::::
 
 ::::{frame} Gauss's Law for Magnetism on a Grid
+:class: read-only
+
 :::{present}
 Two long wires along $z$: $\partial/\partial z = 0$, so
 
@@ -139,6 +135,8 @@ counted the charge inside.
 ::::
 
 ::::{frame} The Loop's Cross Section
+:class: read-only
+
 :::{present}
 In the $x$–$z$ plane through the loop's axis, a grid misses $\partial H_y/\partial y$:
 
@@ -156,39 +154,67 @@ $\frac{1}{\rho}\frac{\partial(\rho H_\rho)}{\partial\rho} + \frac{\partial H_z}{
 Expanding the product gives the three terms above. In the $x$–$z$ plane,
 $\rho = \vert x\vert$ and $H_\rho$ is $H_x$ with the sign of $x$, so the grid's
 two terms supply $\partial H_\rho/\partial\rho$ and $\partial H_z/\partial z$
-and leave out $H_x/x$. Adding it makes the divergence vanish. This is the trap
-of Lesson 26 again: a grid in one plane gives the whole divergence only when
-the field does not change across the plane.
+and leave out $H_x/x$. Adding it makes the divergence vanish. Lesson 26 met
+the same limit: a grid in one plane gives the whole divergence only when the
+field does not change across the plane.
 ::::
 
 ::::{frame} How a Hall Sensor Measures B
-:::{present}
-$$\begin{aligned} q E_H &= q u B \\ V_H = E_H w &= u B w \\ I = n q u\ w t \ \Rightarrow\ V_H &= \frac{I B}{n q t} \end{aligned}$$
+:class: math-under
 
-Sensor output: $V = V_q + S B$
+:::{present}
+<img src="../../viz/img/L32-hall.svg"
+     alt="A thin slab of width w and thickness t. A bias current I runs along its length, the field B points up through its face, a carrier moving with velocity u curves toward the near edge, positive charge sits along the near edge and negative charge along the far edge, and the Hall voltage V sub H spans the width"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A field $\class{q2}{B}$ through the slab pushes the drifting carriers sideways, until the electric field $E_H$ of the piled-up charge pushes back as hard.
+$$q E_H = q u \class{q2}{B}$$
+:::
+:::{step} Across the width $w$, that electric field makes the **Hall voltage** $\class{q1}{V_H}$.
+$$\class{q1}{V_H} = E_H w = u \class{q2}{B} w$$
+:::
+:::{step} The bias current sets the drift velocity $u$, so the Hall voltage is proportional to $\class{q2}{B}$.
+:class: result
+$$I = n q u\ w t \ \Rightarrow\ \class{q1}{V_H} = \frac{I \class{q2}{B}}{n q t}$$
+:::
+:::{takeaway}
+The chip amplifies $V_H$ and adds an offset, so its output is $V = V_q + SB$, with $V_q \approx 2.5\ \text{V}$.
 :::
 
 A Hall sensor is a thin slab of semiconductor, of width $w$ and thickness $t$,
 carrying a bias current $I$. Its carriers, of charge $q$ and density $n$, drift
 at velocity $u$, and a field $B$ across the slab pushes them sideways with
-Lesson 28's force $q\mathbf{u}\times\mathbf{B}$. They pile up on one edge until
-the electric field $E_H$ of the piled-up charge pushes back just as hard, which
-gives the first line. Across the width that field makes the Hall voltage
-$V_H = uBw$. Lesson 27's $J = \rho_v u = nqu$, times the slab's cross section
-$wt$, gives the bias current, and solving it for $u$ gives the last line: the
-Hall voltage is proportional to $B$. The chip amplifies it and adds an offset,
-so its output is $V_q + SB$, with $V_q \approx 2.5\ \text{V}$ and a sensitivity
-$S$ of about $14\ \text{mV/mT}$ for the SS49E or $50\ \text{mV/mT}$ for the
-A1324. It responds only to the component of $\mathbf{B}$ through its face.
+Lesson 28's force $q\mathbf{u}\times\mathbf{B}$. The figure draws $B$ in teal,
+up through the slab's face, and a positive carrier curving toward the near
+edge. The carriers pile up on one edge until the electric field $E_H$ of the
+piled-up charge pushes back just as hard, which gives the first line. Across
+the width that field makes the Hall voltage $V_H = uBw$, in purple. Lesson
+27's $J = \rho_v u = nqu$, times the slab's cross section $wt$, gives the bias
+current, and solving it for $u$ gives the last line: the Hall voltage is
+proportional to $B$. The chip amplifies it and adds an offset, so its output
+is $V_q + SB$, with $V_q \approx 2.5\ \text{V}$ and a sensitivity $S$ of
+about $14\ \text{mV/mT}$ for the SS49E or $50\ \text{mV/mT}$ for the A1324.
+It responds only to the component of $\mathbf{B}$ through its face.
 ::::
 
 ::::{frame} The Coil You Wind
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L32-setup.svg"
-     alt="Side view of a coil of N turns wound on the end of a tube of radius a, with a Hall sensor on the coil's axis a distance z away, sliding along a ruler marked in centimeters, and the axial field B sub z"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
-
-$$B_z = \frac{V_\text{on} - V_\text{off}}{S}$$
+     alt="Side view of a coil of N turns wound on the end of a tube of radius a, with two leads carrying the current I to and from the supply. A Hall sensor on the coil's axis, a distance z away, slides along a ruler marked in centimeters. The axial field B sub z points along the axis"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} You wind 100 turns of magnet wire on a tube about 4 cm across, and slide the sensor along the coil's axis.
+:::
+:::{step} Set the supply's current limit to $1.0\ \text{A}$ first, and turn the current on only while you read. The coil warms within minutes.
+:::
+:::{step} At each position you read the sensor with the coil off, then on. The difference is the coil's field.
+:class: result
+$$\class{q2}{B_z} = \frac{V_\text{on} - V_\text{off}}{S}$$
+:::
+:::{takeaway}
+The offset $V_q$ and Earth's field, about $0.05\ \text{mT}$, are the same in both readings, so the difference is the coil's field alone.
 :::
 
 Each team winds 100 turns of 26 AWG magnet wire on a tube about 4 cm across,
@@ -199,10 +225,14 @@ readings, so the difference is the coil's field alone. At the center the coil's
 $3.14\ \text{mT}$ raises an SS49E's output by $14 \times 3.14 = 44\ \text{mV}$;
 at $z = 4\ \text{cm}$ the rise is $3.9\ \text{mV}$, still well above a
 millivolt meter's $0.1\ \text{mV}$ step. Part A's Biot-Savart sum, with your
-coil's measured radius, gives the curve to compare against.
+coil's measured radius, gives the curve to compare against. The coil warms
+while it carries current, so the supply's current limit and the time the
+current is on both matter; Heat and Safety, below, has the numbers.
 ::::
 
 ::::{frame} Heat and Safety
+:class: read-only
+
 :::{present}
 $$\ell = N\ 2\pi a = 12.6\ \text{m}, \qquad R = (12.6)(0.134) = 1.68\ \Omega$$
 
@@ -222,7 +252,39 @@ warm to hold. Magnet wire carries a coat of enamel that does not conduct, so san
 the last centimeter of each end to bare copper before you connect it.
 ::::
 
+::::{frame} Pre-Lab: Predictions
+:::{present}
+A flat coil of $N = 100$ turns and radius $a = 2.0\ \text{cm}$ carries $I = 1.0\ \text{A}$. Predict $B$ on its axis at $z = 0$, $2.0\ \text{cm}$, and $4.0\ \text{cm}$.
+
+<img src="../../viz/img/L32-prelab.svg"
+     alt="The coil seen edge-on, with its current out of the page at the top and into the page at the bottom, its radius a, and three points marked on its axis at z equals 0, 2 centimeters, and 4 centimeters"
+     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
+:::
+
+Work the predictions before the lab period. The coil's 100 turns sit close
+together, so on its axis they act like a single loop carrying $NI$.
+Lesson 28's on-axis field, multiplied by $N$ and by $\mu_0$ to give $B$, is
+
+$$B(z) = \frac{\mu_0 N I a^2}{2\left(a^2 + z^2\right)^{3/2}}$$
+
+At the center,
+
+$$B(0) = \frac{\mu_0 N I}{2a} = \frac{(4\pi\times10^{-7})(100)(1.0)}{2(0.020)} = 3.14\ \text{mT},$$
+
+and at $z = a$ the factor $(a^2 + z^2)^{3/2}$ grows by $2^{3/2}$, so the field
+falls to 35% of its center value.
+
+| $z$ (cm) | 0 | 2 | 4 |
+| :-- | :-: | :-: | :-: |
+| $B$ (mT) | 3.14 | 1.11 | 0.281 |
+
+The notebook also asks for the sensor's output and the coil's resistance; The
+Coil You Wind and Heat and Safety, above, work both.
+::::
+
 ::::{frame} Where Measurement and Prediction Differ
+:class: read-only
+
 :::{present}
 - The Hall element sits about a millimeter or two behind the sensor's face.
 - 100 turns make a band, so the effective radius exceeds the tube's.

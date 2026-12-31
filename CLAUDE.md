@@ -67,7 +67,7 @@ for a chart the instructor traces on, and `math-under`, which sets each
 step's equation under the figure and leaves the steps as words), and no more than
 two frames in a row share one (Neil, 2026-12-24: "does every slide have to
 have that exact same format?"). Frame titles may state the point in plain English.
-**L2 through L14, L17 through L25, L27 through L31, and L33 are in this format**, all with mixed layouts (L2 and L3 were
+**L2 through L33 and L41 are in this format**, all with mixed layouts (L2 and L3 were
 the pilot, L4 the sample for mixed layouts); the rest move a few lessons at a
 time, in lesson order (Neil, 2026-12-24). An example-problem frame is the
 statement alone with open space, because the instructor works it by hand with
@@ -76,6 +76,16 @@ the rules. The step and takeaway pieces of the shell (`book/_ext/frames.py`,
 `book/_static/frames.css`, `book/_static/frames.js`) were built here first, at
 Neil's direction ("343 first, as it's closest to the boat"), and still have
 to be copied to 444.
+
+**Lab pages present in 10 to 15 minutes** (Neil, 2026-12-30: "I don't want
+the slides to take more than 10 or 15 minutes to present"). A lab page
+(`LNN-lab-<slug>`: L15, L16, L26, L32, L41) presents at most eight beats: the
+title, the objectives, at most five content slides of three or four steps,
+and What's Next. `scripts/verify/budgets.py` holds the limit (`LAB_BEATS`) and
+`check_density.py` fails a lab page over it. Everything else stays on the page
+as `read-only` reading: equipment, safety, procedure, teams, the report, the
+packet or notebook links, and any concept past the five. At most one
+`Pre-Lab:` prediction is presented, as a statement with no answer.
 
 **The pen** (Neil, 2026-12-24: "a way to annotate the slides by hand ...
 another layer"). `book/_static/ink.js` lays a transparent canvas over each
@@ -97,7 +107,7 @@ as its last line. Heroes are purpose-made, one function a lesson in
 `scripts/graphics/hero_figures.py`: no labels, axes, or caption, mid-tone
 strokes on a transparent ground so they read on the light and the dark page,
 and plain paths (the first Lesson 2 hero was an 11 MB stream plot). **L2
-through L14, L17 through L25, L27 through L31, and L33 have heroes**; the others get theirs with the step-frame rollout.
+through L33 and L41 have heroes**; the others get theirs with the step-frame rollout.
 
 Lessons move to the 444 format one at a time. **L3 and L6 are the worked
 examples** (pilot, 2026-10-18): L3 for a lesson built on figures and a

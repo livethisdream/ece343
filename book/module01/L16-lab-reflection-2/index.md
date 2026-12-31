@@ -5,7 +5,7 @@ frame_view: true
 # L16 - Reflection and Transmission Coefficient Lab II
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Reflection and Transmission Coefficient Lab II</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today you identify a device you cannot see from what it reflects and what it passes.
 
 Module 1: Foundations · Lesson 16
+
+<div class="title-hero"><img src="../../viz/img/L16-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -33,6 +35,8 @@ recalibrate with SMA standards first.
 ::::
 
 ::::{frame} Where We Were
+:class: read-only
+
 :::{present}
 **Lesson 15**: calibrate, then measure $S_{11} = \Gamma$
 
@@ -54,9 +58,11 @@ wave that comes back.
 ::::
 
 ::::{frame} The Two Mismatches on the Chart
+:class: read-only
+
 :::{present}
 <img src="../../viz/img/L16-lab-loads.svg"
-     alt="A Smith chart. The 1 kilohm resistor is a single navy point on the real axis near the right edge, with a ray from the center. The 50 ohm resistor and 470 pF capacitor in series trace a green arc along the dashed r = 1 circle, from near the open at 50 kHz, through a marked point at 2 MHz with a ray from the center, to 5 MHz in the lower half"
+     alt="A Smith chart. The 1 kilohm resistor is a single navy point on the real axis near the right edge, with a ray from the center. The 50 ohm resistor and 470 pF capacitor in series trace a purple arc along the dashed r = 1 circle, from near the open at 50 kHz, through a marked point at 2 MHz with a ray from the center, to 5 MHz in the lower half"
      style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -76,9 +82,21 @@ the way to the center, the series match of Lesson 12.
 
 ::::{frame} A Two-Port Device
 :::{present}
-- Port 1 sends a wave of amplitude $a$ toward the DUT.
-- $S_{11}a$ comes back to port 1; $S_{21}a$ arrives at port 2.
-- Port 2 is a $50\ \Omega$ receiver, so nothing reflects from it.
+<img src="../../viz/img/L16-two-port.svg"
+     alt="The device under test, a box labeled DUT, sits on a line between port 1 on the left and port 2, a 50 ohm receiver, on the right. A navy arrow labeled a points from port 1 toward the DUT, a purple arrow labeled S11 a points from the DUT back to port 1, and a teal arrow labeled S21 a points from the DUT on to port 2"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Port 1 sends a wave of amplitude $a$ toward the device under test (DUT).
+:::
+:::{step} The DUT reflects part of that wave back to port 1, and the analyzer reports the ratio as $\class{q1}{S_{11}}$.
+$$\class{q1}{S_{11}} = \frac{\text{reflected wave}}{\text{incident wave}}$$
+:::
+:::{step} The part that gets through arrives at port 2, a $50\ \Omega$ receiver that reflects nothing, and that ratio is $\class{q2}{S_{21}}$.
+:class: result
+$$\class{q2}{S_{21}} = \frac{\text{transmitted wave}}{\text{incident wave}}$$
+:::
+:::{takeaway}
+$S_{11}$ is the $\Gamma$ you measured in Lesson 15. $S_{21}$ is the transmission coefficient of the whole device, which the lab packet writes as $T$.
 :::
 
 The DUT sits between the analyzer's two ports. Port 1 launches the incident
@@ -90,13 +108,25 @@ transmission coefficient for the whole device, the two-port counterpart of the
 $\tau = 1 + \Gamma$ of Lesson 6. The lab packet writes that coefficient as $T$.
 ::::
 
-::::{frame} What a Lossless Filter Must Do
+::::{frame} A Filter Reflects What It Rejects
+:class: math-under
+
 :::{present}
-Power in equals power out:
-
+<img src="../../viz/img/L16-power-balance.svg"
+     alt="The fraction of the incident power against frequency for a lossless low-pass filter. The transmitted fraction, the magnitude of S21 squared, in teal, starts at 1 and falls to 0. The reflected fraction, the magnitude of S11 squared, in purple, starts at 0 and rises to 1. At every frequency the two add to 1, marked by a dashed line"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A wave on a line of impedance $Z_0$ carries a power equal to its amplitude squared over $2Z_0$, the result of Lesson 7.
+:::
+:::{step} Inductors and capacitors dissipate almost nothing, so the power in equals the power reflected plus the power transmitted.
 $$\frac{\vert a\vert^2}{2Z_0} = \frac{\vert S_{11}a\vert^2}{2Z_0} + \frac{\vert S_{21}a\vert^2}{2Z_0}$$
-
-$$\vert S_{11}\vert^2 + \vert S_{21}\vert^2 = 1$$
+:::
+:::{step} We cancel the common factor $\vert a\vert^2/2Z_0$, and the two fractions add to 1 at every frequency.
+:class: result
+$$\class{q1}{\vert S_{11}\vert^2} + \class{q2}{\vert S_{21}\vert^2} = 1$$
+:::
+:::{takeaway}
+A lossless filter does not absorb the frequencies it rejects; it reflects them. Where $\vert S_{21}\vert$ falls, $\vert S_{11}\vert$ rises toward $0$ dB.
 :::
 
 A filter built from inductors and capacitors stores energy but dissipates
@@ -108,53 +138,93 @@ $\vert a\vert^2/2Z_0$, and get the result. A filter does not absorb the
 frequencies it rejects; it reflects them. Where $\vert S_{21}\vert$ is near
 $0$ dB, $\vert S_{11}\vert$ is low, and where $\vert S_{21}\vert$ falls,
 $\vert S_{11}\vert$ rises toward $0$ dB.
+
+The figure plots the two fractions for a lossless low-pass filter chosen as an
+illustration. It is not your DUT.
 ::::
 
 ::::{frame} Naming the Filter
+:class: figure-first
+
 :::{present}
+<img src="../../viz/img/L16-filter-types.svg"
+     alt="Four small plots of the magnitudes of S21, in teal, and S11, in purple, in dB against frequency. Low-pass: S21 is near 0 dB at low frequencies and falls at high ones. High-pass: S21 is near 0 dB at high frequencies only. Band-pass: S21 is near 0 dB in one band in the middle. Band-stop: S21 is near 0 dB everywhere but one band. In each plot S11 is low where S21 is near 0 dB and near 0 dB where S21 is low"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The **passband** is where $\class{q2}{\vert S_{21}\vert}$ sits near $0$ dB, and the **stopband** is where it falls far below.
+:::
+:::{step} The place of the passband on the frequency axis names the filter, so we sweep wide enough to see both bands.
+:::
+:::{step} $\class{q1}{\vert S_{11}\vert}$ mirrors $\class{q2}{\vert S_{21}\vert}$: it is low where the filter passes and near $0$ dB where it rejects.
+:::
+
 | $\vert S_{21}\vert$ near 0 dB at | Filter |
 | :-- | :-- |
 | low frequencies only | low-pass |
 | high frequencies only | high-pass |
 | one band in the middle | band-pass |
 | everywhere but one band | band-stop |
-:::
 
 The passband is where $\vert S_{21}\vert$ sits near $0$ dB, and the stopband is
 where it falls far below. Sweep wide enough to see both, then read the type off
 the blue $\vert S_{21}\vert$ trace. The yellow $\vert S_{11}\vert$ trace should
 mirror it, low where the filter passes and near $0$ dB where it rejects. A real
 filter has a little loss, so $\vert S_{21}\vert$ in the passband reads a
-fraction of a dB below zero.
+fraction of a dB below zero. The figures on this page draw $\vert S_{21}\vert$
+in teal and $\vert S_{11}\vert$ in purple; the NanoVNA draws them in blue and
+yellow.
 ::::
 
 ::::{frame} The Cutoff Frequency
 :::{present}
-Half the power gets through:
-
-$$\vert S_{21}\vert^2 = \frac{1}{2} \quad\Rightarrow\quad \vert S_{21}\vert = \frac{1}{\sqrt{2}} = 0.707$$
-
-$$20\log_{10} 0.707 = -3.01\ \text{dB}$$
+<img src="../../viz/img/L16-cutoff.svg"
+     alt="The magnitude of S21 in dB against frequency for a low-pass filter, in teal. The trace is flat at 0 dB in the passband and falls in the stopband. A purple dot marks the point where the trace is 3 dB below the passband level, and a dashed line drops from it to the frequency axis at the cutoff frequency f c"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The **cutoff frequency** $\class{q1}{f_c}$ is the edge of the passband, where the transmitted power falls to half its passband value.
+$$\class{q2}{\vert S_{21}\vert^2} = \frac{1}{2}$$
+:::
+:::{step} Power goes as the square of the wave amplitude, so half the power is an amplitude ratio of $1/\sqrt{2}$.
+$$\class{q2}{\vert S_{21}\vert} = \frac{1}{\sqrt{2}} = 0.707$$
+:::
+:::{step} We convert that ratio to decibels, which is why we call the cutoff the $-3$ dB point.
+:class: result
+$$20\log_{10} 0.707 = \class{q1}{-3.01\ \text{dB}}$$
+:::
+:::{takeaway}
+Move a marker along $\vert S_{21}\vert$ until it reads $3$ dB below the passband level. A band-pass or band-stop filter has two such points.
 :::
 
 The cutoff frequency is the edge of the passband, defined as the frequency
 where the transmitted power falls to half its passband value. Power goes as the
 square of the wave amplitude, so half the power means an amplitude ratio of
-$1/\sqrt{2}$. Converting with $20\log_{10}$ gives $-3$ dB, which is why the
-cutoff is called the $-3$ dB point. Set a marker on the $\vert S_{21}\vert$
+$1/\sqrt{2}$. Converting with $20\log_{10}$ gives $-3$ dB, which is why we
+call the cutoff the $-3$ dB point. Set a marker on the $\vert S_{21}\vert$
 trace and move it until it reads $3$ dB below the passband level. A band-pass
 or band-stop filter has two such points. For a lossless filter, the power
 balance puts $\vert S_{11}\vert$ at $-3$ dB at the same frequency.
 ::::
 
 ::::{frame} Reactance from the Smith Chart
-:::{present}
-The marker reports $Z = R + jX$ at frequency $f$, with $\omega = 2\pi f$.
+:class: big-figure
 
-| $X$ | Looks like | Element |
-| :-- | :-- | :-- |
-| $X < 0$ | a capacitor, $X = -\frac{1}{\omega C}$ | $C = -\frac{1}{\omega X}$ |
-| $X > 0$ | an inductor, $X = \omega L$ | $L = \frac{X}{\omega}$ |
+:::{present}
+<img src="../../viz/img/L16-reactance.svg"
+     alt="A Smith chart with the short at the left end of the real axis and the open at the right. The upper half has a purple tint and the label X greater than 0, inductive. The lower half has a teal tint and the label X less than 0, capacitive"
+     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The Smith chart marker reads the impedance the DUT presents at port 1, and we record it as $R + jX$ at the marker frequency $f$.
+$$Z = R + jX, \qquad \omega = 2\pi f$$
+:::
+:::{step} In the upper half of the chart $X$ is positive, so the DUT looks like an inductor at that frequency.
+$$\class{q1}{X = \omega L \quad\Rightarrow\quad L = \frac{X}{\omega}}$$
+:::
+:::{step} In the lower half $X$ is negative, so the DUT looks like a capacitor at that frequency.
+:class: result
+$$\class{q2}{X = -\frac{1}{\omega C} \quad\Rightarrow\quad C = -\frac{1}{\omega X}}$$
+:::
+:::{takeaway}
+The value holds at that one frequency. As the marker moves, the equivalent $L$ or $C$ changes, because a filter is a network of several elements.
 :::
 
 The Smith chart marker reads the impedance the DUT presents at port 1, and we
@@ -173,6 +243,8 @@ of several elements, not one.
 ::::
 
 ::::{frame} Example: Reading a Marker
+:class: read-only
+
 :::{present}
 | Marker | Element |
 | :-- | :-- |

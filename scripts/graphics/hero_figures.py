@@ -431,6 +431,71 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
+def l15():
+    """Lesson 15, the reflection lab: a handheld network analyzer whose screen
+    shows a Smith chart, with the trace of a load running along the rim, and
+    the cable that carries the wave out and back."""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 181)
+
+    def rounded(x0, y0, w, h, r, color, lw):
+        c = np.linspace(0, np.pi / 2, 16)
+        xs, ys = [], []
+        for cx, cy, a0 in ((x0 + w - r, y0 + h - r, 0), (x0 + r, y0 + h - r, np.pi / 2),
+                           (x0 + r, y0 + r, np.pi), (x0 + w - r, y0 + r, 3 * np.pi / 2)):
+            xs += list(cx + r * np.cos(a0 + c)); ys += list(cy + r * np.sin(a0 + c))
+        ax.plot(xs + xs[:1], ys + ys[:1], color=color, lw=lw, solid_joinstyle="round")
+
+    rounded(-1.5, -1.15, 2.6, 2.3, 0.22, to_rgba(BLUE, 0.9), 3.2)        # the case
+    rounded(-1.32, -0.97, 2.24, 1.94, 0.1, to_rgba(BLUE, 0.5), 1.8)      # the screen
+    # the chart on the screen
+    cx, rad = -0.2, 0.84
+    ax.plot(cx + rad * np.cos(t), rad * np.sin(t), color=to_rgba(BLUE, 0.8), lw=2.2)
+    ax.plot([cx - rad, cx + rad], [0, 0], color=to_rgba(BLUE, 0.4), lw=1.4)
+    for r in (0.4, 1.0, 2.5):
+        ax.plot(cx + rad * (r / (1 + r) + np.cos(t) / (1 + r)), rad * np.sin(t) / (1 + r),
+                color=to_rgba(BLUE, 0.36), lw=1.4)
+    u = np.linspace(0, 1, 70) ** 2 * 300
+    for x in (1.0, -1.0):
+        z = u + 1j * x
+        g = (z - 1) / (z + 1)
+        ax.plot(cx + rad * g.real, rad * g.imag, color=to_rgba(BLUE, 0.36), lw=1.4)
+    arc = np.linspace(0, -np.radians(74), 60)                            # the trace
+    ax.plot(cx + rad * np.cos(arc), rad * np.sin(arc), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.plot(cx + rad * np.cos(arc[-1]), rad * np.sin(arc[-1]), "o", ms=12, color=PURPLE)
+    # the two ports and the cable to the load
+    for y in (0.55, -0.55):
+        ax.plot([1.1, 1.3], [y, y], color=to_rgba(BLUE, 0.9), lw=7.0, solid_capstyle="butt")
+    s = np.linspace(0, 1, 80)
+    ax.plot(1.3 + 0.75 * np.sin(np.pi * s) + 0.05 * s, 0.55 + 1.05 * s ** 1.3 + 0.0 * s,
+            color=TEAL, lw=3.2, solid_capstyle="round")
+    ax.plot(1.35, 1.6, "o", ms=12, color=TEAL)
+    ax.set_xlim(-1.62, 2.2); ax.set_ylim(-1.5, 2.0)
+    save(fig, "L15-hero.svg")
+def l16():
+    """Lesson 16, the two-port lab: what a filter passes and what it sends
+    back, as the two traces on the analyzer's screen."""
+    fig, ax = plt.subplots(figsize=(6.4, 5.6))
+    ax.axis("off")
+    for x in np.linspace(0, 1, 9):
+        ax.plot([x, x], [0, 1], color=to_rgba(BLUE, 0.32), lw=1.3)
+    for y in np.linspace(0, 1, 7):
+        ax.plot([0, 1], [y, y], color=to_rgba(BLUE, 0.32), lw=1.3)
+    ax.plot([0, 1, 1, 0, 0], [0, 0, 1, 1, 0], color=to_rgba(BLUE, 0.9), lw=3.0, solid_joinstyle="round")
+    f = np.logspace(-0.45, 0.45, 240)
+    t = 1 / (1 + f ** 6)
+    x = np.linspace(0.03, 0.97, f.size)
+
+    def y(p):
+        return 0.88 + 10 * np.log10(p) / 27 * 0.76
+
+    ax.plot(x, y(1 - t), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.plot(x, y(t), color=TEAL, lw=5.0, solid_capstyle="round")
+    ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.03, 1.03)
+    save(fig, "L16-hero.svg")
+
+
 def l17():
     """Lesson 17, vector analysis: a sphere drawn by its coordinate curves,
     with one patch of its surface and the radius that reaches it."""
@@ -689,6 +754,35 @@ def l25():
     save(fig, "L25-hero.svg")
 
 
+def l26():
+    """Lesson 26, the electrostatics lab: the field of two opposite charges,
+    computed at every point of a grid. Teal for the field; purple for the
+    positive charge and blue for the negative one."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    g = np.linspace(-1, 1, 14)
+    X, Y = np.meshgrid(g, g)
+    ex, ey = np.zeros_like(X), np.zeros_like(Y)
+    for xq, q in ((-0.4, 1.0), (0.4, -1.0)):
+        r3 = np.hypot(X - xq, Y) ** 3
+        ex += q * (X - xq) / r3; ey += q * Y / r3
+    mag = np.hypot(ex, ey)
+    L = 0.115
+    for x, y, u, v in zip(X.ravel(), Y.ravel(), (ex / mag).ravel(), (ey / mag).ravel()):
+        if min(np.hypot(x + 0.4, y), np.hypot(x - 0.4, y)) < 0.12:
+            continue
+        a, b = np.array([x - 0.5 * L * u, y - 0.5 * L * v]), np.array([x + 0.5 * L * u, y + 0.5 * L * v])
+        n = np.array([-v, u])
+        ax.plot(*zip(a, b), color=TEAL, lw=1.7, alpha=0.85, solid_capstyle="round")
+        for s in (1, -1):
+            ax.plot(*zip(b, b - 0.38 * L * np.array([u, v]) + s * 0.2 * L * n), color=TEAL, lw=1.7,
+                    alpha=0.85, solid_capstyle="round")
+    ax.add_patch(Circle((-0.4, 0), 0.075, fc=PURPLE, ec="none", zorder=5))
+    ax.add_patch(Circle((0.4, 0), 0.075, fc=BLUE, ec="none", zorder=5))
+    ax.set_xlim(-1.1, 1.1); ax.set_ylim(-1.1, 1.1)
+    save(fig, "L26-hero.svg")
+
+
 def l27():
     """Lesson 27, current density: a free electron drifting through a lattice
     of ions. The ions are blue, the path of the electron purple, and the
@@ -806,6 +900,27 @@ def l31():
     save(fig, "L31-hero.svg")
 
 
+def l32():
+    """Lesson 32, the magnetostatics lab: a wound coil seen from the side,
+    its field along the axis falling with distance, and the points where the
+    Hall sensor reads it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    t = np.linspace(0, 2 * np.pi, 121)
+    for k, x0 in enumerate(np.linspace(-2.6, -1.9, 6)):                    # the turns
+        ax.plot(x0 + 0.34 * np.cos(t), 1.5 * np.sin(t) - 1.2, color=to_rgba(BLUE, 0.5 + 0.1 * k), lw=3.2)
+    ax.plot([-3.1, 3.3], [-1.2, -1.2], color=to_rgba(TEAL, 0.5), lw=1.8, dashes=(5, 4))   # the axis
+    z = np.linspace(0, 5.2, 120)
+    b = 3.6 / (1 + (z / 1.5) ** 2) ** 1.5                                   # the loop's field on its axis
+    ax.plot(z - 1.9, b - 1.2, color=TEAL, lw=4.0, solid_capstyle="round")
+    for zk in np.arange(0, 5.2, 0.75):
+        bk = 3.6 / (1 + (zk / 1.5) ** 2) ** 1.5
+        ax.plot([zk - 1.9, zk - 1.9], [-1.2, bk - 1.2], color=to_rgba(PURPLE, 0.4), lw=1.6)
+        ax.add_patch(Circle((zk - 1.9, bk - 1.2), 0.13, fc=PURPLE, ec="none", zorder=5))
+    ax.set_xlim(-3.2, 3.4); ax.set_ylim(-3.3, 3.3)
+    save(fig, "L32-hero.svg")
+
+
 def l33():
     """Lesson 33, Faraday's law: a changing field threading a loop, and the
     current it drives around the loop."""
@@ -832,7 +947,37 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
+def l41():
+    """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
+    nodes, and reflected and transmitted beams leave it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    g = np.arange(-3.5, 3.6, 0.5)
+    X, Y = np.meshgrid(g, g)
+    ax.plot(X.ravel(), Y.ravel(), "o", color=to_rgba(BLUE, 0.5), ms=3.6, mew=0)
+    ax.plot([-3.7, 3.7], [0, 0], color=PURPLE, lw=3.2, solid_capstyle="round")
+
+    def beam(ang, n, lam, r0, w, a0, a1):
+        """Wavefronts of a beam along the direction at `ang` from the +y
+        axis, starting r0 from the origin, fading from a0 to a1."""
+        d = np.array([np.sin(ang), np.cos(ang)])
+        p = np.array([d[1], -d[0]])
+        for i in range(n):
+            c = d * (r0 + i * lam)
+            a, b = c - w * p, c + w * p
+            al = a0 + (a1 - a0) * i / (n - 1)
+            ax.plot([a[0], b[0]], [a[1], b[1]], color=to_rgba(TEAL, al), lw=3.0, solid_capstyle="round")
+
+    ti = np.radians(45)
+    tt = np.arcsin(np.sin(ti) / 1.49)
+    beam(-ti, 7, 0.5, 1.35, 1.05, 0.95, 0.95)             # incident, from the upper left
+    beam(ti, 7, 0.5, 1.35, 1.05, 0.5, 0.5)                # reflected, the weaker beam
+    beam(np.pi - tt, 9, 0.5 / 1.49, 0.75, 1.05, 0.9, 0.6)  # transmitted, bent toward the normal
+    ax.set_xlim(-3.9, 3.9); ax.set_ylim(-3.9, 3.9)
+    save(fig, "L41-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L41": l41}
 
 
 if __name__ == "__main__":

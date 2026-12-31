@@ -48,7 +48,14 @@
     syncZoom();
   }
 
+  /* A page opens on its first frame. Before the reader has scrolled, a short
+     second frame can be more than half visible under a short title frame, and
+     the observer would name it the current frame, so the page opened one
+     frame down (Lesson 16's lab page, 2026-12-31). */
+  var scrolled = false;
+  deck.addEventListener('scroll', function () { scrolled = true; }, { passive: true, once: true });
   var io = new IntersectionObserver(function (entries) {
+    if (!scrolled) return;
     entries.forEach(function (e) {
       if (e.isIntersecting && e.intersectionRatio > 0.5) {
         setIndex(frames.indexOf(e.target));

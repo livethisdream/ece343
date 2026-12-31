@@ -41,11 +41,20 @@ BEAT_EXCEPTIONS = {
 }
 
 
+# A lab page is a pre-brief, not a lecture (Neil, 2026-12-30: "I don't want
+# the slides to take more than 10 or 15 minutes to present"). Eight beats:
+# the title, the objectives, at most five content slides, and What's Next.
+# Everything else on the page is `read-only`.
+LAB_BEATS = 8
+
+
 def beat_budget(lesson):
     """The beat budget for a page directory name such as 'L18-beam-steering' or 'L18-lab-beam-steering'."""
     for prefix, (n, _why) in BEAT_EXCEPTIONS.items():
         if lesson.startswith(prefix + "-") or lesson == prefix:
             return n
+    if "-lab-" in lesson:
+        return LAB_BEATS
     return BEATS
 
 

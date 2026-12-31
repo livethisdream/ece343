@@ -60,7 +60,7 @@ boundary between materials changes $\mathbf{H}$. Today we start from this field 
 up $\mathbf{H}$ along a closed path around the wire.
 ::::
 
-::::{frame} Circulation
+::::{frame} Adding Up H Around a Path
 :class: math-under
 
 :::{present}
@@ -68,12 +68,12 @@ up $\mathbf{H}$ along a closed path around the wire.
      alt="A closed path C traversed counterclockwise, with one short step dl marked on it. The field H leans away from the step, and a dotted line drops from its tip to the line of the step to mark its part along the step. The surface normal n-hat points out of the page."
      style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} We break the closed path $C$ into short steps $\class{q1}{d\mathbf{l}}$, each pointing in the direction of travel.
+:::{step} Moving charge creates a magnetic field that curls around it. We split a closed path $C$ into steps $\class{q1}{d\mathbf{l}}$ in the direction of travel.
 :::
 :::{step} Only the part of $\class{q2}{\mathbf{H}}$ along the step counts, and the dot product keeps that part.
 $$\class{q2}{\mathbf{H}}\cdot\class{q1}{d\mathbf{l}}$$
 :::
-:::{step} The **circulation** adds the steps. $\mathbf{H}$ is in A/m and $dl$ in m, so circulation is in amperes.
+:::{step} We add the steps around the whole path. $\mathbf{H}$ is in A/m and $dl$ in m, so the sum is in amperes.
 $$\oint_C \mathbf{H}\cdot d\mathbf{l}$$
 :::
 :::{step} The **right-hand rule** sets the normal of the surface inside $C$: the fingers curl along the path, and the thumb gives $\hat{\mathbf{n}}$.
@@ -83,15 +83,16 @@ $$\oint_C \mathbf{H}\cdot d\mathbf{l}$$
 Lesson 20 added the flux of $\mathbf{D}$ over a closed surface. Today we add $\mathbf{H}$ along a closed path.
 :::
 
-The **circulation** of $\mathbf{H}$ adds up the component of $\mathbf{H}$
-along a closed path $C$. We break the path into short steps $d\mathbf{l}$,
+Moving charge creates a magnetic field that curls around it, as Lesson 28
+found for a wire. To measure how much field curls around a current, we add up
+the component of $\mathbf{H}$ along a closed path $C$. We break the path into short steps $d\mathbf{l}$,
 each pointing in the direction of travel, and add $\mathbf{H}\cdot d\mathbf{l}$
 over every step. The figure draws $\mathbf{H}$ in teal and the step in purple.
 A field that runs along the path contributes $H\ dl$, and a
 field perpendicular to it contributes nothing. Since $\mathbf{H}$ is in A/m
-and $dl$ in meters, circulation has units of amperes. The circle on the
+and $dl$ in meters, the sum has units of amperes. The circle on the
 integral sign marks a closed path, the same notation Lesson 22 used for
-$\oint_C \mathbf{E}\cdot d\mathbf{l} = 0$. Circulation plays the part today
+$\oint_C \mathbf{E}\cdot d\mathbf{l} = 0$. This sum plays the part today
 that flux played in Lesson 20: there we added the part of $\mathbf{D}$ normal
 to a closed surface, and here we add the part of $\mathbf{H}$ along a closed
 path.
@@ -104,10 +105,10 @@ $\hat{\mathbf{n}}$ points out of the page. Lesson 17 used the same convention
 for Stokes' theorem. It is the
 rule of Lesson 28 seen from the other side: with the right thumb along a
 current through the surface, the fingers curl the way $\mathbf{H}$ circles it,
-so a current along the normal gives a positive circulation.
+so a current along the normal gives a positive sum.
 ::::
 
-::::{frame} Circulation Follows Angle
+::::{frame} Only the Angle Matters
 :class: big-figure
 
 :::{present}
@@ -168,19 +169,18 @@ $$\oint_C \mathbf{H}\cdot d\mathbf{l} = I_\text{encl}$$
 :::
 
 Now we go all the way around. If the wire is **inside** $C$, the angle as seen
-from the wire grows steadily by $2\pi$, and the circulation is exactly $I$. A
+from the wire grows steadily by $2\pi$, and the sum around the path is exactly $I$. A
 lumpy path can double back, so that a ray from the wire crosses it three
 times, forward, backward, and forward, and the extra pair cancels. If
 the wire is **outside**, as in the second figure, the angle shrinks along
 the near side of the path, in teal, and grows by the same amount along the
-far side, in purple. The total angle is zero, and so is the circulation.
+far side, in purple. The total angle is zero, and so is the sum.
 
-A collection of straight currents is a sum, and the circulation of the sum is
-the sum of the circulations. Currents that pass through the path contribute
+The fields of a collection of straight currents add, so their sums around
+the path add too. Currents that pass through the path contribute
 their current, and currents outside it contribute nothing. The result is
-**Ampere's law**: the
-circulation of $\mathbf{H}$ around any closed path equals the current
-enclosed, $I_\text{encl}$. Nothing about the shape or size of the path
+**Ampere's law**: $\mathbf{H}$ added up around any closed path equals the current
+through it, $I_\text{encl}$. Nothing about the shape or size of the path
 appears in the result.
 ::::
 
@@ -232,7 +232,7 @@ second term for currents that change with time.
         width="100%" height="475"
         style="border: 1px solid #cddce9; border-radius: 6px;"
         loading="lazy"
-        title="A closed path near two straight currents perpendicular to the page, with the enclosed current and the computed circulation"
+        title="A closed path near two straight currents perpendicular to the page, with the enclosed current and the computed sum of H around the path"
         data-autosize>
 </iframe>
 :::
@@ -243,10 +243,10 @@ purple where $\mathbf{H}$ runs along the direction of travel and teal where it
 runs against it, and it is thicker where the component along the path is
 larger. The middle readout is the line integral, computed numerically in 2000
 steps around the path. Grow the circle,
-and its length rises while the circulation holds at 3.00 A. Switch to the
+and its length rises while the sum holds at 3.00 A. Switch to the
 lumpy path, and $\mathbf{H}$ varies along every part of it, but the total does
 not change. Slide the path until it also encloses the $2$ A current, and the
-circulation drops to 1.00 A; slide it off both currents, and purple and teal
+sum drops to 1.00 A; slide it off both currents, and purple and teal
 cancel to zero.
 ::::
 
@@ -326,7 +326,7 @@ comes out of the page, so $\mathbf{H}$, in teal, runs counterclockwise.
 The matching path is a circle of radius $\rho$ centered on the wire, drawn in
 purple with one step $d\mathbf{l}$ marked. On it,
 $\mathbf{H}$ is tangent and constant, and the step from Lesson 17 is
-$\rho\ d\phi$ along $\hat{\boldsymbol{\phi}}$. The circulation is $H_\phi$ times
+$\rho\ d\phi$ along $\hat{\boldsymbol{\phi}}$. The sum around it is $H_\phi$ times
 the circumference $2\pi\rho$, and the circle encloses the whole current $I$.
 Dividing recovers the Biot-Savart result of Lesson 28 without an integral
 along the wire. Lesson 20 recovered the field of a line charge the same way,
@@ -380,7 +380,7 @@ $B$ against distance, with the value at 1 cm in teal.
      alt="Cross section of a round wire of radius a that carries a uniform current out of the page. A circular Amperian path C of radius rho lies inside the wire. Darker shading marks the current the path encloses, and H runs counterclockwise along the path."
      style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} The symmetry is the line current's, so we use the same circle, and the circulation is $H_\phi$ times its circumference.
+:::{step} The symmetry is the line current's, so we use the same circle, and the sum around it is $H_\phi$ times its circumference.
 $$\oint_C \mathbf{H}\cdot d\mathbf{l} = \class{q1}{2\pi\rho}\ H_\phi$$
 :::
 :::{step} The current density is $J = I/(\pi a^2)$. For $\rho < a$ the circle encloses the flux of $\mathbf{J}$ through the disk inside it.
@@ -491,10 +491,10 @@ a line current that carries the same $6$ A.
 ::::{frame} The Point Form
 :class: chain
 
-:::{step} **Stokes' theorem**, from Lesson 17, turns the circulation around $C$ into the flux of the curl through $S$.
+:::{step} **Stokes' theorem**, from Lesson 17, turns the sum of $\mathbf{H}$ around $C$ into the flux of the curl through $S$.
 $$\oint_C \mathbf{H}\cdot d\mathbf{l} = \int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s}$$
 :::
-:::{step} Ampere's law says the same circulation is the flux of $\mathbf{J}$ through $S$, so the two surface integrals are equal.
+:::{step} Ampere's law says the same sum is the flux of $\mathbf{J}$ through $S$, so the two surface integrals are equal.
 $$\int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s} = \int_S \mathbf{J}\cdot d\mathbf{s}$$
 :::
 :::{step} That holds for every surface, however small, so the integrands are equal at every point. This is the **point form**.
@@ -502,21 +502,21 @@ $$\int_S \left(\nabla\times\mathbf{H}\right)\cdot d\mathbf{s} = \int_S \mathbf{J
 $$\nabla\times\mathbf{H} = \mathbf{J}$$
 :::
 :::{takeaway}
-In Lesson 17 the curl was the circulation around a small loop, per unit area. Ampere's law says that for $\mathbf{H}$ it equals the current density.
+Where current flows, $\mathbf{H}$ curls. The curl of $\mathbf{H}$ at a point equals the current density there.
 :::
 
 The integral form relates the field on a path to the current through a whole
 surface. To get a statement about a single point, we use **Stokes' theorem**
-from Lesson 17, which turns the circulation around $C$ into the flux of the
+from Lesson 17, which turns the sum of $\mathbf{H}$ around $C$ into the flux of the
 curl through any surface $S$ bounded by $C$. Ampere's law says the same
-circulation equals the flux of $\mathbf{J}$ through the same surface, so the
+sum equals the flux of $\mathbf{J}$ through the same surface, so the
 two surface integrals are equal. That is true for every surface, however
 small, and wherever we put it. If $\nabla\times\mathbf{H}$ and $\mathbf{J}$
 differed at some point, a small surface around that point would make the two
 integrals differ, so the integrands must be equal everywhere. The result is
 the **point form** of Ampere's law: the curl of $\mathbf{H}$ at a point equals
-the current density at that point. Lesson 17 described the curl as the
-circulation around a small loop, per unit area, and the point form is
+the current density at that point. Lesson 17 defined the curl as the
+sum around a small loop, per unit area, and the point form is
 Ampere's law for that loop. Where there is no current,
 $\nabla\times\mathbf{H} = 0$, even if $\mathbf{H}$ itself is large.
 
@@ -548,7 +548,7 @@ $$\class{q1}{\frac{1}{\rho}\frac{d}{d\rho}\left(\frac{I\rho^2}{2\pi a^2}\right) 
 $$\class{q2}{\frac{1}{\rho}\frac{d}{d\rho}\left(\frac{I}{2\pi}\right) = 0}$$
 :::
 :::{takeaway}
-Outside the wire the field lines still curve, but the circulation around a small loop there is zero, and so is the curl.
+Outside the wire the field lines still curve, but $\mathbf{H}$ adds up to zero around a small loop there, so the curl is zero.
 :::
 
 We check the point form against the round wire. Lesson 17 gives the curl in
@@ -561,8 +561,8 @@ point form requires. Outside, $\rho H_\phi = I/2\pi$ is a constant, and the
 curl is zero, as it must be where there is no current. The figure plots
 $H_\phi$ above its curl, with the wire's interior in purple and the outside in
 teal. Curved field lines do
-not by themselves mean a nonzero curl: the curl measures the circulation around
-a small loop at the point, and outside the wire that circulation is zero.
+not by themselves mean a nonzero curl: the curl measures the sum around
+a small loop at the point, and outside the wire that sum is zero.
 ::::
 
 ::::{frame} Any Steady Current
@@ -681,12 +681,12 @@ law would fail.
 
 The two laws are built the same way. Gauss's law adds up the flux of
 $\mathbf{D}$ over a closed surface and counts the charge in the volume inside
-it; Ampere's law adds up the circulation of $\mathbf{H}$ around a closed path
+it; Ampere's law adds up $\mathbf{H}$ around a closed path
 and counts the current through the surface it bounds. Each turns into a point
 form through one of the two theorems of Lesson 17: the divergence theorem for
 Gauss's law and Stokes' theorem for Ampere's law. The point forms differ in
 which derivative carries the source. Divergence measures field leaving a point, so
-charge appears in the divergence of $\mathbf{D}$; curl measures circulation
+charge appears in the divergence of $\mathbf{D}$; curl measures how a field curls
 around a point, so current appears in the curl of $\mathbf{H}$.
 ::::
 
@@ -695,8 +695,8 @@ around a point, so current appears in the curl of $\mathbf{H}$.
 
 | Symbol / idea | What it is | Result |
 | :-- | :-- | :-- |
-| Circulation | $\oint_C \mathbf{H}\cdot d\mathbf{l}$, direction set by the right-hand rule | amperes |
-| Ampere's law | Circulation around a closed path equals the current through it | $\oint_C \mathbf{H}\cdot d\mathbf{l} = I_\text{encl}$ |
+| $\mathbf{H}$ added up around a path | $\oint_C \mathbf{H}\cdot d\mathbf{l}$, direction set by the right-hand rule | amperes |
+| Ampere's law | $\mathbf{H}$ added up around a closed path equals the current through it | $\oint_C \mathbf{H}\cdot d\mathbf{l} = I_\text{encl}$ |
 | Why it holds | A line current gives $I/2\pi$ per radian swept | $2\pi$ inside, 0 outside |
 | Line current | Circle; $\mathbf{H}$ along $\hat{\boldsymbol{\phi}}$ | $H = \frac{I}{2\pi\rho}$ |
 | Round wire, radius $a$ | Grows inside, line-current field outside | $\frac{I\rho}{2\pi a^2}$, then $\frac{I}{2\pi\rho}$ |

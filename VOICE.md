@@ -259,7 +259,7 @@ second clause, it is two slides or it is too long.
 
 > **Before:** Curl Is the Circulation Around a Small Loop, per Unit Area
 >
-> **After:** Curl Is Circulation
+> **After:** Curl Measures How a Field Curls
 
 A noun-phrase title is still right where the frame has no single point to
 state: "Learning Objectives", "Where We Were", "Summary", "What's Next", and
@@ -616,6 +616,31 @@ terms and draw the same parts in `PURPLE` and `TEAL`. Label the figure with
 the term as the equation writes it ($j\sin\theta$, not $\sin\theta$), and
 show in the figure anything a step refers to. Two colored quantities a frame
 at most.
+
+### 29. Say a law by what happens, before its math name
+
+Neil, 2026-12-30, of "the circulation of H": "the line integral and the
+circulation are technically true, but they aren't intuitive and don't connect
+to the physical meaning." A law is stated first by what causes what, in words
+a cadet can picture, and then by the amount.
+
+- Ampere's law: "Moving charge creates a magnetic field that curls around it"
+  (Neil's sentence). The amount: "$\mathbf{H}$ added up around any closed
+  path equals the current through it." Point form: "Where current flows,
+  $\mathbf{H}$ curls."
+- Faraday's law: "A changing magnetic field creates an electric field that
+  curls around it." The amount is the EMF.
+- Do not write "circulation". Write "$\mathbf{H}$ added up around the path"
+  or "the sum around the path". A field that goes around a point "curls
+  around" it; "curl" is the one word the cadets carry forward.
+- "Line integral" is the name of the operation and is fine where the page is
+  about computing one. It is not how a law is stated.
+
+> **Before:** Ampere's law equates the circulation of H around C to the
+> current through any surface with that edge.
+>
+> **After:** Ampere's law: the H that curls around C adds up to the current
+> through any surface with that edge.
 
 ## What he does *not* want changed
 

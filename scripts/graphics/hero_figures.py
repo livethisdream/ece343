@@ -753,7 +753,86 @@ def l29():
     save(fig, "L29-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29}
+def l30():
+    """Lesson 30, Ampere's law applied: a solenoid cut along its axis, the
+    field lines that run through it and return outside, and the rectangular
+    path that gives the field inside."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n = 161
+    z = np.linspace(-3.4, 3.4, n); y = np.linspace(-3.4, 3.4, n)
+    Z, Y = np.meshgrid(z, y)
+    ph = (np.arange(180) + 0.5) * 2 * np.pi / 180
+    rho = np.abs(Y)
+    zs = np.linspace(-1.8, 1.8, 10)                      # the turns
+    psi = np.zeros_like(Z)
+    for z0 in zs:                                        # the flux function of each turn
+        r = np.sqrt(rho[..., None] ** 2 + 1 + (Z[..., None] - z0) ** 2 - 2 * rho[..., None] * np.cos(ph))
+        psi += rho * (np.cos(ph) / r).sum(-1) * 2 * np.pi / 180
+    top = psi[n // 2 + 8, n // 2]
+    for f, al in ((0.12, 0.5), (0.3, 0.6), (0.55, 0.75), (0.85, 0.9), (1.25, 1.0), (1.8, 1.0)):
+        ax.contour(Z, Y, psi, levels=[f * top], colors=[to_rgba(TEAL, al)], linewidths=2.2)
+    ax.plot([-3.4, 3.4], [0, 0], color=to_rgba(TEAL, 0.9), lw=2.2)
+    ax.fill([1.0, 1.0, 1.36], [-0.14, 0.14, 0], color=TEAL, lw=0)           # the field's direction
+    ax.plot([-0.6, 0.6, 0.6, -0.6, -0.6], [0.45, 0.45, 1.75, 1.75, 0.45], color=PURPLE, lw=5.0,
+            solid_joinstyle="round")
+    for z0 in zs:
+        ax.add_patch(Circle((z0, 1.0), 0.13, fc=BLUE, ec="none", zorder=5))
+        ax.add_patch(Circle((z0, -1.0), 0.13, fc=BLUE, ec="none", zorder=5))
+    ax.set_xlim(-3.4, 3.4); ax.set_ylim(-3.4, 3.4)
+    save(fig, "L30-hero.svg")
+
+
+def l31():
+    """Lesson 31, magnetic boundary conditions: lines of B drawn into an iron
+    cylinder. They are purple in the air, where they bend to meet the surface
+    almost along the normal, and teal in the iron, where they run straight.
+    The lines are contours of the flux function of the exact solution (see
+    l31_figures.py, iron())."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    box, a, mur = 3.0, 1.45, 1000.0
+    alpha = (1 - mur) / (1 + mur)
+    x, y = np.meshgrid(np.linspace(-box, box, 241), np.linspace(-box, box, 241))
+    r = np.maximum(np.hypot(x, y), 1e-9)
+    out = (r - alpha * a**2 / r) * y / r
+    ins = 2 * mur / (1 + mur) * y
+    levels = np.arange(-2.8, 2.81, 0.4)
+    ax.contour(x, y, np.where(r >= a, out, np.nan), levels=levels, colors=[PURPLE], linewidths=2.2, alpha=0.9, linestyles="solid")
+    ax.contour(x, y, np.where(r <= a, ins, np.nan), levels=levels, colors=[TEAL], linewidths=2.2, alpha=0.9, linestyles="solid")
+    t = np.linspace(0, 2 * np.pi, 181)
+    ax.plot(a * np.cos(t), a * np.sin(t), color=BLUE, lw=3.0)
+    ax.set_xlim(-box, box); ax.set_ylim(-box, box)
+    save(fig, "L31-hero.svg")
+
+
+def l33():
+    """Lesson 33, Faraday's law: a changing field threading a loop, and the
+    current it drives around the loop."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    a, b = 2.3, 0.8
+    th = np.linspace(0, np.pi, 121)
+    # the far half of the loop, behind the field lines
+    ax.plot(a * np.cos(th), b * np.sin(th), color=to_rgba(PURPLE, 0.55), lw=4.0, solid_capstyle="round")
+    y = np.linspace(-2.9, 2.9, 121)
+    for k, x0 in enumerate((-1.5, -0.75, 0.0, 0.75, 1.5)):
+        x = x0 * (1 + 0.16 * y ** 2)
+        al = 0.9 - 0.12 * abs(k - 2)
+        ax.plot(x, y, color=to_rgba(TEAL, al), lw=2.6)
+        for i in (88, 30):
+            dx, dy = x[i + 1] - x[i], y[i + 1] - y[i]
+            n = np.hypot(dx, dy); dx, dy = dx / n, dy / n
+            ax.fill([x[i] + 0.22 * dx, x[i] - 0.11 * dy, x[i] + 0.11 * dy],
+                    [y[i] + 0.22 * dy, y[i] + 0.11 * dx, y[i] - 0.11 * dx], color=to_rgba(TEAL, al), lw=0)
+    # the near half, in front, with the direction of the induced current
+    ax.plot(a * np.cos(-th), b * np.sin(-th), color=PURPLE, lw=5.5, solid_capstyle="round")
+    ax.fill([-0.3, 0.12, 0.12], [-b, -b + 0.24, -b - 0.24], color=PURPLE, lw=0)
+    ax.set_xlim(-3.9, 3.9); ax.set_ylim(-3.9, 3.9)
+    save(fig, "L33-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
 
 
 if __name__ == "__main__":

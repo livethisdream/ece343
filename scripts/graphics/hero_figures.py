@@ -947,7 +947,37 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33}
+def l41():
+    """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
+    nodes, and reflected and transmitted beams leave it."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    g = np.arange(-3.5, 3.6, 0.5)
+    X, Y = np.meshgrid(g, g)
+    ax.plot(X.ravel(), Y.ravel(), "o", color=to_rgba(BLUE, 0.5), ms=3.6, mew=0)
+    ax.plot([-3.7, 3.7], [0, 0], color=PURPLE, lw=3.2, solid_capstyle="round")
+
+    def beam(ang, n, lam, r0, w, a0, a1):
+        """Wavefronts of a beam along the direction at `ang` from the +y
+        axis, starting r0 from the origin, fading from a0 to a1."""
+        d = np.array([np.sin(ang), np.cos(ang)])
+        p = np.array([d[1], -d[0]])
+        for i in range(n):
+            c = d * (r0 + i * lam)
+            a, b = c - w * p, c + w * p
+            al = a0 + (a1 - a0) * i / (n - 1)
+            ax.plot([a[0], b[0]], [a[1], b[1]], color=to_rgba(TEAL, al), lw=3.0, solid_capstyle="round")
+
+    ti = np.radians(45)
+    tt = np.arcsin(np.sin(ti) / 1.49)
+    beam(-ti, 7, 0.5, 1.35, 1.05, 0.95, 0.95)             # incident, from the upper left
+    beam(ti, 7, 0.5, 1.35, 1.05, 0.5, 0.5)                # reflected, the weaker beam
+    beam(np.pi - tt, 9, 0.5 / 1.49, 0.75, 1.05, 0.9, 0.6)  # transmitted, bent toward the normal
+    ax.set_xlim(-3.9, 3.9); ax.set_ylim(-3.9, 3.9)
+    save(fig, "L41-hero.svg")
+
+
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L41": l41}
 
 
 if __name__ == "__main__":

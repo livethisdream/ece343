@@ -947,6 +947,80 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
+def l34():
+    """Lesson 34, Maxwell's equations: a chain of linked loops, electric and
+    magnetic by turns, each one curling around the next."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    r, d, n = 1.25, 1.5, 5
+    al = np.arccos(d / (2 * r))                  # where neighboring rings cross
+    g = np.radians(11)                           # half the gap where a ring passes under
+    rot = np.radians(24)
+    c, s = np.cos(rot), np.sin(rot)
+    for k in range(n):
+        cx = (k - (n - 1) / 2) * d
+        col = TEAL if k % 2 == 0 else PURPLE
+        gaps = []
+        if k < n - 1:
+            gaps.append(al)                      # under the next ring at the upper crossing
+        if k > 0:
+            gaps.append(np.pi + al)              # under the previous ring at the lower one
+        edges = sorted(gaps)
+        arcs = [(e + g, nxt - g) for e, nxt in zip(edges, edges[1:] + [edges[0] + 2 * np.pi])]
+        for a0, a1 in arcs:
+            th = np.linspace(a0, a1, 90)
+            x, y = cx + r * np.cos(th), r * np.sin(th)
+            ax.plot(c * x - s * y, s * x + c * y, color=col, lw=5.0, solid_capstyle="round")
+        # one arrowhead a ring, counterclockwise, midway between the two crossings
+        a = al + np.pi / 2
+        p0 = np.array([cx + r * np.cos(a), r * np.sin(a)])
+        u, v = np.array([-np.sin(a), np.cos(a)]), np.array([np.cos(a), np.sin(a)])
+        tri = np.array([p0 + 0.26 * u, p0 - 0.14 * u + 0.22 * v, p0 - 0.14 * u - 0.22 * v])
+        ax.fill(c * tri[:, 0] - s * tri[:, 1], s * tri[:, 0] + c * tri[:, 1], color=col, lw=0)
+    ax.set_xlim(-4.6, 4.6); ax.set_ylim(-4.6, 4.6)
+    save(fig, "L34-hero.svg")
+def l35():
+    """Lesson 35, the source-free equations: loops of H and E linked like a
+    chain, each field curling around the other, fading as they go."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    th = np.linspace(0, np.pi, 91)
+    full = np.linspace(0, 2 * np.pi, 181)
+    c, s = np.cos(np.radians(28)), np.sin(np.radians(28))
+
+    def put(x, y, x0):
+        """Place a link of the chain along a line that climbs to the right."""
+        return (x0 + x) * c - y * s, (x0 + x) * s + y * c
+
+    flat = [(-4.5, 0.95), (-1.5, 0.75), (1.5, 0.55), (4.5, 0.35)]
+    up = [(-3.0, 0.85), (0.0, 0.65), (3.0, 0.45)]
+    a, b, ex, ey = 1.12, 0.4, 1.0, 1.4
+    for x0, al in flat:
+        ax.plot(*put(a * np.cos(th), b * np.sin(th), x0), color=to_rgba(PURPLE, 0.55 * al), lw=3.0,
+                solid_capstyle="round")
+    for x0, al in up:
+        ax.plot(*put(ex * np.cos(full), ey * np.sin(full), x0), color=to_rgba(TEAL, al), lw=4.6)
+    for x0, al in flat:
+        ax.plot(*put(a * np.cos(th), -b * np.sin(th), x0), color=to_rgba(PURPLE, al), lw=5.0,
+                solid_capstyle="round")
+    ax.set_xlim(-5.6, 5.6); ax.set_ylim(-5.6, 5.6)
+    save(fig, "L35-hero.svg")
+def l36():
+    """Lesson 36, plane waves in lossy media: a wave that decays as it
+    travels, inside the envelope that sets its skin depth."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.axis("off")
+    z = np.linspace(0, 3.2, 900)
+    env = np.exp(-z / 1.25)
+    ax.plot(z, env, color=PURPLE, lw=2.2, ls=(0, (6, 4)))
+    ax.plot(z, -env, color=PURPLE, lw=2.2, ls=(0, (6, 4)))
+    ax.plot(z, env * np.cos(2 * np.pi * z / 0.62), color=TEAL, lw=4.0,
+            solid_capstyle="round")
+    ax.plot([0, 3.2], [0, 0], color=BLUE, lw=1.2, alpha=0.5)
+    ax.set_xlim(-0.05, 3.25); ax.set_ylim(-1.7, 1.7)
+    save(fig, "L36-hero.svg")
+
+
 def l41():
     """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
     nodes, and reflected and transmitted beams leave it."""
@@ -977,7 +1051,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L41": l41}
 
 
 if __name__ == "__main__":

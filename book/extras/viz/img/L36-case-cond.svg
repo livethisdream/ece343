@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="272.09875pt" height="198.628789pt" viewBox="0 0 272.09875 198.628789" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-31T16:00:12.193584</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 198.628789 
+L 272.09875 198.628789 
+L 272.09875 0 
+L 0 0 
+L 0 198.628789 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 10.8075 144.36 
+L 256.3275 144.36 
+L 256.3275 5.76 
+L 10.8075 5.76 
+L 10.8075 144.36 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m36e7611413" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5b6573; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m36e7611413" x="10.8075" y="144.36" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="10.8075" y="166.86" transform="rotate(-0 10.8075 166.86)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m36e7611413" x="133.5675" y="144.36" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="133.5675" y="166.86" transform="rotate(-0 133.5675 166.86)">λ</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m36e7611413" x="256.3275" y="144.36" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="256.3275" y="166.86" transform="rotate(-0 256.3275 166.86)">2λ</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="133.5675" y="189.250625" transform="rotate(-0 133.5675 189.250625)">depth z</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_4">
+    <path d="M 10.8075 14.79913 
+L 12.992328 21.174636 
+L 15.177155 26.875623 
+L 17.361983 31.973455 
+L 19.54681 36.531944 
+L 21.731638 40.608152 
+L 23.916466 44.253103 
+L 26.101293 47.512425 
+L 28.559224 50.768841 
+L 31.017155 53.640314 
+L 33.475086 56.172349 
+L 35.933017 58.40507 
+L 38.664052 60.577715 
+L 41.395086 62.466937 
+L 44.399224 64.261708 
+L 47.403362 65.800686 
+L 50.680603 67.230538 
+L 54.230948 68.531484 
+L 58.054397 69.691827 
+L 62.150948 70.707208 
+L 66.793707 71.627835 
+L 71.982672 72.428355 
+L 77.990948 73.125028 
+L 85.091638 73.714636 
+L 93.557845 74.187728 
+L 104.481983 74.561312 
+L 119.229569 74.825567 
+L 141.897155 74.986521 
+L 189.417155 75.053545 
+L 256.3275 75.05979 
+L 256.3275 75.05979 
+" clip-path="url(#pdf29be495a)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #8e3a80; stroke-width: 1.8"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 10.8075 135.32087 
+L 12.992328 128.945364 
+L 15.177155 123.244377 
+L 17.361983 118.146545 
+L 19.54681 113.588056 
+L 21.731638 109.511848 
+L 23.916466 105.866897 
+L 26.101293 102.607575 
+L 28.559224 99.351159 
+L 31.017155 96.479686 
+L 33.475086 93.947651 
+L 35.933017 91.71493 
+L 38.664052 89.542285 
+L 41.395086 87.653063 
+L 44.399224 85.858292 
+L 47.403362 84.319314 
+L 50.680603 82.889462 
+L 54.230948 81.588516 
+L 58.054397 80.428173 
+L 62.150948 79.412792 
+L 66.793707 78.492165 
+L 71.982672 77.691645 
+L 77.990948 76.994972 
+L 85.091638 76.405364 
+L 93.557845 75.932272 
+L 104.481983 75.558688 
+L 119.229569 75.294433 
+L 141.897155 75.133479 
+L 189.417155 75.066455 
+L 256.3275 75.06021 
+L 256.3275 75.06021 
+" clip-path="url(#pdf29be495a)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #8e3a80; stroke-width: 1.8"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 10.8075 75.06 
+L 256.3275 75.06 
+" clip-path="url(#pdf29be495a)" style="fill: none; stroke: #c7d2e0; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 30.345581 144.36 
+L 30.345581 52.891265 
+" clip-path="url(#pdf29be495a)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #8e3a80; stroke-width: 1.2"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 10.8075 144.36 
+L 256.3275 144.36 
+" style="fill: none; stroke: #c7d2e0; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 10.8075 14.79913 
+L 15.996466 30.474419 
+L 19.000603 38.872527 
+L 21.731638 45.854523 
+L 24.189569 51.532369 
+L 26.374397 56.070699 
+L 28.559224 60.124201 
+L 30.744052 63.699384 
+L 32.928879 66.812152 
+L 34.840603 69.174487 
+L 36.752328 71.219143 
+L 38.664052 72.967083 
+L 40.575776 74.440693 
+L 42.4875 75.663145 
+L 44.672328 76.78272 
+L 46.857155 77.639402 
+L 49.041983 78.266718 
+L 51.499914 78.737973 
+L 54.230948 79.019965 
+L 57.235086 79.097167 
+L 60.785431 78.955312 
+L 65.42819 78.522546 
+L 73.34819 77.50967 
+L 83.179914 76.314967 
+L 90.280603 75.679967 
+L 97.654397 75.246836 
+L 106.120603 74.984231 
+L 117.044741 74.886123 
+L 138.34681 74.974503 
+L 175.488879 75.067159 
+L 256.3275 75.05979 
+L 256.3275 75.05979 
+" clip-path="url(#pdf29be495a)" style="fill: none; stroke: #0b6b7d; stroke-width: 2.6; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #8e3a80" x="36.483581" y="46.865178" transform="rotate(-0 36.483581 46.865178)">δ</text>
+   </g>
+   <g id="line2d_9">
+    <defs>
+     <path id="mfbc11212b3" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #8e3a80"/>
+    </defs>
+    <g clip-path="url(#pdf29be495a)">
+     <use xlink:href="#mfbc11212b3" x="30.345581" y="52.891265" style="fill: #8e3a80; stroke: #8e3a80"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdf29be495a">
+   <rect x="10.8075" y="5.76" width="245.52" height="138.6"/>
+  </clipPath>
+ </defs>
+</svg>

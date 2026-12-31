@@ -947,6 +947,40 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
+def l34():
+    """Lesson 34, Maxwell's equations: a chain of linked loops, electric and
+    magnetic by turns, each one curling around the next."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    r, d, n = 1.25, 1.5, 5
+    al = np.arccos(d / (2 * r))                  # where neighboring rings cross
+    g = np.radians(11)                           # half the gap where a ring passes under
+    rot = np.radians(24)
+    c, s = np.cos(rot), np.sin(rot)
+    for k in range(n):
+        cx = (k - (n - 1) / 2) * d
+        col = TEAL if k % 2 == 0 else PURPLE
+        gaps = []
+        if k < n - 1:
+            gaps.append(al)                      # under the next ring at the upper crossing
+        if k > 0:
+            gaps.append(np.pi + al)              # under the previous ring at the lower one
+        edges = sorted(gaps)
+        arcs = [(e + g, nxt - g) for e, nxt in zip(edges, edges[1:] + [edges[0] + 2 * np.pi])]
+        for a0, a1 in arcs:
+            th = np.linspace(a0, a1, 90)
+            x, y = cx + r * np.cos(th), r * np.sin(th)
+            ax.plot(c * x - s * y, s * x + c * y, color=col, lw=5.0, solid_capstyle="round")
+        # one arrowhead a ring, counterclockwise, midway between the two crossings
+        a = al + np.pi / 2
+        p0 = np.array([cx + r * np.cos(a), r * np.sin(a)])
+        u, v = np.array([-np.sin(a), np.cos(a)]), np.array([np.cos(a), np.sin(a)])
+        tri = np.array([p0 + 0.26 * u, p0 - 0.14 * u + 0.22 * v, p0 - 0.14 * u - 0.22 * v])
+        ax.fill(c * tri[:, 0] - s * tri[:, 1], s * tri[:, 0] + c * tri[:, 1], color=col, lw=0)
+    ax.set_xlim(-4.6, 4.6); ax.set_ylim(-4.6, 4.6)
+    save(fig, "L34-hero.svg")
+
+
 def l41():
     """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
     nodes, and reflected and transmitted beams leave it."""
@@ -977,7 +1011,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L41": l41}
 
 
 if __name__ == "__main__":

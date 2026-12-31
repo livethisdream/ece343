@@ -1046,6 +1046,25 @@ def l37():
     ax.plot(*put(r * np.cos(ph), r * np.sin(ph), z), color=TEAL, lw=4.2, solid_capstyle="round")
     ax.set_xlim(-5.6, 5.6); ax.set_ylim(-5.6, 5.6)
     save(fig, "L37-hero.svg")
+def l38():
+    """Lesson 38, normal incidence: a wave meets a boundary. The field on the
+    left is the incident wave plus a weaker reflected one, drawn at several
+    instants; past the boundary a shorter, smaller wave travels on."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.axis("off")
+    n = 2.2                                          # medium 2's index
+    g = (1 - n) / (1 + n)
+    z1 = np.linspace(-2.6, 0, 700)
+    z2 = np.linspace(0, 1.6, 500)
+    ax.fill_between([0, 1.6], -1.7, 1.7, color=to_rgba(BLUE, 0.13), lw=0)
+    for ph, al, lw in ((2.2, 0.22, 2.0), (1.5, 0.4, 2.4), (0.8, 0.65, 3.0), (0.1, 1.0, 4.0)):
+        e1 = np.cos(ph - 2 * np.pi * z1) + g * np.cos(ph + 2 * np.pi * z1)
+        e2 = (1 + g) * np.cos(ph - 2 * np.pi * n * z2)
+        ax.plot(np.r_[z1, z2], np.r_[e1, e2], color=to_rgba(TEAL, al), lw=lw,
+                solid_capstyle="round", solid_joinstyle="round")
+    ax.plot([0, 0], [-1.7, 1.7], color=PURPLE, lw=3.0, solid_capstyle="round")
+    ax.set_xlim(-2.65, 1.65); ax.set_ylim(-2.15, 2.15)
+    save(fig, "L38-hero.svg")
 
 
 def l41():
@@ -1078,7 +1097,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L37": l37, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L37": l37, "L38": l38, "L41": l41}
 
 
 if __name__ == "__main__":

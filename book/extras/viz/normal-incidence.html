@@ -11,9 +11,9 @@
           --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34;
           --tot:#0067b9;   /* instantaneous total */
           --env:#004a85;   /* envelope */
-          --fwd:#1d7a4d;   /* forward wave */
-          --ref:#b3213a;   /* reflected wave */
-          --node:#8a5a00;   /* node / min markers */
+          --fwd:#8e3a80;   /* incident wave: purple, as on the lesson's slides */
+          --ref:#0b6b7d;   /* reflected wave: teal */
+          --node:#004a85;   /* node / min markers */
           --med2:#eaf1f8; --pec:#d9dee4; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
@@ -77,7 +77,7 @@
     </div>
     <label class="tgl"><input type="checkbox" id="play"><span class="sw"></span><span class="t">Animate</span></label>
     <label class="tgl" style="--on:var(--fwd)"><input type="checkbox" id="show-comp"><span class="sw"></span><span class="t">Incident + reflected</span></label>
-    <label class="tgl" style="--on:var(--red)"><input type="checkbox" id="pec"><span class="sw"></span><span class="t">Perfect conductor</span></label>
+    <label class="tgl" style="--on:var(--navy)"><input type="checkbox" id="pec"><span class="sw"></span><span class="t">Perfect conductor</span></label>
   </div>
 
   <div class="readouts">

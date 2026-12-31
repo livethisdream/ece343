@@ -1005,6 +1005,20 @@ def l35():
                 solid_capstyle="round")
     ax.set_xlim(-5.6, 5.6); ax.set_ylim(-5.6, 5.6)
     save(fig, "L35-hero.svg")
+def l36():
+    """Lesson 36, plane waves in lossy media: a wave that decays as it
+    travels, inside the envelope that sets its skin depth."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.axis("off")
+    z = np.linspace(0, 3.2, 900)
+    env = np.exp(-z / 1.25)
+    ax.plot(z, env, color=PURPLE, lw=2.2, ls=(0, (6, 4)))
+    ax.plot(z, -env, color=PURPLE, lw=2.2, ls=(0, (6, 4)))
+    ax.plot(z, env * np.cos(2 * np.pi * z / 0.62), color=TEAL, lw=4.0,
+            solid_capstyle="round")
+    ax.plot([0, 3.2], [0, 0], color=BLUE, lw=1.2, alpha=0.5)
+    ax.set_xlim(-0.05, 3.25); ax.set_ylim(-1.7, 1.7)
+    save(fig, "L36-hero.svg")
 
 
 def l41():
@@ -1037,7 +1051,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L41": l41}
 
 
 if __name__ == "__main__":

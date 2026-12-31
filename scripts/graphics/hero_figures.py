@@ -431,6 +431,29 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
+def l16():
+    """Lesson 16, the two-port lab: what a filter passes and what it sends
+    back, as the two traces on the analyzer's screen."""
+    fig, ax = plt.subplots(figsize=(6.4, 5.6))
+    ax.axis("off")
+    for x in np.linspace(0, 1, 9):
+        ax.plot([x, x], [0, 1], color=to_rgba(BLUE, 0.32), lw=1.3)
+    for y in np.linspace(0, 1, 7):
+        ax.plot([0, 1], [y, y], color=to_rgba(BLUE, 0.32), lw=1.3)
+    ax.plot([0, 1, 1, 0, 0], [0, 0, 1, 1, 0], color=to_rgba(BLUE, 0.9), lw=3.0, solid_joinstyle="round")
+    f = np.logspace(-0.45, 0.45, 240)
+    t = 1 / (1 + f ** 6)
+    x = np.linspace(0.03, 0.97, f.size)
+
+    def y(p):
+        return 0.88 + 10 * np.log10(p) / 27 * 0.76
+
+    ax.plot(x, y(1 - t), color=PURPLE, lw=5.0, solid_capstyle="round")
+    ax.plot(x, y(t), color=TEAL, lw=5.0, solid_capstyle="round")
+    ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.03, 1.03)
+    save(fig, "L16-hero.svg")
+
+
 def l17():
     """Lesson 17, vector analysis: a sphere drawn by its coordinate curves,
     with one patch of its surface and the radius that reaches it."""
@@ -832,7 +855,7 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
 
 
 if __name__ == "__main__":

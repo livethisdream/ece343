@@ -947,6 +947,34 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
+def l35():
+    """Lesson 35, the source-free equations: loops of H and E linked like a
+    chain, each field curling around the other, fading as they go."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    th = np.linspace(0, np.pi, 91)
+    full = np.linspace(0, 2 * np.pi, 181)
+    c, s = np.cos(np.radians(28)), np.sin(np.radians(28))
+
+    def put(x, y, x0):
+        """Place a link of the chain along a line that climbs to the right."""
+        return (x0 + x) * c - y * s, (x0 + x) * s + y * c
+
+    flat = [(-4.5, 0.95), (-1.5, 0.75), (1.5, 0.55), (4.5, 0.35)]
+    up = [(-3.0, 0.85), (0.0, 0.65), (3.0, 0.45)]
+    a, b, ex, ey = 1.12, 0.4, 1.0, 1.4
+    for x0, al in flat:
+        ax.plot(*put(a * np.cos(th), b * np.sin(th), x0), color=to_rgba(PURPLE, 0.55 * al), lw=3.0,
+                solid_capstyle="round")
+    for x0, al in up:
+        ax.plot(*put(ex * np.cos(full), ey * np.sin(full), x0), color=to_rgba(TEAL, al), lw=4.6)
+    for x0, al in flat:
+        ax.plot(*put(a * np.cos(th), -b * np.sin(th), x0), color=to_rgba(PURPLE, al), lw=5.0,
+                solid_capstyle="round")
+    ax.set_xlim(-5.6, 5.6); ax.set_ylim(-5.6, 5.6)
+    save(fig, "L35-hero.svg")
+
+
 def l41():
     """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
     nodes, and reflected and transmitted beams leave it."""
@@ -977,7 +1005,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L35": l35, "L41": l41}
 
 
 if __name__ == "__main__":

@@ -195,7 +195,9 @@ def cutoff():
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
         ax.spines[side].set_color(GRAY)
-    ax.set_xticks([1.0]); ax.set_xticklabels(["f c"], fontsize=17, color=PURPLE, fontstyle="italic")
+    ax.set_xticks([1.0]); ax.set_xticklabels([""])
+    ax.text(0.985, -13.9, "f", fontsize=17, color=PURPLE, fontstyle="italic", ha="right", va="top", clip_on=False)
+    ax.text(0.99, -14.5, "c", fontsize=12, color=PURPLE, fontstyle="italic", ha="left", va="top", clip_on=False)
     ax.set_yticks([0, -3, -6, -9, -12]); ax.set_yticklabels(["0 dB", "−3", "−6", "−9", "−12"])
     ax.tick_params(axis="y", colors=GRAY, labelsize=13, length=3)
     ax.tick_params(axis="x", length=0)

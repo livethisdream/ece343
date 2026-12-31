@@ -211,7 +211,7 @@ A 470 pF capacitor is the load on a $50\ \Omega$ system. Before the lab:
 
 - Find $Z_C$ at the packet's ten frequencies.
 - Plot the ten points on the Smith chart.
-- Predict which way the trace moves as the frequency rises.
+- Be ready to explain the path they trace as frequency rises.
 :::
 
 The packet asks you to fill in the expected impedance of the 470 pF capacitor at

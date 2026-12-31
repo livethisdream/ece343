@@ -5,7 +5,7 @@ frame_view: true
 # L26 - Electrostatics Lab
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Electrostatics Lab</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today you compute the fields of Module 2 on a grid in Python and check them against the results you derived by hand.
 
 Module 2: Electrostatics · Lesson 26
+
+<div class="title-hero"><img src="../../viz/img/L26-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -31,7 +33,7 @@ and paper, one symmetric geometry at a time. This lab hands the same physics
 to a computer. In Part A you build fields from Coulomb's law by superposition
 and test Gauss's law in both of its forms. In Part B you solve Laplace's
 equation for the cross section of a coaxial cable and get its capacitance per
-meter from the field. Every computation is checked against a result you can
+meter from the field. You check every computation against a result you can
 work by hand, because a program that runs without an error can still be wrong.
 The lab is a Python notebook, run in Google Colab or on your own machine, and
 you work in a team of two or three.
@@ -39,6 +41,8 @@ you work in a team of two or three.
 ::::
 
 ::::{frame} Where We Were
+:class: read-only
+
 :::{present}
 | Lesson | Result the lab checks |
 | :-- | :-- |
@@ -58,20 +62,29 @@ $96.8\ \text{pF/m}$ that Lesson 6 quoted for RG-58.
 
 ::::{frame} Superposition on a Grid
 :::{present}
-$$\mathbf{E}(\mathbf{r}) = \sum_n \frac{q_n}{4\pi\epsilon_0}\ \frac{\mathbf{r} - \mathbf{r}_n}{\vert\mathbf{r} - \mathbf{r}_n\vert^3}$$
-
-- One call fills the whole grid: NumPy works on arrays, so there is no loop over points.
-- A line of charge is many point charges in a row.
+<img src="../../viz/img/L26-grid-sum.svg"
+     alt="A row of six positive point charges on a grid of points. An arrow runs from one charge, q n, to one grid point, and the field E at that point points away from the row. Fainter arrows show the field at every other grid point."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Lesson 18's sum gives the field $\class{q2}{\mathbf{E}}$ at one point from every charge $q_n$.
+$$\class{q2}{\mathbf{E}(\mathbf{r})} = \sum_n \frac{q_n}{4\pi\epsilon_0}\ \frac{\class{q1}{\mathbf{r} - \mathbf{r}_n}}{\vert\class{q1}{\mathbf{r} - \mathbf{r}_n}\vert^3}$$
+:::
+:::{step} NumPy applies each operation to the whole grid at once, so the code loops over the charges and never over the points.
+:::
+:::{step} A line of charge is many point charges in a row, each holding $\rho_\ell\ \Delta x$.
 :::
 
 The code evaluates Lesson 18's sum at every point of a $200 \times 200$ grid at
 once. NumPy applies each arithmetic operation to a whole array, so the only
-loop is over the charges, and the grid of forty thousand points costs about as
-much as a single point would in a loop. Every charge sits in the $z = 0$
-plane, and the field is evaluated in that plane, where $E_z = 0$ by symmetry.
+loop is over the charges, and the grid of forty thousand points takes about as
+long as a single point would in a loop. Every charge sits in the $z = 0$
+plane, and the code evaluates the field in that plane, where $E_z = 0$ by symmetry.
 To model a line of charge, the code splits it into short pieces and puts a
 point charge $\rho_\ell\ \Delta x$ at the center of each, which is the sum that
-Lesson 18's integral is the limit of.
+Lesson 18's integral is the limit of. The figure draws such a row: the purple
+arrow is $\mathbf{r} - \mathbf{r}_n$ from one charge to one grid point, the
+teal arrow is the field there, and the fainter arrows are the same sum at
+every other point.
 ::::
 
 ::::{frame} Pre-Lab: Predictions
@@ -96,10 +109,22 @@ are.
 ::::
 
 ::::{frame} A Trap in Two Dimensions
-:::{present}
-$$\nabla\cdot\mathbf{E} = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}$$
+:class: compare
 
-A grid in the plane takes only the first two terms. In the plane $E_z = 0$, but $\partial E_z/\partial z$ is not zero.
+:::{step} The grid lies in the plane $z = 0$, so the code can take derivatives along $x$ and $y$ only.
+<img src="../../viz/img/L26-trap-plane.svg"
+     alt="The grid seen from above, with a positive point charge at its center and the field pointing away from it. At one grid point, lines join it to its two neighbors along x and its two neighbors along y.">
+:::
+:::{step} In the plane $E_z = 0$, but $E_z$ changes with height, so $\partial E_z/\partial z$ is not zero.
+<img src="../../viz/img/L26-trap-side.svg"
+     alt="The same plane seen edge-on, with the z axis pointing up. The field at a point in the plane is horizontal, so E z is zero. At the point above it the field tilts up, so E z is positive, and at the point below it tilts down, so E z is negative.">
+:::
+:::{step} The divergence has three terms, and a grid in one plane takes only the first two.
+:class: result
+$$\nabla\cdot\mathbf{E} = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}$$
+:::
+:::{takeaway}
+The two-term sum is the whole divergence only for a field that is the same in every plane, such as an infinite line charge's.
 :::
 
 The point form of Gauss's law says $\nabla\cdot\mathbf{E} = 0$ wherever there is
@@ -110,10 +135,15 @@ along $x$ and $y$ but not across the plane. $E_z$ vanishes in the plane, yet it
 grows as you step above it, so its derivative along $z$ does not vanish, and
 leaving it out makes the two-term sum report charge where there is none. In
 the notebook you find the missing term and show that it cancels the rest
-exactly. Earlier versions of this lab fell into the trap without noticing.
+exactly. The first figure shows the grid from above, with the two
+differences the code can take at one point. The second shows the same plane
+edge-on: the field at a point in the plane is horizontal, and it tilts up
+above the plane and down below it.
 ::::
 
 ::::{frame} Line Charges Are 2D Fields
+:class: read-only
+
 :::{present}
 $$\mathbf{E} = \frac{\rho_\ell}{2\pi\epsilon_0}\ \frac{\boldsymbol{\rho}}{\vert\boldsymbol{\rho}\vert^2}$$
 
@@ -134,28 +164,52 @@ with Gauss's law.
 ::::
 
 ::::{frame} Laplace's Equation on a Grid
-:::{present}
-$$V_{i,j} = \tfrac{1}{4}\left(V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1}\right)$$
+:class: math-under
 
-Fix $V$ on the conductors, guess in between, and average until nothing changes.
+:::{present}
+<img src="../../viz/img/L26-relax.svg"
+     alt="The cross section of a coaxial cable on a square grid of points. The inner conductor is at 1 volt and the outer conductor at 0 volts. Lines join one grid point between them to its four nearest neighbors."
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We fix $V$ on the conductors of RG-58: $1\ \text{V}$ on the inner and $0\ \text{V}$ on the outer.
+:::
+:::{step} Lesson 23 showed that, with no charge between them, each point's potential is the average of its four neighbors.
+$$V_{i,j} = \tfrac{1}{4}\left(\class{q1}{V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1}}\right)$$
+:::
+:::{step} The code starts from a guess and replaces every point with that average until nothing changes.
+:::
+:::{takeaway}
+Lesson 23 showed that the conductors' potentials allow only one solution, so the values the grid settles to are the answer.
 :::
 
 Lesson 23 showed that in a charge-free region Laplace's equation makes each
 point's potential the average of its neighbors, and that the solution is
-unique once the potential on the boundaries is fixed. Part B uses both facts.
+unique once we fix the potential on the boundaries. Part B uses both facts.
 The inner conductor of RG-58, of radius $a = 0.405\ \text{mm}$, is held at
 $1\ \text{V}$, and the outer, of radius $b = 1.475\ \text{mm}$, at $0\ \text{V}$.
 The code replaces every point between them with its neighbors' average, half
 the grid at a time like the two colors of a checkerboard, and slightly
 over-corrects each step so the guess settles in a few hundred sweeps. You then
-compare the result with Lesson 23's $V(\rho)$.
+compare the result with Lesson 23's $V(\rho)$. The figure draws the cross
+section on a coarse grid, with one point joined to the four neighbors it is
+the average of; the lab's grid is about ten times finer.
 ::::
 
 ::::{frame} Capacitance by Gauss's Law
 :::{present}
-$$\rho_\ell = \oint \epsilon\ \mathbf{E}\cdot\hat{\mathbf{n}}\ d\ell, \qquad C' = \frac{\rho_\ell}{V_0}$$
-
-Compare with Lesson 25: $C' = \dfrac{2\pi\epsilon}{\ln(b/a)} = 96.8\ \text{pF/m}$
+<img src="../../viz/img/L26-gauss.svg"
+     alt="The coaxial cross section with the field pointing radially from the inner conductor, which carries positive charge rho l per meter, to the outer. A dashed square contour surrounds the inner conductor, with one element of it and its outward normal marked."
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The relaxed potential gives the field by finite differences.
+$$\class{q2}{\mathbf{E}} = -\nabla V$$
+:::
+:::{step} The flux of $\epsilon\mathbf{E}$ out through a contour around the inner conductor is its charge per meter (Lesson 20).
+$$\rho_\ell = \oint \epsilon\ \class{q2}{\mathbf{E}}\cdot\class{q1}{\hat{\mathbf{n}}\ d\ell}$$
+:::
+:::{step} We divide by the voltage between the conductors and compare with Lesson 25.
+:class: result
+$$C' = \frac{\rho_\ell}{V_0} \qquad \text{against} \qquad C' = \frac{2\pi\epsilon}{\ln(b/a)} = 96.8\ \text{pF/m}$$
 :::
 
 The relaxed potential gives the field, $\mathbf{E} = -\nabla V$, by finite
@@ -173,6 +227,8 @@ changing the grid.
 ::::
 
 ::::{frame} Checking a Computation
+:class: read-only
+
 :::{present}
 - Test against a case you can work by hand.
 - Change the grid and watch the answer move.
@@ -189,6 +245,8 @@ a question about a different field.
 ::::
 
 ::::{frame} Part C: Measuring C′ on the Bench
+:class: read-only
+
 :::{present}
 For $\beta\ell \ll 1$, an open line is a capacitor:
 

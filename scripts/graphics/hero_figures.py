@@ -689,6 +689,35 @@ def l25():
     save(fig, "L25-hero.svg")
 
 
+def l26():
+    """Lesson 26, the electrostatics lab: the field of two opposite charges,
+    computed at every point of a grid. Teal for the field; purple for the
+    positive charge and blue for the negative one."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    g = np.linspace(-1, 1, 14)
+    X, Y = np.meshgrid(g, g)
+    ex, ey = np.zeros_like(X), np.zeros_like(Y)
+    for xq, q in ((-0.4, 1.0), (0.4, -1.0)):
+        r3 = np.hypot(X - xq, Y) ** 3
+        ex += q * (X - xq) / r3; ey += q * Y / r3
+    mag = np.hypot(ex, ey)
+    L = 0.115
+    for x, y, u, v in zip(X.ravel(), Y.ravel(), (ex / mag).ravel(), (ey / mag).ravel()):
+        if min(np.hypot(x + 0.4, y), np.hypot(x - 0.4, y)) < 0.12:
+            continue
+        a, b = np.array([x - 0.5 * L * u, y - 0.5 * L * v]), np.array([x + 0.5 * L * u, y + 0.5 * L * v])
+        n = np.array([-v, u])
+        ax.plot(*zip(a, b), color=TEAL, lw=1.7, alpha=0.85, solid_capstyle="round")
+        for s in (1, -1):
+            ax.plot(*zip(b, b - 0.38 * L * np.array([u, v]) + s * 0.2 * L * n), color=TEAL, lw=1.7,
+                    alpha=0.85, solid_capstyle="round")
+    ax.add_patch(Circle((-0.4, 0), 0.075, fc=PURPLE, ec="none", zorder=5))
+    ax.add_patch(Circle((0.4, 0), 0.075, fc=BLUE, ec="none", zorder=5))
+    ax.set_xlim(-1.1, 1.1); ax.set_ylim(-1.1, 1.1)
+    save(fig, "L26-hero.svg")
+
+
 def l27():
     """Lesson 27, current density: a free electron drifting through a lattice
     of ions. The ions are blue, the path of the electron purple, and the
@@ -832,7 +861,7 @@ def l33():
     save(fig, "L33-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L08": l08, "L09": l09, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L17": l17, "L18": l18, "L19": l19, "L20": l20, "L21": l21, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L33": l33}
 
 
 if __name__ == "__main__":

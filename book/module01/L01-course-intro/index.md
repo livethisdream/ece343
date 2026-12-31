@@ -104,9 +104,10 @@ wire.
 Four equations describe every electromagnetic effect in this course. **Gauss's
 law** says electric charge is the source of electric flux. **Gauss's law for
 magnetism** says magnetic flux has no source: magnetic field lines always close.
-**Faraday's law** says a changing magnetic field produces a circulating electric
-field, which is how a transformer and a generator work. **Ampere's law** says a
-current, or a changing electric field, produces a circulating magnetic field. The
+**Faraday's law** says a changing magnetic field creates an electric field that
+curls around it, which is how a transformer and a generator work. **Ampere's law**
+says a current, or a changing electric field, creates a magnetic field that curls
+around it. The
 last two together are what let a wave exist: each changing field creates the
 other. Lesson 2 defines the four fields in these equations, Modules 2 and 3 build
 each law from experiment, and Module 4 puts them together.

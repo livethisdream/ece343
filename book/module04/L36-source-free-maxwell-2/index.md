@@ -82,7 +82,7 @@ $\widetilde{\mathbf{E}} = \hat{\mathbf{x}}\ \widetilde{E}_x(z)$, so it is the
 same at every point of each plane $z = $ constant. The figure draws three of
 those planes in purple and the field on them in teal: the arrows on one plane
 are identical, and they change only from plane to plane. First we check that
-this field is allowed: its divergence is $\partial\widetilde{E}_x/\partial x$,
+a charge-free region permits this field: its divergence is $\partial\widetilde{E}_x/\partial x$,
 which is zero because $\widetilde{E}_x$ does not depend on $x$, so it
 satisfies $\nabla\cdot\widetilde{\mathbf{E}} = 0$. The Laplacian of
 $\widetilde{E}_x$ then has only its $z$ term, and because $\widetilde{E}_x$

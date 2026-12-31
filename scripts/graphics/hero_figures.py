@@ -1021,6 +1021,33 @@ def l36():
     save(fig, "L36-hero.svg")
 
 
+def l37():
+    """Lesson 37, plane waves and polarization: the tip of E on a circularly
+    polarized wave traces a helix along the direction of travel."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    z = np.linspace(0, 3.0, 721)
+    ph = 2 * np.pi * z
+    yv = np.array([-0.42, -0.34])                # the drawn direction of the axis out of the page
+
+    def put(x, y, zz):
+        """Oblique view, turned so the wave climbs to the right."""
+        px, py = 3.4 * zz + y * yv[0] - 5.1, x + y * yv[1]
+        c, s = np.cos(np.radians(24)), np.sin(np.radians(24))
+        return px * c - py * s, px * s + py * c
+
+    r = 1.9
+    ax.plot(*put(0 * z, 0 * z, np.linspace(-0.08, 3.08, 721)), color=to_rgba(PURPLE, 0.9), lw=2.0)
+    for zz in np.arange(0, 3.0001, 1 / 24):
+        a = 2 * np.pi * zz
+        x0, y0 = put(0, 0, zz)
+        x1, y1 = put(r * np.cos(a), r * np.sin(a), zz)
+        ax.plot([x0, x1], [y0, y1], color=to_rgba(TEAL, 0.4), lw=1.3, solid_capstyle="round")
+    ax.plot(*put(r * np.cos(ph), r * np.sin(ph), z), color=TEAL, lw=4.2, solid_capstyle="round")
+    ax.set_xlim(-5.6, 5.6); ax.set_ylim(-5.6, 5.6)
+    save(fig, "L37-hero.svg")
+
+
 def l41():
     """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
     nodes, and reflected and transmitted beams leave it."""
@@ -1051,7 +1078,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L37": l37, "L41": l41}
 
 
 if __name__ == "__main__":

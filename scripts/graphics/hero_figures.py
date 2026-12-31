@@ -1021,6 +1021,39 @@ def l36():
     save(fig, "L36-hero.svg")
 
 
+def l39():
+    """Lesson 39, oblique incidence: wavefronts meet a boundary at an angle
+    and bend, with the incident, reflected, and transmitted rays."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n2 = 1.49
+    ti = np.radians(50)
+    tt = np.arcsin(np.sin(ti) / n2)
+    box = 3.0
+    ax.plot([-box, box], [0, 0], color=BLUE, lw=3.0, solid_capstyle="round")
+    d = 0.62 / np.sin(ti)
+    ui = np.array([np.cos(ti), np.sin(ti)])
+    ut = np.array([np.cos(tt), np.sin(tt)])
+    for x0 in np.arange(-4, 4.01) * d:
+        if abs(x0) > box:
+            continue
+        # each front runs from its crossing to the edge of the square
+        a = min((box - x0) / ui[0], box / ui[1])
+        ax.plot([x0, x0 + a * ui[0]], [0, a * ui[1]], color=TEAL, lw=1.6, alpha=0.75,
+                solid_capstyle="round")
+        b = min((x0 + box) / ut[0], box / ut[1])
+        ax.plot([x0, x0 - b * ut[0]], [0, -b * ut[1]], color=TEAL, lw=1.6, alpha=0.75,
+                solid_capstyle="round")
+    L = 2.7
+    for (x0, y0, x1, y1) in ((-L * np.sin(ti), L * np.cos(ti), 0, 0),
+                             (0, 0, L * np.sin(ti), L * np.cos(ti)),
+                             (0, 0, L * np.sin(tt), -L * np.cos(tt))):
+        ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", color=PURPLE, lw=4.0,
+                                                           mutation_scale=30, shrinkA=0, shrinkB=0))
+    ax.set_xlim(-box - 0.1, box + 0.1); ax.set_ylim(-box - 0.1, box + 0.1)
+    save(fig, "L39-hero.svg")
+
+
 def l41():
     """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
     nodes, and reflected and transmitted beams leave it."""
@@ -1051,7 +1084,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L39": l39, "L41": l41}
 
 
 if __name__ == "__main__":

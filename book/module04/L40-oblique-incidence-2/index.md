@@ -5,7 +5,7 @@ frame_view: true
 # L40 - Oblique Incidence II
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Oblique Incidence II</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we find the TM coefficients, the angle where TM reflection vanishes, and the angle past which every wave reflects.
 
 Module 4: Dynamic Fields · Lesson 40
+
+<div class="title-hero"><img src="../../viz/img/L40-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -37,9 +39,12 @@ Lesson 41's lab does.
 
 ::::{frame} Where We Were
 :::{present}
-$$\begin{aligned} \theta_r &= \theta_i \\ n_1\sin\theta_i &= n_2\sin\theta_t \end{aligned}$$
-
-$$\begin{aligned} \Gamma_\text{TE} &= \frac{\eta_2\cos\theta_i - \eta_1\cos\theta_t}{\eta_2\cos\theta_i + \eta_1\cos\theta_t} \\ \tau_\text{TE} &= 1 + \Gamma_\text{TE} \end{aligned}$$
+| Lesson 39, at any angle | |
+| :-- | :-- |
+| Law of reflection | $\theta_r = \theta_i$ |
+| Snell's law | $n_1\sin\theta_i = n_2\sin\theta_t$ |
+| TE reflection | $\Gamma_\text{TE} = \dfrac{\eta_2\cos\theta_i - \eta_1\cos\theta_t}{\eta_2\cos\theta_i + \eta_1\cos\theta_t}$ |
+| TE transmission | $\tau_\text{TE} = 1 + \Gamma_\text{TE}$ |
 :::
 
 Lesson 39 put the boundary at $z = 0$, with medium 1 at $z < 0$ and the plane
@@ -53,36 +58,70 @@ $n_2 = 1.49$, at $45^\circ$, the TE coefficient was $\Gamma_\text{TE} = -0.299$.
 ::::
 
 ::::{frame} The Fields of a TM Wave
-:::{present}
-<img src="../../viz/img/L40-tm-fields.svg"
-     alt="The boundary with the incident, reflected, and transmitted rays of a TM wave; the magnetic field of the incident and transmitted waves points out of the page and that of the reflected wave into the page; each electric field lies in the plane of the page, perpendicular to its ray, and the incident and reflected electric fields both have a component to the right along the boundary"
-     style="max-width: 340px; width: 100%; display: block; margin: 0 auto;">
+:class: big-figure
 
-$$\begin{aligned} \widetilde{\mathbf{E}}_i &= E_0\left(\hat{\mathbf{x}}\cos\theta_i - \hat{\mathbf{z}}\sin\theta_i\right) \\ &\qquad\times e^{-j\psi_i} \\ \widetilde{\mathbf{H}}_i &= \hat{\mathbf{y}}\ \frac{E_0}{\eta_1}\ e^{-j\psi_i} \end{aligned}$$
+:::{present}
+<img src="../../viz/img/L40-tm-incident.svg"
+     alt="The plane of incidence: the boundary, the normal, and the incident, reflected, and transmitted wave vectors at their angles from the normal. The incident and transmitted magnetic fields point out of the page. Each electric field lies in the page, perpendicular to its wave vector, and the incident electric field makes the angle theta i with the boundary. The reflected wave appears in light gray."
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} In a TM wave, $\class{q1}{\widetilde{\mathbf{H}}}$ is perpendicular to the plane of incidence. We take the incident one along $+\hat{\mathbf{y}}$, out of the page.
+:::
+:::{step} $\class{q2}{\widetilde{\mathbf{E}}_i}$ lies in the plane, perpendicular to $\hat{\mathbf{k}}_i$, so it makes the angle $\theta_i$ with the boundary.
+$$\class{q2}{\widetilde{\mathbf{E}}_i} = E_0\left(\hat{\mathbf{x}}\cos\theta_i - \hat{\mathbf{z}}\sin\theta_i\right)e^{-j\psi_i}$$
+:::
+:::{step} The right-hand rule checks the pair: fingers along $\hat{\mathbf{k}}_i$ curl toward $\class{q2}{\widetilde{\mathbf{E}}_i}$, and the thumb points out of the page.
+$$\class{q1}{\widetilde{\mathbf{H}}_i} = \frac{\hat{\mathbf{k}}_i\times\class{q2}{\widetilde{\mathbf{E}}_i}}{\eta_1} = \hat{\mathbf{y}}\ \frac{E_0}{\eta_1}\ e^{-j\psi_i}$$
+:::
+:::{step} The transmitted wave has the same form, with $\theta_t$, $\beta_2$, $\eta_2$, and the amplitude $\tau_\text{TM}E_0$.
+:class: result
 :::
 
 The phases $\psi_i$, $\psi_r$, and $\psi_t$ are Lesson 39's; for example,
 $\psi_i = \beta_1\left(x\sin\theta_i + z\cos\theta_i\right)$. In a TM wave the
 magnetic field is perpendicular to the plane of incidence,
 along $\pm\hat{\mathbf{y}}$, and the electric field lies in the plane. The
-incident electric field must be perpendicular to
+figure draws the plane of incidence with the three wave vectors in navy, each
+electric field in teal, and each magnetic field in purple, as a dot where it
+points out of the page. The incident electric field must be perpendicular to
 $\hat{\mathbf{k}}_i = \hat{\mathbf{x}}\sin\theta_i + \hat{\mathbf{z}}\cos\theta_i$,
 and $\hat{\mathbf{x}}\cos\theta_i - \hat{\mathbf{z}}\sin\theta_i$ is: their dot
-product is $\sin\theta_i\cos\theta_i - \cos\theta_i\sin\theta_i = 0$. The
-magnetic field again comes from Lesson 37's
+product is $\sin\theta_i\cos\theta_i - \cos\theta_i\sin\theta_i = 0$. Because
+$\hat{\mathbf{k}}_i$ makes the angle $\theta_i$ with the normal, the field
+perpendicular to it makes the same angle with the boundary, which the figure
+marks. The magnetic field again comes from Lesson 37's
 $\widetilde{\mathbf{H}} = \hat{\mathbf{k}}\times\widetilde{\mathbf{E}}/\eta$:
 
 $$\begin{aligned} &\left(\hat{\mathbf{x}}\sin\theta_i + \hat{\mathbf{z}}\cos\theta_i\right) \\ &\qquad\times\left(\hat{\mathbf{x}}\cos\theta_i - \hat{\mathbf{z}}\sin\theta_i\right) \\ &\qquad = \hat{\mathbf{y}}\sin^2\theta_i + \hat{\mathbf{y}}\cos^2\theta_i = \hat{\mathbf{y}} \end{aligned}$$
 
 using $\hat{\mathbf{x}}\times\hat{\mathbf{z}} = -\hat{\mathbf{y}}$ and
-$\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$. The transmitted
+$\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$. The right-hand
+rule gives the same direction on the figure: with the fingers of the right
+hand along $\hat{\mathbf{k}}_i$ and curling toward
+$\widetilde{\mathbf{E}}_i$, the thumb points out of the page. The transmitted
 wave has the same form with $\theta_t$, $\beta_2$, $\eta_2$, and amplitude
 $\tau_\text{TM}E_0$.
 ::::
 
 ::::{frame} The TM Sign Convention
+:class: big-figure
+
 :::{present}
-$$\begin{aligned} \widetilde{\mathbf{E}}_r &= \Gamma_\text{TM}E_0\left(\hat{\mathbf{x}}\cos\theta_i + \hat{\mathbf{z}}\sin\theta_i\right) \\ &\qquad\times e^{-j\psi_r} \\ \widetilde{\mathbf{H}}_r &= -\hat{\mathbf{y}}\ \frac{\Gamma_\text{TM}E_0}{\eta_1}\ e^{-j\psi_r} \end{aligned}$$
+<img src="../../viz/img/L40-tm-fields.svg"
+     alt="The plane of incidence with all three waves of a TM wave. The magnetic field of the incident and transmitted waves points out of the page and that of the reflected wave into the page. Each electric field lies in the page, perpendicular to its wave vector. Dashed arrows show that the parts of the incident and reflected electric fields along the boundary both point toward plus x."
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The reflected $\class{q2}{\widetilde{\mathbf{E}}_r}$ is perpendicular to $\hat{\mathbf{k}}_r$, which leaves two opposite directions to call positive.
+:::
+:::{step} We choose the one whose part along the boundary, dashed in the figure, points the same way as the incident field's.
+$$\class{q2}{\widetilde{\mathbf{E}}_r} = \Gamma_\text{TM}E_0\left(\hat{\mathbf{x}}\cos\theta_i + \hat{\mathbf{z}}\sin\theta_i\right)e^{-j\psi_r}$$
+:::
+:::{step} By the right-hand rule, fingers along $\hat{\mathbf{k}}_r$ curl toward $\class{q2}{\widetilde{\mathbf{E}}_r}$ and the thumb points into the page, so $\class{q1}{\widetilde{\mathbf{H}}_r}$ is along $-\hat{\mathbf{y}}$.
+:class: result
+$$\class{q1}{\widetilde{\mathbf{H}}_r} = -\hat{\mathbf{y}}\ \frac{\Gamma_\text{TM}E_0}{\eta_1}\ e^{-j\psi_r}$$
+:::
+:::{takeaway}
+A positive $\Gamma_\text{TM}$ means the tangential electric fields add at the boundary, and at normal incidence $\Gamma_\text{TM}$ becomes Lesson 38's $\Gamma$.
 :::
 
 For the TE wave, the reflected electric field could only point along
@@ -91,24 +130,40 @@ direction. For the TM wave, the reflected electric field lies in the plane of
 incidence, perpendicular to $\hat{\mathbf{k}}_r = \hat{\mathbf{x}}\sin\theta_i - \hat{\mathbf{z}}\cos\theta_i$,
 and there are two opposite directions to call positive. We choose the one
 whose component along the boundary, $\hat{\mathbf{x}}\cos\theta_i$, points the
-same way as the incident field's. With this choice, a positive
+same way as the incident field's; the figure draws both components as dashed
+arrows. With this choice, a positive
 $\Gamma_\text{TM}$ means the reflected and incident tangential electric fields
 add at the boundary, and at normal incidence $\Gamma_\text{TM}$ becomes Lesson
 38's $\Gamma$. The magnetic field follows from
 
 $$\hat{\mathbf{k}}_r\times\left(\hat{\mathbf{x}}\cos\theta_i + \hat{\mathbf{z}}\sin\theta_i\right) = -\hat{\mathbf{y}}$$
 
-so the reflected $\widetilde{\mathbf{H}}$ points into the page, as the previous
-frame's figure shows. This is the convention of Ellingson's section 5.7. Some optics texts choose the other reference direction for the
+so the reflected $\widetilde{\mathbf{H}}$ points into the page, which the
+figure draws as a cross. The figure shows every field for positive
+$\Gamma_\text{TM}$ and $\tau_\text{TM}$; a negative coefficient reverses that
+wave's two fields together. This is the convention of Ellingson's section 5.7. Some optics texts choose the other reference direction for the
 reflected electric field, which reverses the sign of $\Gamma_\text{TM}$; the
 magnitude, and every power fraction, is the same in both.
 ::::
 
 ::::{frame} The TM Boundary Conditions
-:::{present}
-At $z = 0$, tangential $\widetilde{E}_x$ and $\widetilde{H}_y$ give:
+:class: compare
 
-$$\begin{aligned} \cos\theta_i\left(1 + \Gamma_\text{TM}\right) &= \cos\theta_t\ \tau_\text{TM} \\ \frac{1}{\eta_1}\left(1 - \Gamma_\text{TM}\right) &= \frac{1}{\eta_2}\ \tau_\text{TM} \end{aligned}$$
+:::{step} The tangential $\class{q2}{\widetilde{\mathbf{E}}}$ is the $x$ component. The incident and reflected parts in medium 1 equal the transmitted part in medium 2.
+<img src="../../viz/img/L40-bc-e.svg"
+     alt="Just above the boundary, two arrows along plus x: E zero cosine theta i from the incident wave and Gamma E zero cosine theta i from the reflected wave. Just below it, one arrow along plus x: tau E zero cosine theta t.">
+
+$$\cos\theta_i\left(1 + \Gamma_\text{TM}\right) = \cos\theta_t\ \tau_\text{TM}$$
+:::
+:::{step} The tangential $\class{q1}{\widetilde{\mathbf{H}}}$ is the whole field, along $\hat{\mathbf{y}}$. The reflected field points into the page, so it subtracts.
+:class: result
+<img src="../../viz/img/L40-bc-h.svg"
+     alt="Just above the boundary, the incident magnetic field E zero over eta 1 out of the page and the reflected one, Gamma E zero over eta 1, into the page. Just below it, the transmitted field tau E zero over eta 2 out of the page.">
+
+$$\frac{1}{\eta_1}\left(1 - \Gamma_\text{TM}\right) = \frac{1}{\eta_2}\ \tau_\text{TM}$$
+:::
+:::{takeaway}
+Phase matching makes every exponential on the boundary the same, so it divides out with $E_0$, and both conditions hold at every $x$.
 :::
 
 Phase matching cancels the common exponential factor in each condition. The
@@ -119,20 +174,34 @@ Dividing by $E_0$ gives the first condition. The tangential magnetic field is
 the whole magnetic field, along $\hat{\mathbf{y}}$: $E_0/\eta_1$ from the
 incident wave and $-\Gamma_\text{TM}E_0/\eta_1$ from the reflected wave in
 medium 1, and $\tau_\text{TM}E_0/\eta_2$ in medium 2. Dividing by $E_0$ gives
-the second. As in Lesson 39, phase matching makes every exponential on the
-boundary the same, so both conditions hold at every $x$.
+the second. Each panel draws the three terms of its condition on the two
+sides of the boundary. As in Lesson 39, phase matching makes every exponential
+on the boundary the same, so both conditions hold at every $x$.
 ::::
 
 ::::{frame} The TM Coefficients
-:::{present}
-$$\begin{aligned} &\eta_1\cos\theta_i\left(1 + \Gamma_\text{TM}\right) \\ &\qquad = \eta_2\cos\theta_t\left(1 - \Gamma_\text{TM}\right) \end{aligned}$$
+:class: chain
 
-$$\begin{aligned} \Gamma_\text{TM} &= \frac{\eta_2\cos\theta_t - \eta_1\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i} \\ \tau_\text{TM} &= \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i} \end{aligned}$$
+:::{step} The magnetic condition gives $\tau_\text{TM}$ in terms of $\Gamma_\text{TM}$.
+$$\tau_\text{TM} = \frac{\eta_2}{\eta_1}\left(1 - \Gamma_\text{TM}\right)$$
+:::
+:::{step} We substitute it into the electric condition and multiply by $\eta_1$, which leaves one unknown.
+$$\eta_1\cos\theta_i\left(1 + \Gamma_\text{TM}\right) = \eta_2\cos\theta_t\left(1 - \Gamma_\text{TM}\right)$$
+:::
+:::{step} Collecting the $\Gamma_\text{TM}$ terms gives the reflection coefficient.
+$$\Gamma_\text{TM} = \frac{\eta_2\cos\theta_t - \eta_1\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i}$$
+:::
+:::{step} Then $1 - \Gamma_\text{TM}$, multiplied by $\eta_2/\eta_1$, gives the transmission coefficient.
+:class: result
+$$\tau_\text{TM} = \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i}$$
+:::
+:::{takeaway}
+At normal incidence both reduce to Lesson 38's. Here $\tau_\text{TM}$ is not $1 + \Gamma_\text{TM}$, because only the tangential part of each electric field has to match.
 :::
 
 The second condition gives $\tau_\text{TM} = (\eta_2/\eta_1)(1 - \Gamma_\text{TM})$.
-Substituting it into the first and multiplying by $\eta_1$ gives the first
-line, with one unknown. Expanding gives
+Substituting it into the first and multiplying by $\eta_1$ leaves one
+equation with one unknown. Expanding gives
 
 $$\begin{aligned} &\eta_1\cos\theta_i + \eta_1\cos\theta_i\ \Gamma_\text{TM} \\ &\qquad = \eta_2\cos\theta_t - \eta_2\cos\theta_t\ \Gamma_\text{TM} \end{aligned}$$
 
@@ -153,16 +222,32 @@ $0.8\%$ of its power, against the TE wave's $9.0\%$.
 ::::
 
 ::::{frame} The Brewster Angle
-:::{present}
-$\Gamma_\text{TM} = 0$ when $\eta_2\cos\theta_t = \eta_1\cos\theta_i$. With $\mu_1 = \mu_2 = \mu_0$:
+:class: chain
 
-$$\begin{aligned} \tan\theta_B &= \frac{n_2}{n_1} \\ \theta_B + \theta_t &= 90^\circ \end{aligned}$$
-
-- For air into acrylic, $\theta_B = 56.1^\circ$.
+:::{step} The numerator of $\Gamma_\text{TM}$ is a difference, so it can vanish.
+$$\eta_2\cos\theta_t = \eta_1\cos\theta_i$$
+:::
+:::{step} For nonmagnetic materials $\eta = \eta_0/n$, and the condition becomes one between the indices.
+$$n_1\cos\theta_t = n_2\cos\theta_i$$
+:::
+:::{step} We square it and use Snell's law for $\cos^2\theta_t$, writing $r = n_2/n_1$ and $s = \sin^2\theta_i$.
+$$1 - \frac{s}{r^2} = r^2\left(1 - s\right)$$
+:::
+:::{step} Solving for $s$ gives the sine of the angle, and $1 - s$ gives its cosine.
+$$\sin^2\theta_i = \frac{r^2}{1 + r^2}, \qquad \cos^2\theta_i = \frac{1}{1 + r^2}$$
+:::
+:::{step} Their ratio is $r^2$. The angle that satisfies it is the **Brewster angle** $\theta_B$.
+:class: result
+$$\tan\theta_B = \frac{n_2}{n_1}$$
+:::
+:::{takeaway}
+At $\theta_B$, Snell's law gives $\sin\theta_t = \cos\theta_B$, so $\theta_B + \theta_t = 90^\circ$.
 :::
 
-The numerator of $\Gamma_\text{TM}$ is a difference, so it can vanish. For
-nonmagnetic materials $\eta = \eta_0/n$, and the condition becomes
+The numerator of $\Gamma_\text{TM}$ is a difference, so it can vanish:
+$\Gamma_\text{TM} = 0$ when $\eta_2\cos\theta_t = \eta_1\cos\theta_i$. For
+nonmagnetic materials, $\mu_1 = \mu_2 = \mu_0$, $\eta = \eta_0/n$, and the
+condition becomes
 $n_1\cos\theta_t = n_2\cos\theta_i$. Snell's law gives
 $\sin\theta_t = (n_1/n_2)\sin\theta_i$, so
 $\cos^2\theta_t = 1 - (n_1/n_2)^2\sin^2\theta_i$. Squaring the condition and
@@ -180,15 +265,30 @@ $\theta_B = \tan^{-1}1.49 = 56.1^\circ$ and $\theta_t = 33.9^\circ$.
 ::::
 
 ::::{frame} At the Brewster Angle
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L40-brewster.svg"
-     alt="A wave containing TE and TM parts strikes acrylic at the Brewster angle, 56.1 degrees; the transmitted ray is at 33.9 degrees, the reflected and transmitted rays are 90 degrees apart, and the reflected ray carries only the TE part"
-     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
-
-- The reflected wave is purely TE: $\Gamma_\text{TE} = -0.379$, so $14.4\%$ of the TE power reflects.
+     alt="A wave containing TE and TM parts strikes acrylic at the Brewster angle, 56.1 degrees. The transmitted ray is at 33.9 degrees, and a right-angle mark shows the reflected and transmitted rays 90 degrees apart. On the incident and transmitted rays a dot marks the TE electric field, out of the page, and a short arrow marks the TM electric field, in the page. The reflected ray carries only the dot."
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} For air into acrylic, $\theta_B = \tan^{-1}1.49 = 56.1^\circ$, and the transmitted ray travels at $\theta_t = 33.9^\circ$.
+:::
+:::{step} The reflected and transmitted rays are $\class{q1}{90^\circ}$ apart.
+:::
+:::{step} The TM part, whose $\class{q2}{\widetilde{\mathbf{E}}}$ lies in the page, does not reflect. The reflected wave is purely TE, with $\class{q2}{\widetilde{\mathbf{E}}}$ out of the page.
+:::
+:::{step} The TE part still reflects: $\Gamma_\text{TE} = -0.379$ at this angle, so $14.4\%$ of the TE power reflects.
+:class: result
+:::
+:::{takeaway}
+The TE wave has no such angle: $\Gamma_\text{TE} = 0$ would require $n_1 = n_2$.
 :::
 
-At the Brewster angle the reflected and transmitted rays are perpendicular.
+At the Brewster angle the reflected and transmitted rays are perpendicular,
+which the figure marks in purple. The figure marks each ray's electric field
+in teal: a dot for the TE part, which points out of the page, and a short
+arrow for the TM part, which lies in the page.
 A wave that contains both polarizations, such as sunlight or the light from a
 lamp, reflects only its TE part, so the electric field of the reflected light
 lies perpendicular to the plane of incidence. The TE wave has no
@@ -231,14 +331,23 @@ transmitted ray disappears and both magnitudes reach one.
 ::::
 
 ::::{frame} The Critical Angle
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L40-critical.svg"
-     alt="Three rays in acrylic striking air at 30, 42.2, and 50 degrees; the 30 degree ray bends away from the normal to 48.2 degrees in the air, the 42.2 degree ray leaves along the boundary, and the 50 degree ray reflects with no transmitted ray"
-     style="max-width: 340px; width: 100%; display: block; margin: 0 auto;">
-
-$$\theta_c = \sin^{-1}\frac{n_2}{n_1}$$
-
-- For acrylic into air, $\theta_c = 42.2^\circ$.
+     alt="Three rays in acrylic striking air at 30 degrees, at the critical angle, and at 50 degrees. The 30 degree ray bends away from the normal to 48.2 degrees in the air, the ray at the critical angle leaves along the boundary, and the 50 degree ray reflects at 50 degrees with no transmitted ray."
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} When $n_1 > n_2$, Snell's law bends the transmitted ray away from the normal: the $30^\circ$ ray leaves at $48.2^\circ$.
+$$\sin\theta_t = \frac{n_1}{n_2}\sin\theta_i$$
+:::
+:::{step} At the **critical angle** $\class{q1}{\theta_c}$, $\sin\theta_t = 1$, and the transmitted ray travels along the boundary.
+$$\class{q1}{\theta_c} = \sin^{-1}\frac{n_2}{n_1}$$
+:::
+:::{step} For acrylic into air, $\theta_c = \sin^{-1}(1/1.49) = 42.2^\circ$.
+:::
+:::{step} Past $\theta_c$, $\sin\theta_t > 1$, and no real angle satisfies Snell's law. The $50^\circ$ ray has no transmitted ray.
+:class: result
 :::
 
 When the wave starts in the material with the larger refractive index,
@@ -250,7 +359,8 @@ bends the transmitted wave away from the normal, as the $30^\circ$ ray in the
 figure shows: it leaves the acrylic at $48.2^\circ$. As
 $\theta_i$ grows, $\theta_t$ reaches $90^\circ$, and the transmitted wave
 travels along the boundary. That happens at the **critical angle**, where
-$\sin\theta_t = 1$: $n_1\sin\theta_c = n_2$. For acrylic into air,
+$\sin\theta_t = 1$: $n_1\sin\theta_c = n_2$. The figure draws that ray in
+purple. For acrylic into air,
 $\theta_c = \sin^{-1}(1/1.49) = 42.2^\circ$. For nonmagnetic materials,
 $n_2/n_1 = \sqrt{\epsilon_{r2}/\epsilon_{r1}}$. Beyond the critical angle,
 $\sin\theta_t > 1$ and no real angle satisfies Snell's law; the $50^\circ$ ray
@@ -263,15 +373,32 @@ no critical angle.
 ::::
 
 ::::{frame} Total Internal Reflection
-:::{present}
-$$\begin{aligned} \cos^2\theta_t &= 1 - \sin^2\theta_t = -q^2 \\ q &= \sqrt{\left(\frac{n_1}{n_2}\right)^2\sin^2\theta_i - 1} \\ \cos\theta_t &= -jq \quad \text{(the root whose field decays)} \end{aligned}$$
+:class: chain
 
-$$\begin{aligned} \Gamma_\text{TE} &= \frac{\eta_2\cos\theta_i + j\eta_1 q}{\eta_2\cos\theta_i - j\eta_1 q} \\ \vert\Gamma_\text{TE}\vert &= \vert\Gamma_\text{TM}\vert = 1 \end{aligned}$$
+:::{step} Past the critical angle Snell's law makes $\sin^2\theta_t > 1$, so $\cos^2\theta_t$ is negative. We write it as $-q^2$, with $q > 0$.
+$$\cos^2\theta_t = 1 - \left(\frac{n_1}{n_2}\right)^2\sin^2\theta_i = -q^2$$
+:::
+:::{step} Of the two roots $\pm jq$, we keep the one whose field decays away from the boundary, as the next frame shows.
+$$\cos\theta_t = -jq$$
+:::
+:::{step} The boundary conditions have not changed, so we substitute this root into $\Gamma_\text{TE}$.
+$$\Gamma_\text{TE} = \frac{\eta_2\cos\theta_i + j\eta_1 q}{\eta_2\cos\theta_i - j\eta_1 q}$$
+:::
+:::{step} The numerator and denominator are complex conjugates, so they have the same magnitude. The same holds for $\Gamma_\text{TM}$.
+:class: result
+$$\vert\Gamma_\text{TE}\vert = \vert\Gamma_\text{TM}\vert = 1$$
+:::
+:::{takeaway}
+All of the incident power reflects, which is **total internal reflection**. Only the phase of each coefficient depends on the angle.
 :::
 
 Beyond the critical angle, $\sin^2\theta_t > 1$, so $1 - \sin^2\theta_t$ is
 negative and $\cos\theta_t$ is imaginary. We write $\cos^2\theta_t = -q^2$
-with $q > 0$, which has the two square roots $+jq$ and $-jq$. We keep $-jq$
+with $q > 0$, and Snell's law gives $q$ from the angle of incidence:
+
+$$q = \sqrt{\left(\frac{n_1}{n_2}\right)^2\sin^2\theta_i - 1}$$
+
+The number $-q^2$ has the two square roots $+jq$ and $-jq$. We keep $-jq$
 for the reason on the next frame: it is the root that makes the transmitted
 field decay away from the boundary, where $+jq$ would make it grow. The
 coefficients still follow from the same boundary conditions, so we substitute
@@ -289,12 +416,25 @@ around it, which has a slightly smaller index.
 ::::
 
 ::::{frame} The Evanescent Field
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L40-tir.svg"
-     alt="Color map of the electric field at one instant for a wave in acrylic striking air at 50 degrees; in the acrylic the incident and reflected waves form a pattern of alternating red and blue cells, and below the boundary the field in the air fades within about a third of a wavelength, with the decay length one over alpha marked"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
-
-$$\begin{aligned} \widetilde{\mathbf{E}}_t &= \hat{\mathbf{y}}\ \tau_\text{TE}E_0\ e^{-j\beta_1 x\sin\theta_i}\ e^{-\alpha z} \\ \alpha &= \beta_2 q \end{aligned}$$
+     alt="Left: a map of the electric field at one instant for a wave in acrylic striking air at 50 degrees. In the acrylic the incident and reflected waves form a pattern of alternating cells, and in the air the field fades within about a third of a wavelength; an arrow along the boundary shows that it travels along x. Right: the field against depth along one vertical line, with a dashed envelope e to the minus alpha z in the air and the decay length one over alpha marked."
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Phase matching still sets the rate along $x$, so the transmitted $\class{q2}{\text{field}}$ travels along the boundary.
+$$\beta_2\sin\theta_t = \beta_1\sin\theta_i$$
+:::
+:::{step} With $\cos\theta_t = -jq$, the $z$ factor $e^{-j\beta_2 z\cos\theta_t}$ becomes a $\class{q1}{\text{decay}}$.
+$$\class{q2}{\widetilde{\mathbf{E}}_t} = \hat{\mathbf{y}}\ \tau_\text{TE}E_0\ e^{-j\beta_1 x\sin\theta_i}\ \class{q1}{e^{-\alpha z}}$$
+:::
+:::{step} This **evanescent** field falls to $1/e$ of its boundary value at the depth $\class{q1}{1/\alpha}$, here $0.289\lambda_0$.
+:class: result
+$$\alpha = \beta_2 q$$
+:::
+:::{takeaway}
+The evanescent field carries power along the boundary and none away from it, so all of the incident power returns in the reflected wave.
 :::
 
 The transmitted field of the TE wave was
@@ -308,11 +448,16 @@ produce. The field in medium 2 is an **evanescent** field. It travels along
 the boundary and falls to $1/e$ of its value at the boundary in a distance
 $1/\alpha$. For acrylic into air at $50^\circ$, with $\beta_2 = 2\pi/\lambda_0$,
 $1/\alpha = \lambda_0/(2\pi\times 0.550) = 0.289\lambda_0$, which is
-$188$ nm for red light at $650$ nm. The figure plots the TE field at one
-instant: the incident and reflected waves form a pattern in the acrylic, and
-the field in the air fades within about a third of a wavelength; the arrow
-along the boundary marks the direction the evanescent field travels, and the
-side panel plots how its amplitude falls with $z$.
+$188$ nm for red light at $650$ nm. The left panel maps the TE field at one
+instant, in teal where it points out of the page and in gray where it points
+into it: the incident and reflected waves form a pattern in the acrylic, and
+the field in the air fades within about a third of a wavelength. The arrow
+along the boundary marks the direction the evanescent field travels. The
+right panel plots the same field against $z$ along one vertical line, with
+its envelope $e^{-\alpha z}$ and the distance $1/\alpha$ in purple, as Lesson
+36 drew the skin depth of a conductor. The decay here has a different cause:
+the air has no loss, and the field decays because no wave in the air can
+match the phase along the boundary.
 
 The evanescent field carries power along the boundary but none away from it.
 Faraday's law in phasor form, $\nabla\times\widetilde{\mathbf{E}} = -j\omega\mu\widetilde{\mathbf{H}}$
@@ -334,13 +479,23 @@ $\vert\Gamma\vert = 1$.
 ::::
 
 ::::{frame} Worked Example: Acrylic Both Ways
-:::{present}
-| Case | Result |
-| :-- | :-- |
-| Air into acrylic, $45^\circ$ | $\Gamma_\text{TE} = -0.299$, $\Gamma_\text{TM} = -0.090$ |
-| Air into acrylic | $\theta_B = 56.1^\circ$ |
-| Acrylic into air | $\theta_B = 33.9^\circ$, $\theta_c = 42.2^\circ$ |
-| Acrylic into air, $30^\circ$ | $\Gamma_\text{TE} = 0.318$, $\Gamma_\text{TM} = 0.069$ |
+:class: compare
+
+:::{step} A beam in air strikes acrylic, $n = 1.49$, at $45^\circ$. Here $\eta_1 = 376.7\ \Omega$, $\eta_2 = 252.8\ \Omega$, and $\theta_t = 28.33^\circ$.
+<img src="../../viz/img/L40-ex-front.svg"
+     alt="A ray in air strikes acrylic at 45 degrees from the normal. One ray reflects, and the transmitted ray travels at 28.3 degrees from the normal.">
+
+$$\begin{aligned} \Gamma_\text{TM} &= \frac{222.5 - 266.4}{222.5 + 266.4} = -0.090 \\ \theta_B &= \tan^{-1}1.49 = 56.1^\circ \end{aligned}$$
+:::
+:::{step} Inside, the beam meets the far face at $30^\circ$, and the two impedances exchange roles. Snell's law gives $\theta_t = 48.16^\circ$.
+:class: result
+<img src="../../viz/img/L40-ex-back.svg"
+     alt="A ray in acrylic strikes air at 30 degrees from the normal. One ray reflects, and the transmitted ray travels at 48.2 degrees from the normal.">
+
+$$\begin{aligned} \Gamma_\text{TE} &= \frac{326.2 - 168.6}{326.2 + 168.6} = 0.318 \\ \theta_B &= 33.9^\circ, \qquad \theta_c = 42.2^\circ \end{aligned}$$
+:::
+:::{takeaway}
+From air at $45^\circ$, the TM beam reflects $0.8\%$ of its power. Past $42.2^\circ$ inside, the far face reflects the whole beam.
 :::
 
 :::{admonition} Worked example — the four numbers the Incidence Lab measures
@@ -421,16 +576,25 @@ leaves through a parallel far face.
 ::::{frame} Why Polarized Sunglasses Work
 :::{present}
 <img src="../../viz/img/L40-water.svg"
-     alt="Plot of the reflected power fraction of TE and TM light in air striking water against the angle of incidence; the TM curve reaches zero at the Brewster angle, 53.1 degrees, where the TE curve is at 7.7 percent"
+     alt="Plot of the reflected power fraction of TE and TM light in air striking water against the angle of incidence. The TM curve reaches zero at the Brewster angle, 53.1 degrees, where the TE curve is at 7.7 percent."
      style="max-width: 540px; width: 100%; display: block; margin: 0 auto;">
-
-- Near $\theta_B$, glare from water or a road is mostly TE: its $\widetilde{\mathbf{E}}$ is horizontal.
+:::
+:::{step} Sunlight contains both polarizations equally. Over a horizontal surface the plane of incidence is vertical, so the TE electric field is horizontal.
+:::
+:::{step} Water, with $n = 1.33$, has $\theta_B = 53.1^\circ$. There the $\class{q1}{\text{TE}}$ part reflects $7.7\%$ of its power and the $\class{q2}{\text{TM}}$ part reflects none.
+:::
+:::{step} Over a wide range of angles around $\theta_B$, the glare from water or a road is mostly TE.
+:::
+:::{step} Polarized sunglasses pass a vertical electric field and block a horizontal one, so they block most of the glare.
+:class: result
 :::
 
 Sunlight contains both polarizations equally. For light striking a horizontal
 surface, the plane of incidence is vertical, because it contains the vertical
 normal, so the TE electric field is horizontal. Water has $n = 1.33$, and its
-Brewster angle is $\tan^{-1}1.33 = 53.1^\circ$. At that angle the TE part
+Brewster angle is $\tan^{-1}1.33 = 53.1^\circ$. The figure plots the fraction
+of the power each part reflects, $\vert\Gamma\vert^2$, with the TE curve in
+purple and the TM curve in teal, as in the widget. At the Brewster angle the TE part
 reflects $7.7\%$ of its power and the TM part reflects none, and over a wide
 range of angles around it the reflection is mostly TE. Polarized sunglasses
 contain a filter that passes a vertical electric field and blocks a horizontal
@@ -465,6 +629,7 @@ back, which is a quick way to check a pair of lenses.
 ::::{frame} What's Next
 :::{present}
 - **Lesson 41**: the Incidence Lab, which measures reflection against angle for both polarizations.
+- **The final exam**: all four modules, from transmission lines to plane waves.
 :::
 
 With today's lesson the course has followed a wave from a transmission line in
@@ -473,7 +638,7 @@ coefficients at oblique incidence have the form of Lesson 6's line
 reflection coefficient, with an intrinsic impedance and a cosine in place of
 each line impedance. Lesson 41 is the Incidence Lab, where we measure how much
 of each polarization reflects as the angle changes and find the Brewster
-angle at the bench.
+angle at the bench. The final exam follows it and covers all four modules.
 
 Before Lesson 41, review sections 5.6 and 5.7 of Ellingson,
 *Electromagnetics*, Vol. 2.

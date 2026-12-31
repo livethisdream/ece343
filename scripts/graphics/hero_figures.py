@@ -1021,6 +1021,108 @@ def l36():
     save(fig, "L36-hero.svg")
 
 
+def l37():
+    """Lesson 37, plane waves and polarization: the tip of E on a circularly
+    polarized wave traces a helix along the direction of travel."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    z = np.linspace(0, 3.0, 721)
+    ph = 2 * np.pi * z
+    yv = np.array([-0.42, -0.34])                # the drawn direction of the axis out of the page
+
+    def put(x, y, zz):
+        """Oblique view, turned so the wave climbs to the right."""
+        px, py = 3.4 * zz + y * yv[0] - 5.1, x + y * yv[1]
+        c, s = np.cos(np.radians(24)), np.sin(np.radians(24))
+        return px * c - py * s, px * s + py * c
+
+    r = 1.9
+    ax.plot(*put(0 * z, 0 * z, np.linspace(-0.08, 3.08, 721)), color=to_rgba(PURPLE, 0.9), lw=2.0)
+    for zz in np.arange(0, 3.0001, 1 / 24):
+        a = 2 * np.pi * zz
+        x0, y0 = put(0, 0, zz)
+        x1, y1 = put(r * np.cos(a), r * np.sin(a), zz)
+        ax.plot([x0, x1], [y0, y1], color=to_rgba(TEAL, 0.4), lw=1.3, solid_capstyle="round")
+    ax.plot(*put(r * np.cos(ph), r * np.sin(ph), z), color=TEAL, lw=4.2, solid_capstyle="round")
+    ax.set_xlim(-5.6, 5.6); ax.set_ylim(-5.6, 5.6)
+    save(fig, "L37-hero.svg")
+def l38():
+    """Lesson 38, normal incidence: a wave meets a boundary. The field on the
+    left is the incident wave plus a weaker reflected one, drawn at several
+    instants; past the boundary a shorter, smaller wave travels on."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.axis("off")
+    n = 2.2                                          # medium 2's index
+    g = (1 - n) / (1 + n)
+    z1 = np.linspace(-2.6, 0, 700)
+    z2 = np.linspace(0, 1.6, 500)
+    ax.fill_between([0, 1.6], -1.7, 1.7, color=to_rgba(BLUE, 0.13), lw=0)
+    for ph, al, lw in ((2.2, 0.22, 2.0), (1.5, 0.4, 2.4), (0.8, 0.65, 3.0), (0.1, 1.0, 4.0)):
+        e1 = np.cos(ph - 2 * np.pi * z1) + g * np.cos(ph + 2 * np.pi * z1)
+        e2 = (1 + g) * np.cos(ph - 2 * np.pi * n * z2)
+        ax.plot(np.r_[z1, z2], np.r_[e1, e2], color=to_rgba(TEAL, al), lw=lw,
+                solid_capstyle="round", solid_joinstyle="round")
+    ax.plot([0, 0], [-1.7, 1.7], color=PURPLE, lw=3.0, solid_capstyle="round")
+    ax.set_xlim(-2.65, 1.65); ax.set_ylim(-2.15, 2.15)
+    save(fig, "L38-hero.svg")
+def l39():
+    """Lesson 39, oblique incidence: wavefronts meet a boundary at an angle
+    and bend, with the incident, reflected, and transmitted rays."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n2 = 1.49
+    ti = np.radians(50)
+    tt = np.arcsin(np.sin(ti) / n2)
+    box = 3.0
+    ax.plot([-box, box], [0, 0], color=BLUE, lw=3.0, solid_capstyle="round")
+    d = 0.62 / np.sin(ti)
+    ui = np.array([np.cos(ti), np.sin(ti)])
+    ut = np.array([np.cos(tt), np.sin(tt)])
+    for x0 in np.arange(-4, 4.01) * d:
+        if abs(x0) > box:
+            continue
+        # each front runs from its crossing to the edge of the square
+        a = min((box - x0) / ui[0], box / ui[1])
+        ax.plot([x0, x0 + a * ui[0]], [0, a * ui[1]], color=TEAL, lw=1.6, alpha=0.75,
+                solid_capstyle="round")
+        b = min((x0 + box) / ut[0], box / ut[1])
+        ax.plot([x0, x0 - b * ut[0]], [0, -b * ut[1]], color=TEAL, lw=1.6, alpha=0.75,
+                solid_capstyle="round")
+    L = 2.7
+    for (x0, y0, x1, y1) in ((-L * np.sin(ti), L * np.cos(ti), 0, 0),
+                             (0, 0, L * np.sin(ti), L * np.cos(ti)),
+                             (0, 0, L * np.sin(tt), -L * np.cos(tt))):
+        ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", color=PURPLE, lw=4.0,
+                                                           mutation_scale=30, shrinkA=0, shrinkB=0))
+    ax.set_xlim(-box - 0.1, box + 0.1); ax.set_ylim(-box - 0.1, box + 0.1)
+    save(fig, "L39-hero.svg")
+def l40():
+    """Lesson 40, the critical angle: rays from a point inside the denser
+    material. Those near the normal leave, bent away from it; those past the
+    critical angle reflect back from the surface."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n = 1.49
+    src = np.array([0.0, -2.6])
+    ax.plot([-5.5, 5.5], [0, 0], color=PURPLE, lw=3.2, solid_capstyle="round")
+    for deg in (-62, -52, -36, -24, -12, 0, 12, 24, 36, 52, 62):
+        a = np.radians(deg)
+        hit = np.array([-src[1] * np.tan(a), 0.0])
+        ax.plot([src[0], hit[0]], [src[1], hit[1]], color=TEAL, lw=3.0, solid_capstyle="round")
+        s = n * np.sin(a)
+        if abs(s) < 1:
+            b = np.arcsin(s)
+            end = hit + 2.6 * np.array([np.sin(b), np.cos(b)])
+            ax.plot([hit[0], end[0]], [hit[1], end[1]], color=to_rgba(BLUE, 0.95 - 0.5 * abs(s)),
+                    lw=3.0, solid_capstyle="round")
+        else:
+            end = hit + 1.5 * np.array([np.sin(a), -np.cos(a)])
+            ax.plot([hit[0], end[0]], [hit[1], end[1]], color=TEAL, lw=3.0, solid_capstyle="round")
+    ax.add_patch(Circle(src, 0.16, fc=TEAL, ec="none"))
+    ax.set_xlim(-5.6, 5.6); ax.set_ylim(-3.2, 3.0)
+    save(fig, "L40-hero.svg")
+
+
 def l41():
     """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
     nodes, and reflected and transmitted beams leave it."""
@@ -1051,7 +1153,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L37": l37, "L38": l38, "L39": l39, "L40": l40, "L41": l41}
 
 
 if __name__ == "__main__":

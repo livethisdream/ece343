@@ -5,7 +5,7 @@ frame_view: true
 # L37 - Uniform Plane Waves and Polarization
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">Uniform Plane Waves and Polarization</h1>
 
@@ -14,6 +14,8 @@ frame_view: true
 Today we find the fields of a uniform plane wave and the path its electric field traces.
 
 Module 4: Dynamic Fields · Lesson 37
+
+<div class="title-hero"><img src="../../viz/img/L37-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -39,9 +41,12 @@ only when its own polarization matches.
 
 ::::{frame} Where We Were
 :::{present}
-**Lesson 35**, a lossless, source-free region:
-
-$$\begin{aligned} \nabla\times\widetilde{\mathbf{E}} &= -j\omega\mu\ \widetilde{\mathbf{H}} \\ \nabla\times\widetilde{\mathbf{H}} &= j\omega\epsilon\ \widetilde{\mathbf{E}} \\ \nabla^2\widetilde{\mathbf{E}} + \beta^2\widetilde{\mathbf{E}} &= 0 \\ \beta &= \omega\sqrt{\mu\epsilon} \end{aligned}$$
+| Lessons 35 and 36, lossless and source-free | |
+| :-- | :-- |
+| Faraday's law | $\nabla\times\widetilde{\mathbf{E}} = -j\omega\mu\ \widetilde{\mathbf{H}}$ |
+| Ampere–Maxwell law | $\nabla\times\widetilde{\mathbf{H}} = j\omega\epsilon\ \widetilde{\mathbf{E}}$ |
+| A field along $\hat{\mathbf{x}}$ that varies along $z$ | $\widetilde{E}_x = E_0^+ e^{-j\beta z} + E_0^- e^{+j\beta z}$ |
+| Phase constant | $\beta = \omega\sqrt{\mu\epsilon}$ |
 :::
 
 Lesson 35 wrote Faraday's law and the Ampere–Maxwell law in phasor form for a region with
@@ -55,21 +60,27 @@ a field $\mathbf{E}(t) = \text{Re}\left[\widetilde{\mathbf{E}}\ e^{j\omega t}\ri
 ::::
 
 ::::{frame} Plane Wavefronts
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L37-wavefronts.svg"
-     alt="Circular wavefronts spreading from a small source, with a small square far from the source; an enlarged view of the square shows the fronts there are nearly straight and parallel, with the direction of travel k-hat perpendicular to them"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+     alt="Circular wavefronts spreading from a small source, with a small square patch far from the source; an enlarged view of the patch shows the fronts there are nearly straight and parallel, with the direction of travel k-hat perpendicular to them"
+     style="max-width: 1000px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- Far from any source, a small patch of the wavefront is nearly flat.
-- A **plane wave** has flat wavefronts; a **uniform** one has the same field everywhere on each front.
+:::{step} A **wavefront** is a surface of constant phase. A small source radiates $\class{q2}{\text{fronts}}$ that are spheres.
+:::
+:::{step} Far from the source, a small $\class{q1}{\text{patch}}$ of a front is nearly flat. A wave with flat fronts is a **plane wave**.
+:::
+:::{step} If the field is the same all over each front, the wave is **uniform**. It travels along $\hat{\mathbf{k}}$, perpendicular to the fronts.
+:class: result
 :::
 
 A **wavefront** is a surface on which the field has the same phase. A small
 source radiates **spherical** wavefronts, and a long line source radiates
 **cylindrical** ones. Far from the source, the radius of a spherical front is
 so large that over the region we care about, the size of an antenna or a
-window, the front is nearly flat, as the enlarged square in the figure shows.
+window, the front is nearly flat. The figure draws the fronts in teal and
+one such patch in purple, and enlarges the patch on the right.
 A wave with flat fronts is a **plane wave**. If, in addition, the magnitude
 and phase of the field are the same at every point of each front, the wave is
 a **uniform plane wave**. The direction of travel, the unit vector
@@ -79,11 +90,24 @@ receiver that is many wavelengths from the transmitter, and it is the wave
 Lessons 38 through 40 send into a boundary.
 ::::
 
-::::{frame} The Uniform Plane Wave
-:::{present}
-Wave along $z$: nothing varies with $x$ or $y$.
+::::{frame} The Fields Are Transverse
+:class: chain
 
-$$\begin{aligned} \hat{\mathbf{z}}\cdot\left(\nabla\times\widetilde{\mathbf{H}}\right) &= \frac{\partial\widetilde{H}_y}{\partial x} - \frac{\partial\widetilde{H}_x}{\partial y} \\ &= j\omega\epsilon\ \widetilde{E}_z \\ 0 &= j\omega\epsilon\ \widetilde{E}_z \\ \widetilde{E}_z &= 0 \end{aligned}$$
+:::{step} We point $z$ along the direction of travel. The fronts are planes of constant $z$, so nothing varies with $x$ or $y$.
+$$\frac{\partial}{\partial x} = \frac{\partial}{\partial y} = 0$$
+:::
+:::{step} A changing electric field creates a magnetic field that curls around it. The $z$ component of that curl holds only $x$ and $y$ derivatives.
+$$\hat{\mathbf{z}}\cdot\left(\nabla\times\widetilde{\mathbf{H}}\right) = \frac{\partial\widetilde{H}_y}{\partial x} - \frac{\partial\widetilde{H}_x}{\partial y} = j\omega\epsilon\ \widetilde{E}_z$$
+:::
+:::{step} Both derivatives are zero, so the electric field has no component along the direction of travel.
+$$0 = j\omega\epsilon\ \widetilde{E}_z \quad\Longrightarrow\quad \widetilde{E}_z = 0$$
+:::
+:::{step} The $z$ component of Faraday's law gives the same result for the magnetic field.
+:class: result
+$$\widetilde{H}_z = 0$$
+:::
+:::{takeaway}
+Both fields lie in the plane of the wavefront: a uniform plane wave is **transverse**.
 :::
 
 We point $z$ along the direction of travel, so the wavefronts are planes of
@@ -101,11 +125,27 @@ and $\lambda = 2\pi/\beta$. Today we keep both waves and find the magnetic
 field that goes with each.
 ::::
 
-::::{frame} The Magnetic Field from Faraday's Law
-:::{present}
-$\widetilde{\mathbf{E}} = \hat{\mathbf{x}}\ \widetilde{E}_x(z)$:
+::::{frame} H from Faraday's Law
+:class: math-under
 
-$$\begin{aligned} \nabla\times\widetilde{\mathbf{E}} &= \hat{\mathbf{y}}\ \frac{d\widetilde{E}_x}{dz} \\ &= -\hat{\mathbf{y}}\ j\beta E_0^+ e^{-j\beta z} \\ &\quad + \hat{\mathbf{y}}\ j\beta E_0^- e^{+j\beta z} \\ &= -j\omega\mu\ \widetilde{\mathbf{H}} \\ \widetilde{\mathbf{H}} &= \hat{\mathbf{y}}\ \frac{\beta}{\omega\mu}\ E_0^+ e^{-j\beta z} \\ &\quad - \hat{\mathbf{y}}\ \frac{\beta}{\omega\mu}\ E_0^- e^{+j\beta z} \end{aligned}$$
+:::{present}
+<img src="../../viz/img/L37-two-waves.svg"
+     alt="Two sets of three arrows on x, y, z axes. For the wave toward plus z, E points along x, H points along plus y, and the direction of travel k-hat points along plus z. For the wave toward minus z, E still points along x, H points along minus y, and k-hat points along minus z."
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A changing magnetic field creates an electric field that curls around it, so the curl of $\class{q2}{\widetilde{\mathbf{E}}}$ gives $\class{q1}{\widetilde{\mathbf{H}}}$.
+:::
+:::{step} With $\class{q2}{\widetilde{\mathbf{E}}}$ along $\hat{\mathbf{x}}$ and changing only along $z$, the curl has only a $\hat{\mathbf{y}}$ component.
+$$\nabla\times\class{q2}{\widetilde{\mathbf{E}}} = \hat{\mathbf{y}}\ \frac{d\widetilde{E}_x}{dz} = -j\omega\mu\ \class{q1}{\widetilde{\mathbf{H}}}$$
+:::
+:::{step} Differentiating the forward and backward waves brings down $-j\beta$ and $+j\beta$, and dividing by $-j\omega\mu$ gives $\class{q1}{\widetilde{\mathbf{H}}}$.
+$$\class{q1}{\widetilde{\mathbf{H}}} = \hat{\mathbf{y}}\ \frac{\beta}{\omega\mu}\left(E_0^+ e^{-j\beta z} - E_0^- e^{+j\beta z}\right)$$
+:::
+:::{step} $\class{q1}{\widetilde{\mathbf{H}}}$ points along $\hat{\mathbf{y}}$, and the backward wave enters with a minus sign, as the backward current did in Lesson 5.
+:class: result
+:::
+:::{takeaway}
+In each wave, turning the right hand's fingers from $\mathbf{E}$ toward $\mathbf{H}$ points the thumb along the direction of travel.
 :::
 
 We take the electric field along $\hat{\mathbf{x}}$; a $\hat{\mathbf{y}}$
@@ -117,15 +157,36 @@ $$\begin{aligned} \nabla\times\widetilde{\mathbf{E}} = {} & \hat{\mathbf{x}}\lef
 With only $\widetilde{E}_x$, and no variation with $x$ or $y$, only the
 $\hat{\mathbf{y}}$ term survives. Differentiating the two waves brings down
 $-j\beta$ and $+j\beta$, and dividing Faraday's law by $-j\omega\mu$ gives the
-magnetic field. It points along $\hat{\mathbf{y}}$, perpendicular to both
+magnetic field:
+
+$$\begin{aligned} \nabla\times\widetilde{\mathbf{E}} &= \hat{\mathbf{y}}\ \frac{d\widetilde{E}_x}{dz} \\ &= -\hat{\mathbf{y}}\ j\beta E_0^+ e^{-j\beta z} + \hat{\mathbf{y}}\ j\beta E_0^- e^{+j\beta z} \\ &= -j\omega\mu\ \widetilde{\mathbf{H}} \\ \widetilde{\mathbf{H}} &= \hat{\mathbf{y}}\ \frac{\beta}{\omega\mu}\left(E_0^+ e^{-j\beta z} - E_0^- e^{+j\beta z}\right) \end{aligned}$$
+
+The magnetic field points along $\hat{\mathbf{y}}$, perpendicular to both
 $\widetilde{\mathbf{E}}$ and the direction of travel, and the backward wave
 enters with a minus sign, as the backward current did on the line in
-Lesson 5.
+Lesson 5. The figure draws the result for each wave, with
+$\widetilde{\mathbf{E}}$ in teal and $\widetilde{\mathbf{H}}$ in purple. In
+the forward wave $\widetilde{\mathbf{H}}$ points along $+\hat{\mathbf{y}}$,
+and in the backward wave it points along $-\hat{\mathbf{y}}$. In both, when
+we point the fingers of the right hand along $\mathbf{E}$ and curl them toward
+$\mathbf{H}$, the thumb points along the direction of travel.
 ::::
 
 ::::{frame} Intrinsic Impedance
-:::{present}
-$$\begin{aligned} \eta = \frac{E_0^+}{H_0^+} &= \frac{\omega\mu}{\beta} = \frac{\omega\mu}{\omega\sqrt{\mu\epsilon}} \\ &= \sqrt{\frac{\mu}{\epsilon}} \\ \eta_0 &= \sqrt{\frac{\mu_0}{\epsilon_0}} = 376.7\ \Omega \\ \eta &= \frac{\eta_0}{\sqrt{\epsilon_r}} \quad (\mu = \mu_0) \end{aligned}$$
+:class: chain
+
+:::{step} The forward wave's magnetic field has amplitude $H_0^+ = \beta E_0^+/\omega\mu$. The ratio of the two amplitudes is the **intrinsic impedance**, in ohms.
+$$\eta = \frac{E_0^+}{H_0^+} = \frac{\omega\mu}{\beta}$$
+:::
+:::{step} Substituting $\beta = \omega\sqrt{\mu\epsilon}$ leaves only the constants of the medium.
+$$\eta = \frac{\omega\mu}{\omega\sqrt{\mu\epsilon}} = \sqrt{\frac{\mu}{\epsilon}}$$
+:::
+:::{step} Free space has $\eta_0$, close to $120\pi\ \Omega$. A dielectric with $\mu = \mu_0$ lowers it by $\sqrt{\epsilon_r}$: polyethylene, with $\epsilon_r = 2.25$, has $\eta = 251\ \Omega$.
+:class: result
+$$\eta_0 = \sqrt{\frac{\mu_0}{\epsilon_0}} = 376.7\ \Omega, \qquad \eta = \frac{\eta_0}{\sqrt{\epsilon_r}}$$
+:::
+:::{takeaway}
+$\eta$ is to the fields what $Z_0$ is to a line: each backward wave enters the magnetic field, or the current, with a minus sign.
 :::
 
 The ratio of the electric to the magnetic field in the forward wave is the
@@ -153,13 +214,23 @@ $\sigma = 0$ it reduces to $\sqrt{\mu/\epsilon}$.
 ::::
 
 ::::{frame} E, H, and the Direction of Travel
+:class: math-under
+
 :::{present}
 <img src="../../viz/img/L37-fields.svg"
      alt="A snapshot of a plane wave traveling along z: the electric field E oscillates along x, the magnetic field H oscillates along y in phase with it, and the arrow k-hat points along z, with one wavelength marked"
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} \widetilde{\mathbf{H}} &= \frac{1}{\eta}\ \hat{\mathbf{k}}\times\widetilde{\mathbf{E}} \\ \widetilde{\mathbf{E}} &= -\eta\ \hat{\mathbf{k}}\times\widetilde{\mathbf{H}} \end{aligned}$$
+:::{step} The forward wave has $\class{q2}{\mathbf{E}}$ along $\hat{\mathbf{x}}$, $\class{q1}{\mathbf{H}}$ along $\hat{\mathbf{y}}$, and $\hat{\mathbf{k}} = \hat{\mathbf{z}}$. Since $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$, one rule gives $\class{q1}{\mathbf{H}}$.
+$$\class{q1}{\widetilde{\mathbf{H}}} = \frac{1}{\eta}\ \hat{\mathbf{k}}\times\class{q2}{\widetilde{\mathbf{E}}}$$
+:::
+:::{step} The rule holds for any direction of travel, because we could have named any axis $z$. Crossing it with $\hat{\mathbf{k}}$ gives the reverse.
+$$\class{q2}{\widetilde{\mathbf{E}}} = -\eta\ \hat{\mathbf{k}}\times\class{q1}{\widetilde{\mathbf{H}}}$$
+:::
+:::{step} Point the right hand's fingers along $\class{q2}{\mathbf{E}}$ and curl them toward $\class{q1}{\mathbf{H}}$: the thumb points along $\hat{\mathbf{k}}$.
+:::
+:::{step} In a lossless medium $\eta$ is real, so $\class{q2}{\mathbf{E}}$ and $\class{q1}{\mathbf{H}}$ are in phase: they peak at the same points.
+:class: result
 :::
 
 The forward wave has $\widetilde{\mathbf{E}}$ along $\hat{\mathbf{x}}$,
@@ -179,15 +250,32 @@ gives the second form. Three facts follow: $\mathbf{E}$, $\mathbf{H}$, and
 $\hat{\mathbf{k}}$ are mutually perpendicular; $\mathbf{E}\times\mathbf{H}$
 points along $\hat{\mathbf{k}}$; and in a lossless medium $\mathbf{E}$ and
 $\mathbf{H}$ are in phase, so they reach their peaks at the same points, as
-the figure shows. Lesson 38 derives $\mathbf{E}\times\mathbf{H}$ as the power
+the figure shows, with $\mathbf{E}$ in teal and $\mathbf{H}$ in purple. The
+right hand gives the direction: with the fingers along $\mathbf{E}$, curling
+toward $\mathbf{H}$, the thumb points along $\hat{\mathbf{k}}$. Lesson 38 derives $\mathbf{E}\times\mathbf{H}$ as the power
 per unit area the wave carries.
 ::::
 
 ::::{frame} Worked Example: A Wave in Polyethylene
 :::{present}
-$\mathbf{E} = \hat{\mathbf{x}}\ 10\cos\left(2\pi\times10^9\ t - \beta z\right)$ V/m, $\epsilon_r = 2.25$:
-
-$$\begin{aligned} \beta &= \frac{2\pi\times10^9\times1.5}{3.00\times10^8} \\ &= 31.4\ \text{rad/m} \\ \lambda &= 0.200\ \text{m} \\ \mathbf{H} &= \hat{\mathbf{y}}\ \frac{10}{251}\cos\left(2\pi\times10^9\ t - \beta z\right) \\ &= \hat{\mathbf{y}}\ 39.8\cos(\cdot)\ \text{mA/m} \end{aligned}$$
+<img src="../../viz/img/L37-ex-plus.svg"
+     alt="Three arrows on x, y, z axes: E points along x, the direction of travel k-hat points along plus z, and H points along plus y."
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A 1 GHz wave travels along $+z$ in polyethylene, with $\epsilon_r = 2.25$ and $\mu = \mu_0$.
+$$\class{q2}{\mathbf{E}} = \hat{\mathbf{x}}\ 10\cos\left(2\pi\times10^9\ t - \beta z\right)\ \text{V/m}$$
+:::
+:::{step} The phase constant is $\omega\sqrt{\epsilon_r}/c$, so the wavelength $2\pi/\beta$ is $0.200$ m.
+$$\beta = \frac{2\pi\times10^9\times1.5}{3.00\times10^8} = 31.4\ \text{rad/m}$$
+:::
+:::{step} The intrinsic impedance is $\eta = 376.7/1.5 = 251\ \Omega$, and $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$ puts $\class{q1}{\mathbf{H}}$ along $\hat{\mathbf{y}}$.
+:::
+:::{step} $\class{q1}{\mathbf{H}}$ has the same phase as $\class{q2}{\mathbf{E}}$, with an amplitude of $10/251$ A/m.
+:class: result
+$$\class{q1}{\mathbf{H}} = \hat{\mathbf{y}}\ 39.8\cos\left(2\pi\times10^9\ t - 31.4z\right)\ \text{mA/m}$$
+:::
+:::{takeaway}
+A 10 V/m field, which is strong for a received signal, comes with only 40 mA/m, because $\eta$ is hundreds of ohms.
 :::
 
 :::{admonition} Worked example — the fields of a 1 GHz wave in polyethylene
@@ -207,7 +295,8 @@ $(1/\eta)\ \hat{\mathbf{z}}\times\hat{\mathbf{x}}\ 10 = \hat{\mathbf{y}}\ 10/251
 
 $$\mathbf{H} = \hat{\mathbf{y}}\ 39.8\cos\left(2\pi\times10^9\ t - 31.4z\right)$$
 
-in milliamperes per meter.
+in milliamperes per meter. The figure draws the three directions, with
+$\mathbf{E}$ in teal and $\mathbf{H}$ in purple.
 
 The magnetic field is small in amperes per meter because $\eta$ is large: a
 10 V/m field, which is strong for a received signal, comes with only 40 mA/m.
@@ -216,9 +305,25 @@ The magnetic field is small in amperes per meter because $\eta$ is large: a
 
 ::::{frame} Worked Example: A Wave Traveling Along −z
 :::{present}
-$\mathbf{E} = \hat{\mathbf{y}}\ 5\cos\left(6\pi\times10^8\ t + \beta z\right)$ V/m in free space:
-
-$$\begin{aligned} \hat{\mathbf{k}} &= -\hat{\mathbf{z}} \\ \beta &= \frac{6\pi\times10^8}{3.00\times10^8} \\ &= 6.28\ \text{rad/m} \\ \mathbf{H} &= \frac{1}{\eta_0}\left(-\hat{\mathbf{z}}\times\hat{\mathbf{y}}\right)5\cos(\cdot) \\ &= \hat{\mathbf{x}}\ 13.3\cos(\cdot)\ \text{mA/m} \end{aligned}$$
+<img src="../../viz/img/L37-ex-minus.svg"
+     alt="Three arrows on x, y, z axes: E points along y, the direction of travel k-hat points along minus z, and H points along plus x."
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} This wave is in free space. Its phase $\omega t + \beta z$ stays constant as $z$ decreases, so it travels along $-z$.
+$$\class{q2}{\mathbf{E}} = \hat{\mathbf{y}}\ 5\cos\left(6\pi\times10^8\ t + \beta z\right)\ \text{V/m}$$
+:::
+:::{step} It is a 300 MHz wave, so $\beta = \omega/c$ and $\lambda = 1.00$ m.
+$$\beta = \frac{6\pi\times10^8}{3.00\times10^8} = 6.28\ \text{rad/m}$$
+:::
+:::{step} With $\hat{\mathbf{k}} = -\hat{\mathbf{z}}$, the cross product puts $\class{q1}{\mathbf{H}}$ along $+\hat{\mathbf{x}}$.
+$$\hat{\mathbf{k}}\times\hat{\mathbf{y}} = -\hat{\mathbf{z}}\times\hat{\mathbf{y}} = \hat{\mathbf{x}}$$
+:::
+:::{step} The amplitude is $5/376.7$ A/m.
+:class: result
+$$\class{q1}{\mathbf{H}} = \hat{\mathbf{x}}\ 13.3\cos\left(6\pi\times10^8\ t + 6.28z\right)\ \text{mA/m}$$
+:::
+:::{takeaway}
+As a check, turning the right hand's fingers from $\mathbf{E}$ toward $\mathbf{H}$ points the thumb along $-\hat{\mathbf{z}}$. $\mathbf{H}$ along $-\hat{\mathbf{x}}$ belongs to a wave along $+z$.
 :::
 
 :::{admonition} Worked example — the magnetic field of a backward wave
@@ -236,27 +341,48 @@ in milliamperes per meter.
 
 As a check, $\mathbf{E}\times\mathbf{H}$ points along
 $\hat{\mathbf{y}}\times\hat{\mathbf{x}} = -\hat{\mathbf{z}}$, the direction of
-travel. Taking $\mathbf{H}$ along $-\hat{\mathbf{x}}$, the answer for a wave
+travel. The figure draws the three vectors, with $\mathbf{E}$ in teal and
+$\mathbf{H}$ in purple: curling the fingers of the right hand from
+$\mathbf{E}$ toward $\mathbf{H}$ points the thumb along $-\hat{\mathbf{z}}$. Taking $\mathbf{H}$ along $-\hat{\mathbf{x}}$, the answer for a wave
 along $+z$, is the most common error in this kind of problem.
 :::
 ::::
 
 ::::{frame} Polarization
-:::{present}
-A wave along $+z$, with $E_{x0}, E_{y0} \ge 0$ and $\Delta\phi = \phi_y - \phi_x$:
+:class: math-under
 
-$$\begin{aligned} \widetilde{\mathbf{E}} &= \hat{\mathbf{x}}\ E_{x0}\ e^{-j\beta z} \\ &\quad + \hat{\mathbf{y}}\ E_{y0}\ e^{j\Delta\phi}\ e^{-j\beta z} \\ \mathbf{E}(0,t) &= \hat{\mathbf{x}}\ E_{x0}\cos\omega t \\ &\quad + \hat{\mathbf{y}}\ E_{y0}\cos\left(\omega t + \Delta\phi\right) \end{aligned}$$
+:::{present}
+<img src="../../viz/img/L37-components.svg"
+     alt="The x-y plane with the wave coming out of the page. An arrow E x along the x axis and an arrow E y along the y axis add to the arrow E, whose tip lies on a faint closed path around the origin."
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A wave along $+z$ can have an $\class{q1}{x\ \text{component}}$ and a $\class{q2}{y\ \text{component}}$, each with its own amplitude and phase.
+:::
+:::{step} Only the phase difference $\Delta\phi = \phi_y - \phi_x$ matters, because a common phase only shifts the origin of time.
+$$\widetilde{\mathbf{E}} = \left(\class{q1}{\hat{\mathbf{x}}\ E_{x0}} + \class{q2}{\hat{\mathbf{y}}\ E_{y0}\ e^{j\Delta\phi}}\right)e^{-j\beta z}$$
+:::
+:::{step} At $z = 0$ the two components are cosines in time, and their sum is $\mathbf{E}$.
+$$\mathbf{E}(0,t) = \class{q1}{\hat{\mathbf{x}}\ E_{x0}\cos\omega t} + \class{q2}{\hat{\mathbf{y}}\ E_{y0}\cos\left(\omega t + \Delta\phi\right)}$$
+:::
+:::{step} The **polarization** is the path the tip of $\mathbf{E}$ traces at one fixed point as time passes.
+:class: result
+:::
+:::{takeaway}
+A receiving antenna responds only to the part of the field that matches its own polarization.
 :::
 
 A uniform plane wave along $+z$ can have both an $x$ and a $y$ component, each
-with its own amplitude and phase. Only the difference of the two phases
+with its own amplitude, $E_{x0} \ge 0$ and $E_{y0} \ge 0$, and its own phase. Only the difference of the two phases
 matters, because a common phase only shifts the origin of time, so we factor
 out the phase $\phi_x$ of the $x$ component and keep the phase difference
 $\Delta\phi = \phi_y - \phi_x$. We write it $\Delta\phi$ because Lesson 36
 used $\delta$ for the skin depth. The **polarization** of the wave is the path the
 tip of $\mathbf{E}$ traces at one fixed point as time passes, viewed in the
 plane of the wavefront. Every point on the $z$ axis traces the same path,
-shifted in time, so we watch the plane $z = 0$.
+shifted in time, so we watch the plane $z = 0$. The figure looks at that
+plane with the wave coming out of the page. It draws the $x$ component in
+purple, the $y$ component in teal, their sum $\mathbf{E}$ in blue, and the
+path of the tip as a faint curve.
 
 Polarization matters in practice because a receiving antenna responds only to
 the part of the incoming field that matches its own polarization. If
@@ -271,17 +397,24 @@ $\hat{\mathbf{x}}$, because $\hat{\mathbf{y}}\cdot\hat{\mathbf{x}} = 0$.
 ECE 444 develops this match for real antennas.
 ::::
 
-::::{frame} The Path of the Tip
-:::{present}
-<picture>
-<source media="(max-width: 600px)" srcset="../../viz/img/L37-polarization-phone.svg">
-<img src="../../viz/img/L37-polarization.svg"
-     alt="Three paths of the tip of E in the x-y plane, with the wave coming out of the page: a straight line through the origin at 45 degrees, a circle, and an ellipse tilted at minus 45 degrees, with arrowheads showing the sense of rotation on the circle and the ellipse"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
-</picture>
+::::{frame} The Tip Traces an Ellipse
+:class: chain
+
+:::{step} To find the path, we eliminate time. The $x$ component gives $\cos\omega t$.
+$$\cos\omega t = \frac{E_x}{E_{x0}}$$
 :::
-:::{present}
-$$\begin{aligned} &\left(\frac{E_x}{E_{x0}}\right)^2 - 2\ \frac{E_x}{E_{x0}}\ \frac{E_y}{E_{y0}}\cos\Delta\phi \\ &\quad + \left(\frac{E_y}{E_{y0}}\right)^2 = \sin^2\Delta\phi \end{aligned}$$
+:::{step} We expand the $y$ component with the angle-sum identity.
+$$\frac{E_y}{E_{y0}} = \cos\omega t\cos\Delta\phi - \sin\omega t\sin\Delta\phi$$
+:::
+:::{step} We substitute $\cos\omega t$ and move that term to the left.
+$$\frac{E_y}{E_{y0}} - \frac{E_x}{E_{x0}}\cos\Delta\phi = -\sin\omega t\sin\Delta\phi$$
+:::
+:::{step} We square both sides and replace $\sin^2\omega t$ with $1 - (E_x/E_{x0})^2$.
+:class: result
+$$\frac{E_x^2}{E_{x0}^2} - \frac{2E_xE_y}{E_{x0}E_{y0}}\cos\Delta\phi + \frac{E_y^2}{E_{y0}^2} = \sin^2\Delta\phi$$
+:::
+:::{takeaway}
+The curve is quadratic and stays inside $\vert E_x\vert \le E_{x0}$ and $\vert E_y\vert \le E_{y0}$, so it is an **ellipse**.
 :::
 
 To find the path, we eliminate time. From the $x$ component,
@@ -289,11 +422,46 @@ $\cos\omega t = E_x/E_{x0}$. Expanding the $y$ component,
 
 $$\begin{aligned} \frac{E_y}{E_{y0}} &= \cos\omega t\cos\Delta\phi \\ &\quad - \sin\omega t\sin\Delta\phi \\ \frac{E_y}{E_{y0}} - \frac{E_x}{E_{x0}}\cos\Delta\phi &= -\sin\omega t\sin\Delta\phi \end{aligned}$$
 
-Squaring, and replacing $\sin^2\omega t$ by $1 - (E_x/E_{x0})^2$, gives the
-equation in the frame. It is a quadratic curve that stays inside
+Squaring the left side gives three terms, and on the right
+$\sin^2\omega t = 1 - (E_x/E_{x0})^2$:
+
+$$\begin{aligned} &\left(\frac{E_y}{E_{y0}}\right)^2 - 2\ \frac{E_x}{E_{x0}}\ \frac{E_y}{E_{y0}}\cos\Delta\phi + \left(\frac{E_x}{E_{x0}}\right)^2\cos^2\Delta\phi \\ &\quad = \left[1 - \left(\frac{E_x}{E_{x0}}\right)^2\right]\sin^2\Delta\phi \end{aligned}$$
+
+Moving the last term to the left combines $\cos^2\Delta\phi + \sin^2\Delta\phi = 1$
+on $(E_x/E_{x0})^2$ and gives
+
+$$\begin{aligned} &\left(\frac{E_x}{E_{x0}}\right)^2 - 2\ \frac{E_x}{E_{x0}}\ \frac{E_y}{E_{y0}}\cos\Delta\phi \\ &\quad + \left(\frac{E_y}{E_{y0}}\right)^2 = \sin^2\Delta\phi \end{aligned}$$
+
+It is a quadratic curve that stays inside
 $\vert E_x\vert \le E_{x0}$ and $\vert E_y\vert \le E_{y0}$, which makes it an
-**ellipse**. Two special cases follow from
-it directly:
+**ellipse**.
+::::
+
+::::{frame} Three Polarizations
+:class: compare
+
+:::{step} **Linear**: $\sin\Delta\phi = 0$, so $\Delta\phi$ is $0$ or $180°$. The right side is zero, and the tip moves along a line.
+<img src="../../viz/img/L37-pol-linear.svg"
+     alt="The x-y plane with the wave coming out of the page. The tip of E moves back and forth along a straight line through the origin at 45 degrees.">
+
+$$\frac{E_y}{E_{y0}} = \pm\frac{E_x}{E_{x0}}$$
+:::
+:::{step} **Circular**: the amplitudes both equal $E_0$ and $\Delta\phi = \pm 90°$, so the middle term vanishes.
+<img src="../../viz/img/L37-pol-circular.svg"
+     alt="The tip of E traces a circle around the origin, with arrowheads showing the sense of rotation.">
+
+$$E_x^2 + E_y^2 = E_0^2$$
+:::
+:::{step} **Elliptical**: every other case. The two amplitudes and $\Delta\phi$ set the shape and the tilt of the ellipse.
+:class: result
+<img src="../../viz/img/L37-pol-elliptical.svg"
+     alt="The tip of E traces an ellipse tilted at minus 45 degrees, with arrowheads showing the sense of rotation.">
+:::
+:::{takeaway}
+The **axial ratio**, the major axis over the minor axis, is 1 for a circle and infinite for a line.
+:::
+
+Two special cases follow directly from the equation of the ellipse:
 
 - **Linear** polarization, when $\sin\Delta\phi = 0$ ($\Delta\phi = 0$ or $180°$):
   the right side is zero, and the equation factors into
@@ -308,19 +476,34 @@ it directly:
   $\cos\Delta\phi = 0$ ($\Delta\phi = \pm 90°$): the equation becomes
   $E_x^2 + E_y^2 = E_0^2$, a circle of radius $E_0$.
 
-Every other case is **elliptical**.
+Every other case is **elliptical**. Each panel draws the path of the tip, in
+blue, for a wave coming out of the page: a linear wave with equal components
+and $\Delta\phi = 0$, a circular wave, and an elliptical wave with equal
+amplitudes and $\Delta\phi = 135°$. The **axial ratio** of the ellipse is the
+length of its major axis divided by the length of its minor axis. A circle
+has an axial ratio of 1, and a line has an infinite one.
 ::::
 
-::::{frame} Which Way the Tip Turns
+::::{frame} Handedness
+:class: big-figure
+
 :::{present}
 <img src="../../viz/img/L37-handedness.svg"
-     alt="Two circles in the x-y plane with the wave coming out of the page. On the right-hand circle the tip starts on the x axis at t equals 0 and is on the positive y axis at t equals T over 4, turning counterclockwise. On the left-hand circle it is on the negative y axis at T over 4, turning clockwise"
-     style="max-width: 480px; width: 100%; display: block; margin: 0 auto;">
+     alt="Two circles in the x-y plane with the wave coming out of the page. On the right-hand circle the tip starts on the x axis at t equals 0 and is on the positive y axis at T over 4, turning counterclockwise. On the left-hand circle it is on the negative y axis at T over 4, turning clockwise"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-$$\begin{aligned} &\hat{\mathbf{z}}\cdot\left(\mathbf{E}\times\frac{d\mathbf{E}}{dt}\right) \\ &\quad = -\omega E_{x0}E_{y0}\sin\Delta\phi \end{aligned}$$
-
-Along $+z$, $\sin\Delta\phi < 0$ is right-hand and $\sin\Delta\phi > 0$ is left-hand.
+:::{step} **Handedness** is the way the tip turns. Point the right thumb along $\hat{\mathbf{k}}$, the direction of travel.
+:::
+:::{step} If the fingers curl the way $\mathbf{E}$ turns in time, the wave is **right-hand**; otherwise it is **left-hand**.
+:::
+:::{step} Both waves here come out of the page, so right-hand is counterclockwise as drawn.
+:::
+:::{step} This product is positive for counterclockwise rotation about $+\hat{\mathbf{z}}$. Along $+z$, $\sin\Delta\phi < 0$ is right-hand.
+:class: result
+$$\hat{\mathbf{z}}\cdot\left(\mathbf{E}\times\frac{d\mathbf{E}}{dt}\right) = -\omega E_{x0}E_{y0}\sin\Delta\phi$$
+:::
+:::{takeaway}
+For a wave along $-z$ the thumb reverses, so the same rotation has the opposite name. Read the direction of travel first.
 :::
 
 The tip can trace a circle or an ellipse in either direction, and the
@@ -329,7 +512,8 @@ right thumb along the direction of travel $\hat{\mathbf{k}}$; if the fingers
 curl the way $\mathbf{E}$ turns in time at a fixed point, the wave is
 **right-hand** polarized, and otherwise it is **left-hand** polarized. For a
 wave coming out of the page, toward the viewer, right-hand means
-counterclockwise as the viewer sees it. The cross product of $\mathbf{E}$ with
+counterclockwise as the viewer sees it. The figure draws both cases for a
+wave along $+z$, with the tip marked at $t = 0$ and at $T/4$. The cross product of $\mathbf{E}$ with
 its rate of change points along the axis the tip turns about. With
 $E_x = E_{x0}\cos\omega t$ and $E_y = E_{y0}\cos(\omega t + \Delta\phi)$,
 
@@ -343,12 +527,24 @@ convention, so always state which one you use.
 ::::
 
 ::::{frame} Circular Polarization
+:class: math-under
+
 :::{present}
-For a wave along $+z$:
-
-$$\begin{aligned} \widetilde{\mathbf{E}}_R &= E_0\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{-j\beta z} \\ \widetilde{\mathbf{E}}_L &= E_0\left(\hat{\mathbf{x}} + j\hat{\mathbf{y}}\right)e^{-j\beta z} \end{aligned}$$
-
-Right-hand ($R$) has $\Delta\phi = -90°$, and left-hand ($L$) has $\Delta\phi = +90°$.
+<img src="../../viz/img/L37-circular.svg"
+     alt="Left: the x-y plane with the wave coming out of the page. The field points along x at t equals 0 and along y at T over 4, and its tip turns counterclockwise around a circle. Right: E x and E y against time over one period; E x is a cosine and E y is a sine, which peaks a quarter period later."
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} With equal amplitudes and $\Delta\phi = -90°$, $\class{q1}{E_x} = E_0\cos\omega t$ and $\class{q2}{E_y} = E_0\sin\omega t$: $\class{q2}{E_y}$ peaks a quarter period after $\class{q1}{E_x}$.
+:::
+:::{step} The tip turns from $x$ toward $y$, counterclockwise about $+z$. Along $+z$ that is right-hand, and $e^{-j90°} = -j$ gives the phasor.
+$$\widetilde{\mathbf{E}}_R = E_0\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{-j\beta z}$$
+:::
+:::{step} With $\Delta\phi = +90°$, $\class{q2}{E_y}$ leads, the tip turns clockwise, and the wave is left-hand.
+:class: result
+$$\widetilde{\mathbf{E}}_L = E_0\left(\hat{\mathbf{x}} + j\hat{\mathbf{y}}\right)e^{-j\beta z}$$
+:::
+:::{takeaway}
+GPS signals are right-hand circular. A right-hand antenna receives the whole signal, a left-hand antenna none of it, and a linear antenna half the power.
 :::
 
 With $E_{x0} = E_{y0} = E_0$ and $\Delta\phi = -90°$, the field at $z = 0$ is
@@ -356,7 +552,11 @@ $\hat{\mathbf{x}}\ E_0\cos\omega t + \hat{\mathbf{y}}\ E_0\sin\omega t$. At
 $t = 0$ the tip is on the $x$ axis, and a quarter period later it is on the
 $+y$ axis: it turns from $x$ toward $y$, counterclockwise about $+z$, and the
 wave is right-hand circularly polarized. The phasor factor $e^{-j90°} = -j$
-gives the compact form $\hat{\mathbf{x}} - j\hat{\mathbf{y}}$. The two waves
+gives the compact form $\hat{\mathbf{x}} - j\hat{\mathbf{y}}$. The figure
+draws this wave: on the left, the field at $t = 0$, when it is all $x$
+component, in purple, and at $T/4$, when it is all $y$ component, in teal; on
+the right, the two components against time, where $E_y$ peaks a quarter
+period after $E_x$. The two waves
 
 $$\begin{aligned} \mathbf{E}_3 &= \hat{\mathbf{x}}\ E_0\cos(\omega t - \beta z) \\ &\quad + \hat{\mathbf{y}}\ E_0\cos(\omega t - \beta z + 90°) \\ \mathbf{E}_4 &= \hat{\mathbf{x}}\ E_0\cos(\omega t - \beta z - 90°) \\ &\quad + \hat{\mathbf{y}}\ E_0\cos(\omega t - \beta z) \end{aligned}$$
 
@@ -378,18 +578,33 @@ receives none of it, and a linear antenna receives $1/\sqrt{2}$ of the
 voltage, half the power, from either handedness.
 ::::
 
-::::{frame} Elliptical Polarization
+::::{frame} Worked Example: An Elliptical Wave
+:class: big-figure
+
 :::{present}
-$\mathbf{E} = \hat{\mathbf{x}}\cos\left(\omega t - \beta z - 90°\right) + \hat{\mathbf{y}}\cos\left(\omega t - \beta z + 45°\right)$:
+<img src="../../viz/img/L37-ellipse.svg"
+     alt="The ellipse traced by the tip of E for the example, with its long axis along the line y equals minus x. Points mark t equals 0 at (0, 0.71), T/4 at (1, minus 0.71), T/2 at (0, minus 0.71), and 3T/4 at (minus 1, 0.71). Arrows show the tip moving clockwise. Dashed lines mark the semi-major axis, 1.31, along y equals minus x, and the semi-minor axis, 0.54, along y equals x"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} This wave travels along $+z$. Both amplitudes are 1, and $\Delta\phi = 45° - (-90°) = 135°$.
+$$\begin{aligned} \mathbf{E} = {} & \hat{\mathbf{x}}\cos\left(\omega t - \beta z - 90°\right) \\ & + \hat{\mathbf{y}}\cos\left(\omega t - \beta z + 45°\right) \end{aligned}$$
+:::
+:::{step} Neither $\sin\Delta\phi$ nor $\cos\Delta\phi$ is zero, so the path is an ellipse.
+:::
+:::{step} At $z = 0$ the tip passes $(0, 0.71)$, $(1, -0.71)$, $(0, -0.71)$, and $(-1, 0.71)$, a quarter period apart: clockwise about $+z$.
+:::
+:::{step} $\sin 135° > 0$ for travel along $+z$, so the wave is **left-hand elliptical**. Its semi-axes are $1.31$ and $0.54$, an axial ratio of $2.41$.
+:class: result
+:::
 
 | $t$ | $0$ | $T/4$ | $T/2$ | $3T/4$ |
 | :-- | :-: | :-: | :-: | :-: |
 | $(E_x, E_y)$ | $(0, 0.71)$ | $(1, -0.71)$ | $(0, -0.71)$ | $(-1, 0.71)$ |
 
-With $\Delta\phi = 135°$, the wave is left-hand elliptical.
-:::
-
-Both amplitudes are 1. The phase difference is
+The wave is
+$\mathbf{E} = \hat{\mathbf{x}}\cos\left(\omega t - \beta z - 90°\right) + \hat{\mathbf{y}}\cos\left(\omega t - \beta z + 45°\right)$,
+and the table gives its field at $z = 0$ at four instants. Both amplitudes
+are 1. The phase difference is
 $\Delta\phi = 45° - (-90°) = 135°$. Since $\sin\Delta\phi \neq 0$ and
 $\cos\Delta\phi \neq 0$, the path is an ellipse, and $\sin 135° > 0$ makes the
 wave left-hand for travel along $+z$: the table shows the tip moving clockwise
@@ -405,13 +620,8 @@ $$\begin{aligned} E_x^2\left(2 + 2\cos\Delta\phi\right) &= \sin^2\Delta\phi \\ \
 and on $y = x$ the same steps give $\vert\mathbf{E}\vert^2 = 1 + \cos\Delta\phi = 0.29$.
 The major axis is along $y = -x$, at $-45°$, with half-length $1.31$; the
 minor half-length is $0.54$; and the **axial ratio**, major over minor, is
-$1.31/0.54 = 2.41$. A circle has an axial ratio of 1 and a line an infinite
-one. The figure plots the four points of the table, the sense of rotation,
-and the two semi-axes.
-
-<img src="../../viz/img/L37-ellipse.svg"
-     alt="The ellipse traced by the tip of E for the example, with its long axis along the line y equals minus x. Points mark t equals 0 at (0, 0.71), T/4 at (1, minus 0.71), T/2 at (0, minus 0.71), and 3T/4 at (minus 1, 0.71). Arrows show the tip moving clockwise. Dashed lines mark the semi-major axis, 1.31, along y equals minus x, and the semi-minor axis, 0.54, along y equals x"
-     style="max-width: 360px; width: 100%; display: block; margin: 0 auto;">
+$1.31/0.54 = 2.41$. The figure plots the four points of the table, the sense
+of rotation, and the two semi-axes as dashed lines.
 ::::
 
 ::::{frame} Explore: Polarization
@@ -430,8 +640,8 @@ and the two semi-axes.
 The widget plots the field at $z = 0$ for the amplitudes $E_{x0}$ and $E_{y0}$
 and the phase difference $\Delta\phi$ you set. The left panel shows
 $\mathbf{E}$, its two components, the full path of its tip, and the part of
-the path traced in the last quarter period; the right panel shows $E_x$ and
-$E_y$ against time over one period. The readouts give the polarization, the
+the path traced in the last quarter period; the right panel shows $E_x$, in
+purple, and $E_y$, in teal, against time over one period. The readouts give the polarization, the
 handedness by the IEEE convention, the axial ratio, and the tilt of the major
 axis from the $x$ axis. It opens on right-hand circular polarization. Set
 $\Delta\phi = 135°$ to see the elliptical example. The widget sets
@@ -444,13 +654,28 @@ the handedness, with the same path.
 
 ::::{frame} Worked Example: A Circular Wave Along −z
 :::{present}
-$\mathbf{E} = \hat{\mathbf{x}}\ 2\cos\left(\omega t + \beta z\right) + \hat{\mathbf{y}}\ 2\sin\left(\omega t + \beta z\right)$ V/m:
-
-$$\begin{aligned} \sin\theta &= \cos(\theta - 90°) \\ \Delta\phi &= -90°, \quad E_{x0} = E_{y0} \\ \hat{\mathbf{k}} &= -\hat{\mathbf{z}} \\ &\Longrightarrow \text{left-hand circular} \end{aligned}$$
+<img src="../../viz/img/L37-ex-circular.svg"
+     alt="The x-y plane with the wave going into the page. The field points along x at t equals 0 and along y at T over 4, so its tip turns counterclockwise around a circle. A dashed arc outside the circle shows the fingers of the right hand curling clockwise."
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The phase $\omega t + \beta z$ means this wave travels along $-z$: into the page, with $\hat{\mathbf{k}} = -\hat{\mathbf{z}}$.
+$$\begin{aligned} \mathbf{E} = {} & \class{q1}{\hat{\mathbf{x}}\ 2\cos\left(\omega t + \beta z\right)} \\ & + \class{q2}{\hat{\mathbf{y}}\ 2\sin\left(\omega t + \beta z\right)}\ \ \text{V/m} \end{aligned}$$
+:::
+:::{step} Since $\sin\theta = \cos(\theta - 90°)$, the amplitudes are equal and $\Delta\phi = -90°$: the polarization is circular.
+:::
+:::{step} At $z = 0$ the field is $\class{q1}{\hat{\mathbf{x}}\ 2}$ at $t = 0$ and $\class{q2}{\hat{\mathbf{y}}\ 2}$ at $T/4$. The tip turns counterclockwise as drawn.
+:::
+:::{step} The right thumb points into the page, so the fingers curl clockwise, opposite to the tip. The wave is **left-hand circular**.
+:class: result
+:::
+:::{takeaway}
+The phasor is $2\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{+j\beta z}$. The factor $\hat{\mathbf{x}} - j\hat{\mathbf{y}}$ means right-hand along $+z$ and left-hand along $-z$.
 :::
 
 :::{admonition} Worked example — the handedness of a backward wave
 :class: tip
+The wave is
+$\mathbf{E} = \hat{\mathbf{x}}\ 2\cos\left(\omega t + \beta z\right) + \hat{\mathbf{y}}\ 2\sin\left(\omega t + \beta z\right)$ V/m.
 The phase $\omega t + \beta z$ tells us the wave travels along $-z$. Writing
 the sine as a cosine, $2\sin(\omega t + \beta z) = 2\cos(\omega t + \beta z - 90°)$,
 so the amplitudes are equal and $\Delta\phi = -90°$: the polarization is circular.
@@ -458,8 +683,11 @@ At $z = 0$ the field is $\hat{\mathbf{x}}\ 2$ at $t = 0$ and $\hat{\mathbf{y}}\ 
 at $T/4$, so the tip turns from $x$ toward $y$, counterclockwise about
 $+\hat{\mathbf{z}}$. The wave travels along $-\hat{\mathbf{z}}$, so the right
 thumb points along $-z$, and the right-hand fingers curl clockwise about
-$+\hat{\mathbf{z}}$, opposite to the tip. The wave is **left-hand circularly
-polarized**. Its phasor is
+$+\hat{\mathbf{z}}$, opposite to the tip. The figure looks at the plane
+$z = 0$ from the $+z$ side, so the wave goes into the page: the field is
+purple at $t = 0$ and teal at $T/4$, the tip turns counterclockwise, and the
+dashed arc shows the fingers curling clockwise. The wave is **left-hand
+circularly polarized**. Its phasor is
 $\widetilde{\mathbf{E}} = 2\left(\hat{\mathbf{x}} - j\hat{\mathbf{y}}\right)e^{+j\beta z}$:
 the factor $\hat{\mathbf{x}} - j\hat{\mathbf{y}}$ that means right-hand for a
 wave along $+z$ means left-hand here, so the direction of travel must always

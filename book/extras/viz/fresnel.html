@@ -8,11 +8,10 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34;
-          --te:#b01e24;    /* TE curves and rays */
-          --tm:#0067b9;    /* TM curves and rays */
+          --te:#8e3a80;    /* TE curves and rays: purple */
+          --tm:#0b6b7d;    /* TM curves and rays: teal */
           --inc:#004a85;   /* incident ray */
-          --tr:#1d7a4d;    /* transmitted ray */
+          --tr:#004a85;    /* transmitted ray */
           --mark:#5b6573; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:10px; padding:14px; }
@@ -51,8 +50,8 @@
            text-align:center; min-width:8ch; color:var(--navy); }
   .ro.te .v { color:var(--te); }
   .ro.tm .v { color:var(--tm); }
-  .ro.warn { background:rgba(138,90,0,0.12);  border-color:rgba(138,90,0,0.30); }
-  .ro.warn .v { color:var(--amber); }
+  .ro.warn { background:rgba(91,101,115,0.12);  border-color:rgba(91,101,115,0.30); }
+  .ro.warn .v { color:var(--mark); }
 </style>
 </head>
 <body>
@@ -76,7 +75,7 @@
       <span class="val" id="th-val">45.0°</span>
     </div>
     <label class="tgl"><input type="checkbox" id="phase"><span class="sw"></span><span class="t">Show phase</span></label>
-    <label class="tgl" style="--on:var(--amber)"><input type="checkbox" id="swap"><span class="sw"></span><span class="t">Swap media</span></label>
+    <label class="tgl"><input type="checkbox" id="swap"><span class="sw"></span><span class="t">Swap media</span></label>
   </div>
 
   <div class="readouts">
@@ -219,7 +218,7 @@ function drawRays(x0, y0, w, h, m, c) {
     line(cx, cy, tx, ty, cssVar('--tr'), 3);
     head(cx + 0.65*L*Math.sin(tt), cy + 0.65*L*Math.cos(tt), Math.atan2(Math.cos(tt), Math.sin(tt)), cssVar('--tr'));
   } else {
-    ctx.fillStyle = 'rgba(29,122,77,0.16)';
+    ctx.fillStyle = 'rgba(0,74,133,0.14)';
     ctx.fillRect(cx, cy, w/2 - 6, 14);
     line(cx, cy + 7, x0 + w - 8, cy + 7, cssVar('--tr'), 1.5, [5,4]);
     stext(ctx, 'evanescent', x0 + w - 8, cy + 24, 11.5, cssVar('--tr'), 'right', true);
@@ -258,12 +257,12 @@ function drawPlot(x0, y0, w, h, m) {
   ctx.setLineDash([2,3]); ctx.lineWidth = 1.2; ctx.strokeStyle = cssVar('--tm');
   ctx.beginPath(); ctx.moveTo(xFor(thB), pY); ctx.lineTo(xFor(thB), pY+pH); ctx.stroke();
   if (thC !== null) {
-    ctx.strokeStyle = cssVar('--amber');
+    ctx.strokeStyle = cssVar('--mark');
     ctx.beginPath(); ctx.moveTo(xFor(thC), pY); ctx.lineTo(xFor(thC), pY+pH); ctx.stroke();
   }
   ctx.setLineDash([]);
   MJ.draw(ctx, '\\theta_B', xFor(thB) + 3, pY + 10, fs(12), cssVar('--tm'), 'left');
-  if (thC !== null) MJ.draw(ctx, '\\theta_c', xFor(thC) + 3, pY + 26, fs(12), cssVar('--amber'), 'left');
+  if (thC !== null) MJ.draw(ctx, '\\theta_c', xFor(thC) + 3, pY + 26, fs(12), cssVar('--mark'), 'left');
 
   // curves
   for (const [key, col, dash] of [['te', cssVar('--te'), []], ['tm', cssVar('--tm'), [7,4]]]) {

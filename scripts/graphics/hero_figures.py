@@ -1021,6 +1021,33 @@ def l36():
     save(fig, "L36-hero.svg")
 
 
+def l40():
+    """Lesson 40, the critical angle: rays from a point inside the denser
+    material. Those near the normal leave, bent away from it; those past the
+    critical angle reflect back from the surface."""
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
+    ax.set_aspect("equal"); ax.axis("off")
+    n = 1.49
+    src = np.array([0.0, -2.6])
+    ax.plot([-5.5, 5.5], [0, 0], color=PURPLE, lw=3.2, solid_capstyle="round")
+    for deg in (-62, -52, -36, -24, -12, 0, 12, 24, 36, 52, 62):
+        a = np.radians(deg)
+        hit = np.array([-src[1] * np.tan(a), 0.0])
+        ax.plot([src[0], hit[0]], [src[1], hit[1]], color=TEAL, lw=3.0, solid_capstyle="round")
+        s = n * np.sin(a)
+        if abs(s) < 1:
+            b = np.arcsin(s)
+            end = hit + 2.6 * np.array([np.sin(b), np.cos(b)])
+            ax.plot([hit[0], end[0]], [hit[1], end[1]], color=to_rgba(BLUE, 0.95 - 0.5 * abs(s)),
+                    lw=3.0, solid_capstyle="round")
+        else:
+            end = hit + 1.5 * np.array([np.sin(a), -np.cos(a)])
+            ax.plot([hit[0], end[0]], [hit[1], end[1]], color=TEAL, lw=3.0, solid_capstyle="round")
+    ax.add_patch(Circle(src, 0.16, fc=TEAL, ec="none"))
+    ax.set_xlim(-5.6, 5.6); ax.set_ylim(-3.2, 3.0)
+    save(fig, "L40-hero.svg")
+
+
 def l41():
     """Lesson 41, the incidence lab: a beam meets a boundary on a grid of
     nodes, and reflected and transmitted beams leave it."""
@@ -1051,7 +1078,7 @@ def l41():
     save(fig, "L41-hero.svg")
 
 
-FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L41": l41}
+FIGS = {"L02": l02, "L03": l03, "L04": l04, "L05": l05, "L06": l06, "L07": l07, "L09": l09, "L08": l08, "L10": l10, "L11": l11, "L12": l12, "L13": l13, "L14": l14, "L15": l15, "L16": l16, "L17": l17, "L18": l18, "L19": l19, "L21": l21, "L20": l20, "L22": l22, "L23": l23, "L24": l24, "L25": l25, "L26": l26, "L27": l27, "L28": l28, "L29": l29, "L30": l30, "L31": l31, "L32": l32, "L33": l33, "L34": l34, "L35": l35, "L36": l36, "L40": l40, "L41": l41}
 
 
 if __name__ == "__main__":

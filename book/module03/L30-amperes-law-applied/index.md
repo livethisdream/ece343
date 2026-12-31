@@ -46,18 +46,18 @@ $$\oint_C \mathbf{H}\cdot d\mathbf{l} = I_\text{encl}$$
 
 1. Symmetry gives the direction of $\mathbf{H}$.
 2. We choose an Amperian path that matches it.
-3. We evaluate the circulation.
+3. We add up $\mathbf{H}$ around the path.
 4. We find the enclosed current and solve for $H$.
 :::
 
-Lesson 29 showed that the circulation of $\mathbf{H}$ around any closed path
+Lesson 29 showed that $\mathbf{H}$ added up around any closed path
 equals the current through it, with the direction of travel and the positive
 direction of current tied together by the right-hand rule. The law gives the
 field only when symmetry tells us the direction of $\mathbf{H}$ and lets us
 pick an **Amperian path** on which $\mathbf{H}$ is either tangent with a
 constant magnitude or perpendicular. For a line current that path was a
 circle, and the result was $H = I/(2\pi\rho)$. Every case today follows the
-same four steps in the same order: the symmetry, the path, the circulation,
+same four steps in the same order: the symmetry, the path, the sum around it,
 and the enclosed current. Only the symmetry and the path change. As in
 Lesson 29, every figure today draws the field in teal and the Amperian path in
 purple, and it marks a current that comes out of the page with a dot and one
@@ -98,7 +98,7 @@ $\hat{\boldsymbol{\phi}}$ and depends only on $\rho$. With the right thumb
 along the current in the inner conductor, which comes out of the page in the
 figures, the fingers curl counterclockwise, the way $\mathbf{H}$ runs. The
 Amperian path is a circle of radius $\rho$, drawn dashed in purple, and the
-circulation is $2\pi\rho\ H_\phi$ in every region, so
+sum around it is $2\pi\rho\ H_\phi$ in every region, so
 $2\pi\rho\ H_\phi = I_\text{encl}$. Only the current enclosed changes from one
 region to the next.
 

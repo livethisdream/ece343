@@ -130,7 +130,7 @@ of the page and $2\ \text{A}$ into it, each with Lesson 29's field. A long
 wire's field is the same in every plane of constant $z$, so the derivative
 along $z$ is zero and the two terms on the grid are the whole divergence. The
 notebook shows that they cancel to the size of the grid's error. It then
-integrates around squares in the plane. The circulation of $\mathbf{H}$ counts
+integrates around squares in the plane. $\mathbf{H}$ added up around a square counts
 the current inside, with its sign: $3\ \text{A}$, $-2\ \text{A}$, $1\ \text{A}$,
 or $0$. The flux of $\mathbf{B}$ out through every square is zero, even with a
 wire inside, because every field line that leaves the square comes back in.

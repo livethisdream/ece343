@@ -542,7 +542,7 @@ uses exactly this theorem to turn the integral form of Gauss's law into its
 point form.
 ::::
 
-::::{frame} Curl Is Circulation
+::::{frame} Curl Measures How a Field Curls
 :class: big-figure
 
 :::{present}
@@ -550,7 +550,7 @@ point form.
      alt="A small rectangular loop in the xy plane traversed counterclockwise, with the x component of the field along the bottom and top edges and the y component along the right and left edges"
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} The **curl** is the circulation around a closed path, per unit area, as the loop shrinks. The right-hand rule sets $\hat{\mathbf{n}}$.
+:::{step} The **curl** adds up the field around a small closed path, per unit area, as the loop shrinks. The right-hand rule sets $\hat{\mathbf{n}}$.
 $$(\nabla \times \mathbf{F})\cdot\hat{\mathbf{n}} \equiv \lim_{\Delta s \to 0}\frac{\oint_C \mathbf{F}\cdot d\mathbf{l}}{\Delta s}$$
 :::
 :::{step} We go around the loop counterclockwise and group the two $F_y$ edges and the two $F_x$ edges.
@@ -561,8 +561,8 @@ $$\begin{aligned} \oint_C \mathbf{F}\cdot d\mathbf{l} = {} & \class{q1}{\left[F_
 $$(\nabla \times \mathbf{F})_z = \class{q1}{\frac{\partial F_y}{\partial x}} - \class{q2}{\frac{\partial F_x}{\partial y}}$$
 :::
 
-The **circulation** of a field around a closed path, $\oint_C \mathbf{F}\cdot d\mathbf{l}$,
-adds up the component of the field along the path. The **curl** is circulation
+Adding up the component of a field along a closed path, $\oint_C \mathbf{F}\cdot d\mathbf{l}$,
+measures how far the field curls around that path. The **curl** is that sum
 per unit area, around a loop that shrinks to a point, and its component along
 the loop's normal $\hat{\mathbf{n}}$ measures how much the field swirls around
 that axis. The direction follows the right-hand rule: curl the fingers along
@@ -585,12 +585,12 @@ $\Delta s = \Delta x\ \Delta y$ gives the $z$ component of the curl. Loops in
 the other two planes give the other two components.
 ::::
 
-::::{frame} Divergence Finds Sources, Curl Finds Circulation
+::::{frame} Divergence and Curl Compared
 :class: figure-first
 
 :::{present}
 <img src="../../viz/img/L17-div-curl.svg"
-     alt="Left: a loop bounded by curved coordinate lines, with edges of length h1 delta u1 and h2 delta u2. Center: a field pointing radially outward, with divergence and no curl. Right: a field circulating around the origin, with curl and no divergence"
+     alt="Left: a loop bounded by curved coordinate lines, with edges of length h1 delta u1 and h2 delta u2. Center: a field pointing radially outward, with divergence and no curl. Right: a field curling around the origin, with curl and no divergence"
      style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} On a curvilinear loop the edges are $h_1\ \Delta u_1$ and $h_2\ \Delta u_2$ long, so the metric factors go inside the derivatives.
@@ -599,7 +599,7 @@ $$\begin{aligned} &(\nabla \times \mathbf{F})_3 = {} \\ &\frac{1}{h_1h_2}\left[\
 :::{step} The field $\class{q1}{\hat{\boldsymbol{\rho}}\ \rho}$ spreads outward. It has divergence and no curl.
 $$\begin{aligned} \nabla \cdot \mathbf{F} &= \frac{1}{\rho}\frac{\partial(\rho^2)}{\partial\rho} = 2 \\ \nabla \times \mathbf{F} &= 0 \end{aligned}$$
 :::
-:::{step} The field $\class{q2}{\hat{\boldsymbol{\phi}}\ \rho}$ circulates. It has curl and no divergence.
+:::{step} The field $\class{q2}{\hat{\boldsymbol{\phi}}\ \rho}$ curls around the origin. It has curl and no divergence.
 $$\begin{aligned} \nabla \cdot \mathbf{F} &= 0 \\ \nabla \times \mathbf{F} &= \hat{\mathbf{z}}\ \frac{1}{\rho}\frac{\partial(\rho^2)}{\partial\rho} \\ &= 2\hat{\mathbf{z}} \end{aligned}$$
 :::
 :::{takeaway}
@@ -632,10 +632,10 @@ The figure draws such a loop on the left and then contrasts the two
 derivatives. The field $\hat{\boldsymbol{\rho}}\ \rho$ in the center, in purple,
 spreads outward: its divergence is
 $(1/\rho)\ \partial(\rho^2)/\partial\rho = 2$ and its curl is zero. The field
-$\hat{\boldsymbol{\phi}}\ \rho$ on the right, in teal, circulates: its divergence is
+$\hat{\boldsymbol{\phi}}\ \rho$ on the right, in teal, curls around the origin: its divergence is
 $(1/\rho)\ \partial(\rho)/\partial\phi = 0$ and its curl is
 $\hat{\mathbf{z}}\ (1/\rho)\ \partial(\rho^2)/\partial\rho = 2\hat{\mathbf{z}}$.
-Divergence detects sources; curl detects circulation.
+Divergence detects sources; curl detects a field that curls around a point.
 
 :::{admonition} Worked example — divergence and curl of one field
 :class: tip
@@ -650,7 +650,7 @@ $\partial(3xy)/\partial z = 0$, so $\nabla \cdot \mathbf{H} = 0$.
 $$\begin{aligned} (\nabla\times\mathbf{H})_x &= \frac{\partial H_z}{\partial y} - \frac{\partial H_y}{\partial z} = 3x - (-1) = 3x + 1 \\ (\nabla\times\mathbf{H})_y &= \frac{\partial H_x}{\partial z} - \frac{\partial H_z}{\partial x} = z - 3y \\ (\nabla\times\mathbf{H})_z &= \frac{\partial H_y}{\partial x} - \frac{\partial H_x}{\partial y} = 2 - 3 = -1 \end{aligned}$$
 
 so $\nabla\times\mathbf{H} = \hat{\mathbf{x}}(3x + 1) + \hat{\mathbf{y}}(z - 3y) - \hat{\mathbf{z}}$.
-This field has no sources anywhere but circulates everywhere, which is how a
+This field has no sources anywhere but curls everywhere, which is how a
 magnetic field behaves in Module 3.
 :::
 ::::
@@ -661,9 +661,9 @@ magnetic field behaves in Module 3.
      alt="Four small loops tile a square surface S, all traversed counterclockwise. Along each shared edge the two loops run in opposite directions, which leaves only the outer boundary C"
      style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} We tile a surface $S$ with small loops, all traveled the same way. The circulation around each is $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\ \Delta s$.
+:::{step} We tile a surface $S$ with small loops, all traveled the same way. The sum of $\mathbf{F}$ around each is $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\ \Delta s$.
 :::
-:::{step} We add the circulation around every loop.
+:::{step} We add those sums over every loop.
 $$\sum_{\text{loops}} \left(\nabla \times \mathbf{F}\right)\cdot\hat{\mathbf{n}}\ \Delta s = \sum_{\text{loops}} \oint \mathbf{F}\cdot d\mathbf{l}$$
 :::
 :::{step} Two neighboring loops travel their shared edge in opposite directions, so its two terms cancel.
@@ -680,11 +680,11 @@ The divergence theorem ties a volume to its **closed surface**. **Stokes' theore
 **Stokes' theorem** does for curl what the divergence theorem does for
 divergence. Tile a surface $S$ with small loops, all traversed in the same
 sense, as in the figure. For each loop, the
-definition of curl says its circulation is $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\ \Delta s$.
-Now add the circulation of every loop. An edge shared by two neighboring loops
+definition of curl says the sum of $\mathbf{F}$ around it is $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\ \Delta s$.
+Now add the sums for every loop. An edge shared by two neighboring loops
 is traversed once in each direction, so its two contributions cancel. Only the
-edges on the boundary $C$ of the surface, in purple, have no neighbor, and the sum of all
-the circulations is the circulation around $C$. As the loops shrink, the sum on
+edges on the boundary $C$ of the surface, in purple, have no neighbor, and the total
+is the sum of $\mathbf{F}$ around $C$ alone. As the loops shrink, the sum on
 the left becomes a surface integral.
 
 The two theorems are easy to confuse, so compare them. The **divergence
@@ -724,7 +724,7 @@ on the quarter disk of radius 2 in the figure, traversed counterclockwise.
 - *Path 2*, along $\rho = 2$ from $\phi = 0$ to $\pi/2$: $d\mathbf{l} = \hat{\boldsymbol{\phi}}\  2\  d\phi$, and $E_\phi = 4$. The integral is $\int_0^{\pi/2} 8\  d\phi = 4\pi$.
 - *Path 3*, along $\phi = \pi/2$ from $\rho = 2$ back to 0: $d\mathbf{l} = \hat{\boldsymbol{\rho}}\  d\rho$, and $E_\rho = \rho$. The integral is $\int_2^0 \rho\  d\rho = -2$.
 
-The circulation is $4\pi - 2 = 10.57$.
+The sum around the closed path is $4\pi - 2 = 10.57$.
 
 **The surface integral.** Counterclockwise travel seen from above gives
 $d\mathbf{s} = \hat{\mathbf{z}}\ \rho\  d\rho\  d\phi$, so we need the $z$
@@ -831,7 +831,7 @@ radial.
 | Separation vector | From the source point $\mathbf{r}'$ to the field point $\mathbf{r}$ | $\mathbf{R} = \mathbf{r} - \mathbf{r}'$, $\hat{\mathbf{R}} = \mathbf{R}/R$ |
 | Gradient | Direction and rate of fastest increase | $df = \nabla f \cdot d\mathbf{l}$ |
 | Divergence | Net outward flux per unit volume | $\nabla\cdot\mathbf{F} = \lim \oint \mathbf{F}\cdot d\mathbf{s}/\Delta v$ |
-| Curl | Circulation per unit area | $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}} = \lim \oint \mathbf{F}\cdot d\mathbf{l}/\Delta s$ |
+| Curl | Sum around a small loop, per unit area | $(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}} = \lim \oint \mathbf{F}\cdot d\mathbf{l}/\Delta s$ |
 | Divergence theorem | Volume and its closed surface | $\int_V \nabla\cdot\mathbf{F}\  dv = \oint_S \mathbf{F}\cdot d\mathbf{s}$ |
 | Stokes' theorem | Open surface and its boundary path | $\int_S (\nabla\times\mathbf{F})\cdot d\mathbf{s} = \oint_C \mathbf{F}\cdot d\mathbf{l}$ |
 | Laplacian | Divergence of the gradient | $\nabla^2 f = \nabla\cdot\nabla f$ |

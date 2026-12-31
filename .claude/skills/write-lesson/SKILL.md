@@ -70,6 +70,10 @@ Every sentence, as you write it:
   five words: "Gradient Means Change"), and may state the frame's point
   (VOICE 13), American spelling (VOICE.md, all of
   it).
+- **States a law by what happens.** "Moving charge creates a magnetic field
+  that curls around it", then the amount: "H added up around any closed path
+  equals the current through it." Never "circulation" (Neil, 2026-12-30;
+  VOICE 29).
 - **Says where a result comes from.** Derived on the page, in full, or quoted
   with the lesson that derives it. Define every term the course has not; grep
   the earlier lessons before calling one undefined.

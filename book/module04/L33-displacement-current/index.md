@@ -42,14 +42,14 @@ interior. Lesson 34 collects the results into Maxwell's equations.
 :::{present}
 | Law | Static form | Lesson |
 | :-- | :-- | :-- |
-| Circulation of $\mathbf{E}$ | $\nabla\times\mathbf{E} = 0$ | 22 |
+| $\mathbf{E}$ around a closed path | $\nabla\times\mathbf{E} = 0$ | 22 |
 | Ampere's law | $\nabla\times\mathbf{H} = \mathbf{J}$ | 29 |
 | Charge continuity | $\nabla\cdot\mathbf{J} = 0$ | 27 |
 :::
 
 Three results from the static modules are about to change. Lesson 22 showed
-that a static electric field does no net work around a closed path, so its
-circulation and its curl are zero; that is why a potential $V$ described it
+that a static electric field does no net work around a closed path, so $\mathbf{E}$
+adds up to zero around the path and its curl is zero; that is why a potential $V$ described it
 completely. Lesson 29 derived Ampere's law for steady currents, and Lesson 27
 showed that a steady current leaves no charge behind, so the net current out
 of every closed surface is zero. Each of these assumed that nothing changes
@@ -113,7 +113,8 @@ $$\oint_{\class{q1}{C}} \mathbf{E}\cdot d\mathbf{l} = -\frac{d\Phi}{dt}$$
 :class: result
 :::
 
-**Faraday's law** puts Lenz's law into an equation. The left side is the
+A changing magnetic field creates an electric field that curls around it.
+**Faraday's law** puts that, and Lenz's law, into an equation. The left side is the
 **electromotive force**, or **EMF**: the work per unit charge the electric
 field does on a charge carried once around the closed path $C$, in volts.
 The right side is the rate of change of the magnetic flux $\Phi$ through a
@@ -124,7 +125,7 @@ thumb gives the normal of $S$. The path in the figure runs counterclockwise as
 seen from above, so $\hat{\mathbf{n}}$ points up. The minus sign is Lenz's
 law. If the flux
 along the normal grows, the EMF is negative, so the current it drives
-circulates against the direction of $C$, and its field points against the
+flows against the direction of $C$, and its field points against the
 normal. The figure shows that case: the induced current runs clockwise as seen
 from above. Faraday's law is an experimental law, like Coulomb's law in
 Lesson 18: we do not derive it from the static laws, because the static laws
@@ -252,10 +253,10 @@ growing flux into it, as Lenz's law requires. For a bar 0.5 m long moving at
 ::::{frame} The Point Form
 :class: chain
 
-:::{step} **Stokes' theorem**, from Lesson 17, turns the circulation of $\mathbf{E}$ around $C$ into the flux of its curl through $S$.
+:::{step} **Stokes' theorem**, from Lesson 17, turns the sum of $\mathbf{E}$ around $C$ into the flux of its curl through $S$.
 $$\oint_C \mathbf{E}\cdot d\mathbf{l} = \int_S \left(\nabla\times\mathbf{E}\right)\cdot d\mathbf{s}$$
 :::
-:::{step} Faraday's law sets the same circulation equal to minus the rate of change of the flux of $\mathbf{B}$.
+:::{step} Faraday's law sets the same sum equal to minus the rate of change of the flux of $\mathbf{B}$.
 $$\int_S \left(\nabla\times\mathbf{E}\right)\cdot d\mathbf{s} = -\frac{d}{dt}\int_S \mathbf{B}\cdot d\mathbf{s}$$
 :::
 :::{step} The path and the surface do not move, so the time derivative acts on $\mathbf{B}$ alone and moves inside the integral.
@@ -270,7 +271,7 @@ Wherever $\mathbf{B}$ changes with time, $\mathbf{E}$ has a curl. When nothing c
 :::
 
 We find the point form the way Lesson 29 did for Ampere's law. Stokes'
-theorem from Lesson 17 turns the circulation of $\mathbf{E}$ around $C$ into the flux of
+theorem from Lesson 17 turns the sum of $\mathbf{E}$ around $C$ into the flux of
 $\nabla\times\mathbf{E}$ through $S$. When the path and the surface stay
 still, the time derivative of the flux acts only on $\mathbf{B}$, so it moves
 inside the integral as a partial derivative. The two surface integrals are
@@ -296,7 +297,7 @@ previous frame.
 :::{step} The sides along the perfect conductors add nothing, because tangential $\mathbf{E}$ is zero there (Lesson 24). The short sides give the two voltages.
 $$\oint_{\class{q1}{C}} \mathbf{E}\cdot d\mathbf{l} = v(z+\Delta z) - v(z)$$
 :::
-:::{step} Lesson 30 gave the flux through the strip as $L'\Delta z\ i$. Faraday's law sets the circulation equal to minus its rate of change.
+:::{step} Lesson 30 gave the flux through the strip as $L'\Delta z\ i$. Faraday's law sets the sum around $C$ equal to minus its rate of change.
 :::
 :::{step} We divide by $\Delta z$ and take the limit. This is Lesson 3's first telegrapher's equation, without its $R'$ term.
 :class: result
@@ -377,7 +378,7 @@ charge accumulates, and wherever it diverges, the charge decreases.
      alt="A wire carrying current i into a parallel-plate capacitor. A closed path C circles the wire. The wire crosses a flat surface S1 inside C; a bag-shaped surface S2 with the same edge passes between the plates and the wire does not cross it."
      style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} Ampere's law says the line integral of $\mathbf{H}$ around $\class{q1}{C}$ equals the current through any surface with that edge.
+:::{step} Ampere's law: the $\mathbf{H}$ that curls around $\class{q1}{C}$ adds up to the current through any surface with that edge.
 :::
 :::{step} The wire crosses the flat surface $\class{q1}{S_1}$.
 $$\int_{S_1} \mathbf{J}\cdot d\mathbf{s} = i$$
@@ -386,17 +387,17 @@ $$\int_{S_1} \mathbf{J}\cdot d\mathbf{s} = i$$
 $$\int_{S_2} \mathbf{J}\cdot d\mathbf{s} = 0$$
 :::
 :::{takeaway}
-The line integral of $\mathbf{H}$ around $C$ cannot equal both $i$ and zero, so the static law fails where charge accumulates.
+$\mathbf{H}$ around $C$ cannot add up to both $i$ and zero, so the static law fails where charge accumulates.
 :::
 
 The static Ampere's law cannot hold while charge accumulates, and a charging
 capacitor shows the failure. The figure draws the path $C$ and two surfaces
 that share it as their edge in purple. A current $i$ charges the
-plates, and the path $C$ circles the wire. Ampere's law says the line integral
-of $\mathbf{H}$ around $C$ equals the current through any surface bounded by
+plates, and the path $C$ circles the wire. Ampere's law says $\mathbf{H}$ added up
+around $C$ equals the current through any surface bounded by
 $C$. The wire crosses the flat surface $S_1$, which gives $i$. The bag
 $S_2$ has the same edge, but it passes between the plates, where no charge
-crosses it, and gives zero. The line integral around $C$ cannot equal both. In
+crosses it, and gives zero. The sum around $C$ cannot equal both. In
 Lesson 29's frame Any Surface Will Do, the two-surface argument worked because a steady current leaves
 no charge inside the volume between the surfaces; here the charge on the
 plate inside that volume grows.
@@ -449,7 +450,7 @@ $$\oint_C \mathbf{H}\cdot d\mathbf{l} = \int_S \mathbf{J}\cdot d\mathbf{s} + \fr
 for a surface that does not move. For the capacitor, the plates carry charge
 $Q$ on area $A$, and Lesson 25 gave $D = \rho_s = Q/A$ between them, so the
 displacement current through $S_2$ is $A\ d(Q/A)/dt = dQ/dt = i$. Both
-surfaces now give the same circulation: the conduction
+surfaces now give the same sum around $C$: the conduction
 current crosses $S_1$, and the same current, as displacement current,
 crosses $S_2$. The figure on the next frame draws the growing $\mathbf{D}$
 that crosses $S_2$.

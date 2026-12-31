@@ -54,8 +54,8 @@ $$\oint_C \mathbf{H}\cdot d\mathbf{l} = I_\text{encl}$$
 Lesson 28 introduced **Gauss's law for magnetism**: the flux of the magnetic
 flux density $\mathbf{B}$ out of any closed surface $S$ is zero, because there
 is no magnetic charge for field lines to start or end on. Lesson 29 derived
-**Ampere's law** for any steady current: the circulation of the magnetic field
-intensity $\mathbf{H}$ around any closed path $C$ equals the current
+**Ampere's law** for any steady current: the magnetic field
+intensity $\mathbf{H}$ added up around any closed path $C$ equals the current
 $I_\text{encl}$ that passes through a surface bounded by the path, with the
 right-hand rule setting the direction of the current. Today we apply both laws
 to paths and surfaces of any shape, so we need them in that general form. Inside a material, the **permeability** $\mu$, in
@@ -145,7 +145,7 @@ $$\int_a^b = \class{q1}{H_{t1}}\ W, \qquad \int_c^d = -\class{q1}{H_{t2}}\ W$$
 To relate the tangential components, we apply Ampere's law to the rectangular
 path $a \to b \to c \to d \to a$, with long sides of length $W$ parallel to
 the boundary, one in each region, and short sides of height $h$ crossing it.
-The path circulates so that, by the right-hand rule, the current it encloses
+We travel the path so that, by the right-hand rule, the current it encloses
 is the current flowing along $\hat{\mathbf{n}}\times\hat{\mathbf{t}}$, into
 the page in the figure: with the fingers of the right hand curled along the
 path, the thumb points into the page. We make $W$ small enough that

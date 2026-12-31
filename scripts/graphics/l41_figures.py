@@ -20,11 +20,20 @@
     L41-mur.svg            the Mur boundary's stencil
     L41-arcoat.svg         |Γ(f)| of the quarter-wave layer (Lesson 7's line
                            theory)
+    L41-courant-ok.svg     one time step on the grid with S < 1: the wave's
+                           travel lies inside the update's reach
+    L41-courant-over.svg   the same step with S > 1: the wave starts beyond
+                           the nodes the update reads
+
+The figures on presented slides (yee, courant, line, setup) use Lesson 33's
+Module 4 colors: teal for a field or a wave, purple for the second field or
+for the path or reach a frame points at. The reading-only figures keep theirs.
 
 Labels are plain Unicode (see CLAUDE.md); the lesson text does the explaining.
 L41-separation.svg runs the notebook's solver (l41_fdtd.py), about 30 s.
 
-    python3 scripts/graphics/l41_figures.py   ->   book/extras/viz/img/L41-*.svg
+    python3 scripts/graphics/l41_figures.py                ->   book/extras/viz/img/L41-*.svg
+    python3 scripts/graphics/l41_figures.py yee courant    ->   only those figures
 """
 
 from __future__ import annotations
@@ -40,9 +49,11 @@ from matplotlib.patches import Rectangle, Polygon, Arc
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
-from l24_figures import lab, arrow  # noqa: E402
+from l24_figures import lab  # noqa: E402
 
 NAVY, AMBER, GREEN, GRAY, INK, RED = "#004a85", "#8a5a00", "#1d7a4d", "#5b6573", "#15202b", "#b3213a"
+PURPLE = "#8e3a80"     # the second field (H), or the path or reach a frame points at
+TEAL = "#0b6b7d"       # a field or a wave
 FILL = "#e3edf6"       # medium 2
 PML = "#eef0f3"        # the absorbing layer
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,6 +69,12 @@ def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(apply_font_stack(buf.getvalue()), encoding="utf-8")
     print("wrote", OUT / name)
+
+
+def arrow(ax, x0, y0, x1, y1, color=NAVY, lw=2.0, ls="-", head=14):
+    ax.annotate("", (x1, y1), (x0, y0),
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, linestyle=ls,
+                                mutation_scale=head, shrinkA=0, shrinkB=0))
 
 
 def style(ax):
@@ -78,29 +95,29 @@ def yee():
     for t, kind in rows:
         ax.plot([-0.4, 4.4], [t, t], color=GRAY, lw=0.8, ls=":")
         if kind == "E":
-            ax.plot(ks, np.full_like(ks, t, dtype=float), "o", color=NAVY, ms=12)
+            ax.plot(ks, np.full_like(ks, t, dtype=float), "o", color=TEAL, ms=12)
         else:
-            ax.plot(ks[:-1] + 0.5, np.full(4, t), "s", color=AMBER, ms=11)
+            ax.plot(ks[:-1] + 0.5, np.full(4, t), "s", color=PURPLE, ms=11)
     # the E update at node k = 2: E at n+1 from E at n and H at n+1/2 on each side
-    arrow(ax, 2.0, 0.08, 2.0, 0.9, color=NAVY, lw=1.8, head=13)
-    arrow(ax, 1.5, 0.56, 1.93, 0.93, color=NAVY, lw=1.8, head=13)
-    arrow(ax, 2.5, 0.56, 2.07, 0.93, color=NAVY, lw=1.8, head=13)
+    arrow(ax, 2.0, 0.08, 2.0, 0.9, color=TEAL, lw=1.8, head=13)
+    arrow(ax, 1.5, 0.56, 1.93, 0.93, color=TEAL, lw=1.8, head=13)
+    arrow(ax, 2.5, 0.56, 2.07, 0.93, color=TEAL, lw=1.8, head=13)
     # the H update at node 3 + 1/2: H at n+1/2 from H at n-1/2 and E at n on each side
-    arrow(ax, 3.5, -0.42, 3.5, 0.4, color=AMBER, lw=1.8, head=13)
-    arrow(ax, 3.0, 0.06, 3.43, 0.43, color=AMBER, lw=1.8, head=13)
-    arrow(ax, 4.0, 0.06, 3.57, 0.43, color=AMBER, lw=1.8, head=13)
+    arrow(ax, 3.5, -0.42, 3.5, 0.4, color=PURPLE, lw=1.8, head=13)
+    arrow(ax, 3.0, 0.06, 3.43, 0.43, color=PURPLE, lw=1.8, head=13)
+    arrow(ax, 4.0, 0.06, 3.57, 0.43, color=PURPLE, lw=1.8, head=13)
     for t, txt in ((-0.5, "n − ½"), (0.0, "n"), (0.5, "n + ½"), (1.0, "n + 1")):
         lab(ax, -0.6, t, txt, size=17, ha="right")
-    lab(ax, 2.0, -0.78, "k", size=17, color=NAVY)
-    lab(ax, 3.5, -0.78, "k + ½", size=17, color=AMBER)
+    lab(ax, 2.0, -0.78, "k", size=17, color=TEAL)
+    lab(ax, 3.5, -0.78, "k + ½", size=17, color=PURPLE)
     arrow(ax, -1.75, -0.55, -1.75, 1.05, color=GRAY, lw=1.2, head=11)
     ax.text(-1.95, 0.25, "t", ha="right", va="center", fontsize=18, fontstyle="italic", color=GRAY)
     arrow(ax, 0.0, -1.0, 4.3, -1.0, color=GRAY, lw=1.2, head=11)
     ax.text(4.45, -1.0, "z", ha="left", va="center", fontsize=18, fontstyle="italic", color=GRAY)
-    ax.plot([4.85], [0.75], "o", color=NAVY, ms=12)
-    lab(ax, 5.05, 0.75, "E", "x", size=18, ha="left", color=NAVY)
-    ax.plot([4.85], [0.25], "s", color=AMBER, ms=11)
-    lab(ax, 5.05, 0.25, "H", "y", size=18, ha="left", color=AMBER)
+    ax.plot([4.85], [0.75], "o", color=TEAL, ms=12)
+    lab(ax, 5.05, 0.75, "E", "x", size=18, ha="left", color=TEAL)
+    ax.plot([4.85], [0.25], "s", color=PURPLE, ms=11)
+    lab(ax, 5.05, 0.25, "H", "y", size=18, ha="left", color=PURPLE)
     ax.set_xlim(-2.4, 5.9); ax.set_ylim(-1.15, 1.15)
     ax.axis("off")
     save(fig, "L41-yee.svg")
@@ -144,28 +161,28 @@ def yee2d():
 def line1d():
     """Part A's grid, a schematic: positions in order, not to scale."""
     fig, ax = plt.subplots(figsize=(7.2, 3.0))
-    L, xs, xp, xb, xt, wl = 1100, 80, 250, 580, 800, 70
+    L, xs, xp, xb, xt, wl = 1100, 80, 300, 580, 800, 70
     y0, h = 0.0, 1.0
     ax.add_patch(Rectangle((0, y0), L, h, facecolor="white", edgecolor=GRAY, lw=1.0))
     ax.add_patch(Rectangle((xb, y0), L - xb, h, facecolor=FILL, edgecolor="none"))
-    ax.add_patch(Rectangle((xb - wl, y0), wl, h, facecolor="#f6ead3", edgecolor=AMBER, lw=0.8, ls="--"))
+    ax.add_patch(Rectangle((xb - wl, y0), wl, h, facecolor="#eef0f3", edgecolor=GRAY, lw=1.0, ls="--"))
     ax.plot([xb, xb], [y0 - 0.1, y0 + h + 0.1], color=INK, lw=1.6)
-    for x, txt, col in ((xs, "source", GREEN), (xp, "probe", NAVY), (xt, "probe", NAVY)):
+    for x, txt, col in ((xs, "source", NAVY), (xp, "probe", PURPLE), (xt, "probe", PURPLE)):
         ax.plot([x, x], [y0, y0 + h], color=col, lw=2.4)
         ax.text(x, y0 - 0.18, txt, ha="center", va="top", fontsize=15, color=col)
-    ax.text(xb - wl / 2, y0 - 0.18, "layer (A3)", ha="center", va="top", fontsize=15, color=AMBER)
+    ax.text(xb - wl / 2, y0 - 0.18, "layer (A3)", ha="center", va="top", fontsize=15, color=GRAY)
     ax.text(xb, y0 + h + 0.15, "boundary", ha="center", va="bottom", fontsize=15)
     ax.text(410, y0 + h / 2, "air", ha="center", va="center", fontsize=16)
     lab(ax, 940, y0 + h / 2, "ε", "r", size=17)
     ax.text(975, y0 + h / 2, " = 4", ha="left", va="center", fontsize=16)
     ax.text(-15, y0 + h / 2, "Mur", ha="right", va="center", fontsize=14, color=GRAY)
     ax.text(L + 15, y0 + h / 2, "Mur", ha="left", va="center", fontsize=14, color=GRAY)
-    arrow(ax, xs + 20, 2.25, xb - 40, 2.25, color=NAVY, lw=2.0, head=14)
-    ax.text((xs + xb) / 2, 2.4, "incident", ha="center", va="bottom", fontsize=15, color=NAVY)
-    arrow(ax, xb - 20, 1.75, xp + 30, 1.75, color=RED, lw=1.8, ls="--", head=13)
-    ax.text(xp + 10, 1.75, "reflected ", ha="right", va="center", fontsize=15, color=RED)
-    arrow(ax, xb + 20, 2.25, L - 60, 2.25, color=NAVY, lw=2.0, head=14)
-    ax.text((xb + L) / 2, 2.4, "transmitted", ha="center", va="bottom", fontsize=15, color=NAVY)
+    arrow(ax, xs + 20, 2.25, xb - 40, 2.25, color=TEAL, lw=2.0, head=14)
+    ax.text((xs + xb) / 2, 2.4, "incident", ha="center", va="bottom", fontsize=15, color=TEAL)
+    arrow(ax, xb - 20, 1.75, xp + 30, 1.75, color=TEAL, lw=1.8, ls="--", head=13)
+    ax.text(xp + 10, 1.75, "reflected ", ha="right", va="center", fontsize=15, color=TEAL)
+    arrow(ax, xb + 20, 2.25, L - 60, 2.25, color=TEAL, lw=2.0, head=14)
+    ax.text((xb + L) / 2, 2.4, "transmitted", ha="center", va="bottom", fontsize=15, color=TEAL)
     ax.set_xlim(-130, L + 130); ax.set_ylim(-0.7, 2.85)
     ax.axis("off")
     save(fig, "L41-line.svg")
@@ -180,46 +197,46 @@ def _setup(ax, fs, sub, W=24.0):
     ax.add_patch(Rectangle((P, P), W - 2 * P, H - 2 * P, facecolor="white", edgecolor=GRAY, lw=0.8))
     ax.add_patch(Rectangle((P, P), W - 2 * P, yb - P, facecolor=FILL, edgecolor="none"))
     ax.plot([P, W - P], [yb, yb], color=INK, lw=1.6)
-    ax.plot([P, W - P], [zs, zs], color=GREEN, lw=2.0)
-    ax.plot([P, W - P], [zm, zm], color=AMBER, lw=1.4, ls="--")
-    ax.plot([P, W - P], [zt, zt], color=AMBER, lw=1.4, ls="--")
+    ax.plot([P, W - P], [zs, zs], color=NAVY, lw=2.0)
+    ax.plot([P, W - P], [zm, zm], color=PURPLE, lw=1.4, ls="--")
+    ax.plot([P, W - P], [zt, zt], color=PURPLE, lw=1.4, ls="--")
     xh = W / 2
     th, tt = np.radians(45), np.radians(28.3)
     xs = xh - (zs - yb) * np.tan(th)
     # the beam's Gaussian taper, sketched on the source line
     gx = np.linspace(xs - 3.2, xs + 3.2, 80)
-    ax.fill_between(gx, zs, zs + 0.9 * np.exp(-((gx - xs) / 1.4) ** 2), color=GREEN, alpha=0.25, lw=0)
+    ax.fill_between(gx, zs, zs + 0.9 * np.exp(-((gx - xs) / 1.4) ** 2), color=NAVY, alpha=0.2, lw=0)
     # incident beam as a tapered band
     half = 1.0
     nrm = np.array([np.cos(th), np.sin(th)])
     p0, p1 = np.array([xs, zs]), np.array([xh, yb])
     ax.add_patch(Polygon([p0 + half * nrm, p1 + half * nrm * 0.8, p1 - half * nrm * 0.8, p0 - half * nrm],
-                         closed=True, facecolor=NAVY, alpha=0.12, lw=0))
-    arrow(ax, xs, zs, xh, yb, color=NAVY, lw=2.6, head=16)
-    arrow(ax, xh, yb, xh + 3.3 * np.sin(th), yb + 3.3 * np.cos(th), color=RED, lw=1.8, ls="--", head=14)
-    arrow(ax, xh, yb, xh + 4.6 * np.sin(tt), yb - 4.6 * np.cos(tt), color=NAVY, lw=2.0, head=15)
+                         closed=True, facecolor=TEAL, alpha=0.12, lw=0))
+    arrow(ax, xs, zs, xh, yb, color=TEAL, lw=2.6, head=16)
+    arrow(ax, xh, yb, xh + 3.3 * np.sin(th), yb + 3.3 * np.cos(th), color=TEAL, lw=1.8, ls="--", head=14)
+    arrow(ax, xh, yb, xh + 4.6 * np.sin(tt), yb - 4.6 * np.cos(tt), color=TEAL, lw=2.0, head=15)
     # the upward beam the source also launches, absorbed at the top
     arrow(ax, xs - 0.4, zs + 0.15, xs - 1.6, H - P + 0.4, color=GRAY, lw=1.2, ls=":", head=11)
     ax.plot([xh, xh], [yb - 3.6, yb + 3.6], color=GRAY, lw=0.8, ls=":")
-    ax.add_patch(Arc((xh, yb), 3.0, 3.0, theta1=90, theta2=135, color=NAVY, lw=1.2))
-    ax.add_patch(Arc((xh, yb), 3.6, 3.6, theta1=270, theta2=270 + 28.3, color=NAVY, lw=1.2))
-    lab(ax, xh - 0.85, yb + 2.15, "θ", "i", size=sub)
-    lab(ax, xh + 0.55, yb - 2.55, "θ", "t", size=sub)
+    ax.add_patch(Arc((xh, yb), 3.0, 3.0, theta1=90, theta2=135, color=TEAL, lw=1.2))
+    ax.add_patch(Arc((xh, yb), 3.6, 3.6, theta1=270, theta2=270 + 28.3, color=TEAL, lw=1.2))
+    lab(ax, xh - 0.85, yb + 2.15, "θ", "i", size=sub, color=TEAL)
+    lab(ax, xh + 0.55, yb - 2.55, "θ", "t", size=sub, color=TEAL)
     if W >= 20:
-        ax.text(xs - 0.4, zs - 1.0, "incident", ha="right", va="center", fontsize=fs, color=NAVY)
+        ax.text(xs - 0.4, zs - 1.0, "incident", ha="right", va="center", fontsize=fs, color=TEAL)
     else:
-        ax.text(P + 0.3, zs - 1.0, "incident", ha="left", va="center", fontsize=fs, color=NAVY)
-    ax.text(xh + 2.8, yb + 3.05, "reflected", ha="left", va="center", fontsize=fs, color=RED)
-    ax.text(xh + 2.4, yb - 3.6, "transmitted", ha="left", va="center", fontsize=fs, color=NAVY)
+        ax.text(P + 0.3, zs - 1.0, "incident", ha="left", va="center", fontsize=fs, color=TEAL)
+    ax.text(xh + 2.8, yb + 3.05, "reflected", ha="left", va="center", fontsize=fs, color=TEAL)
+    ax.text(xh + 2.4, yb - 3.6, "transmitted", ha="left", va="center", fontsize=fs, color=TEAL)
     ax.text(P + 0.3, yb + 0.3, "medium 1", ha="left", va="bottom", fontsize=fs)
     ax.text(P + 0.3, yb - 0.3, "medium 2", ha="left", va="top", fontsize=fs)
-    ax.text(P + 0.3, zs + 0.25, "source line", ha="left", va="bottom", fontsize=fs, color=GREEN)
+    ax.text(P + 0.3, zs + 0.25, "source line", ha="left", va="bottom", fontsize=fs, color=NAVY)
     if W >= 20:
-        ax.text(W - P - 0.3, zm - 0.25, "power measured", ha="right", va="top", fontsize=fs, color=AMBER)
-        ax.text(W - P - 0.3, zt - 0.25, "power measured", ha="right", va="top", fontsize=fs, color=AMBER)
+        ax.text(W - P - 0.3, zm - 0.25, "P measured", ha="right", va="top", fontsize=fs, color=PURPLE)
+        ax.text(W - P - 0.3, zt - 0.25, "P measured", ha="right", va="top", fontsize=fs, color=PURPLE)
     else:
-        ax.text(W - P - 0.3, zm - 0.25, "power", ha="right", va="top", fontsize=fs, color=AMBER)
-        ax.text(P + 0.3, zt - 0.25, "power", ha="left", va="top", fontsize=fs, color=AMBER)
+        ax.text(W - P - 0.3, zm - 0.25, "P", ha="right", va="top", fontsize=fs, color=PURPLE)
+        ax.text(P + 0.3, zt - 0.25, "P", ha="left", va="top", fontsize=fs, color=PURPLE)
     ax.text(W / 2 + W / 6, H - 0.5, "absorbing layer (PML)", ha="center", va="center", fontsize=fs - 1, color=GRAY)
     ax.set_xlim(-0.2, W + 0.2); ax.set_ylim(-0.2, H + 0.2)
     ax.set_aspect("equal"); ax.axis("off")
@@ -358,6 +375,37 @@ def mur():
     save(fig, "L41-mur.svg")
 
 
+def courant():
+    """One time step at node k. Purple: the nodes the update reads, one cell
+    to each side. Teal: where the wave that arrives at node k started."""
+    for name, S in (("ok", 0.6), ("over", 1.6)):
+        fig, ax = plt.subplots(figsize=(5.6, 3.5))
+        ks = np.arange(-2, 3)
+        for t in (0, 1):
+            ax.plot([-2.4, 2.4], [t, t], color=GRAY, lw=0.8, ls=":")
+            ax.plot(ks, np.full(5, float(t)), "o", color="#8a96a6", ms=11)
+        # the update's reach
+        ax.add_patch(Polygon([(0, 1), (-1, 0), (1, 0)], closed=True, facecolor=PURPLE, alpha=0.10, lw=0))
+        ax.plot([-1, 0, 1], [0, 1, 0], color=PURPLE, lw=2.0)
+        ax.plot([-1, 0, 1], [0, 1, 0], "o", color=PURPLE, ms=11)
+        ax.annotate("", (1, -0.3), (0, -0.3), arrowprops=dict(arrowstyle="<->", color=PURPLE, lw=1.6,
+                                                              shrinkA=0, shrinkB=0))
+        ax.text(1.14, -0.3, "Δz", ha="left", va="center", fontsize=19, fontstyle="italic", color=PURPLE)
+        # the wave's travel in one step
+        arrow(ax, -S, 0, -0.07 * S, 0.93, color=TEAL, lw=2.8, head=18)
+        ax.annotate("", (0, -0.3), (-S, -0.3), arrowprops=dict(arrowstyle="<->", color=TEAL, lw=1.6,
+                                                               shrinkA=0, shrinkB=0))
+        lab(ax, -S / 2 - 0.02, -0.6, "v", "p", size=19, color=TEAL, ha="right")
+        ax.text(-S / 2 + 0.16, -0.6, "Δt", ha="left", va="center", fontsize=19, fontstyle="italic",
+                color=TEAL)
+        lab(ax, -2.6, 0, "n", size=17, ha="right")
+        lab(ax, -2.6, 1, "n + 1", size=17, ha="right")
+        lab(ax, 0, 1.3, "k", size=17)
+        ax.set_xlim(-3.5, 2.6); ax.set_ylim(-0.85, 1.5)
+        ax.axis("off")
+        save(fig, f"L41-courant-{name}.svg")
+
+
 def arcoat():
     f = np.linspace(0.3, 2.2, 600) * 1e9
     c0 = 299_792_458.0
@@ -382,14 +430,13 @@ def arcoat():
     save(fig, "L41-arcoat.svg")
 
 
+FIGS = {"yee": yee, "yee2d": yee2d, "line": line1d, "setup": setup, "beam": beam_brewster,
+        "dispersion": dispersion, "mur": mur, "arcoat": arcoat, "courant": courant,
+        "separation": separation}
+
 if __name__ == "__main__":
-    yee()
-    yee2d()
-    line1d()
-    setup()
-    beam_brewster()
-    dispersion()
-    mur()
-    arcoat()
-    if "--fast" not in sys.argv:
-        separation()
+    names = [a for a in sys.argv[1:] if not a.startswith("--")]
+    for key in (names or FIGS):
+        if key == "separation" and "--fast" in sys.argv:
+            continue
+        FIGS[key]()

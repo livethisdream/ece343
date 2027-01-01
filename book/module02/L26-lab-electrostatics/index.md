@@ -46,17 +46,19 @@ you work in a team of two or three.
 :::{present}
 | Lesson | Result the lab checks |
 | :-- | :-- |
-| 18 | $\mathbf{E}$ of point charges and of a finite line |
+| 18, 19 | $\mathbf{E}$ of point charges and of distributed charge |
 | 20, 21 | Gauss's law, integral and point forms |
 | 23 | Laplace's equation; $V(\rho)$ in a coax |
-| 25 | $C' = \dfrac{2\pi\epsilon}{\ln(b/a)}$ |
+| 24, 25 | $\rho_s$ on a conductor; $C'$ of a coax |
 :::
 
-Each part of the lab reproduces a result from Module 2 numerically. Lesson 18
-gave the field of point charges by superposition and of a finite line by
-direct integration. Lessons 20 and 21 gave Gauss's law in its integral and
-point forms. Lesson 23 derived Laplace's equation and solved it for the coax,
-and Lesson 25 turned that solution into the capacitance per meter, the
+Each part of the lab reproduces a result from Module 2 numerically. Lessons 18
+and 19 gave the field of point charges by superposition and of distributed
+charge by direct integration; the lab's finite line is Lesson 18's. Lessons 20
+and 21 gave Gauss's law in its integral and point forms. Lesson 23 derived
+Laplace's equation and solved it for the coax. Lesson 24 put a conductor's
+charge on its surface, and Lesson 25 turned the coax solution into the
+capacitance per meter, the
 $96.8\ \text{pF/m}$ that Lesson 6 quoted for RG-58.
 ::::
 
@@ -87,25 +89,25 @@ teal arrow is the field there, and the fainter arrows are the same sum at
 every other point.
 ::::
 
-::::{frame} Pre-Lab: Predictions
+::::{frame} A Hand Check for Every Field
 :::{present}
-Work these before the lab:
+The model, for $3\ \text{nC}$ at $0.5\ \text{m}$:
 
-- $\vert\mathbf{E}\vert$ at $0.1\ \text{m}$ from $1\ \text{nC}$
-- The dipole's $\mathbf{E}$ at $(0, 0.3)\ \text{m}$
-- A $0.8\ \text{m}$ line's $E$ at $d = 0.1\ \text{m}$, finite and infinite
+$$\vert\mathbf{E}\vert = \frac{q}{4\pi\epsilon_0 r^2} = \frac{(8.988 \times 10^9)(3 \times 10^{-9})}{(0.5)^2} = 108\ \text{V/m}$$
+
+Questions A1 to A3 ask for the same check on the notebook's charge, dipole, and line.
 :::
 
 Every computation in Part A has a hand answer to compare with, and the
-notebook asks for it. The first is one line of Coulomb's law:
-
-$$\vert\mathbf{E}\vert = \frac{(8.988 \times 10^9)(1 \times 10^{-9})}{(0.1)^2} = 899\ \text{V/m}.$$
-
-The dipole is $+1\ \text{nC}$ at $(-0.1, 0)$ and $-1\ \text{nC}$ at
-$(0.1, 0)\ \text{m}$; work its field on the bisector by superposition, as in
-Lesson 18. The line carries $\rho_\ell = 12.5\ \text{nC/m}$; use Lesson 18's
-finite-line result and its infinite-line limit, and note how far apart they
-are.
+notebook asks for it in Questions A1 through A3. You can work all three before
+the period. The model above is one line of Coulomb's law, for a charge and a
+distance that are not the notebook's. Question A1 asks for the same line for
+$1\ \text{nC}$ at $0.1\ \text{m}$. The dipole of Question A2 is
+$+1\ \text{nC}$ at $(-0.1, 0)$ and $-1\ \text{nC}$ at $(0.1, 0)\ \text{m}$;
+work its field at $(0, 0.3)\ \text{m}$, on the bisector, by superposition, as
+in Lesson 18. The line of Question A3 is $0.8\ \text{m}$ long and carries
+$\rho_\ell = 12.5\ \text{nC/m}$; use Lesson 18's finite-line result and its
+infinite-line limit at $d = 0.1\ \text{m}$, and note how far apart they are.
 ::::
 
 ::::{frame} A Trap in Two Dimensions
@@ -115,7 +117,7 @@ are.
 <img src="../../viz/img/L26-trap-plane.svg"
      alt="The grid seen from above, with a positive point charge at its center and the field pointing away from it. At one grid point, lines join it to its two neighbors along x and its two neighbors along y.">
 :::
-:::{step} In the plane $E_z = 0$, but $E_z$ changes with height, so $\partial E_z/\partial z$ is not zero.
+:::{step} In the plane $E_z = 0$, but the field tilts up above the plane and down below it.
 <img src="../../viz/img/L26-trap-side.svg"
      alt="The same plane seen edge-on, with the z axis pointing up. The field at a point in the plane is horizontal, so E z is zero. At the point above it the field tilts up, so E z is positive, and at the point below it tilts down, so E z is negative.">
 :::
@@ -124,18 +126,16 @@ are.
 $$\nabla\cdot\mathbf{E} = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}$$
 :::
 :::{takeaway}
-The two-term sum is the whole divergence only for a field that is the same in every plane, such as an infinite line charge's.
+Question A6 asks what the third term equals in the plane, and for which sources a grid in one plane misses nothing.
 :::
 
 The point form of Gauss's law says $\nabla\cdot\mathbf{E} = 0$ wherever there is
 no charge. The tempting test is to take the divergence of a point charge's
-field on the grid and look for zero. It does not come out zero, and the reason
-is the third term. The grid lives in one plane, so it can take derivatives
-along $x$ and $y$ but not across the plane. $E_z$ vanishes in the plane, yet it
-grows as you step above it, so its derivative along $z$ does not vanish, and
-leaving it out makes the two-term sum report charge where there is none. In
-the notebook you find the missing term and show that it cancels the rest
-exactly. The first figure shows the grid from above, with the two
+field on the grid and look for zero. It does not come out zero. The grid lies
+in one plane, so it can take derivatives along $x$ and $y$ but not across the
+plane, and the divergence has a third term. In Question A6 you work out the
+two-term sum by hand, find what the third term equals in the plane, and say
+which sources a grid in one plane can test. The first figure shows the grid from above, with the two
 differences the code can take at one point. The second shows the same plane
 edge-on: the field at a point in the plane is horizontal, and it tilts up
 above the plane and down below it.
@@ -152,10 +152,10 @@ The same field in every plane, so $\partial/\partial z = 0$, and
 $$\oint \epsilon_0\ \mathbf{E}\cdot\hat{\mathbf{n}}\ d\ell = \rho_{\ell,\text{enc}}$$
 :::
 
-An infinite line charge along $z$ has the field Lesson 20 found with a
-cylindrical Gaussian surface, and that field is the same in every plane of
-constant $z$. Nothing changes along $z$, so the two-term divergence is the
-whole divergence, and the grid can test the point form. The integral
+The two-term sum is the whole divergence only for a field that is the same in
+every plane. An infinite line charge along $z$ has such a field, the one
+Lesson 20 found with a cylindrical Gaussian surface. Nothing changes along
+$z$, so the grid can test the point form. The integral
 form becomes a statement per meter of length: the flux of
 $\epsilon_0\mathbf{E}$ out through any closed contour in the plane equals the
 line charge inside it. The notebook integrates around squares that enclose
@@ -192,7 +192,9 @@ the grid at a time like the two colors of a checkerboard, and slightly
 over-corrects each step so the guess settles in a few hundred sweeps. You then
 compare the result with Lesson 23's $V(\rho)$. The figure draws the cross
 section on a coarse grid, with one point joined to the four neighbors it is
-the average of; the lab's grid is about ten times finer.
+the average of; the lab's grid is about ten times finer. A square grid cannot
+follow a circle: the code assigns each grid point whole to a conductor or to
+the space between them, so each conductor's edge on the grid is a staircase.
 ::::
 
 ::::{frame} Capacitance by Gauss's Law
@@ -207,9 +209,9 @@ $$\class{q2}{\mathbf{E}} = -\nabla V$$
 :::{step} The flux of $\epsilon\mathbf{E}$ out through a contour around the inner conductor is its charge per meter (Lesson 20).
 $$\rho_\ell = \oint \epsilon\ \class{q2}{\mathbf{E}}\cdot\class{q1}{\hat{\mathbf{n}}\ d\ell}$$
 :::
-:::{step} We divide by the voltage between the conductors and compare with Lesson 25.
+:::{step} We divide by the voltage between the conductors and compare with Lesson 25's $C'$ for a coax.
 :class: result
-$$C' = \frac{\rho_\ell}{V_0} \qquad \text{against} \qquad C' = \frac{2\pi\epsilon}{\ln(b/a)} = 96.8\ \text{pF/m}$$
+$$C' = \frac{\rho_\ell}{V_0}$$
 :::
 
 The relaxed potential gives the field, $\mathbf{E} = -\nabla V$, by finite
@@ -295,7 +297,8 @@ Work in a team of two or three, and submit one report per team.
 The notebook is the lab packet and the turn-in document. It holds the
 instructions, the code you finish, and the questions you answer. Colab runs it
 in the browser with nothing to install; a local copy needs Python 3 with NumPy
-and Matplotlib. Work the pre-lab predictions before the period.
+and Matplotlib. Questions A1 through A3 ask for hand answers, which you can
+work before the period.
 :::
 ::::
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """L16 figures: the two-port black box of the L15-L16 lab.
 
-    L16-lab-loads.svg      the 1 kohm resistor, a fixed point at r = 20; and
-                           the 50 ohm resistor in series with 470 pF, which
-                           rides the r = 1 circle from 50 kHz to 5 MHz, marked
-                           at 2 MHz. Each Gamma is drawn as a ray from the
-                           center.
+    L16-lab-loads.svg      how a measured Gamma sits on the Smith chart, as
+                           a ray from the center, for two loads that are NOT
+                           the lab's: 150 ohm (navy) and 25 - j50 ohm
+                           (purple). The lab's own loads are graded in the
+                           packet, so the figure does not draw them.
     L16-two-port.svg       the DUT between the analyzer's two ports, with the
                            incident wave a, the reflected wave S11 a (purple),
                            and the transmitted wave S21 a (teal)
@@ -35,39 +35,26 @@ from l10_smith_base import chart, gamma, dot, r_circle, save, NAVY, PURPLE, TEAL
 RULE = "#c7d2e0"      # axes and reference lines
 FILL = "#e3edf6"      # the DUT and the analyzer ports
 
-Z0, C = 50.0, 470e-12
-
-
-def zl(f):
-    """Normalized impedance of 50 ohm in series with 470 pF."""
-    return (Z0 - 1j / (2 * np.pi * f * C)) / Z0
+Z0 = 50.0
 
 
 def ray(ax, g, color):
     ax.annotate("", xy=(g.real, g.imag), xytext=(0, 0),
-                arrowprops=dict(arrowstyle="-|>", color=color, lw=1.6, mutation_scale=12))
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=2.0, mutation_scale=14))
 
 
 def lab_loads():
+    """Two example loads, neither on the bench, each drawn as the ray Γ."""
     fig, ax = plt.subplots(figsize=(5.4, 5.4))
     chart(ax)
-    r_circle(ax, 1, GRAY, lw=1.2, ls="--")
 
-    f = np.logspace(np.log10(50e3), np.log10(5e6), 300)
-    g = gamma(zl(f))
-    ax.plot(g.real, g.imag, color=PURPLE, lw=2.8, solid_capstyle="round", zorder=4)
-    g2 = gamma(zl(2e6))
-    ray(ax, g2, PURPLE)
-    dot(ax, g[0], PURPLE, "50 kHz", dx=-0.05, dy=-0.1, ha="right", size=5, fs=11)
-    dot(ax, g[-1], PURPLE, "5 MHz", dx=0.0, dy=-0.1, ha="center", size=5, fs=11)
-    dot(ax, g2, PURPLE, "2 MHz", dx=0.1, dy=-0.13, size=7, fs=12)
+    ga = gamma(150 / Z0)
+    ray(ax, ga, NAVY)
+    dot(ax, ga, NAVY, "150 Ω", dx=0.0, dy=-0.13, ha="center", size=7, fs=13)
 
-    g1k = gamma(1000 / Z0)
-    ray(ax, g1k, NAVY)
-    dot(ax, g1k, NAVY, "1 kΩ", dx=-0.02, dy=0.11, ha="right")
-
-    ax.text(-0.1, -0.78, "50 Ω + 470 pF", color=PURPLE, fontsize=12, ha="center")
-    ax.text(0.5, 0.53, "r = 1", color=GRAY, fontsize=11, ha="center", va="bottom")
+    gb = gamma((25 - 50j) / Z0)
+    ray(ax, gb, PURPLE)
+    dot(ax, gb, PURPLE, "25 − j50 Ω", dx=0.0, dy=-0.14, ha="center", size=7, fs=13)
     save(fig, "L16-lab-loads.svg")
 
 
@@ -208,7 +195,8 @@ def cutoff():
 
 def reactance():
     """The Smith chart by the sign of the reactance: the upper half is
-    inductive (purple) and the lower half capacitive (teal)."""
+    inductive (purple) and the lower half capacitive (teal). The open and the
+    short are not labeled: the packet asks where each sits."""
     fig, ax = plt.subplots(figsize=(5.6, 5.6))
     ax.add_patch(Wedge((0, 0), 1, 0, 180, fc=PURPLE, ec="none", alpha=0.13, zorder=0))
     ax.add_patch(Wedge((0, 0), 1, 180, 360, fc=TEAL, ec="none", alpha=0.13, zorder=0))
@@ -217,9 +205,6 @@ def reactance():
     ax.text(0, 0.34, "inductive", fontsize=15, color=PURPLE, ha="center", va="center")
     ax.text(0, -0.36, "X < 0", fontsize=20, color=TEAL, ha="center", va="center", fontstyle="italic")
     ax.text(0, -0.52, "capacitive", fontsize=15, color=TEAL, ha="center", va="center")
-    ax.text(-1.03, 0, "short", fontsize=12, color=GRAY, ha="right", va="center")
-    ax.text(1.03, 0, "open", fontsize=12, color=GRAY, ha="left", va="center")
-    ax.set_xlim(-1.32, 1.3)
     save(fig, "L16-reactance.svg")
 
 

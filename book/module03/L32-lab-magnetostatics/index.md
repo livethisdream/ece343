@@ -83,8 +83,8 @@ $\mathbf{R}_k$ the vector from that center to the field point. The figure
 marks one piece's current element in purple and the field at the field point
 in teal; the gray lines run from the other pieces, whose fields the sum adds.
 As $M$ grows the sum approaches the integral. The approximation is good only
-when a piece is short compared with its distance to the field point, so a
-point close to the wire needs more pieces; you measure how many in Part A1.
+when a piece is short compared with its distance to the field point; in Part
+A1 you measure how many pieces one field point needs.
 NumPy evaluates each piece's contribution at every field point at once, so
 the only loop is over the pieces.
 ::::
@@ -103,11 +103,12 @@ same way, make a field that is unusually uniform near the middle when $d = a$.
 That arrangement is a **Helmholtz pair**, and laboratories use it to calibrate
 magnetic sensors. The center field is the sum of two of Lesson 28's on-axis
 fields, each evaluated at $z = a/2$: the $a^2$ in the numerator and the
-$a^3$ that comes out of the denominator leave $(4/5)^{3/2} I/a$. For
-$a = 2\ \text{cm}$ and $I = 1\ \text{A}$ that is $35.8\ \text{A/m}$. In Part A3
-you plot the axial field for spacings of $a/2$, $a$, and $2a$: the close pair
-peaks at the center, the far pair dips there, and at $d = a$ the field stays
-within 1% of its center value for $\vert z\vert < 0.62\ \text{cm}$.
+$a^3$ that comes out of the denominator leave $(4/5)^{3/2} I/a$. For a pair
+with $a = 5\ \text{cm}$ and $I = 2\ \text{A}$ that is $28.6\ \text{A/m}$. In
+Part A3 you plot the axial field of the notebook's pair for spacings of $a/2$,
+$a$, and $2a$. You find how the field near the center changes with the
+spacing, and how far from the center the Helmholtz pair's field stays within
+1% of its center value.
 ::::
 
 ::::{frame} Gauss's Law for Magnetism on a Grid
@@ -124,39 +125,39 @@ Around any square: flux of $\mathbf{B}$ is 0; $\oint \mathbf{H}\cdot d\mathbf{l}
 Part A5 puts two long wires on a grid in the $x$–$y$ plane, $3\ \text{A}$ out
 of the page and $2\ \text{A}$ into it, each with Lesson 29's field. A long
 wire's field is the same in every plane of constant $z$, so the derivative
-along $z$ is zero and the two terms on the grid are the whole divergence. The
-notebook shows that they cancel to the size of the grid's error. It then
-integrates around squares in the plane. $\mathbf{H}$ added up around a square counts
-the current inside, with its sign: $3\ \text{A}$, $-2\ \text{A}$, $1\ \text{A}$,
-or $0$. The flux of $\mathbf{B}$ out through every square is zero, even with a
-wire inside, because every field line that leaves the square comes back in.
-That is the difference from Lesson 26, where the flux of $\epsilon_0\mathbf{E}$
-counted the charge inside.
+along $z$ is zero and the two terms on the grid are the whole divergence, and
+you judge how close their sum comes to zero. The notebook then integrates
+around four squares in the plane: one around each wire, one around both, and
+one around neither. For each square it adds up $\mathbf{H}$ around the edge,
+counterclockwise, and finds the flux of $\mathbf{B}$ out through it. Lesson
+29's Ampere's law and Lesson 28's Gauss's law for magnetism give all eight
+numbers, so predict them, with their signs, before you run the cell. Lesson 26
+ran the same flux test on $\epsilon_0\mathbf{E}$ around line charges, and
+Question A5 asks you to compare the two results.
 ::::
 
 ::::{frame} The Loop's Cross Section
 :class: read-only
 
 :::{present}
-In the $x$–$z$ plane through the loop's axis, a grid misses $\partial H_y/\partial y$:
+In the $x$–$z$ plane through the loop's axis, the grid takes two terms:
 
-$$\nabla\cdot\mathbf{H} = \frac{\partial H_\rho}{\partial\rho} + \frac{H_\rho}{\rho} + \frac{\partial H_z}{\partial z}$$
+$$\frac{\partial H_x}{\partial x} + \frac{\partial H_z}{\partial z}$$
 
-The missing term is $H_x/x$.
+Lesson 17's divergence, for a field that is symmetric about the $z$ axis:
+
+$$\nabla\cdot\mathbf{H} = \frac{1}{\rho}\frac{\partial(\rho H_\rho)}{\partial\rho} + \frac{\partial H_z}{\partial z}$$
 :::
 
-The same test on the loop's field fails at first. The loop's field changes in
-all three directions, and a grid in one plane cannot take the derivative across
-the plane. Lesson 17's divergence in cylindrical coordinates shows what is
-missing. The field is symmetric about the axis, so it has no $\phi$ component
-and no $\phi$ dependence, and the divergence is
-$\frac{1}{\rho}\frac{\partial(\rho H_\rho)}{\partial\rho} + \frac{\partial H_z}{\partial z}$.
-Expanding the product gives the three terms above. In the $x$–$z$ plane,
-$\rho = \vert x\vert$ and $H_\rho$ is $H_x$ with the sign of $x$, so the grid's
-two terms supply $\partial H_\rho/\partial\rho$ and $\partial H_z/\partial z$
-and leave out $H_x/x$. Adding it makes the divergence vanish. Lesson 26 met
-the same limit: a grid in one plane gives the whole divergence only when the
-field does not change across the plane.
+Question A6 runs the divergence test on the loop's field, in the $x$–$z$
+plane that contains the loop's axis, and the two-term sum does not come out
+zero. Lesson 26's test on a point charge's field failed the same way. Lesson
+17's divergence in cylindrical coordinates is the tool for finding what the
+grid leaves out. The loop's field is symmetric about the axis, so it has no
+$\phi$ component and no $\phi$ dependence, and the divergence has the two
+terms above. In the $x$–$z$ plane, $\rho = \vert x\vert$ and $H_\rho$ is $H_x$
+with the sign of $x$. In Question A6 you compare this divergence with the two
+terms the grid takes, find the term the grid misses, and add it in the code.
 ::::
 
 ::::{frame} How a Hall Sensor Measures B
@@ -221,35 +222,38 @@ Each team winds 100 turns of 26 AWG magnet wire on a tube about 4 cm across,
 in a band about 1 cm wide, and slides the sensor along the coil's axis on a
 ruler. At each position you read the sensor with the coil off, then on. The
 offset $V_q$ and Earth's field, about $0.05\ \text{mT}$, are the same in both
-readings, so the difference is the coil's field alone. At the center the coil's
-$3.14\ \text{mT}$ raises an SS49E's output by $14 \times 3.14 = 44\ \text{mV}$;
-at $z = 4\ \text{cm}$ the rise is $3.9\ \text{mV}$, still well above a
-millivolt meter's $0.1\ \text{mV}$ step. Part A's Biot-Savart sum, with your
-coil's measured radius, gives the curve to compare against. The coil warms
-while it carries current, so the supply's current limit and the time the
-current is on both matter; Heat and Safety, below, has the numbers.
+readings, so the difference is the coil's field alone. The coil raises an
+SS49E's output by a few tens of millivolts at the center and by a few
+millivolts at $z = 4\ \text{cm}$, still well above a millivolt meter's
+$0.1\ \text{mV}$ step; the pre-lab asks for your sensor's number. Part A's
+Biot-Savart sum, with your coil's measured radius, gives the curve to compare
+against. The coil warms while it carries current, so the supply's current
+limit and the time the current is on both matter; Heat and Safety, below,
+has the rules.
 ::::
 
 ::::{frame} Heat and Safety
 :class: read-only
 
 :::{present}
-$$\ell = N\ 2\pi a = 12.6\ \text{m}, \qquad R = (12.6)(0.134) = 1.68\ \Omega$$
+At $1.0\ \text{A}$ the coil dissipates a couple of watts and warms within minutes.
 
-$$P = I^2 R = 1.7\ \text{W at } 1.0\ \text{A}$$
-
-- Current on only while you read.
+- Set the current limit to $1.0\ \text{A}$ before you connect the coil.
+- Keep the current on only while you read.
+- Turn the supply off if the coil is too warm to hold.
 - Sand the enamel off each end.
 :::
 
-The wire's length is the number of turns times the circumference, and 26 AWG
-copper has $0.134\ \Omega$ per meter, so the coil is about $1.7\ \Omega$ and
-needs about $1.7\ \text{V}$ for $1.0\ \text{A}$. It dissipates $1.7\ \text{W}$
-in a small bundle of wire and warms within a few minutes. Set the supply's
-current limit to $1.0\ \text{A}$ before you connect the coil, turn the current
-on only while you take a reading, and turn the supply off if the coil is too
-warm to hold. Magnet wire carries a coat of enamel that does not conduct, so sand
-the last centimeter of each end to bare copper before you connect it.
+The coil's resistance comes from its wire: the length is the number of turns
+times the circumference, and 26 AWG copper has $0.134\ \Omega$ per meter. The
+pre-lab asks for the resistance and for the power at $1.0\ \text{A}$. The
+power is a couple of watts, which a small bundle of wire cannot shed quickly,
+so the coil warms within a few minutes. The coil needs only a volt or two
+from the supply. Set the supply's current limit to $1.0\ \text{A}$ before you connect
+the coil, turn the current on only while you take a reading, and turn the
+supply off if the coil is too warm to hold. Magnet wire carries a coat of
+enamel that does not conduct, so sand the last centimeter of each end to bare
+copper before you connect it.
 ::::
 
 ::::{frame} Pre-Lab: Predictions
@@ -267,38 +271,42 @@ Lesson 28's on-axis field, multiplied by $N$ and by $\mu_0$ to give $B$, is
 
 $$B(z) = \frac{\mu_0 N I a^2}{2\left(a^2 + z^2\right)^{3/2}}$$
 
-At the center,
+As a model, take a different coil: $N = 50$ turns of radius
+$a = 3.0\ \text{cm}$ carrying $I = 2.0\ \text{A}$. At its center,
 
-$$B(0) = \frac{\mu_0 N I}{2a} = \frac{(4\pi\times10^{-7})(100)(1.0)}{2(0.020)} = 3.14\ \text{mT},$$
+$$B(0) = \frac{\mu_0 N I}{2a} = \frac{(4\pi\times10^{-7})(50)(2.0)}{2(0.030)} = 2.09\ \text{mT},$$
 
-and at $z = a$ the factor $(a^2 + z^2)^{3/2}$ grows by $2^{3/2}$, so the field
-falls to 35% of its center value.
+and at $z = 4.0\ \text{cm}$ the factor $a^2/(a^2 + z^2)$ is $9/25$, so the
+field is $(9/25)^{3/2} = 0.216$ of its center value, or $0.452\ \text{mT}$.
 
-| $z$ (cm) | 0 | 2 | 4 |
-| :-- | :-: | :-: | :-: |
-| $B$ (mT) | 3.14 | 1.11 | 0.281 |
-
-The notebook also asks for the sensor's output and the coil's resistance; The
-Coil You Wind and Heat and Safety, above, work both.
+The notebook also asks for your sensor's change in voltage and for your
+coil's resistance and power, and the model coil shows the method for each. An SS49E's output rises by
+$14\ \text{mV}$ for each millitesla, so the model coil's center field raises
+it by $14 \times 2.09 = 29\ \text{mV}$. The model coil's wire is
+$N\ 2\pi a = 9.42\ \text{m}$ long, so in 26 AWG magnet wire, at
+$0.134\ \Omega$ per meter, its resistance is $1.26\ \Omega$. At
+$2.0\ \text{A}$ it dissipates $I^2 R = 5.1\ \text{W}$.
 ::::
 
 ::::{frame} Where Measurement and Prediction Differ
 :class: read-only
 
 :::{present}
-- The Hall element sits about a millimeter or two behind the sensor's face.
-- 100 turns make a band, so the effective radius exceeds the tube's.
-- The notebook fits both from your data.
+- The Hall element sits inside the package, not at the face you set on the ruler.
+- 100 turns make a band with a range of radii.
+- The notebook fits both dimensions from your data.
 :::
 
 Two dimensions are hard to know to better than a couple of millimeters. The
-sensing element is inside the package, so the true $z$ is larger than the
-ruler says, which lowers the readings most at 1 to 2 cm from the coil, where
-the field changes fastest. The turns stack in layers on the tube, so their mean
-radius is larger than the tube's, which lowers the field at the center and
-raises it far away. The notebook tries a range of sensor offsets and coil radii
-and reports the pair that fits your data best; you judge whether the pair is
-physically reasonable for your sensor and coil.
+sensing element is inside the package, so its distance from the coil is not
+the one you read on the ruler. The turns stack in layers on the tube, in a
+band about 1 cm wide, so the coil has a range of radii and the mean radius you
+measured carries an error of its own. Before you look at the fit, decide which
+way each error moves the predicted curve near the coil and far from it,
+because Question B asks where your data sit against the prediction. The
+notebook tries a range of sensor offsets and coil radii and reports the pair
+that fits your data best; you judge whether the pair is physically reasonable
+for your sensor and coil.
 ::::
 
 ::::{frame} Teams and the Report

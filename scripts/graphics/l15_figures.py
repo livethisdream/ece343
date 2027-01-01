@@ -10,13 +10,13 @@
     L15-cal-plane.svg  the hardware between port 1 and the load (purple) and
                        the calibration plane at the clip tips (teal)
     L15-capacitor.svg  a capacitor on the Smith chart: a point on the rim at
-                       the angle −2φ (purple), which moves clockwise from the
-                       open as the frequency rises
+                       the angle −2φ (purple)
 
 The VNA and calibration figures are wide and short, because each sits above
 the caption row of a figure-first frame. The other two sit beside a step column. The
-capacitor chart is general, with no frequencies marked: the packet asks each
-team to plot the 470 pF capacitor's own points before the lab.
+capacitor chart is general. It marks no frequencies, no direction of travel,
+and neither the open nor the short: the packet asks each team to place those
+and to plot the 470 pF capacitor's own points.
 
 Labels are plain Unicode (see CLAUDE.md).
 
@@ -174,18 +174,12 @@ def cal_plane():
 
 # ---------------------------------------------------------------------------
 def capacitor():
-    """A capacitor is a point on the rim, at the angle −2φ, and the point
-    moves clockwise from the open as the frequency rises."""
+    """A capacitor is a point on the rim, at the angle −2φ. Which way the
+    point moves with frequency is a packet question, so no arrow shows it."""
     fig, ax = plt.subplots(figsize=(5.8, 5.8))
     smith.chart(ax, labels=False)
     two_phi = 58.0                               # degrees, as drawn
     g = np.exp(-1j * np.radians(two_phi))
-    # where the point goes as the frequency rises
-    th = np.radians(np.linspace(-two_phi - 9, -128, 80))
-    ax.plot(1.085 * np.cos(th), 1.085 * np.sin(th), color=GRAY, lw=1.8)
-    arrow(ax, (1.085 * np.cos(th[-2]), 1.085 * np.sin(th[-2])),
-          (1.085 * np.cos(th[-1]), 1.085 * np.sin(th[-1])), color=GRAY, lw=1.8, ms=16)
-    ax.text(0.42, -1.19, "frequency rises", fontsize=15, color=GRAY, ha="center", va="center")
     # the load itself
     smith.gamma_vector(ax, g, color=NAVY, lw=2.6)
     smith.angle_arc(ax, 0, -two_phi, 0.42, color=PURPLE, lw=3.0)
@@ -193,9 +187,7 @@ def capacitor():
             fontstyle="italic")
     ax.text(0.2, -0.52, "Γ", fontsize=19, color=NAVY, ha="right", va="center", fontstyle="italic")
     smith.dot(ax, g, NAVY, size=11)
-    smith.dot(ax, 1 + 0j, GRAY, "open", dx=-0.07, dy=0.09, ha="right", size=10, fs=15)
-    smith.dot(ax, -1 + 0j, GRAY, "short", dx=0.07, dy=0.09, size=10, fs=15)
-    ax.set_xlim(-1.14, 1.2); ax.set_ylim(-1.3, 1.12)
+    ax.set_xlim(-1.14, 1.14); ax.set_ylim(-1.14, 1.14)
     save(fig, "L15-capacitor.svg")
 
 

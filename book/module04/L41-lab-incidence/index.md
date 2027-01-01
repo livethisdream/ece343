@@ -200,14 +200,18 @@ so its sine is 1, and for $S > 1$ it would need $\sin(\omega\Delta t/2) > 1$:
 $\omega$ becomes complex, and that wave grows without bound. The **Courant
 condition** $S \le 1$ prevents it. At $S = 1$ the two sines are equal,
 $\omega = v_p\beta$, and the grid carries every wave at exactly $v_p$. The
-notebook runs air at $S = 1$, so the dielectric of $\epsilon_r = 4$ runs at
-$S = 1/2$, where the grid's waves travel slightly slower than $v_p$. The
-figure solves the dispersion relation for the grid's phase velocity: with 40
-cells per wavelength the dielectric's waves are 0.1% slow, and the error grows
-quickly below about 15 cells per wavelength.
+notebook runs air at $S = 1$. A medium with a lower $v_p$ on the same grid
+runs below $S = 1$, where the two sines differ and the grid's phase velocity
+depends on how many cells span a wavelength. The figure solves the dispersion
+relation for that phase velocity. At $S = 1/2$ with 20 cells per wavelength
+the grid's waves are 0.3% slow, and the error grows quickly below about 15
+cells per wavelength. On a two-dimensional grid the error also depends on the
+direction of travel: the dashed curve is a wave along the grid's diagonal,
+from the dispersion relation that Two Dimensions, Two Polarizations derives
+below.
 
 <img src="../../viz/img/L41-dispersion.svg"
-     alt="Grid phase velocity as a fraction of the true phase velocity against cells per wavelength on a log axis, for one dimension at S equals 1 (exactly 1), one dimension at S equals one half, and two dimensions at S equals 0.336 along an axis and along the diagonal; all approach 1 as the cells per wavelength grow, with dots at the notebook's Part A dielectric, 40 cells, and Part B acrylic, 16 cells"
+     alt="Grid phase velocity as a fraction of the true phase velocity against cells per wavelength on a log axis: exactly 1 at S equals 1; below 1 at S equals one half, along an axis and, closer to 1, along the diagonal of a two-dimensional grid; both curves approach 1 as the cells per wavelength grow"
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 ::::
 
@@ -281,31 +285,39 @@ A pulse in air meets a dielectric of $\epsilon_r = 4$ at normal incidence.
 Predict $\Gamma$ and $\tau$, and show that the reflected and transmitted powers add up to the incident power.
 :::
 
-Work these before the lab period. The pulse starts at the source, passes the
+Work this prediction before the lab period, from Lesson 38's coefficients;
+Part A measures both on the grid. The pulse starts at the source, passes the
 probe, and splits at the boundary; the reflected pulse returns past the probe,
-and the transmitted pulse passes the second probe. Lesson 38's coefficient with
-$\eta_2 = \eta_1/2$ gives
+and the transmitted pulse passes the second probe.
 
-$$\Gamma = \frac{\tfrac{1}{2} - 1}{\tfrac{1}{2} + 1} = -\frac{1}{3}, \qquad \tau = 1 + \Gamma = \frac{2}{3},$$
+As a model, we work a denser dielectric, $\epsilon_r = 9$, for which
+$\eta_2 = \eta_1/3$:
+
+$$\Gamma = \frac{\tfrac{1}{3} - 1}{\tfrac{1}{3} + 1} = -\frac{1}{2}, \qquad \tau = 1 + \Gamma = \frac{1}{2},$$
 
 and the power check, from Lesson 38, is
 
-$$\vert\Gamma\vert^2 + \frac{\eta_1}{\eta_2}\vert\tau\vert^2 = \frac{1}{9} + 2\cdot\frac{4}{9} = 1.$$
+$$\vert\Gamma\vert^2 + \frac{\eta_1}{\eta_2}\vert\tau\vert^2 = \frac{1}{4} + 3\cdot\frac{1}{4} = 1.$$
 
 A layer between
 the air and the dielectric acts as Lesson 7's section of transmission line: a
 quarter wavelength thick inside itself, it turns the dielectric's $\eta_2$ into
-$\eta_c^2/\eta_2$, which equals $\eta_1$ when $\eta_c = \sqrt{\eta_1\eta_2}$, so
-$n_c = \sqrt{n_1 n_2} = \sqrt{2}$. At $1\ \text{GHz}$ its thickness is
+$\eta_c^2/\eta_2$, which equals $\eta_1$ when $\eta_c = \sqrt{\eta_1\eta_2}$. The
+layer's index and thickness are therefore
 
-$$d = \frac{\lambda_0}{4n_c} = \frac{0.30\ \text{m}}{4\sqrt{2}} = 53.0\ \text{mm}.$$
+$$n_c = \sqrt{n_1 n_2}, \qquad d = \frac{\lambda_0}{4n_c},$$
 
-Lesson 7's line theory gives the layer's reflection at every frequency, plotted
-below: a null at 1 GHz and $\vert\Gamma\vert < 0.1$ from about 0.82 to
-1.18 GHz. The notebook measures the same curve on the grid.
+and the notebook asks you to evaluate both for the lab's dielectric at
+$1\ \text{GHz}$. Lesson 7's line theory gives that layer's reflection at every
+frequency. The figure plots it for a layer of exactly the thickness $d$: the
+reflection falls from the value with no layer to a null at 1 GHz. The notebook
+computes the curve for the layer its grid holds, whose thickness is a whole
+number of cells, and measures the same layer on the grid. Question A3 asks
+where your null falls and over what band the layer keeps
+$\vert\Gamma\vert < 0.1$.
 
 <img src="../../viz/img/L41-arcoat.svg"
-     alt="The magnitude of Gamma against frequency from 0.3 to 2.2 gigahertz for the quarter-wave layer: zero at 1 gigahertz, below 0.1 in a shaded band around it, and rising to one third at 2 gigahertz, where a dotted line marks the reflection with no layer"
+     alt="The magnitude of Gamma against frequency from 0.3 to 1.7 gigahertz for the quarter-wave layer: it falls to zero at 1 gigahertz and rises again on either side, below a dotted line that marks the reflection with no layer"
      style="max-width: 540px; width: 100%; display: block; margin: 0 auto;">
 ::::
 
@@ -432,60 +444,65 @@ beyond this course, and on the notebook's grid the layer reflects well under 1%.
 </picture>
 :::
 
-A beam has no single amplitude to compare: its field varies across its width,
-and the transmitted beam has a different cross-section and a different $\eta$.
-Power, by Lesson 38's Poynting theorem, crosses the boundary without loss, so
-the notebook measures power. Once the field has settled into a steady state, it
-extracts each field's phasor and integrates the time-average Poynting vector
-along the two dashed lines,
+Once the field has settled into a steady state, the notebook extracts each
+field's phasor and integrates Lesson 38's time-average Poynting vector along
+the two dashed lines,
 
 $$P = \int \frac{1}{2}\text{Re}\left[\widetilde{\mathbf{E}}\times\widetilde{\mathbf{H}}^*\right]\cdot\hat{\mathbf{z}}\ dx,$$
 
-which catches the whole beam whatever its shape.
+which is the power that crosses each line.
 Above the boundary the total field is the incident field plus the reflected
 field, as the left map shows. A reference run with medium 1 everywhere (center)
 gives the incident field alone, and subtracting it leaves the reflected beam
 (right). The reflected power gives $R = \vert\Gamma\vert^2$, the power below the
 boundary gives the transmitted fraction $T$, each measured on its own, and
-every run checks that $R + T = 1$, which also tests the absorbing layer.
+every run checks that $R + T = 1$. Part A compared the amplitudes of two
+pulses; question D2 asks why Part B measures power instead.
 ::::
 
-::::{frame} Pre-Lab: Part B Predictions
+::::{frame} Worked Example: Air onto Glass
 :class: read-only
 
 :::{present}
-| Quantity | Air onto acrylic, $n = 1.49$ |
+| Quantity | Glass, $n = 1.50$ |
 | :-- | :-- |
-| $\vert\Gamma\vert$ at $0^\circ$ | 0.197 |
-| $\theta_t$ at $45^\circ$ | $28.3^\circ$ |
-| Brewster angle | $56.1^\circ$ |
-| Critical angle, acrylic to air | $42.2^\circ$ |
-| $1/\alpha$ at $50^\circ$, acrylic to air | $0.289\lambda_0$ |
+| $\vert\Gamma\vert$ at $0^\circ$ | 0.200 |
+| $\theta_t$ at $30^\circ$ | $19.5^\circ$ |
+| $\Gamma_\text{TE}$, $\Gamma_\text{TM}$ at $30^\circ$ | $-0.240$, $-0.159$ |
+| Brewster angle | $56.3^\circ$ |
+| Critical angle, glass to air | $41.8^\circ$ |
+| $1/\alpha$ at $60^\circ$, glass to air | $0.192\lambda_0$ |
 :::
 
-Work these before the lab period, from Lessons 38 through 40. At normal
-incidence, $\vert\Gamma\vert = (1.49 - 1)/(1.49 + 1) = 0.197$. Snell's law at
-$45^\circ$ gives $\sin\theta_t = \sin 45^\circ/1.49 = 0.4746$, so
-$\theta_t = 28.3^\circ$. The Brewster angle is $\arctan 1.49 = 56.1^\circ$,
+Part B asks you to code Snell's law, the two reflection coefficients, and the
+evanescent decay length, and it runs them for acrylic. This example works the
+same quantities by hand for glass, $n = 1.50$, so you have numbers to test
+your code against. At normal incidence, Lesson 38 gives
+$\vert\Gamma\vert = (1.50 - 1)/(1.50 + 1) = 0.200$. Snell's law at
+$30^\circ$ gives $\sin\theta_t = \sin 30^\circ/1.50 = 0.3333$, so
+$\theta_t = 19.5^\circ$. With $\eta_2 = \eta_1/1.50$, $\cos\theta_i = 0.8660$,
+and $\cos\theta_t = 0.9428$, the coefficients of Lessons 39 and 40 are
+
+$$\begin{aligned} \Gamma_\text{TE} &= \frac{\eta_2\cos\theta_i - \eta_1\cos\theta_t}{\eta_2\cos\theta_i + \eta_1\cos\theta_t} \\ &= \frac{0.5774 - 0.9428}{0.5774 + 0.9428} = -0.240, \end{aligned}$$
+
+$$\begin{aligned} \Gamma_\text{TM} &= \frac{\eta_2\cos\theta_t - \eta_1\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i} \\ &= \frac{0.6285 - 0.8660}{0.6285 + 0.8660} = -0.159. \end{aligned}$$
+
+The Brewster angle is $\arctan 1.50 = 56.3^\circ$,
 where the TM reflection vanishes, as Lesson 40's figure shows:
 
 <img src="../../viz/img/L40-brewster.svg"
      alt="Lesson 40's figure: at the Brewster angle the reflected and transmitted rays are perpendicular, and the reflected ray carries only the TE polarization"
      style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 
-The critical angle from acrylic is $\arcsin(1/1.49) = 42.2^\circ$. Beyond it,
-at $50^\circ$, Lesson 40's decay constant, with medium 2 air ($n_2 = 1$ and
+The critical angle from glass is $\arcsin(1/1.50) = 41.8^\circ$. Beyond it,
+at $60^\circ$, Lesson 40's decay constant, with medium 2 air ($n_2 = 1$ and
 $\beta_2 = \beta_0$), is
 
-$$\begin{aligned} \alpha &= \beta_2q, \\ q &= \sqrt{\left(\frac{n_1}{n_2}\right)^2\sin^2\theta_i - 1} \\ &= \sqrt{1.49^2\sin^2 50^\circ - 1} = 0.550, \end{aligned}$$
+$$\begin{aligned} \alpha &= \beta_2q, \\ q &= \sqrt{\left(\frac{n_1}{n_2}\right)^2\sin^2\theta_i - 1} \\ &= \sqrt{1.50^2\sin^2 60^\circ - 1} = 0.829, \end{aligned}$$
 
 so the evanescent field's decay length is
 
-$$\frac{1}{\alpha} = \frac{\lambda_0}{2\pi\times 0.550} = 0.289\lambda_0.$$
-
-The notebook also asks for $\vert\Gamma_\text{TE}\vert$ and
-$\vert\Gamma_\text{TM}\vert$ at $30^\circ$, $45^\circ$, and $65^\circ$, from
-Lessons 39 and 40.
+$$\frac{1}{\alpha} = \frac{\lambda_0}{2\pi\times 0.829} = 0.192\lambda_0.$$
 ::::
 
 ::::{frame} Why a Beam Is Not a Plane Wave
@@ -493,27 +510,30 @@ Lessons 39 and 40.
 
 :::{present}
 <img src="../../viz/img/L41-beam-brewster.svg"
-     alt="The TM reflection magnitude against angle from 30 to 75 degrees: the plane-wave curve falls to zero at the Brewster angle of 56.1 degrees, the curve averaged over a beam 2.5 wavelengths wide bottoms out near 0.04, and the notebook's FDTD points follow the beam curve"
+     alt="The plane-wave TM reflection magnitude for air onto acrylic against angle from 30 to 75 degrees, which falls to zero at the Brewster angle of 56.1 degrees; a shaded band 3.6 degrees to each side of 40 degrees marks the angles in a beam 5 wavelengths wide, and the part of the curve inside the band is purple"
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 
 - A beam holds plane waves over a spread of angles.
 - Each angle in the spread reflects by its own $\Gamma$.
 :::
 
-Lessons 39 and 40 describe one plane wave at one angle. The notebook's beam has
-a $1/e$ field half-width of $w = 2.5\lambda_0$, and a beam of finite width is a
-sum of plane waves over a spread of about $\lambda/(\pi w)$ radians to each
-side, with $\lambda$ the wavelength in medium 1. In air that is
-$1/(2.5\pi) = 0.127$ rad, or $7.3^\circ$; in the acrylic it is
-$1/(1.49\cdot 2.5\pi) = 0.085$ rad, or $4.9^\circ$. Only the wave at exactly
-$56.1^\circ$ has $\Gamma_\text{TM} = 0$; its neighbors reflect a little, and
-their powers add. Averaging the plane-wave $\vert\Gamma_\text{TM}\vert^2$ over
-the beam's spread gives the dashed curve, whose minimum is about 0.04, and the
-grid measures 0.043 at the Brewster angle, against about 0.38 for TE. The same
-spread makes the evanescent field of Part B3 decay about 9% more slowly than
-the single-angle prediction, $0.31\lambda_0$ against $0.289\lambda_0$, because
-the angles nearer the critical angle decay more slowly. A wider beam narrows the
-spread, but it needs a larger grid and a longer run.
+Lessons 39 and 40 describe one plane wave at one angle. A beam of finite width
+is a sum of plane waves over a spread of angles to each side of its direction,
+about
+
+$$\Delta\theta \approx \frac{\lambda}{\pi w}\ \text{radians},$$
+
+with $w$ the beam's $1/e$ field half-width and $\lambda$ the wavelength in
+medium 1. For example, a beam in air with $w = 5\lambda_0$ holds angles within
+$1/(5\pi) = 0.064$ rad, or $3.6^\circ$, of its direction. The figure shades
+that spread for a beam aimed at $40^\circ$ and draws in purple the part of the
+plane-wave $\vert\Gamma_\text{TM}\vert$ curve it covers. Each plane wave in the
+beam reflects by its own $\Gamma$, from 0.133 at one edge of the spread to
+0.098 at the other, and the grid measures the power of all of them together.
+The notebook's beam is half as wide, $w = 2.5\lambda_0$. Questions B2(c) and
+B3(b) ask you to find its spread, in the air and in the acrylic, and to explain
+what that spread does to the reflection at the Brewster angle and to the
+evanescent decay length.
 ::::
 
 ::::{frame} Teams and the Report
@@ -545,13 +565,14 @@ Work in a team of two or three, and submit one report per team.
 The notebook is the lab packet and the turn-in document. It holds the
 derivations, the code you finish, and the questions you answer. Colab runs it
 in the browser with nothing to install; a local copy needs Python 3 with NumPy
-and Matplotlib. Work the pre-lab predictions before the period.
+and Matplotlib. Work the pre-lab prediction on this page before the period;
+the notebook has no pre-lab section of its own.
 :::
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- **Lesson 41**: this lab ends the course's lessons.
+- **Lab report**: each team uploads its finished notebook to Gradescope as a PDF.
 - **Final exam**: all four modules, from transmission lines to plane waves.
 :::
 

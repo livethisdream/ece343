@@ -12,14 +12,17 @@
     L41-separation.svg     a real 45° TE run: full field, reference field, and
                            their difference, the reflected beam alone (and a
                            phone variant)
-    L41-beam-brewster.svg  |Γ_TM| near the Brewster angle: one plane wave, the
-                           average over the beam's spread of angles, and the
-                           notebook's FDTD points
+    L41-beam-brewster.svg  the plane-wave |Γ_TM| against angle, with the
+                           spread of angles a beam 5 λ0 wide holds at 40°.
+                           It carries no result of the lab: the notebook
+                           grades the beam's effect at the Brewster angle
     L41-dispersion.svg     the grid's phase velocity against cells per
-                           wavelength, with the notebook's operating points
+                           wavelength at S = 1 and S = 1/2. It marks none of
+                           the notebook's operating points, which are graded
     L41-mur.svg            the Mur boundary's stencil
     L41-arcoat.svg         |Γ(f)| of the quarter-wave layer (Lesson 7's line
-                           theory)
+                           theory), up to 1.7 GHz, with no band marked: the
+                           notebook grades the band and the 2 GHz value
     L41-courant-ok.svg     one time step on the grid with S < 1: the wave's
                            travel lies inside the update's reach
     L41-courant-over.svg   the same step with S > 1: the wave starts beyond
@@ -305,18 +308,14 @@ def _fresnel_tm(n1, n2, th_deg):
 def beam_brewster():
     tt = np.linspace(30, 75, 600)
     plane = np.abs(_fresnel_tm(1.0, 1.49, tt))
-    sp = 1 / (np.pi * 2.5)                         # spread in air, rad (1/e field half-width 2.5 λ0)
-    d = np.linspace(-4 * sp, 4 * sp, 801)
-    wgt = np.exp(-2 * (d / sp) ** 2)               # power in each angle of the beam
-    beam = np.array([np.sqrt((np.abs(_fresnel_tm(1.0, 1.49, t + np.degrees(d))) ** 2 * wgt).sum()
-                             / wgt.sum()) for t in tt])
-    # the notebook key's FDTD points (B2), after the boundary-node fix
-    fa = np.array([30.0, 45.0, 56.1, 65.0])
-    fm = np.array([0.1609, 0.0945, 0.0429, 0.1454])
+    th0 = 40.0
+    sp = np.degrees(1 / (np.pi * 5.0))             # spread in air (1/e field half-width 5 λ0)
     fig, ax = plt.subplots(figsize=(6.4, 3.8))
+    ax.axvspan(th0 - sp, th0 + sp, color=PURPLE, alpha=0.12, lw=0)
     ax.plot(tt, plane, color=NAVY, lw=2.2, label="one plane wave")
-    ax.plot(tt, beam, color=AMBER, lw=2.2, ls="--", label="beam 2.5 λ₀ wide")
-    ax.plot(fa, fm, "s", color=RED, ms=8, label="FDTD")
+    inb = abs(tt - th0) <= sp
+    ax.plot(tt[inb], plane[inb], color=PURPLE, lw=4.0, solid_capstyle="butt",
+            label="a beam 5 λ₀ wide")
     tb = np.degrees(np.arctan(1.49))
     ax.axvline(tb, color=GRAY, lw=1.0, ls=":")
     ax.text(tb + 0.6, 0.27, "Brewster 56.1°", fontsize=14, color=GRAY, va="top")
@@ -324,7 +323,7 @@ def beam_brewster():
     ax.set_xlabel("angle of incidence (degrees)", fontsize=15, color=GRAY)
     ax.set_ylabel("|Γ| for TM", fontsize=15, color=GRAY)
     style(ax)
-    ax.legend(frameon=False, fontsize=14, loc="upper left")
+    ax.legend(frameon=False, fontsize=14, loc="upper left", bbox_to_anchor=(0.0, 0.93))
     save(fig, "L41-beam-brewster.svg")
 
 
@@ -338,14 +337,8 @@ def dispersion():
 
     fig, ax = plt.subplots(figsize=(6.6, 3.9))
     ax.plot(N, np.ones_like(N), color=GREEN, lw=2.2, label="1D, S = 1")
-    ax.plot(N, ratio(0.5, N), color=NAVY, lw=2.2, label="1D, S = ½")
-    ax.plot(N, ratio(0.5 / 1.49, N), color=AMBER, lw=2.2, label="2D along an axis, S = 0.336")
-    ax.plot(N, ratio(0.5 / 1.49, N, diag=True), color=AMBER, lw=2.0, ls="--", label="2D diagonal, S = 0.336")
-    ax.plot([40], [ratio(0.5, np.array([40.0]))[0]], "o", color=NAVY, ms=9,
-            label="Part A dielectric, 40 cells")
-    nb = 24 / 1.49
-    ax.plot([nb], [ratio(0.5 / 1.49, np.array([nb]))[0]], "s", color=AMBER, ms=9,
-            label="Part B acrylic, 16 cells")
+    ax.plot(N, ratio(0.5, N), color=NAVY, lw=2.2, label="1D, or 2D along an axis, S = ½")
+    ax.plot(N, ratio(0.5, N, diag=True), color=NAVY, lw=2.0, ls="--", label="2D diagonal, S = ½")
     ax.set_xscale("log"); ax.set_xlim(6, 100); ax.set_ylim(0.95, 1.005)
     ax.set_xticks([6, 10, 20, 40, 80]); ax.set_xticklabels(["6", "10", "20", "40", "80"])
     ax.set_xlabel("cells per wavelength in the medium", fontsize=15, color=GRAY)
@@ -407,7 +400,7 @@ def courant():
 
 
 def arcoat():
-    f = np.linspace(0.3, 2.2, 600) * 1e9
+    f = np.linspace(0.3, 1.7, 600) * 1e9
     c0 = 299_792_458.0
     eta1, eta2 = 1.0, 0.5
     nc = np.sqrt(2.0)
@@ -419,10 +412,7 @@ def arcoat():
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
     ax.plot(f / 1e9, g, color=NAVY, lw=2.4, label="λ/4 layer")
     ax.axhline(1 / 3, color=GRAY, lw=1.2, ls=":", label="no layer")
-    band = f[g < 0.1] / 1e9
-    ax.axvspan(band.min(), band.max(), color=GREEN, alpha=0.12, lw=0)
-    ax.text((band.min() + band.max()) / 2, 0.37, "|Γ| < 0.1", ha="center", fontsize=14, color=GREEN)
-    ax.set_xlim(0.3, 2.2); ax.set_ylim(0, 0.42)
+    ax.set_xlim(0.3, 1.7); ax.set_ylim(0, 0.38)
     ax.set_xlabel("frequency (GHz)", fontsize=15, color=GRAY)
     ax.set_ylabel("|Γ|", fontsize=15, color=GRAY)
     style(ax)

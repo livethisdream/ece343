@@ -40,44 +40,40 @@ recalibrate with SMA standards first.
 :::{present}
 **Lesson 15**: calibrate, then measure $S_{11} = \Gamma$
 
-| Load | Measured $\vert S_{11}\vert$ |
-| :-- | :-- |
-| Open, short, capacitor | $\approx 0$ dB |
-| $1\ \text{k}\Omega$ | $\approx -0.9$ dB |
-| $50\ \Omega$ + 470 pF, 2 MHz | $\approx -1.3$ dB |
-| $50\ \Omega$ | $-30$ dB or lower |
+- We calibrated at the clip tips with an open, a short, and a $50\ \Omega$ load.
+- We predicted $\Gamma$ for six one-port loads and measured each one.
+- A good $50\ \Omega$ load read between $-30$ and $-50$ dB.
 :::
 
 Last lesson every load was a single impedance on port 1, so the only quantity
-that mattered was $S_{11}$. The open, the short, and the capacitor dissipated
-nothing and reflected everything; the $1\ \text{k}\Omega$ resistor reflected
-most of the wave; the series resistor and capacitor reflected less as the
-frequency rose; the matched load reflected almost none of it. A filter has
-two ports, so today the wave that gets through, $S_{21}$, matters as much as the
-wave that comes back.
+that mattered was $S_{11}$. You predicted each load's $\Gamma$ from its
+impedance and then measured it. Those predictions and measurements go in the
+same report as today's, so finish Measurements 1 through 5 of the packet from
+your own data. A filter has two ports, so today the wave that gets through,
+$S_{21}$, matters as much as the wave that comes back.
 ::::
 
-::::{frame} The Two Mismatches on the Chart
+::::{frame} A Measurement on the Chart
 :class: read-only
 
 :::{present}
 <img src="../../viz/img/L16-lab-loads.svg"
-     alt="A Smith chart. The 1 kilohm resistor is a single navy point on the real axis near the right edge, with a ray from the center. The 50 ohm resistor and 470 pF capacitor in series trace a purple arc along the dashed r = 1 circle, from near the open at 50 kHz, through a marked point at 2 MHz with a ray from the center, to 5 MHz in the lower half"
+     alt="A Smith chart with two example loads, neither of them from the lab. A navy ray runs from the center along the real axis to a point labeled 150 ohms. A purple ray runs from the center down to a point labeled 25 minus j50 ohms in the lower half"
      style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
 
 Each point on the chart is a value of $\Gamma$, and the ray from the center to it
 has length $\vert\Gamma\vert$ and angle equal to the phase of $\Gamma$. The
-$1\ \text{k}\Omega$ resistor has $z = 20$, a real impedance, so it sits on the
-real axis at $\Gamma = 0.905\angle 0^\circ$, and it stays there at every
-frequency because a resistor's impedance does not change with frequency. The
-complex load, the $50\ \Omega$ resistor in series with the 470 pF capacitor,
-has $r = 1$ at every frequency, so it moves along the $r = 1$ circle. At 50 kHz
-its reactance is $-j6773\ \Omega$ and it sits near the open. As the frequency
-rises the reactance shrinks, and the point moves down the circle toward the
-center: $0.861\angle -30.6^\circ$ at 2 MHz and $0.561\angle -55.9^\circ$ at
-5 MHz. A series inductor with the opposite reactance would carry it the rest of
-the way to the center, the series match of Lesson 12.
+figure draws two loads that are not on your bench. A $150\ \Omega$ resistor has
+$z = 3$, a real impedance, so it sits on the real axis at
+$\Gamma = 0.5\angle 0^\circ$. A load of $25 - j50\ \Omega$ has $z = 0.5 - j1$,
+so it sits where the $r = 0.5$ circle crosses the $x = -1$ arc, at
+$\Gamma = 0.620\angle -82.9^\circ$. The marker on the NanoVNA's Smith chart
+reports the impedance at one such point. Place your own Lesson 15 measurements
+on a blank chart the same way: the $1\ \text{k}\Omega$ resistor, and the
+complex load at 50 kHz, 2 MHz, and 5 MHz. The packet asks what each load's
+point does as the frequency rises, and today you read the DUT's impedance from
+the chart in the same way.
 ::::
 
 ::::{frame} A Two-Port Device
@@ -96,7 +92,7 @@ $$\class{q1}{S_{11}} = \frac{\text{reflected wave}}{\text{incident wave}}$$
 $$\class{q2}{S_{21}} = \frac{\text{transmitted wave}}{\text{incident wave}}$$
 :::
 :::{takeaway}
-$S_{11}$ is the $\Gamma$ you measured in Lesson 15. $S_{21}$ is the transmission coefficient of the whole device, which the lab packet writes as $T$.
+$S_{11}$ is the $\Gamma$ you measured in Lesson 15. $S_{21}$ is the transmission coefficient of the whole device, from port 1 to port 2.
 :::
 
 The DUT sits between the analyzer's two ports. Port 1 launches the incident
@@ -104,8 +100,11 @@ wave, and the analyzer measures two ratios at each frequency: the reflected
 wave over the incident wave, $S_{11}$, and the transmitted wave over the
 incident wave, $S_{21}$. Port 2 is a matched receiver, so it absorbs the
 transmitted wave, and nothing bounces back into the DUT. $S_{21}$ is the
-transmission coefficient for the whole device, the two-port counterpart of the
-$\tau = 1 + \Gamma$ of Lesson 6. The lab packet writes that coefficient as $T$.
+transmission coefficient for the whole device, and Measurement 6 of the lab
+packet calls it the transmission coefficient. It is the two-port counterpart
+of the $\tau = 1 + \Gamma$ of Lesson 6, which the packet's Background writes
+as $T_L$. $T_L$ holds at a single load, so it does not describe a filter. The
+NanoVNA's menus and the packet call port 1 channel 0 and port 2 channel 1.
 ::::
 
 ::::{frame} A Filter Reflects What It Rejects
@@ -210,7 +209,7 @@ balance puts $\vert S_{11}\vert$ at $-3$ dB at the same frequency.
 
 :::{present}
 <img src="../../viz/img/L16-reactance.svg"
-     alt="A Smith chart with the short at the left end of the real axis and the open at the right. The upper half has a purple tint and the label X greater than 0, inductive. The lower half has a teal tint and the label X less than 0, capacitive"
+     alt="A Smith chart. The upper half has a purple tint and the label X greater than 0, inductive. The lower half has a teal tint and the label X less than 0, capacitive"
      style="max-width: 520px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The Smith chart marker reads the impedance the DUT presents at port 1, and we record it as $R + jX$ at the marker frequency $f$.
@@ -261,6 +260,18 @@ over which the trace stays in each half of the chart, and one equivalent value
 in each range.
 ::::
 
+::::{frame} Equipment and Safety
+:class: read-only
+
+Your team works at its station from Lesson 15. Today the station has the
+NanoVNA with its two SMA cables and a passive stylus, the SMA open, short, and
+load calibration standards, an SMA thru adapter that joins the two cables, and
+the DUT, a filter with tape over its label. The grabber-clip cable, the
+SMA-to-BNC adapter, the resistors, and the capacitor stay in the kit. The
+safety rules of Lesson 15 apply: tighten RF connectors finger tight, pause the
+sweep before you change a connection, and leave the bench as you found it.
+::::
+
 ::::{frame} Recalibrating with SMA Standards
 :class: read-only
 
@@ -274,8 +285,9 @@ calibration from Lesson 15 no longer applies.
 3. Choose **Cal**, then **Reset**.
 4. Connect an SMA cable to channel 0 in place of the adapter and, at its free end, attach the SMA open,
    short, and load standards in turn, tapping **Open**, **Short**, and **Load**.
-5. Optionally, connect the channel 0 and channel 1 cables with the SMA coupler
-   and tap **Thru**.
+5. Optionally, connect the channel 0 and channel 1 cables with the SMA thru
+   adapter and tap **Thru**. The packet calls this adapter a coupler; it is not
+   the directional coupler inside the VNA that Lesson 15 described.
 6. Tap **Done** and confirm that the analyzer highlights **Correction**.
 ::::
 

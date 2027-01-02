@@ -246,19 +246,24 @@ carries a radar pulse or a GPS signal through the air. Each module has a lab.
 :::{present}
 | Component | Weight |
 | :-- | :-- |
-| Four graded reviews, each objective scored 1 or 0, revisions allowed | 40% |
+| Four graded reviews, 10% each, revisions allowed | 40% |
 | Final exam | 30% |
-| Engagement: labs, practice, EI | 20% |
+| Practice problems | 10% |
+| Labs | 10% |
 | Unannounced quizzes in class | 10% |
+| EI, filling in missed practice or lab points | up to 3% |
+| Extra credit, if we offer it | up to 3% more |
 :::
 
 Four graded reviews, one per module, assess every learning objective. Each
 objective is scored on a binary scale: a 1 means you have mastered the
 objective, and a 0 comes with feedback. If you made a real attempt on time, you
 may revise your work until you earn the 1. The final exam is graded on a
-specification scale of 0, 0.5, or 1 per problem. Both are individual work. Engagement rewards the labs, the practice problem
-sets, and extra instruction. Short, unannounced quizzes in class make up
-the rest. The [syllabus](../../syllabus.md)
+specification scale of 0, 0.5, or 1 per problem. Both are individual work. Engagement is the practice problem
+sets and the labs, 10% each, with every set and every lab weighted equally.
+Extra instruction earns up to 3% that fills in points you missed on either
+one. Short, unannounced quizzes in class, weighted equally, make up the rest.
+We may also offer up to 3% of extra credit. The [syllabus](../../syllabus.md)
 has the details, the policies, and the full schedule.
 ::::
 

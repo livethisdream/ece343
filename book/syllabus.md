@@ -195,10 +195,15 @@ objectives, shown on four **graded reviews**, the **final exam**, your
 
 | Component | Weight | Evaluation method |
 | :- | :-: | :- |
-| Graded reviews (GR 1 to GR 4) | 40% | Percent of course LOs mastered |
+| Graded reviews (GR 1 to GR 4) | 40% | 10% each; percent of that module's LOs mastered |
 | Final exam | 30% | Specification scale of 0, 0.5, or 1 per problem |
-| Engagement | 20% | Labs, practice problems, and EI |
-| Quizzes | 10% | Short, unannounced quizzes in class |
+| Engagement: practice problems | 10% | Every practice set weighted equally |
+| Engagement: labs | 10% | Every lab weighted equally |
+| Quizzes | 10% | Short, unannounced quizzes in class, weighted equally |
+| Extra credit | up to 3% more | Announced in class if we offer it |
+
+Extra Instruction (EI) earns up to 3% toward the engagement total. It fills in
+points you missed on labs or practice problems, and engagement stops at 20%.
 
 ### Progress (midterm) grade
 
@@ -243,18 +248,26 @@ problem.
 
 ### Engagement credits (EC)
 
-You may earn engagement points by engaging with the course content in these
-ways:
+Engagement is 20% of your grade, and you earn it in these ways:
 
-- **Labs.** Each module has a lab. You earn credit for taking the measurements
-  and turning in the completed lab packet.
-- **Practice problems.** Each lesson has a practice set. Upload your work to
-  Gradescope before the class two lessons later meets: the Lesson 5 set is due
-  before Lesson 7. We grade it for a genuine, documented attempt, and we will
-  provide feedback based on that attempt. We post the solutions on the due
-  date, so you will receive no credit for submissions after that point.
-- **Attending Extra Instruction (EI).** Book time with an instructor and come
-  with specific questions.
+- **Practice problems, 10%.** Each lesson has a practice set, and every set
+  counts the same. Upload your work to Gradescope before the class two lessons
+  later meets: the Lesson 5 set is due before Lesson 7. We grade it for a
+  genuine, documented attempt, and we will provide feedback based on that
+  attempt. We post the solutions on the due date, so you will receive no
+  credit for submissions after that point.
+- **Labs, 10%.** Each module has a lab, and every lab counts the same. You earn
+  credit for taking the measurements and turning in the completed lab packet
+  or notebook.
+- **Extra Instruction (EI), up to 3%.** Book time with an instructor and come
+  with specific questions. EI points fill in points you missed on labs or
+  practice problems; they do not raise engagement above 20%.
+
+### Extra credit
+
+We may offer up to 3% of extra credit during the term, for example for a short
+report. Whether we offer it is our call, and we will announce any opportunity
+in class.
 
 ### Quizzes
 
@@ -346,8 +359,8 @@ in lieu of returning the assignment.
 
 ### 7. Extra Instruction (EI)
 
-EI is one of the best and easiest ways to succeed in this class, and it counts
-toward engagement. Walk-in EI is not generally available; book with your
+EI is one of the best and easiest ways to succeed in this class, and it earns
+up to 3% toward engagement. Walk-in EI is not generally available; book with your
 instructor directly.
 
 ### 8. Generative AI

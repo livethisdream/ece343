@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L19 - Surface and Volume Charge &mdash; ECE 343 — Intro to Electromagnetics</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=62e5f5ef55">
+<link rel="stylesheet" href="../../_static/shell.css?v=705499959a">
+<link rel="stylesheet" href="../../_static/frames.css?v=142b74eb04">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-fields/index.html">L2 — Fields, Parameters, and Field Quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-lumped-element-model/index.html">L3 — The Lumped-Element Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L04-wave-equation/index.html">L4 — The Wave Equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L05-characteristic-impedance/index.html">L5 — Characteristic Impedance and Wave Propagation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L06-reflection-vswr/index.html">L6 — Coaxial Lines, Reflection Coefficient, and VSWR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L07-terminated-lines/index.html">L7 — Terminated Transmission Lines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L08-impedance-matching-1/index.html">L8 — Impedance Matching I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L09-impedance-matching-2/index.html">L9 — Impedance Matching II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L10-smith-charts-1/index.html">L10 — Smith Charts I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L11-smith-charts-2/index.html">L11 — Smith Charts II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L12-smith-charts-3/index.html">L12 — Smith Charts III</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L13-smith-charts-4/index.html">L13 — Smith Charts IV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L14-transients/index.html">L14 — Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L15-lab-reflection-1/index.html">L15 — Reflection and Transmission Coefficient Lab I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L16-lab-reflection-2/index.html">L16 — Reflection and Transmission Coefficient Lab II</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — Electrostatics</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-vector-analysis/index.html">L17 — Vector and Coordinate System Review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-coulombs-law/index.html">L18 — Coulomb's Law</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">L19 — Surface and Volume Charge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L20-gauss-integral/index.html">L20 — Gauss's Law (Integral Form)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L21-gauss-differential/index.html">L21 — Gauss's Law (Differential Form)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L22-electric-potential/index.html">L22 — Electric Potential</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L23-boundary-value-problems/index.html">L23 — Boundary Value Problems and Electric Potential</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L24-electric-boundary-conditions/index.html">L24 — Electric Boundary Conditions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L25-capacitance/index.html">L25 — Boundary Conditions and Capacitance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L26-lab-electrostatics/index.html">L26 — Electrostatics Lab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Magnetostatics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L27-current-density/index.html">L27 — Current Density, Conductivity, and Resistance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L28-magnetic-fields/index.html">L28 — Magnetic Fields and Gauss's Law for Magnetism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L29-amperes-law/index.html">L29 — Ampere's Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L30-amperes-law-applied/index.html">L30 — Ampere's Law Applied</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L31-magnetic-boundary-conditions/index.html">L31 — Magnetic Boundary Conditions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L32-lab-magnetostatics/index.html">L32 — Magnetostatics Lab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Dynamic Fields</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L33-displacement-current/index.html">L33 — Faraday's Law and Displacement Current</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L34-maxwells-equations/index.html">L34 — Maxwell's Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L35-source-free-maxwell-1/index.html">L35 — Maxwell's Equations in a Lossless, Source-Free Region I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L36-source-free-maxwell-2/index.html">L36 — Plane-Wave Solutions and Lossy Media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L37-plane-waves-polarization/index.html">L37 — Uniform Plane Waves and Polarization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L38-normal-incidence/index.html">L38 — Normal Incidence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L39-oblique-incidence-1/index.html">L39 — Oblique Incidence I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L40-oblique-incidence-2/index.html">L40 — Oblique Incidence II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L41-lab-incidence/index.html">L41 — Incidence Lab</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 343</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="../../intro.html" aria-current="page">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="https://livethisdream.github.io/ece448/intro.html">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 343</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF. Your ink stays in this browser tab, so export before you close it.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 343 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="l19-surface-and-volume-charge">
+<h1>L19 - Surface and Volume Charge<a class="headerlink" href="#l19-surface-and-volume-charge" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame title-art docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">Surface and Volume Charge</h1>
+<div class="title-rule"></div>
+<p>Today we integrate Coulomb’s law over a ring, a disk, a sheet, and a sphere.</p>
+<p>Module 2: Electrostatics · Lesson 19</p>
+<div class="title-hero"><img src="../../viz/img/L19-hero.svg" alt=""></div>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '5'">
+  <li>I can apply Coulomb's Law to use direct integration to calculate the electric field due to charge density in various geometries, including rectangular, cylindrical, and spherical coordinate systems.</li>
+</ol>
+<div class="depth docutils container">
+<p>Lesson 18 built the field of any charge distribution as an integral of
+Coulomb’s law, and evaluated it for a straight line of charge. Today we apply
+the same three steps to the other shapes the course returns to: a ring of
+charge, a disk, an infinite sheet, a flat strip, a spherical shell, and a
+solid sphere. The ring and the disk take cylindrical coordinates, the strip
+takes rectangular coordinates, and the spheres take spherical coordinates.
+Each shows a different way that symmetry cancels part of the integral before
+we evaluate it. The results are worth remembering, because Lesson 20 reaches
+several of them again with far less work.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-where-we-were">
+<div class="wrap docutils container">
+<p class="rubric">Where We Were</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><strong>Lesson 18: direct integration.</strong> Each element <span class="math notranslate nohighlight">\(dQ\)</span> is a point charge:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{E}(\mathbf{r}) = \int \frac{\mathbf{R}\ dQ}{4\pi\epsilon R^3}, \qquad \mathbf{R} = \mathbf{r} - \mathbf{r}'\]</div>
+<ol class="arabic simple">
+<li><p>Draw the picture and choose coordinates.</p></li>
+<li><p>Write <span class="math notranslate nohighlight">\(dQ\)</span> and <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>.</p></li>
+<li><p>Use symmetry, then integrate each component.</p></li>
+</ol>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Lesson 18 treated each small piece of a charge distribution as a point charge
+<span class="math notranslate nohighlight">\(dQ\)</span> at the source point <span class="math notranslate nohighlight">\(\mathbf{r}'\)</span>, and added their fields at the field
+point <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> with an integral. The three steps never change. The work
+is in choosing coordinates that fit the shape, so that the limits of the
+integral are constants, and in finding the components that cancel. For a
+finite line of charge, the axial components canceled in pairs and left a
+field pointing straight out from the line; as the line grew long, it became
+<span class="math notranslate nohighlight">\(\rho_\ell/2\pi\epsilon\rho\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="frame big-figure cut step-frame docutils container" id="frame-a-ring-of-charge">
+<div class="wrap docutils container">
+<p class="rubric">A Ring of Charge</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L19-ring.svg"
+     alt="A ring of radius a in the xy plane carrying line charge. An element dQ at angle phi prime and the element opposite it each produce a field at height h on the z axis. The vector R runs from the element to the field point, and the sum of the two fields points along z."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">An element of the ring at angle <span class="math notranslate nohighlight">\(\phi'\)</span> has length <span class="math notranslate nohighlight">\(a\ d\phi'\)</span>, so it holds the charge <span class="math notranslate nohighlight">\(\class{q2}{dQ}\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q2}{dQ} = \rho_\ell\ a\ d\phi'\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The vector <span class="math notranslate nohighlight">\(\class{q1}{\mathbf{R}}\)</span> runs from the element, at <span class="math notranslate nohighlight">\(a\ \hat{\boldsymbol{\rho}}'\)</span>, to the field point, at <span class="math notranslate nohighlight">\(h\ \hat{\mathbf{z}}\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{\mathbf{R}} = -a\ \hat{\boldsymbol{\rho}}' + h\ \hat{\mathbf{z}}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Every element is the same distance from the field point, so <span class="math notranslate nohighlight">\(R\)</span> is a constant.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[R = \sqrt{a^2 + h^2}\]</div>
+</div>
+</div>
+<div class="step result bare docutils container">
+<p class="step-label">The element opposite produces a field with the opposite radial part, so the radial parts cancel in pairs and the <span class="math notranslate nohighlight">\(z\)</span> parts add.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A ring of radius <span class="math notranslate nohighlight">\(a\)</span> lies in the <span class="math notranslate nohighlight">\(xy\)</span> plane, centered on the origin, and
+carries a uniform line charge <span class="math notranslate nohighlight">\(\rho_\ell\)</span>. We want the field at height <span class="math notranslate nohighlight">\(h\)</span> on
+the <span class="math notranslate nohighlight">\(z\)</span> axis. The shape is a circle, so we use cylindrical coordinates. An
+element of the ring at angle <span class="math notranslate nohighlight">\(\phi'\)</span> has length <span class="math notranslate nohighlight">\(a\ d\phi'\)</span>, so it holds
+<span class="math notranslate nohighlight">\(dQ = \rho_\ell\ a\ d\phi'\)</span>. The field point is
+<span class="math notranslate nohighlight">\(\mathbf{r} = h\ \hat{\mathbf{z}}\)</span> and the element is at
+<span class="math notranslate nohighlight">\(\mathbf{r}' = a\ \hat{\boldsymbol{\rho}}'\)</span>, so
+<span class="math notranslate nohighlight">\(\mathbf{R} = -a\ \hat{\boldsymbol{\rho}}' + h\ \hat{\mathbf{z}}\)</span>. Every
+element is the same distance from the field point, so <span class="math notranslate nohighlight">\(R\)</span> is a constant. The
+prime on <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\rho}}'\)</span> matters: it is the radial direction at the
+element, and it changes as the element moves around the ring. The figure
+draws the element in teal and <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> in purple, with the element
+opposite it faded. The fields of the two elements have opposite radial parts,
+which cancel, and equal <span class="math notranslate nohighlight">\(z\)</span> parts, which add.</p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-the-radial-terms-cancel">
+<div class="wrap docutils container">
+<p class="rubric">The Radial Terms Cancel</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We start from the integral of Lesson 18 and substitute <span class="math notranslate nohighlight">\(dQ\)</span> and <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>. <span class="math notranslate nohighlight">\(R\)</span> is constant, so it comes outside the integral.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \mathbf{E} &amp;= \int \frac{\mathbf{R}\ dQ}{4\pi\epsilon R^3} \\ &amp;= \frac{\rho_\ell\ a}{4\pi\epsilon R^3}\int_0^{2\pi}\left(-a\ \hat{\boldsymbol{\rho}}' + h\ \hat{\mathbf{z}}\right)d\phi' \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><span class="math notranslate nohighlight">\(\hat{\boldsymbol{\rho}}'\)</span> changes direction around the ring, so we write it in the constant Cartesian unit vectors. Over a full turn it integrates to zero.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\int_0^{2\pi}\hat{\boldsymbol{\rho}}'\ d\phi' = \int_0^{2\pi}\left(\hat{\mathbf{x}}\cos\phi' + \hat{\mathbf{y}}\sin\phi'\right)d\phi' = 0\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label"><span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\)</span> does not depend on <span class="math notranslate nohighlight">\(\phi'\)</span>, so its term integrates to <span class="math notranslate nohighlight">\(2\pi h\ \hat{\mathbf{z}}\)</span>, and <span class="math notranslate nohighlight">\(R^3 = (a^2 + h^2)^{3/2}\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{E} = \hat{\mathbf{z}}\ \frac{\rho_\ell\ a\ h}{2\epsilon\left(a^2 + h^2\right)^{3/2}}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Far from the ring, <span class="math notranslate nohighlight">\(h \gg a\)</span>, the field becomes <span class="math notranslate nohighlight">\(Q/4\pi\epsilon h^2\)</span> with <span class="math notranslate nohighlight">\(Q = 2\pi a\rho_\ell\)</span>, which is the field of a point charge.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Since <span class="math notranslate nohighlight">\(R\)</span> is constant, everything but <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> comes outside the integral.
+The <span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\)</span> term is the simpler one: <span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\)</span> does not
+depend on <span class="math notranslate nohighlight">\(\phi'\)</span>, and its integral is <span class="math notranslate nohighlight">\(2\pi h\ \hat{\mathbf{z}}\)</span>. The
+<span class="math notranslate nohighlight">\(\hat{\boldsymbol{\rho}}'\)</span> term needs care. Because
+<span class="math notranslate nohighlight">\(\hat{\boldsymbol{\rho}}'\)</span> changes direction around the ring, it cannot come
+outside the integral; we first write it in Cartesian unit vectors, which are
+constant: <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\rho}}' = \hat{\mathbf{x}}\cos\phi' + \hat{\mathbf{y}}\sin\phi'\)</span>.
+Over a full turn, both <span class="math notranslate nohighlight">\(\cos\phi'\)</span> and <span class="math notranslate nohighlight">\(\sin\phi'\)</span> integrate to zero, which
+is the symmetry argument of the previous frame in algebra. The <span class="math notranslate nohighlight">\(2\pi\)</span> from
+the <span class="math notranslate nohighlight">\(z\)</span> term cancels against the <span class="math notranslate nohighlight">\(4\pi\)</span>, leaving the result.</p>
+<p>Two limits check it. At the center of the ring, <span class="math notranslate nohighlight">\(h = 0\)</span>, the field is zero,
+because every element has an opposite one at the same distance. Far from the
+ring, <span class="math notranslate nohighlight">\(h \gg a\)</span>, the denominator becomes <span class="math notranslate nohighlight">\(2\epsilon h^3\)</span> and the field becomes
+<span class="math notranslate nohighlight">\(\rho_\ell a/2\epsilon h^2\)</span>. The ring holds the total charge
+<span class="math notranslate nohighlight">\(Q = 2\pi a\rho_\ell\)</span>, so this is <span class="math notranslate nohighlight">\(Q/4\pi\epsilon h^2\)</span>, the field of a point
+charge.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-worked-example-a-quarter-ring">
+<div class="wrap docutils container">
+<p class="rubric">Worked Example: A Quarter Ring</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L19-quarter-ring.svg"
+     alt="The ring with only the quarter in the first quadrant charged. The field at height h on the z axis has a part in the xy plane, pointing away from the charged quarter, and a part along z."
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">Only the quarter <span class="math notranslate nohighlight">\(0 \le \phi' \le \pi/2\)</span> carries charge. <span class="math notranslate nohighlight">\(dQ\)</span> and <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> are the same as for the full ring, and only the limits change.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{E} = \frac{\rho_\ell\ a}{4\pi\epsilon R^3}\int_0^{\pi/2}\left(-a\ \hat{\boldsymbol{\rho}}' + h\ \hat{\mathbf{z}}\right)d\phi'\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The radial term no longer cancels, because no charge sits on the opposite side.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\int_0^{\pi/2}\left(\hat{\mathbf{x}}\cos\phi' + \hat{\mathbf{y}}\sin\phi'\right)d\phi' = \hat{\mathbf{x}} + \hat{\mathbf{y}}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">The <span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\)</span> term integrates to <span class="math notranslate nohighlight">\(\pi h/2\)</span>, and the field leans away from the charged quarter.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{E} = \frac{\rho_\ell\ a}{4\pi\epsilon R^3}\left(\class{q1}{-a\ \hat{\mathbf{x}} - a\ \hat{\mathbf{y}}} + \class{q2}{\frac{\pi h}{2}\ \hat{\mathbf{z}}}\right)\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<div class="tip admonition">
+<p class="admonition-title">Worked example — a quarter of the ring</p>
+<p>Keep the ring, but charge only the quarter in the first quadrant,
+<span class="math notranslate nohighlight">\(0 \le \phi' \le \pi/2\)</span>. Steps 1 and 2 do not change: <span class="math notranslate nohighlight">\(dQ\)</span> and <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>
+are the same as for the full ring, and <span class="math notranslate nohighlight">\(R = \sqrt{a^2 + h^2}\)</span> is still a
+constant. Only the limits change.</p>
+<p>The <span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\)</span> term integrates to <span class="math notranslate nohighlight">\((\pi/2)\ h\ \hat{\mathbf{z}}\)</span>. The
+radial term no longer cancels, because there is no charge on the opposite
+side to balance it:</p>
+<div class="math notranslate nohighlight">
+\[\int_0^{\pi/2}\left(\hat{\mathbf{x}}\cos\phi' + \hat{\mathbf{y}}\sin\phi'\right)d\phi' = \hat{\mathbf{x}}\Big[\sin\phi'\Big]_0^{\pi/2} + \hat{\mathbf{y}}\Big[-\cos\phi'\Big]_0^{\pi/2} = \hat{\mathbf{x}} + \hat{\mathbf{y}}\]</div>
+<p>Multiplying by <span class="math notranslate nohighlight">\(-a\)</span> and collecting terms gives</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{E} = \frac{\rho_\ell\ a}{4\pi\epsilon\left(a^2 + h^2\right)^{3/2}}\left(-a\ \hat{\mathbf{x}} - a\ \hat{\mathbf{y}} + \frac{\pi h}{2}\ \hat{\mathbf{z}}\right)\]</div>
+<p>The figure draws the part of the field in the <span class="math notranslate nohighlight">\(xy\)</span> plane in purple and the
+part along <span class="math notranslate nohighlight">\(z\)</span> in teal. The field leans away from the charged quarter, toward
+<span class="math notranslate nohighlight">\(-\hat{\mathbf{x}}\)</span> and <span class="math notranslate nohighlight">\(-\hat{\mathbf{y}}\)</span>. For a partial ring we must write
+<span class="math notranslate nohighlight">\(\hat{\boldsymbol{\rho}}'\)</span> in Cartesian components, because the integral of
+the radial term gives the part of the field that symmetry no longer removes.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="frame big-figure cut step-frame docutils container" id="frame-a-disk-of-charge">
+<div class="wrap docutils container">
+<p class="rubric">A Disk of Charge</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L19-disk.svg"
+     alt="A disk of radius a carrying surface charge, cut into thin rings of radius rho prime and width d rho prime. The vector R runs from an element dQ on one ring to the field point at height h on the z axis, where the field points along z."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The area element in cylindrical coordinates is <span class="math notranslate nohighlight">\(\rho'\ d\rho'\ d\phi'\)</span>, from Lesson 17.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q2}{dQ} = \rho_s\ \rho'\ d\rho'\ d\phi'\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><span class="math notranslate nohighlight">\(\class{q1}{\mathbf{R}}\)</span> is the ring’s, with the fixed radius <span class="math notranslate nohighlight">\(a\)</span> replaced by the variable <span class="math notranslate nohighlight">\(\rho'\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{\mathbf{R}} = -\rho'\ \hat{\boldsymbol{\rho}}' + h\ \hat{\mathbf{z}}, \qquad R = \sqrt{\rho'^2 + h^2}\]</div>
+</div>
+</div>
+<div class="step result bare docutils container">
+<p class="step-label">The elements at one <span class="math notranslate nohighlight">\(\rho'\)</span> form a ring of width <span class="math notranslate nohighlight">\(d\rho'\)</span>, so the radial parts cancel and the field points along <span class="math notranslate nohighlight">\(z\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Now fill the ring in. A disk of radius <span class="math notranslate nohighlight">\(a\)</span> in the <span class="math notranslate nohighlight">\(xy\)</span> plane carries a uniform
+surface charge <span class="math notranslate nohighlight">\(\rho_s\)</span>, and we want the field at height <span class="math notranslate nohighlight">\(h\)</span> on its axis. The
+area element in cylindrical coordinates is <span class="math notranslate nohighlight">\(ds = \rho'\ d\rho'\ d\phi'\)</span>, from
+Lesson 17, so <span class="math notranslate nohighlight">\(dQ = \rho_s\ \rho'\ d\rho'\ d\phi'\)</span>. The element sits at
+<span class="math notranslate nohighlight">\(\mathbf{r}' = \rho'\ \hat{\boldsymbol{\rho}}'\)</span>, so
+<span class="math notranslate nohighlight">\(\mathbf{R} = -\rho'\ \hat{\boldsymbol{\rho}}' + h\ \hat{\mathbf{z}}\)</span>. This is
+the ring’s setup with the fixed radius <span class="math notranslate nohighlight">\(a\)</span> replaced by the variable <span class="math notranslate nohighlight">\(\rho'\)</span>,
+and that is the useful way to see the disk: a stack of concentric rings, each
+of width <span class="math notranslate nohighlight">\(d\rho'\)</span>, and each already solved. The figure shades one of them.</p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-integrating-over-the-disk">
+<div class="wrap docutils container">
+<p class="rubric">Integrating over the Disk</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The radial term integrates to zero over <span class="math notranslate nohighlight">\(\phi'\)</span>, as it did for the ring, so only <span class="math notranslate nohighlight">\(E_z\)</span> remains.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[E_z = \frac{\rho_s\ h}{4\pi\epsilon}\int_0^{2\pi}\!d\phi'\int_0^a \frac{\rho'\ d\rho'}{\left(\rho'^2 + h^2\right)^{3/2}}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <span class="math notranslate nohighlight">\(\phi'\)</span> integral gives <span class="math notranslate nohighlight">\(2\pi\)</span>, and we substitute <span class="math notranslate nohighlight">\(u = \rho'^2 + h^2\)</span>, with <span class="math notranslate nohighlight">\(du = 2\rho'\ d\rho'\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[= \frac{\rho_s\ h}{4\epsilon}\int_{h^2}^{a^2 + h^2} u^{-3/2}\ du\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The antiderivative of <span class="math notranslate nohighlight">\(u^{-3/2}\)</span> is <span class="math notranslate nohighlight">\(-2u^{-1/2}\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[= \frac{\rho_s\ h}{2\epsilon}\left[-\frac{1}{\sqrt{u}}\right]_{h^2}^{a^2 + h^2} = \frac{\rho_s\ h}{2\epsilon}\left(\frac{1}{h} - \frac{1}{\sqrt{a^2 + h^2}}\right)\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">We multiply through by <span class="math notranslate nohighlight">\(h\)</span>, which gives the field at a height <span class="math notranslate nohighlight">\(h &gt; 0\)</span> above the disk.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{E} = \hat{\mathbf{z}}\ \frac{\rho_s}{2\epsilon}\left(1 - \frac{h}{\sqrt{a^2 + h^2}}\right)\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The radial term integrates to zero over <span class="math notranslate nohighlight">\(\phi'\)</span>, exactly as it did for the
+ring, so only <span class="math notranslate nohighlight">\(E_z\)</span> remains, with integrand
+<span class="math notranslate nohighlight">\(\rho_s\ h\ \rho'/4\pi\epsilon(\rho'^2 + h^2)^{3/2}\)</span>. The <span class="math notranslate nohighlight">\(\phi'\)</span> integral
+gives <span class="math notranslate nohighlight">\(2\pi\)</span>. For the <span class="math notranslate nohighlight">\(\rho'\)</span> integral, we substitute <span class="math notranslate nohighlight">\(u = \rho'^2 + h^2\)</span>;
+then <span class="math notranslate nohighlight">\(\rho'\ d\rho' = du/2\)</span>, the limits <span class="math notranslate nohighlight">\(\rho' = 0\)</span> and <span class="math notranslate nohighlight">\(\rho' = a\)</span> become
+<span class="math notranslate nohighlight">\(u = h^2\)</span> and <span class="math notranslate nohighlight">\(u = a^2 + h^2\)</span>, and <span class="math notranslate nohighlight">\(\int u^{-3/2}\ du/2 = -u^{-1/2}\)</span>. At the
+lower limit the bracket is <span class="math notranslate nohighlight">\(-1/h\)</span>, and at the upper limit it is
+<span class="math notranslate nohighlight">\(-1/\sqrt{a^2 + h^2}\)</span>, so the difference is <span class="math notranslate nohighlight">\(1/h - 1/\sqrt{a^2 + h^2}\)</span>.
+Multiplying by <span class="math notranslate nohighlight">\(h\)</span> gives the result for a point above the disk, <span class="math notranslate nohighlight">\(h &gt; 0\)</span>.
+Below it, the field points along <span class="math notranslate nohighlight">\(-\hat{\mathbf{z}}\)</span> with the same magnitude.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-near-and-far-from-the-disk">
+<div class="wrap docutils container">
+<p class="rubric">Near and Far from the Disk</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L19-disk-field.svg"
+     alt="The field on the axis of a disk, divided by the sheet field, against height over radius. It starts at 1 at the surface, matching the infinite sheet, and falls toward the field of a point charge with the same total charge, which it matches within 5 percent beyond four radii."
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">As <span class="math notranslate nohighlight">\(a \to \infty\)</span> the disk becomes an <strong>infinite sheet</strong>, and its field does not depend on distance.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{E} = \pm\hat{\mathbf{z}}\ \class{q1}{\frac{\rho_s}{2\epsilon}}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Far away, <span class="math notranslate nohighlight">\(h \gg a\)</span>, we use the binomial approximation <span class="math notranslate nohighlight">\((1 + x)^{-1/2} \approx 1 - x/2\)</span> with <span class="math notranslate nohighlight">\(x = a^2/h^2\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{h}{\sqrt{a^2 + h^2}} \approx 1 - \frac{a^2}{2h^2}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">The disk’s field becomes the field of a point charge <span class="math notranslate nohighlight">\(Q = \pi a^2\rho_s\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[E_z \approx \frac{\rho_s}{2\epsilon}\cdot\frac{a^2}{2h^2} = \class{q2}{\frac{\pi a^2\rho_s}{4\pi\epsilon h^2}}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The disk’s field is 16% below the point charge’s at <span class="math notranslate nohighlight">\(h = 2a\)</span>, 8% below at <span class="math notranslate nohighlight">\(3a\)</span>, and 4.5% below at <span class="math notranslate nohighlight">\(4a\)</span>.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>As <span class="math notranslate nohighlight">\(a\)</span> grows without bound, <span class="math notranslate nohighlight">\(h/\sqrt{a^2 + h^2} \to 0\)</span>, and the field above
+the disk becomes <span class="math notranslate nohighlight">\(\rho_s/2\epsilon\)</span>. The distance <span class="math notranslate nohighlight">\(h\)</span> no longer appears: the
+field of an infinite sheet of charge is the same everywhere on
+each side, pointing away from a positive sheet, along <span class="math notranslate nohighlight">\(+\hat{\mathbf{z}}\)</span>
+above it and <span class="math notranslate nohighlight">\(-\hat{\mathbf{z}}\)</span> below. Moving away from an infinite sheet,
+you see a larger area of it, and that exactly balances the inverse-square law.
+A real sheet counts as infinite when the field point is much closer to it than
+to its edges. Two such sheets with opposite charges make a parallel-plate
+capacitor: their fields cancel outside and add to <span class="math notranslate nohighlight">\(\rho_s/\epsilon\)</span> between
+the plates. Lesson 25 reaches the same <span class="math notranslate nohighlight">\(\rho_s/\epsilon\)</span> from the boundary
+condition at a conductor.</p>
+<p>The figure plots the disk’s field divided by the sheet field
+<span class="math notranslate nohighlight">\(\rho_s/2\epsilon\)</span>, with the sheet in purple and the point charge in teal.
+Close to the surface, <span class="math notranslate nohighlight">\(h \ll a\)</span>, the disk looks infinite and the ratio is 1.
+Far away, the disk looks like a point. To show that from the
+result, we write <span class="math notranslate nohighlight">\(h/\sqrt{a^2 + h^2} = (1 + a^2/h^2)^{-1/2}\)</span> and expand with
+the binomial approximation <span class="math notranslate nohighlight">\((1 + x)^{-1/2} \approx 1 - x/2\)</span> for small <span class="math notranslate nohighlight">\(x\)</span>. The
+field becomes <span class="math notranslate nohighlight">\((\rho_s/2\epsilon)(a^2/2h^2) = \rho_s a^2/4\epsilon h^2\)</span>, and
+multiplying top and bottom by <span class="math notranslate nohighlight">\(\pi\)</span> shows the total charge
+<span class="math notranslate nohighlight">\(Q = \pi a^2\rho_s\)</span> over <span class="math notranslate nohighlight">\(4\pi\epsilon h^2\)</span>: the field of a point charge. The
+approach is gradual. The disk’s field is 16% below the point charge’s at
+<span class="math notranslate nohighlight">\(h = 2a\)</span>, 8% below at <span class="math notranslate nohighlight">\(h = 3a\)</span>, and 4.5% below at <span class="math notranslate nohighlight">\(h = 4a\)</span>. One result covers
+the whole range, and its two limits are the two simplest fields we know.</p>
+</div>
+</div>
+</div>
+<div class="frame big-figure cut step-frame docutils container" id="frame-a-strip-of-charge">
+<div class="wrap docutils container">
+<p class="rubric">A Strip of Charge</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L19-strip.svg"
+     alt="A flat strip of width w in the xy plane, running without end along y and carrying surface charge. The vector R runs from an element dQ at x prime, y prime to a field point at height h on the z axis, where the field points along z."
+     style="max-width: 480px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The area element is <span class="math notranslate nohighlight">\(dx'\ dy'\)</span>, with no metric factor.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q2}{dQ} = \rho_s\ dx'\ dy'\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><span class="math notranslate nohighlight">\(\class{q1}{\mathbf{R}}\)</span> runs from the element, at <span class="math notranslate nohighlight">\(x'\ \hat{\mathbf{x}} + y'\ \hat{\mathbf{y}}\)</span>, to the field point, at <span class="math notranslate nohighlight">\(h\ \hat{\mathbf{z}}\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{\mathbf{R}} = -x'\ \hat{\mathbf{x}} - y'\ \hat{\mathbf{y}} + h\ \hat{\mathbf{z}}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Its length depends on both <span class="math notranslate nohighlight">\(x'\)</span> and <span class="math notranslate nohighlight">\(y'\)</span>, so <span class="math notranslate nohighlight">\(R\)</span> stays inside the integral.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[R = \sqrt{x'^2 + y'^2 + h^2}\]</div>
+</div>
+</div>
+<div class="step result bare docutils container">
+<p class="step-label">For every element at <span class="math notranslate nohighlight">\((x', y')\)</span> there is one at <span class="math notranslate nohighlight">\((-x', -y')\)</span>, so the <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> components cancel in pairs.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A flat shape with straight edges calls for rectangular coordinates. A strip of
+width <span class="math notranslate nohighlight">\(w\)</span> lies in the <span class="math notranslate nohighlight">\(xy\)</span> plane, centered on the <span class="math notranslate nohighlight">\(y\)</span> axis, so it covers
+<span class="math notranslate nohighlight">\(-w/2 \le x' \le w/2\)</span> and runs without end along <span class="math notranslate nohighlight">\(y\)</span>. It carries a uniform
+surface charge <span class="math notranslate nohighlight">\(\rho_s\)</span>, and we want the field at height <span class="math notranslate nohighlight">\(h\)</span> on the <span class="math notranslate nohighlight">\(z\)</span> axis.
+The trace of a circuit board is a strip like this one. The area element is
+<span class="math notranslate nohighlight">\(ds = dx'\ dy'\)</span>, with no metric factor, so <span class="math notranslate nohighlight">\(dQ = \rho_s\ dx'\ dy'\)</span>. The
+element sits at <span class="math notranslate nohighlight">\(\mathbf{r}' = x'\ \hat{\mathbf{x}} + y'\ \hat{\mathbf{y}}\)</span>
+and the field point at <span class="math notranslate nohighlight">\(\mathbf{r} = h\ \hat{\mathbf{z}}\)</span>, which gives
+<span class="math notranslate nohighlight">\(\mathbf{R}\)</span>. The Cartesian unit vectors are constant, so nothing needs
+converting. For every element at <span class="math notranslate nohighlight">\((x', y')\)</span> there is one at <span class="math notranslate nohighlight">\((-x', -y')\)</span>, and
+the <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> components of their fields cancel. Only <span class="math notranslate nohighlight">\(E_z\)</span> remains.</p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-along-the-strip-then-across">
+<div class="wrap docutils container">
+<p class="rubric">Along the Strip, Then Across</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">Only <span class="math notranslate nohighlight">\(E_z\)</span> survives, and the <span class="math notranslate nohighlight">\(z\)</span> component of <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> is <span class="math notranslate nohighlight">\(h\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[E_z = \frac{\rho_s\ h}{4\pi\epsilon}\int_{-w/2}^{w/2}\!\int_{-\infty}^{\infty}\frac{dy'\ dx'}{\left(x'^2 + y'^2 + h^2\right)^{3/2}}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The inner integral is the line-charge integral of Lesson 18, which gives <span class="math notranslate nohighlight">\(2/(x'^2 + h^2)\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[= \frac{\rho_s\ h}{4\pi\epsilon}\int_{-w/2}^{w/2}\frac{2\ dx'}{x'^2 + h^2}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">From a table of integrals, the antiderivative of <span class="math notranslate nohighlight">\(1/(x'^2 + h^2)\)</span> is <span class="math notranslate nohighlight">\((1/h)\tan^{-1}(x'/h)\)</span>. The two limits give equal and opposite values.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[= \frac{\rho_s}{2\pi\epsilon}\left[\tan^{-1}\frac{x'}{h}\right]_{-w/2}^{w/2} = \frac{\rho_s}{\pi\epsilon}\tan^{-1}\frac{w}{2h}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>For <span class="math notranslate nohighlight">\(w \gg h\)</span> the strip gives the sheet’s <span class="math notranslate nohighlight">\(\rho_s/2\epsilon\)</span>, and for <span class="math notranslate nohighlight">\(w \ll h\)</span> a line’s <span class="math notranslate nohighlight">\(\rho_s w/2\pi\epsilon h\)</span>.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The <span class="math notranslate nohighlight">\(z\)</span> component of <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> is <span class="math notranslate nohighlight">\(h\)</span>, so the integrand is
+<span class="math notranslate nohighlight">\(\rho_s\ h/4\pi\epsilon R^3\)</span>. We integrate over <span class="math notranslate nohighlight">\(y'\)</span> first, holding <span class="math notranslate nohighlight">\(x'\)</span>
+fixed. With <span class="math notranslate nohighlight">\(b^2 = x'^2 + h^2\)</span>, the inner integral is the one Lesson 18 solved
+for the line charge, with antiderivative <span class="math notranslate nohighlight">\(y'/b^2\sqrt{b^2 + y'^2}\)</span>. As
+<span class="math notranslate nohighlight">\(y' \to \pm\infty\)</span> that tends to <span class="math notranslate nohighlight">\(\pm 1/b^2\)</span>, so the inner integral is
+<span class="math notranslate nohighlight">\(2/(x'^2 + h^2)\)</span>. That step has a physical reading: the charge at one value of
+<span class="math notranslate nohighlight">\(x'\)</span> is an infinite line charge of density <span class="math notranslate nohighlight">\(\rho_s\ dx'\)</span>, a distance <span class="math notranslate nohighlight">\(b\)</span> from
+the field point. The figure shades that line. For the <span class="math notranslate nohighlight">\(x'\)</span> integral, the
+antiderivative of <span class="math notranslate nohighlight">\(1/(x'^2 + h^2)\)</span> is <span class="math notranslate nohighlight">\((1/h)\tan^{-1}(x'/h)\)</span>, and the <span class="math notranslate nohighlight">\(1/h\)</span>
+cancels the <span class="math notranslate nohighlight">\(h\)</span> in front. The two limits give equal and opposite values, so
+the bracket is <span class="math notranslate nohighlight">\(2\tan^{-1}(w/2h)\)</span>, and the field is</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{E} = \hat{\mathbf{z}}\ \frac{\rho_s}{\pi\epsilon}\tan^{-1}\frac{w}{2h}\]</div>
+<p>The result has both limits we expect. For a wide strip, <span class="math notranslate nohighlight">\(w \gg h\)</span>, the inverse
+tangent approaches <span class="math notranslate nohighlight">\(\pi/2\)</span>, and the field becomes <span class="math notranslate nohighlight">\(\rho_s/2\epsilon\)</span>, the
+infinite sheet. For a narrow strip, <span class="math notranslate nohighlight">\(w \ll h\)</span>, <span class="math notranslate nohighlight">\(\tan^{-1}(w/2h) \approx w/2h\)</span>,
+and the field becomes <span class="math notranslate nohighlight">\(\rho_s w/2\pi\epsilon h\)</span>, the field of an infinite line
+with <span class="math notranslate nohighlight">\(\rho_\ell = \rho_s w\)</span>. Between them, a strip twice as wide as the height,
+<span class="math notranslate nohighlight">\(w = 2h\)</span>, has <span class="math notranslate nohighlight">\(\tan^{-1}1 = \pi/4\)</span> and gives <span class="math notranslate nohighlight">\(\rho_s/4\epsilon\)</span>, half the
+sheet field.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-a-spherical-shell-of-charge">
+<div class="wrap docutils container">
+<p class="rubric">A Spherical Shell of Charge</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L19-shell.svg"
+     alt="A sphere of radius a carrying surface charge, in cross section. The vector R runs from an element dQ at polar angle theta prime to a field point on the z axis at distance r from the center."
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">By symmetry the field depends only on <span class="math notranslate nohighlight">\(r\)</span>, so we place the field point on the <span class="math notranslate nohighlight">\(z\)</span> axis.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">The area element on a sphere of radius <span class="math notranslate nohighlight">\(a\)</span> is <span class="math notranslate nohighlight">\(a^2\sin\theta'\ d\theta'\ d\phi'\)</span>, from Lesson 17.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q2}{dQ} = \rho_s\ a^2\sin\theta'\ d\theta'\ d\phi'\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><span class="math notranslate nohighlight">\(\class{q1}{\mathbf{R}}\)</span> closes a triangle with sides <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(r\)</span> and the angle <span class="math notranslate nohighlight">\(\theta'\)</span> between them.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{R}^2 = r^2 + a^2 - 2ar\cos\theta'\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">The <span class="math notranslate nohighlight">\(z\)</span> component of <span class="math notranslate nohighlight">\(\hat{\mathbf{r}}'\)</span> is <span class="math notranslate nohighlight">\(\cos\theta'\)</span>, which gives the <span class="math notranslate nohighlight">\(z\)</span> component of <span class="math notranslate nohighlight">\(\class{q1}{\mathbf{R}} = r\ \hat{\mathbf{z}} - a\ \hat{\mathbf{r}}'\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{R_z} = r - a\cos\theta'\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A spherical shell of radius <span class="math notranslate nohighlight">\(a\)</span> carries a uniform surface charge <span class="math notranslate nohighlight">\(\rho_s\)</span>. By
+symmetry the field can depend only on the distance <span class="math notranslate nohighlight">\(r\)</span> from the center, so we
+place the field point on the <span class="math notranslate nohighlight">\(z\)</span> axis, <span class="math notranslate nohighlight">\(\mathbf{r} = r\ \hat{\mathbf{z}}\)</span>, and
+lose nothing. The shape calls for spherical coordinates. From Lesson 17, the
+area element on a sphere of radius <span class="math notranslate nohighlight">\(a\)</span> is <span class="math notranslate nohighlight">\(a^2\sin\theta'\ d\theta'\ d\phi'\)</span>.
+The element at polar angle <span class="math notranslate nohighlight">\(\theta'\)</span> is a distance <span class="math notranslate nohighlight">\(R\)</span> from the field point,
+and the triangle formed by the center, the element, and the field point has
+sides <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(r\)</span> with the angle <span class="math notranslate nohighlight">\(\theta'\)</span> between them, so the law of
+cosines gives <span class="math notranslate nohighlight">\(R^2\)</span>. The vector itself is
+<span class="math notranslate nohighlight">\(\mathbf{R} = r\ \hat{\mathbf{z}} - a\ \hat{\mathbf{r}}'\)</span>. From Lesson 17,
+the <span class="math notranslate nohighlight">\(z\)</span> component of the unit vector <span class="math notranslate nohighlight">\(\hat{\mathbf{r}}'\)</span> is <span class="math notranslate nohighlight">\(\cos\theta'\)</span>, so
+the <span class="math notranslate nohighlight">\(z\)</span> component of <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> is <span class="math notranslate nohighlight">\(R_z = r - a\cos\theta'\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-only-the-z-component-survives">
+<div class="wrap docutils container">
+<p class="rubric">Only the z Component Survives</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">On each ring of constant <span class="math notranslate nohighlight">\(\theta'\)</span> the components perpendicular to the axis cancel, so only <span class="math notranslate nohighlight">\(E_z\)</span> survives. The <span class="math notranslate nohighlight">\(\phi'\)</span> integral gives <span class="math notranslate nohighlight">\(2\pi\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[E_z = \frac{\rho_s\ a^2}{2\epsilon}\int_0^{\pi}\frac{\left(r - a\cos\theta'\right)\sin\theta'\ d\theta'}{\left(r^2 + a^2 - 2ar\cos\theta'\right)^{3/2}}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We let <span class="math notranslate nohighlight">\(u = R^2\)</span>, the squared distance. Its differential holds the <span class="math notranslate nohighlight">\(\sin\theta'\ d\theta'\)</span> of the integrand.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[u = r^2 + a^2 - 2ar\cos\theta', \qquad du = 2ar\sin\theta'\ d\theta'\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Solving for <span class="math notranslate nohighlight">\(a\cos\theta'\)</span> gives the numerator. The limits <span class="math notranslate nohighlight">\(\theta' = 0\)</span> and <span class="math notranslate nohighlight">\(\theta' = \pi\)</span> become <span class="math notranslate nohighlight">\(u = (r - a)^2\)</span> and <span class="math notranslate nohighlight">\(u = (r + a)^2\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[r - a\cos\theta' = \frac{r^2 - a^2 + u}{2r}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">The factors <span class="math notranslate nohighlight">\(1/2ar\)</span> and <span class="math notranslate nohighlight">\(1/2r\)</span> combine with the constant in front, and the integrand splits into two powers of <span class="math notranslate nohighlight">\(u\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[E_z = \frac{\rho_s\ a}{8\epsilon r^2}\int_{(r-a)^2}^{(r+a)^2}\left[\left(r^2 - a^2\right)u^{-3/2} + u^{-1/2}\right]du\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The elements at the same <span class="math notranslate nohighlight">\(\theta'\)</span> form a ring around the <span class="math notranslate nohighlight">\(z\)</span> axis, the dotted
+band in the figure of the previous frame, and on each ring the components
+perpendicular to the axis cancel, exactly as they did for the ring of charge.
+Only <span class="math notranslate nohighlight">\(E_z\)</span> survives. Its
+integrand is <span class="math notranslate nohighlight">\(dQ\)</span> times the <span class="math notranslate nohighlight">\(z\)</span> component of <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>, divided by
+<span class="math notranslate nohighlight">\(4\pi\epsilon R^3\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[E_z = \frac{\rho_s\ a^2}{4\pi\epsilon}\int_0^{2\pi}\!\!\int_0^{\pi}\frac{\left(r - a\cos\theta'\right)\sin\theta'}{R^3}\ d\theta'\ d\phi'\]</div>
+<p>Nothing in it depends on <span class="math notranslate nohighlight">\(\phi'\)</span>, so the <span class="math notranslate nohighlight">\(\phi'\)</span> integral
+gives <span class="math notranslate nohighlight">\(2\pi\)</span>, which cancels the <span class="math notranslate nohighlight">\(\pi\)</span> in <span class="math notranslate nohighlight">\(4\pi\)</span> and leaves a factor of 2 in
+the denominator. One integral over <span class="math notranslate nohighlight">\(\theta'\)</span> remains.</p>
+<p>The right substitution turns that integral into powers of one variable. We
+let <span class="math notranslate nohighlight">\(u\)</span> be the squared distance <span class="math notranslate nohighlight">\(R^2\)</span>. Differentiating gives
+<span class="math notranslate nohighlight">\(du = 2ar\sin\theta'\ d\theta'\)</span>, which holds the <span class="math notranslate nohighlight">\(\sin\theta'\ d\theta'\)</span>
+already in the integrand. Solving the definition of <span class="math notranslate nohighlight">\(u\)</span> for <span class="math notranslate nohighlight">\(a\cos\theta'\)</span>
+gives <span class="math notranslate nohighlight">\(a\cos\theta' = (r^2 + a^2 - u)/2r\)</span>, so the numerator is
+<span class="math notranslate nohighlight">\(r - a\cos\theta' = (r^2 - a^2 + u)/2r\)</span>. The limits follow from the cosine:
+<span class="math notranslate nohighlight">\(\cos 0 = 1\)</span> gives <span class="math notranslate nohighlight">\(u = (r - a)^2\)</span>, and <span class="math notranslate nohighlight">\(\cos\pi = -1\)</span> gives <span class="math notranslate nohighlight">\(u = (r + a)^2\)</span>.
+Collecting the factors <span class="math notranslate nohighlight">\(1/2ar\)</span> from <span class="math notranslate nohighlight">\(du\)</span> and <span class="math notranslate nohighlight">\(1/2r\)</span> from the numerator gives
+<span class="math notranslate nohighlight">\(1/4ar^2\)</span>, which multiplies the <span class="math notranslate nohighlight">\(\rho_s a^2/2\epsilon\)</span> in front to give
+<span class="math notranslate nohighlight">\(\rho_s a/8\epsilon r^2\)</span>. Dividing the numerator by <span class="math notranslate nohighlight">\(u^{3/2}\)</span> splits the
+integrand into two powers of <span class="math notranslate nohighlight">\(u\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-inside-or-outside-sets-the-limit">
+<div class="wrap docutils container">
+<p class="rubric">Inside or Outside Sets the Limit</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">Both terms are powers of <span class="math notranslate nohighlight">\(u\)</span>, so we can write the antiderivative directly.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\left[-\frac{2\left(r^2 - a^2\right)}{\sqrt{u}} + 2\sqrt{u}\right]_{(r-a)^2}^{(r+a)^2}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">At the upper limit <span class="math notranslate nohighlight">\(\sqrt{u} = r + a\)</span>, and we use <span class="math notranslate nohighlight">\(r^2 - a^2 = (r - a)(r + a)\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[-2(r - a) + 2(r + a) = 4a\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">At the lower limit <span class="math notranslate nohighlight">\(\sqrt{u}\)</span> is the positive root of <span class="math notranslate nohighlight">\((r - a)^2\)</span>. Outside the shell that root is <span class="math notranslate nohighlight">\(r - a\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[-2(r + a) + 2(r - a) = -4a\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Inside the shell the positive root is <span class="math notranslate nohighlight">\(a - r\)</span>, and the first term changes sign.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[2(r + a) + 2(a - r) = 4a\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The integral is the upper value minus the lower value: <span class="math notranslate nohighlight">\(8a\)</span> when the field point is outside the shell, and zero when it is inside.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Both terms are powers of <span class="math notranslate nohighlight">\(u\)</span>, so the antiderivative is immediate. At the
+upper limit, <span class="math notranslate nohighlight">\(\sqrt{u} = r + a\)</span>, and since <span class="math notranslate nohighlight">\(r^2 - a^2 = (r - a)(r + a)\)</span>, the
+first term is <span class="math notranslate nohighlight">\(-2(r - a)\)</span>; adding <span class="math notranslate nohighlight">\(2(r + a)\)</span> gives <span class="math notranslate nohighlight">\(4a\)</span>. At the lower limit,
+<span class="math notranslate nohighlight">\(\sqrt{u}\)</span> is the positive square root of <span class="math notranslate nohighlight">\((r - a)^2\)</span>, which is <span class="math notranslate nohighlight">\(r - a\)</span> when
+the field point is outside the shell and <span class="math notranslate nohighlight">\(a - r\)</span> when it is inside. That one
+difference separates the two results. Outside, the first term is
+<span class="math notranslate nohighlight">\(-2(r + a)\)</span>, and adding <span class="math notranslate nohighlight">\(2(r - a)\)</span> gives <span class="math notranslate nohighlight">\(-4a\)</span>. Inside, the first term is
+<span class="math notranslate nohighlight">\(+2(r + a)\)</span>, and adding <span class="math notranslate nohighlight">\(2(a - r)\)</span> gives <span class="math notranslate nohighlight">\(+4a\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Limit</p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(\sqrt{u}\)</span></p></th>
+<th class="head text-left"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>upper</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(r + a\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(4a\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>lower, outside (<span class="math notranslate nohighlight">\(r &gt; a\)</span>)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(r - a\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-4a\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>lower, inside (<span class="math notranslate nohighlight">\(r &lt; a\)</span>)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(a - r\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(4a\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-outside-and-inside-the-shell">
+<div class="wrap docutils container">
+<p class="rubric">Outside and Inside the Shell</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">Outside, <span class="math notranslate nohighlight">\(r &gt; a\)</span>, the integral is <span class="math notranslate nohighlight">\(8a\)</span>. The shell acts as a point charge <span class="math notranslate nohighlight">\(Q = 4\pi a^2\rho_s\)</span> at its center.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L19-shell-outside.svg"
+     alt="A shell of radius a in cross section, with a field point outside it at distance r from the center. The field there points straight away from the center."></p>
+<div class="math notranslate nohighlight">
+\[E_r = \frac{\rho_s\ a}{8\epsilon r^2}\cdot 8a = \frac{\rho_s\ a^2}{\epsilon r^2} = \frac{Q}{4\pi\epsilon r^2}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">Inside, <span class="math notranslate nohighlight">\(r &lt; a\)</span>, the integral is zero everywhere. The near patch is closer, the far patch holds more charge, and their fields cancel.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L19-shell-inside.svg"
+     alt="A shell in cross section with a field point inside it, off center. A narrow cone from the field point cuts a small patch on the near side of the shell and a large patch on the far side, and the fields of the two patches at the field point are equal and opposite."></p>
+<div class="math notranslate nohighlight">
+\[E_r = \frac{\rho_s\ a}{8\epsilon r^2}\left(4a - 4a\right) = 0\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The field point is on the <span class="math notranslate nohighlight">\(z\)</span> axis, where <span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\)</span> is the radial
+direction <span class="math notranslate nohighlight">\(\hat{\mathbf{r}}\)</span>, so <span class="math notranslate nohighlight">\(E_z\)</span> there is the radial component <span class="math notranslate nohighlight">\(E_r\)</span>,
+and by symmetry the result holds in every direction. Outside the shell, the
+integral is <span class="math notranslate nohighlight">\(8a\)</span>, and the field is
+<span class="math notranslate nohighlight">\(\rho_s a^2/\epsilon r^2\)</span>. The total charge on the shell is its area times its
+density, <span class="math notranslate nohighlight">\(Q = 4\pi a^2\rho_s\)</span>, so the field is <span class="math notranslate nohighlight">\(Q/4\pi\epsilon r^2\)</span> along
+<span class="math notranslate nohighlight">\(\hat{\mathbf{r}}\)</span>: exactly the field of a point charge <span class="math notranslate nohighlight">\(Q\)</span> at the center.
+Inside, the integral is zero, and so is the field, everywhere inside, not just
+at the center. The second figure shows why. A narrow cone from the field
+point cuts a small patch from the near side of the shell and a large patch
+from the far side. The area of each patch grows as the square of its
+distance, and the field of each unit of charge falls as the square of the
+same distance, so the two fields are equal and opposite. Both results hold
+only for a uniform shell. A closed metal
+enclosure also has no static field inside it, but for a different reason: the
+charge on a conductor moves until the field inside is zero, as Lesson 24
+shows.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-a-solid-sphere-of-charge">
+<div class="wrap docutils container">
+<p class="rubric">A Solid Sphere of Charge</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L19-sphere-field.svg"
+     alt="Field against distance from the center. For a solid sphere it rises linearly to a peak at the surface and falls as one over r squared outside. For a shell with the same total charge it is zero inside and identical outside."
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The shell of radius <span class="math notranslate nohighlight">\(r'\)</span> and thickness <span class="math notranslate nohighlight">\(dr'\)</span> holds <span class="math notranslate nohighlight">\(dQ\)</span>, and only the shells smaller than <span class="math notranslate nohighlight">\(r\)</span> contribute at <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[dQ = \rho_v\ 4\pi r'^2\ dr'\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Inside the sphere, <span class="math notranslate nohighlight">\(r &lt; a\)</span>, we integrate <span class="math notranslate nohighlight">\(r'\)</span> from 0 to <span class="math notranslate nohighlight">\(r\)</span>, and the field grows in proportion to <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{E_r = \int_0^{r}\frac{\rho_v\ 4\pi r'^2\ dr'}{4\pi\epsilon r^2} = \frac{\rho_v\ r}{3\epsilon}}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">Outside, <span class="math notranslate nohighlight">\(r &gt; a\)</span>, every shell contributes, and the sphere acts as a point charge at its center.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q2}{E_r = \int_0^{a}\frac{\rho_v\ 4\pi r'^2\ dr'}{4\pi\epsilon r^2} = \frac{\rho_v\ a^3}{3\epsilon r^2}}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>A shell with the same total charge has the same field outside and none inside, so its field jumps at the surface. Lesson 24 explains the jump.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A solid sphere of radius <span class="math notranslate nohighlight">\(a\)</span> with uniform volume charge <span class="math notranslate nohighlight">\(\rho_v\)</span> is a nest of
+thin shells, and the shell result does the work. The shell between <span class="math notranslate nohighlight">\(r'\)</span> and
+<span class="math notranslate nohighlight">\(r' + dr'\)</span> has area <span class="math notranslate nohighlight">\(4\pi r'^2\)</span> and thickness <span class="math notranslate nohighlight">\(dr'\)</span>, so it holds
+<span class="math notranslate nohighlight">\(dQ = \rho_v\ 4\pi r'^2\ dr'\)</span>. A shell smaller than <span class="math notranslate nohighlight">\(r\)</span> acts at <span class="math notranslate nohighlight">\(r\)</span> as a point
+charge <span class="math notranslate nohighlight">\(dQ\)</span> at the center, and a shell larger than <span class="math notranslate nohighlight">\(r\)</span> contributes nothing.
+Inside the sphere, only the shells with <span class="math notranslate nohighlight">\(r' &lt; r\)</span> count, and the field grows
+in proportion to <span class="math notranslate nohighlight">\(r\)</span>, from zero at the center. Outside the sphere, every
+shell is inside <span class="math notranslate nohighlight">\(r\)</span>, and we integrate <span class="math notranslate nohighlight">\(r'\)</span> from 0 to <span class="math notranslate nohighlight">\(a\)</span>. The total charge is
+<span class="math notranslate nohighlight">\(Q = \tfrac{4}{3}\pi a^3\rho_v\)</span>, so the field is again <span class="math notranslate nohighlight">\(Q/4\pi\epsilon r^2\)</span>.</p>
+<p>The figure plots both results, divided by the field at the surface,
+<span class="math notranslate nohighlight">\(Q/4\pi\epsilon a^2\)</span>, with the field inside in purple and the field outside
+in teal. Outside, a solid sphere and a shell with the same total
+charge are indistinguishable: both act as a point charge at the center. They
+differ only inside. The shell’s field, the dashed line, is zero everywhere
+within it, and the
+solid sphere’s field rises linearly from zero at the center to its largest
+value at the surface. The two branches meet at <span class="math notranslate nohighlight">\(r = a\)</span>, so the solid sphere’s
+field is continuous; the shell’s jumps from zero to its full value at the
+surface, because a surface charge is an infinitely thin layer. Lesson 24
+explains that jump.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-example-problem-a-charged-tube">
+<div class="wrap docutils container">
+<p class="rubric">Example Problem: A Charged Tube</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>A tube of radius <span class="math notranslate nohighlight">\(a = 3\)</span> cm, centered on the <span class="math notranslate nohighlight">\(z\)</span> axis, runs from <span class="math notranslate nohighlight">\(z = 0\)</span> to <span class="math notranslate nohighlight">\(z = L = 4\)</span> cm in free space. Its wall carries <span class="math notranslate nohighlight">\(\rho_s = 10\ \text{nC/m}^2\)</span>.</p>
+<p>Find <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> at the origin.</p>
+<p><img src="../../viz/img/L19-tube.svg"
+     alt="A tube of radius a standing on the xy plane, centered on the z axis, with height L and surface charge on its wall. The field point is the origin, at the center of the tube's lower end."
+     style="max-width: 300px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<div class="tip admonition">
+<p class="admonition-title">Example problem — solution</p>
+<p>We follow the lesson’s three steps. The wall of the tube is a cylinder, so we
+use cylindrical coordinates. From Lesson 17, the area element on a cylinder
+of radius <span class="math notranslate nohighlight">\(a\)</span> is <span class="math notranslate nohighlight">\(a\ d\phi'\ dz'\)</span>, so the element at angle <span class="math notranslate nohighlight">\(\phi'\)</span> and height
+<span class="math notranslate nohighlight">\(z'\)</span> holds <span class="math notranslate nohighlight">\(dQ = \rho_s\ a\ d\phi'\ dz'\)</span>. The field point is the origin,
+<span class="math notranslate nohighlight">\(\mathbf{r} = 0\)</span>, and the element is at
+<span class="math notranslate nohighlight">\(\mathbf{r}' = a\ \hat{\boldsymbol{\rho}}' + z'\ \hat{\mathbf{z}}\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{R} = \mathbf{r} - \mathbf{r}' = -a\ \hat{\boldsymbol{\rho}}' - z'\ \hat{\mathbf{z}}, \qquad R = \sqrt{a^2 + z'^2}\]</div>
+<p>The elements at one height <span class="math notranslate nohighlight">\(z'\)</span> form a ring, and over a full turn the
+<span class="math notranslate nohighlight">\(\hat{\boldsymbol{\rho}}'\)</span> term integrates to zero, as it did for the ring of
+charge. Only <span class="math notranslate nohighlight">\(E_z\)</span> remains, and the <span class="math notranslate nohighlight">\(z\)</span> component of <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> is <span class="math notranslate nohighlight">\(-z'\)</span>.
+The <span class="math notranslate nohighlight">\(\phi'\)</span> integral gives <span class="math notranslate nohighlight">\(2\pi\)</span>. For the <span class="math notranslate nohighlight">\(z'\)</span> integral we substitute
+<span class="math notranslate nohighlight">\(u = a^2 + z'^2\)</span>, <span class="math notranslate nohighlight">\(du = 2z'\ dz'\)</span>, which is the substitution we used for the
+disk:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} E_z &amp;= \frac{\rho_s\ a}{4\pi\epsilon_0}\int_0^{2\pi}\!d\phi'\int_0^L \frac{-z'\ dz'}{\left(a^2 + z'^2\right)^{3/2}} \\ &amp;= -\frac{\rho_s\ a}{2\epsilon_0}\left[-\frac{1}{\sqrt{a^2 + z'^2}}\right]_0^L \\ &amp;= -\frac{\rho_s\ a}{2\epsilon_0}\left(\frac{1}{a} - \frac{1}{\sqrt{a^2 + L^2}}\right) \\ &amp;= -\frac{\rho_s}{2\epsilon_0}\left(1 - \frac{a}{\sqrt{a^2 + L^2}}\right) \end{aligned}\end{split}\]</div>
+<p>With <span class="math notranslate nohighlight">\(a = 3\)</span> cm and <span class="math notranslate nohighlight">\(L = 4\)</span> cm, <span class="math notranslate nohighlight">\(\sqrt{a^2 + L^2} = 5\)</span> cm, and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{\rho_s}{2\epsilon_0} &amp;= \frac{10 \times 10^{-9}}{2(8.854 \times 10^{-12})} = 564.7\ \text{V/m} \\ \mathbf{E} &amp;= -\hat{\mathbf{z}}\ (564.7\ \text{V/m})\left(1 - \frac{3}{5}\right) = -225.9\ \hat{\mathbf{z}}\ \text{V/m} \end{aligned}\end{split}\]</div>
+<p>The field points along <span class="math notranslate nohighlight">\(-\hat{\mathbf{z}}\)</span>, away from the positive charge,
+all of which is above the field point. Two limits check the result. A tube of
+no length, <span class="math notranslate nohighlight">\(L = 0\)</span>, holds no charge, and the result gives zero. A very long
+tube, <span class="math notranslate nohighlight">\(L \gg a\)</span>, gives <span class="math notranslate nohighlight">\(\rho_s/2\epsilon_0 = 564.7\)</span> V/m, so a tube 4 cm long
+produces 40% of the largest field any length can produce at its end.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-summary">
+<div class="wrap docutils container">
+<p class="rubric">Summary</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Distribution</p></th>
+<th class="head text-left"><p>Field point</p></th>
+<th class="head text-left"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Ring, radius <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(\rho_\ell\)</span></p></td>
+<td class="text-left"><p>height <span class="math notranslate nohighlight">\(h\)</span> on the axis</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\ \dfrac{\rho_\ell a h}{2\epsilon(a^2 + h^2)^{3/2}}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Quarter ring, <span class="math notranslate nohighlight">\(0 \le \phi' \le \pi/2\)</span></p></td>
+<td class="text-left"><p>height <span class="math notranslate nohighlight">\(h\)</span> on the axis</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\dfrac{\rho_\ell a}{4\pi\epsilon(a^2 + h^2)^{3/2}}\left(-a\hat{\mathbf{x}} - a\hat{\mathbf{y}} + \tfrac{\pi h}{2}\hat{\mathbf{z}}\right)\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Disk, radius <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(\rho_s\)</span></p></td>
+<td class="text-left"><p>height <span class="math notranslate nohighlight">\(h &gt; 0\)</span> on the axis</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\ \dfrac{\rho_s}{2\epsilon}\left(1 - \dfrac{h}{\sqrt{a^2 + h^2}}\right)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Infinite sheet, <span class="math notranslate nohighlight">\(\rho_s\)</span></p></td>
+<td class="text-left"><p>either side</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\pm\hat{\mathbf{z}}\ \dfrac{\rho_s}{2\epsilon}\)</span>, independent of distance</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Strip, width <span class="math notranslate nohighlight">\(w\)</span>, long in <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(\rho_s\)</span></p></td>
+<td class="text-left"><p>height <span class="math notranslate nohighlight">\(h &gt; 0\)</span> above its center line</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\hat{\mathbf{z}}\ \dfrac{\rho_s}{\pi\epsilon}\tan^{-1}\dfrac{w}{2h}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Spherical shell, radius <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(\rho_s\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(r &gt; a\)</span>; <span class="math notranslate nohighlight">\(r &lt; a\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\hat{\mathbf{r}}\ \dfrac{Q}{4\pi\epsilon r^2}\)</span>; zero</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Solid sphere, radius <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(\rho_v\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(r &gt; a\)</span>; <span class="math notranslate nohighlight">\(r &lt; a\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\hat{\mathbf{r}}\ \dfrac{\rho_v a^3}{3\epsilon r^2}\)</span>; <span class="math notranslate nohighlight">\(\hat{\mathbf{r}}\ \dfrac{\rho_v r}{3\epsilon}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Method</p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\hat{\boldsymbol{\rho}}'\)</span> changes with <span class="math notranslate nohighlight">\(\phi'\)</span>: write it as <span class="math notranslate nohighlight">\(\hat{\mathbf{x}}\cos\phi' + \hat{\mathbf{y}}\sin\phi'\)</span> before integrating</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-practice">
+<div class="wrap docutils container">
+<p class="rubric">Practice</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../practice/ECE343_L19_Practice_blank.pdf" target="_blank" rel="noopener">Problem set (PDF)</a></p></li>
+<li><p><span class="doc-pending">Solutions post when Lesson 21 meets</span></p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p><strong>Lesson 20</strong>: Gauss’s law gives the line, the sheet, and the sphere in a line each.</p></li>
+<li><p><strong>Lesson 21</strong>: the same law, written at a point.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Today’s integrals took real work, and the most symmetric ones, the infinite
+line, the infinite sheet, and the sphere, gave the simplest answers. That is
+no accident. Lesson 20 introduces <strong>Gauss’s law</strong>, which relates the field
+crossing a closed surface to the charge inside it, and for exactly these
+shapes it reaches today’s results with almost no integration. Direct
+integration remains the method for everything less symmetric, such as the
+disk and the partial ring.</p>
+<p>Before Lesson 20, read sections 5.5 and 5.6 of Ellingson, <em>Electromagnetics</em>,
+Vol. 1, and review surface integrals and the area elements in each coordinate
+system from Lesson 17.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module02/L19-charge-distributions"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=e7edef7cf2"></script>
+<script src="../../_static/frames.js?v=2825c07500"></script>
+<script src="../../_static/ink.js?v=a1dc03db72"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

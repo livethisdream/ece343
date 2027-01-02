@@ -14,6 +14,11 @@ Spring 2027
 
 Office hours are **by appointment**. Book EI with either instructor directly.
 
+The course Discord server is where to ask questions between classes. We show
+the invite in class and send it by email; it is not posted on this site. After
+you join, set your nickname on the server to your first and last name (server
+menu, **Edit Server Profile**), so we know who is asking.
+
 ## Meeting time & location
 
 See the USAFA class schedule for periods and room assignments.

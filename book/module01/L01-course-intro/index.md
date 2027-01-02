@@ -224,6 +224,22 @@ date, so a set turned in after that earns no credit. Bring questions to EI. The
 Smith charts, and every handout in one place.
 ::::
 
+::::{frame} Join the Course Discord
+:::{present}
+- **Join**: scan the code we show in class. The invite also comes by email.
+- **Open** the server's menu and choose **Edit Server Profile**.
+- **Set** your server nickname to your first and last name.
+:::
+
+The course has a Discord server for questions between classes. We show the
+invite in class and send it by email; it is not posted on this site, and it
+works for a limited time, so join this week. Discord shows your account's
+username by default, which tells us nothing about who you are, so change your
+nickname on this server to your first and last name before you post. The
+nickname applies to this server only and leaves your username everywhere else
+as it is. We remove accounts that are not on the course roster.
+::::
+
 ::::{frame} Summary
 :class: read-only
 

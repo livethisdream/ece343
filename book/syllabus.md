@@ -228,8 +228,11 @@ for each module, and each GR assesses that module's learning objectives:
 | GR 3 | 3: Magnetostatics | 6.1 to 7.4 | L33 |
 | GR 4 | 4: Dynamic Fields | 8.1 to 9.5 | Before the final exam; the date will be announced |
 
-Each GR is an **individual effort**, taken out of class, with **no generative
-AI (Level 0)**. Each learning
+Each GR is an **individual effort**, taken out of class. The **authorized
+resources are the course materials**: the lesson pages, your notes, the
+textbook, the equation sheet, and the practice sets with their posted
+solutions. Generative AI is at **Level 1**: it may explain a concept or
+summarize a reading, and it takes no part in the work you submit. Each learning
 objective on it is graded on a binary scale. A **1** means you have mastered
 the objective; a **0** means you have not mastered it yet. A 0 comes with
 detailed feedback, and you may **revise your work** based on that feedback,
@@ -390,7 +393,7 @@ below it permit. Spellcheck and grammar check do not count as generative AI.
 | :- | :-: | :- |
 | Practice problems | 3 | Attempt each problem yourself. You may then ask AI to check your work or explain where it went wrong, and you make the corrections. |
 | Labs | 3 | Your team takes the measurements and writes the code and the report. You may then ask AI for feedback, such as help finding a bug, and you make the fixes. |
-| Graded reviews | 0 | No generative AI from the time you open the GR until you submit it. |
+| Graded reviews | 1 | AI may explain a concept or summarize a reading. Do not give it a GR problem or any of your GR work, and submit nothing it wrote. |
 | Quizzes | 0 | No generative AI. |
 | Final exam | 0 | No generative AI. |
 

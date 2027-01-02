@@ -270,9 +270,10 @@ has the details, the policies, and the full schedule.
 :::{present}
 | Work | USAFA level | What you may do |
 | :-- | :-: | :-- |
-| Studying | no limit | Ask AI to explain any topic |
-| Practice sets and labs | 3 | Do the work yourself, then ask AI for feedback |
-| GRs, quizzes, final exam | 0 | Use no AI |
+| Studying | no limit | Ask AI to explain anything |
+| Practice sets and labs | 3 | Do the work, then ask for feedback |
+| GRs | 1 | AI explains concepts only |
+| Quizzes, final exam | 0 | Use no AI |
 :::
 
 We are pro-AI. We highly encourage you to use generative AI to learn the
@@ -282,7 +283,8 @@ because these tools often get field and transmission-line problems wrong. On
 graded work, USAFA defines seven levels of use, from Level 0, no AI in any
 manner, to Level 6, unrestricted. Each assignment states its level in its
 instructions. Level 3 means you do the work yourself, then may ask AI for
-feedback on it and make your own corrections. Name any AI tool you used, and
+feedback on it and make your own corrections. Level 1, on a GR, means AI may
+explain a concept but sees none of the GR and none of your work on it. Name any AI tool you used, and
 how you used it, in your Documentation statement. The
 [syllabus](../../syllabus.md) lists all seven levels.
 ::::

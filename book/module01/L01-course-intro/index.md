@@ -250,9 +250,9 @@ carries a radar pulse or a GPS signal through the air. Each module has a lab.
 | Final exam | 30% |
 | Practice problems | 10% |
 | Labs | 10% |
-| Unannounced quizzes in class | 10% |
-| EI, filling in missed practice or lab points | up to 3% |
-| Extra credit, if we offer it | up to 3% more |
+| Unannounced quizzes | 10% |
+| EI, filling in missed points | up to 3% |
+| Extra credit | up to 3% more |
 :::
 
 Four graded reviews, one per module, assess every learning objective. Each

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="355.248pt" height="252.1296pt" viewBox="0 0 355.248 252.1296" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2027-01-02T04:15:43.445472</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 252.1296 
+L 355.248 252.1296 
+L 355.248 0 
+L 0 0 
+L 0 252.1296 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 81.38016 215.43408 
+L 91.004544 215.43408 
+L 91.004544 57.3192 
+L 81.38016 57.3192 
+z
+" clip-path="url(#pe5e71b1e0e)" style="fill: #f1e3d3; stroke: #9a5a1f; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 119.877696 215.43408 
+L 129.50208 215.43408 
+L 129.50208 57.3192 
+L 119.877696 57.3192 
+z
+" clip-path="url(#pe5e71b1e0e)" style="fill: #f1e3d3; stroke: #9a5a1f; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 95.816736 48.726 
+L 115.065504 48.726 
+L 115.065504 28.10232 
+L 95.816736 28.10232 
+z
+" clip-path="url(#pe5e71b1e0e)" style="fill: #8e3a80; stroke: #8e3a80; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 225.74592 215.43408 
+L 235.370304 215.43408 
+L 235.370304 57.3192 
+L 225.74592 57.3192 
+z
+" clip-path="url(#pe5e71b1e0e)" style="fill: #e8eef5; stroke: #5b6573; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 264.243456 215.43408 
+L 273.86784 215.43408 
+L 273.86784 57.3192 
+L 264.243456 57.3192 
+z
+" clip-path="url(#pe5e71b1e0e)" style="fill: #e8eef5; stroke: #5b6573; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 240.182496 48.726 
+L 259.431264 48.726 
+L 259.431264 28.10232 
+L 240.182496 28.10232 
+z
+" clip-path="url(#pe5e71b1e0e)" style="fill: #8e3a80; stroke: #8e3a80; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #9a5a1f" x="105.44112" y="239.795663" transform="rotate(-0 105.44112 239.795663)">copper pipe</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 105.44112 55.880426 
+Q 105.44112 72.787319 105.44112 87.458143 
+" style="fill: none; stroke: #8e3a80; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 108.64112 81.058143 
+L 105.44112 87.458143 
+L 102.24112 81.058143 
+z
+" style="fill: #8e3a80; stroke: #8e3a80; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="249.80688" y="239.795663" transform="rotate(-0 249.80688 239.795663)">plastic pipe</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 249.80688 55.880426 
+Q 249.80688 72.787319 249.80688 87.458143 
+" style="fill: none; stroke: #8e3a80; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 253.00688 81.058143 
+L 249.80688 87.458143 
+L 246.60688 81.058143 
+z
+" style="fill: #8e3a80; stroke: #8e3a80; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="169.0308" y="43.870703" transform="rotate(-0 169.0308 43.870703)">same magnet</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe5e71b1e0e">
+   <rect x="5.76" y="5.76" width="343.728" height="240.6096"/>
+  </clipPath>
+ </defs>
+</svg>

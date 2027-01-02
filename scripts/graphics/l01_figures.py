@@ -94,5 +94,111 @@ def spectrum():
     save(fig, "L01-spectrum.svg")
 
 
+# ---- the four demonstrations -------------------------------------------------
+# Purple marks the one thing each demonstration watches; teal is the part we
+# add or change between the two runs.
+PURPLE, TEAL, PALE = "#8e3a80", "#0b6b7d", "#e8eef5"
+
+
+def _demo_axes(w, h):
+    fig, ax = plt.subplots(figsize=(6.2, 6.2 * h / w))
+    ax.set_xlim(0, w); ax.set_ylim(0, h)
+    ax.set_aspect("equal"); ax.axis("off")
+    return fig, ax
+
+
+def _arrow(ax, p, q, color, lw=2.0, ls="-"):
+    ax.annotate("", q, p, arrowprops=dict(arrowstyle="-|>", color=color, lw=lw,
+                                          linestyle=ls, mutation_scale=16))
+
+
+def demo_can():
+    """A phone in a metal can, the lid about to go on, a signal arriving."""
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+    fig, ax = _demo_axes(10, 6.4)
+    ax.add_patch(Rectangle((5.2, 0.6), 3.4, 3.9, fc=PALE, ec=NAVY, lw=2.2))
+    ax.text(6.9, 0.15, "metal can", ha="center", va="center", fontsize=15, color=NAVY)
+    ax.add_patch(Rectangle((5.0, 5.3), 3.8, 0.28, fc=TEAL, ec=TEAL, lw=1.5))
+    ax.text(9.0, 5.44, "lid", ha="left", va="center", fontsize=15, color=TEAL)
+    _arrow(ax, (6.9, 5.2), (6.9, 4.65), TEAL)
+    ax.add_patch(FancyBboxPatch((6.3, 1.1), 1.2, 2.4, boxstyle="round,pad=0.02,rounding_size=0.15",
+                                fc="white", ec=PURPLE, lw=2.2))
+    ax.text(6.9, 2.3, "phone", ha="center", va="center", fontsize=14, color=PURPLE, rotation=90)
+    x = np.linspace(0.5, 4.3, 300)
+    ax.plot(x, 2.6 + 0.45 * np.sin(2 * np.pi * (x - 0.5) / 0.95), color=GRAY, lw=2.0)
+    _arrow(ax, (4.3, 2.6), (5.0, 2.6), GRAY)
+    ax.text(2.4, 3.55, "cell signal", ha="center", va="center", fontsize=15, color=GRAY)
+    save(fig, "L01-demo-can.svg")
+
+
+def demo_polarizers():
+    """Two crossed polarizers and a third, turned 45 degrees, slid between."""
+    from matplotlib.patches import Rectangle
+    fig, ax = _demo_axes(10, 5.6)
+
+    def sheet(x0, angle, color, ls, label):
+        ax.add_patch(Rectangle((x0, 1.4), 1.9, 2.6, fc="white", ec=color, lw=2.2, ls=ls))
+        t = np.deg2rad(angle)
+        for d in np.linspace(-1.8, 1.8, 11):
+            # hatch lines along the transmission axis, spaced across it
+            cx, cy = x0 + 0.95 + d * np.cos(t), 2.7 - d * np.sin(t)
+            px = np.array([-3, 3]) * np.sin(t) + cx
+            py = np.array([-3, 3]) * np.cos(t) + cy
+            line, = ax.plot(px, py, color=color, lw=1.1, alpha=0.75)
+            line.set_clip_path(Rectangle((x0, 1.4), 1.9, 2.6, transform=ax.transData))
+        ax.text(x0 + 0.95, 0.85, label, ha="center", va="center", fontsize=15, color=color)
+
+    sheet(2.0, 0, NAVY, "-", "0°")
+    sheet(4.45, 45, TEAL, (0, (5, 3)), "45°, added")
+    sheet(6.9, 90, NAVY, "-", "90°")
+    _arrow(ax, (0.3, 2.7), (1.8, 2.7), GRAY, lw=2.4)
+    ax.text(1.0, 3.25, "light", ha="center", va="center", fontsize=15, color=GRAY)
+    _arrow(ax, (8.95, 2.7), (9.75, 2.7), PURPLE, lw=2.4, ls=(0, (3, 2)))
+    ax.text(9.35, 3.3, "?", ha="center", va="center", fontsize=22, color=PURPLE)
+    save(fig, "L01-demo-polarizers.svg")
+
+
+def demo_pipe():
+    """The same magnet dropped through a copper pipe and a plastic pipe."""
+    from matplotlib.patches import Rectangle
+    fig, ax = _demo_axes(10, 7.0)
+    for x0, fc, ec, name in ((2.2, "#f1e3d3", "#9a5a1f", "copper pipe"), (6.4, PALE, GRAY, "plastic pipe")):
+        ax.add_patch(Rectangle((x0, 0.9), 0.28, 4.6, fc=fc, ec=ec, lw=1.8))
+        ax.add_patch(Rectangle((x0 + 1.12, 0.9), 0.28, 4.6, fc=fc, ec=ec, lw=1.8))
+        ax.text(x0 + 0.7, 0.35, name, ha="center", va="center", fontsize=15, color=ec)
+        ax.add_patch(Rectangle((x0 + 0.42, 5.75), 0.56, 0.6, fc=PURPLE, ec=PURPLE, lw=1.5))
+        _arrow(ax, (x0 + 0.7, 5.6), (x0 + 0.7, 4.5), PURPLE)
+    ax.text(4.75, 6.05, "same magnet", ha="center", va="center", fontsize=15, color=PURPLE)
+    save(fig, "L01-demo-pipe.svg")
+
+
+def demo_cable():
+    """A pulse sent down a long cable with an open far end; the scope watches the near end."""
+    from matplotlib.patches import Rectangle
+    fig, ax = _demo_axes(10, 5.2)
+    ax.add_patch(Rectangle((0.1, 2.9), 2.7, 1.1, fc="white", ec=NAVY, lw=2.0))
+    ax.text(1.45, 3.45, "pulse\ngenerator", ha="center", va="center", fontsize=13, color=NAVY, linespacing=1.15)
+    ax.add_patch(Rectangle((0.1, 0.5), 2.7, 1.1, fc="white", ec=NAVY, lw=2.0))
+    ax.text(1.45, 1.05, "oscilloscope", ha="center", va="center", fontsize=13, color=NAVY)
+    ax.plot([2.8, 3.3, 3.3, 2.8], [3.45, 3.45, 1.05, 1.05], color=INK, lw=1.8)
+    ax.plot([3.3, 6.2], [2.25, 2.25], color=INK, lw=3.2)
+    ax.plot([6.8, 9.3], [2.25, 2.25], color=INK, lw=3.2)
+    for x0 in (6.2, 6.6):                       # the break that stands for the long run
+        ax.plot([x0, x0 + 0.2], [2.0, 2.5], color=INK, lw=1.6)
+    ax.plot(9.3, 2.25, "o", mfc="white", mec=INK, ms=9, mew=2)
+    ax.text(6.5, 1.45, "a long cable", ha="center", va="center", fontsize=15, color=INK)
+    ax.text(9.3, 1.45, "open\nend", ha="center", va="center", fontsize=13, color=INK, linespacing=1.15)
+    ax.plot([4.0, 4.3, 4.3, 4.8, 4.8, 5.1], [3.0, 3.0, 3.7, 3.7, 3.0, 3.0], color=PURPLE, lw=2.4)
+    _arrow(ax, (5.2, 3.35), (6.0, 3.35), PURPLE)
+    ax.text(4.55, 4.2, "pulse", ha="center", va="center", fontsize=15, color=PURPLE)
+    _arrow(ax, (8.6, 3.35), (7.5, 3.35), TEAL, ls=(0, (3, 2)))
+    ax.text(8.05, 4.0, "?", ha="center", va="center", fontsize=22, color=TEAL)
+    save(fig, "L01-demo-cable.svg")
+
+
 if __name__ == "__main__":
     spectrum()
+    demo_can()
+    demo_polarizers()
+    demo_pipe()
+    demo_cable()

@@ -251,8 +251,7 @@ carries a radar pulse or a GPS signal through the air. Each module has a lab.
 | Practice problems | 10% |
 | Labs | 10% |
 | Unannounced quizzes | 10% |
-| EI, filling in missed points | up to 3% |
-| Extra credit | up to 3% more |
+| IP points: EI and extra credit | up to 6% more |
 :::
 
 Four graded reviews, one per module, assess every learning objective. Each
@@ -261,9 +260,9 @@ objective, and a 0 comes with feedback. If you made a real attempt on time, you
 may revise your work until you earn the 1. The final exam is graded on a
 specification scale of 0, 0.5, or 1 per problem. Both are individual work. Engagement is the practice problem
 sets and the labs, 10% each, with every set and every lab weighted equally.
-Extra instruction earns up to 3% that fills in points you missed on either
-one. Short, unannounced quizzes in class, weighted equally, make up the rest.
-We may also offer up to 3% of extra credit. The [syllabus](../../syllabus.md)
+Short, unannounced quizzes in class, weighted equally, make up the rest.
+Instructor Prerogative (IP) points add up to 6% on top: you earn them by coming
+to extra instruction and through any extra credit we offer. The [syllabus](../../syllabus.md)
 has the details, the policies, and the full schedule.
 ::::
 

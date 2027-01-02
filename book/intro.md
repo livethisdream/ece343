@@ -92,7 +92,7 @@ USAFA · Dept. of Electrical &amp; Computer Engineering · Spring 2027
     <h2>Engagement</h2>
     <p class="d-eyebrow">Ongoing</p>
     <p class="d-weight"><span class="d-w-num">20%</span> of course grade</p>
-    <p class="d-due">Practice problems 10%, labs 10%; EI fills in up to 3%</p>
+    <p class="d-due">Practice problems 10% and labs 10%</p>
     <a class="d-link" href="syllabus.html#engagement-credits-ec">Ways to earn engagement →</a>
   </div>
   <div class="deliverable-card">

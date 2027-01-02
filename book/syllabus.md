@@ -200,10 +200,7 @@ objectives, shown on four **graded reviews**, the **final exam**, your
 | Engagement: practice problems | 10% | Every practice set weighted equally |
 | Engagement: labs | 10% | Every lab weighted equally |
 | Quizzes | 10% | Short, unannounced quizzes in class, weighted equally |
-| Extra credit | up to 3% more | Announced in class if we offer it |
-
-Extra Instruction (EI) earns up to 3% toward the engagement total. It fills in
-points you missed on labs or practice problems, and engagement stops at 20%.
+| Instructor Prerogative (IP) points | up to 6% more | Extra Instruction (EI) and extra credit |
 
 ### Progress (midterm) grade
 
@@ -259,15 +256,16 @@ Engagement is 20% of your grade, and you earn it in these ways:
 - **Labs, 10%.** Each module has a lab, and every lab counts the same. You earn
   credit for taking the measurements and turning in the completed lab packet
   or notebook.
-- **Extra Instruction (EI), up to 3%.** Book time with an instructor and come
-  with specific questions. EI points fill in points you missed on labs or
-  practice problems; they do not raise engagement above 20%.
 
-### Extra credit
+### Instructor Prerogative (IP) points
 
-We may offer up to 3% of extra credit during the term, for example for a short
-report. Whether we offer it is our call, and we will announce any opportunity
-in class.
+IP points add up to 6% on top of the components above. You earn them in two
+ways:
+
+- **Extra Instruction (EI).** Book time with one of us and come with specific
+  questions.
+- **Extra credit.** We may offer extra work during the term, for example a
+  short report, and we will announce any opportunity in class.
 
 ### Quizzes
 
@@ -360,7 +358,7 @@ in lieu of returning the assignment.
 ### 7. Extra Instruction (EI)
 
 EI is one of the best and easiest ways to succeed in this class, and it earns
-up to 3% toward engagement. Walk-in EI is not generally available; book with your
+IP points. Walk-in EI is not generally available; book with your
 instructor directly.
 
 ### 8. Generative AI

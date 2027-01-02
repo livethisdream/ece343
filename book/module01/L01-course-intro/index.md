@@ -91,6 +91,45 @@ across. Lesson 3 uses the same ratio to decide when a wire stops behaving like a
 wire.
 ::::
 
+::::{frame} Demo: A Phone in a Can
+:::{present}
+<img src="../../viz/img/L01-demo-can.svg"
+     alt="A phone standing inside an open metal can, a lid above it, and a cell signal arriving from the left."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+
+- A phone rings inside an open metal can.
+- **Predict**: does it still ring with the lid pressed on?
+:::
+
+With the lid on, the phone stops ringing. The signal that reaches the can is
+an electromagnetic wave, and its electric field drives currents in the metal.
+Those currents create a second field that cancels the first one inside the
+can, so almost nothing reaches the phone. A gap lets the wave in only when it
+is a sizable fraction of a wavelength across, and a cell signal near 2 GHz has
+a 15 cm wavelength, so the seam under a pressed-on lid is far too small.
+Lesson 24 shows why the field inside a conductor is zero, and Lesson 38 shows
+that a conductor reflects the whole wave.
+::::
+
+::::{frame} Demo: Three Polarizers
+:::{present}
+<img src="../../viz/img/L01-demo-polarizers.svg"
+     alt="Light passes through two polarizing sheets with axes at 0 and 90 degrees; a third sheet turned 45 degrees sits between them, and a question mark marks the light that comes out."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+
+- Two polarizers turned 90° apart pass no light.
+- **Predict**: what do we see when a third goes between them, turned 45°?
+:::
+
+The screen gets brighter. Adding a third sheet that absorbs light lets light
+through. A polarizer passes the part of the wave's electric field that lies
+along its axis. The first sheet leaves a field along 0°, which has no part
+along 90°, so the crossed pair is dark. The middle sheet passes the part of
+that field along 45°, and a field along 45° does have a part along 90°. With
+ideal sheets, one eighth of the light that enters comes out. The direction of
+a wave's electric field is its polarization, which Lesson 37 defines.
+::::
+
 ::::{frame} Maxwell's Equations
 :::{present}
 | Law | Point form |
@@ -111,6 +150,26 @@ around it. The
 last two together are what let a wave exist: each changing field creates the
 other. Lesson 2 defines the four fields in these equations, Modules 2 and 3 build
 each law from experiment, and Module 4 puts them together.
+::::
+
+::::{frame} Demo: A Magnet in a Pipe
+:::{present}
+<img src="../../viz/img/L01-demo-pipe.svg"
+     alt="The same magnet held above a copper pipe and above a plastic pipe, with an arrow showing each one about to drop."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+
+- We drop the same magnet through a copper pipe and a plastic pipe. A magnet does not stick to copper.
+- **Predict**: which one lands first, and by how much?
+:::
+
+The magnet in the plastic pipe lands almost at once. The one in the copper
+pipe takes seconds. As the magnet falls, the magnetic flux through each ring
+of the pipe wall changes, and Faraday's law says a changing flux creates an
+electric field around it. Copper conducts, so that field drives a current
+around the wall, and the current's own magnetic field pushes back on the
+magnet. Plastic does not conduct, so no current flows and nothing slows the
+fall. Lesson 33 states Faraday's law and Lenz's law, which gives the direction
+of the push.
 ::::
 
 ::::{frame} Kirchhoff's Voltage Law From Faraday's Law
@@ -143,6 +202,26 @@ charge does build up along the conductors as the wave passes, and Lesson 3 shows
 how the line's capacitance accounts for it.
 ::::
 
+::::{frame} Demo: An Echo on a Cable
+:::{present}
+<img src="../../viz/img/L01-demo-cable.svg"
+     alt="A pulse generator and an oscilloscope joined at one end of a long cable with an open far end; a pulse travels down the cable and a question mark marks what comes back."
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;">
+
+- A generator sends one short pulse into a long cable with nothing connected at the far end.
+- **Predict**: what does the oscilloscope at the near end show?
+:::
+
+The oscilloscope shows the pulse twice: once as it leaves, and again a
+fraction of a microsecond later, after it has traveled to the open end and
+back. In RG-58 cable a signal travels at $2 \times 10^8$ m/s, so a 30 m cable
+returns the echo 300 ns after the pulse. Circuit theory treats a wire as one
+node with one voltage, and it has no way to produce that delay or that second
+pulse. When we short the far end, the echo comes back upside down. Lesson 6
+finds how much of a wave reflects from the end of a line, and Lesson 14 follows
+a pulse through every bounce.
+::::
+
 ::::{frame} How the Course Is Organized
 :::{present}
 | Module | Topic | Lessons |
@@ -167,19 +246,23 @@ carries a radar pulse or a GPS signal through the air. Each module has a lab.
 :::{present}
 | Component | Weight |
 | :-- | :-- |
-| Four graded reviews, each objective scored 1 or 0, revisions allowed | 40% |
+| Four graded reviews, 10% each, revisions allowed | 40% |
 | Final exam | 30% |
-| Engagement: labs, practice, EI | 20% |
-| Unannounced quizzes in class | 10% |
+| Practice problems | 10% |
+| Labs | 10% |
+| Unannounced quizzes | 10% |
+| IP points: EI and extra credit | up to 6% more |
 :::
 
 Four graded reviews, one per module, assess every learning objective. Each
 objective is scored on a binary scale: a 1 means you have mastered the
 objective, and a 0 comes with feedback. If you made a real attempt on time, you
 may revise your work until you earn the 1. The final exam is graded on a
-specification scale of 0, 0.5, or 1 per problem. Both are individual work. Engagement rewards the labs, the practice problem
-sets, and extra instruction. Short, unannounced quizzes in class make up
-the rest. The [syllabus](../../syllabus.md)
+specification scale of 0, 0.5, or 1 per problem. Both are individual work. Engagement is the practice problem
+sets and the labs, 10% each, with every set and every lab weighted equally.
+Short, unannounced quizzes in class, weighted equally, make up the rest.
+Instructor Prerogative (IP) points add up to 6% on top: you earn them by coming
+to extra instruction and through any extra credit we offer. The [syllabus](../../syllabus.md)
 has the details, the policies, and the full schedule.
 ::::
 
